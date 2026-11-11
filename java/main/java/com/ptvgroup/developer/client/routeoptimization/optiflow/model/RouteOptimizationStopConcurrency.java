@@ -39,7 +39,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationStopConcurrency.JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT,
   RouteOptimizationStopConcurrency.JSON_PROPERTY_MINIMUM_BUFFER_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-10-29T15:39:17.101173158Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T11:43:32.433075493Z[Etc/UTC]", comments = "Generator version: 7.5.0")
 public class RouteOptimizationStopConcurrency {
   public static final String JSON_PROPERTY_VEHICLE_SLOTS = "vehicleSlots";
   private List<RouteOptimizationVehicleSlot> vehicleSlots = new ArrayList<>();

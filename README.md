@@ -1,4 +1,4 @@
-# Clients for the Route Optimization OptiFlow API
+# Clients for the Route Optimization API V2
 
 Using client classes makes it easier and more convenient to integrate the API into an existing programming environment. We provide here clients for Java, C# and TypeScript. Alternatively you can generate the clients yourself by using this [tutorial](https://developer.myptv.com/en/resources/tutorials/general/how-generate-clients-ptv-developer-apis).
 
@@ -116,4 +116,4 @@ Language depending information:
 
  &nbsp;  
  &nbsp;  
- Please refer to our [Route Optimization Optiflow API](https://developer.myptv.com/en/documentation/route-optimization-optiflow-api-experimental/quick-start-route-optimization-optiflow) documentation.
+ Please refer to our [Route Optimization API V2](https://developer.myptv.com/en/documentation/route-optimization-optiflow-api/quick-start-route-optimization-api-v2) documentation.

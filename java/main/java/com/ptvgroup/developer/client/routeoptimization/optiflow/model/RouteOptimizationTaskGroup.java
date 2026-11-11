@@ -36,7 +36,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskGroup.JSON_PROPERTY_TASK_CATEGORY,
   RouteOptimizationTaskGroup.JSON_PROPERTY_CONSTRAINT
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-10-29T15:39:17.101173158Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T11:43:32.433075493Z[Etc/UTC]", comments = "Generator version: 7.5.0")
 public class RouteOptimizationTaskGroup {
   public static final String JSON_PROPERTY_TASK_CATEGORY = "taskCategory";
   private String taskCategory;
