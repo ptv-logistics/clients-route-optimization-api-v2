@@ -1,5 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
+export * from './RouteOptimizationAnnotation';
 export * from './RouteOptimizationAppointment';
 export * from './RouteOptimizationAppointmentPositionCondition';
 export * from './RouteOptimizationAssignedResource';
@@ -111,6 +112,7 @@ export * from './RouteOptimizationRespectedTaskSequence';
 export * from './RouteOptimizationRespectedTaskSequenceScope';
 export * from './RouteOptimizationResultCosts';
 export * from './RouteOptimizationResultLoadedOrder';
+export * from './RouteOptimizationRevisionOperation';
 export * from './RouteOptimizationRevisionResultMetadata';
 export * from './RouteOptimizationRevisionSummaries';
 export * from './RouteOptimizationRevisionSummary';
