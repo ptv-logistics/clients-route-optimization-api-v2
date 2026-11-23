@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A position at which the requested tasks may be scheduled. A position pins the tasks to a specific vehicle, restricts them to a part of an existing route, or both. At least one of &#x60;vehicleId&#x60;, &#x60;after&#x60; or &#x60;before&#x60; must be provided.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationScheduleOrdersPosition.JSON_PROPERTY_AFTER,
   RouteOptimizationScheduleOrdersPosition.JSON_PROPERTY_BEFORE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationScheduleOrdersPosition {
   public static final String JSON_PROPERTY_VEHICLE_ID = "vehicleId";
+  @jakarta.annotation.Nullable
   private String vehicleId;
 
   public static final String JSON_PROPERTY_AFTER = "after";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTaskReference after;
 
   public static final String JSON_PROPERTY_BEFORE = "before";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTaskReference before;
 
   public RouteOptimizationScheduleOrdersPosition() { 
   }
 
-  public RouteOptimizationScheduleOrdersPosition vehicleId(String vehicleId) {
+  public RouteOptimizationScheduleOrdersPosition vehicleId(@jakarta.annotation.Nullable String vehicleId) {
     this.vehicleId = vehicleId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the vehicle on which the requested tasks may be scheduled. Optional when &#x60;after&#x60; or &#x60;before&#x60; is given; if provided in that case, it must be the vehicle of the route the &#x60;after&#x60; or &#x60;before&#x60; task is scheduled on.
    * @return vehicleId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleId() {
     return vehicleId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleId(String vehicleId) {
+  public void setVehicleId(@jakarta.annotation.Nullable String vehicleId) {
     this.vehicleId = vehicleId;
   }
 
 
-  public RouteOptimizationScheduleOrdersPosition after(RouteOptimizationTaskReference after) {
+  public RouteOptimizationScheduleOrdersPosition after(@jakarta.annotation.Nullable RouteOptimizationTaskReference after) {
     this.after = after;
     return this;
   }
 
-   /**
+  /**
    * Get after
    * @return after
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_AFTER)
+  @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTaskReference getAfter() {
     return after;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_AFTER)
+  @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAfter(RouteOptimizationTaskReference after) {
+  public void setAfter(@jakarta.annotation.Nullable RouteOptimizationTaskReference after) {
     this.after = after;
   }
 
 
-  public RouteOptimizationScheduleOrdersPosition before(RouteOptimizationTaskReference before) {
+  public RouteOptimizationScheduleOrdersPosition before(@jakarta.annotation.Nullable RouteOptimizationTaskReference before) {
     this.before = before;
     return this;
   }
 
-   /**
+  /**
    * Get before
    * @return before
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BEFORE)
+  @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTaskReference getBefore() {
     return before;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BEFORE)
+  @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBefore(RouteOptimizationTaskReference before) {
+  public void setBefore(@jakarta.annotation.Nullable RouteOptimizationTaskReference before) {
     this.before = before;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationScheduleOrdersPosition {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,7 +202,7 @@ public class RouteOptimizationScheduleOrdersPosition {
 
     // add `vehicleId` to the URL query string
     if (getVehicleId() != null) {
-      joiner.add(String.format("%svehicleId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleId()))));
     }
 
     // add `after` to the URL query string

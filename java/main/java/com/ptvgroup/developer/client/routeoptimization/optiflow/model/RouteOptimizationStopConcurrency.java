@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * If stop concurrency is specified, each stop at the location must be assigned to a vehicle slot. Two stops may be assigned to the same vehicle slot if the duration between the end of the last appointment of the first stop and the start of the first appointment of the other stop is at least the specified minimum buffer duration, in which case they are not considered concurrent stops. Assigning at least one stop to a slot incurs a cost, encouraging reduction of the maximum number of concurrent stops at the location. If there is no minimum buffer duration, stops where the first appointment starts at the same time as the last ends do not need to be assigned to a vehicle slot. When omitted, stops at this location will not be assigned to a vehicle slot.
  */
@@ -39,21 +40,24 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationStopConcurrency.JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT,
   RouteOptimizationStopConcurrency.JSON_PROPERTY_MINIMUM_BUFFER_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationStopConcurrency {
   public static final String JSON_PROPERTY_VEHICLE_SLOTS = "vehicleSlots";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationVehicleSlot> vehicleSlots = new ArrayList<>();
 
   public static final String JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT = "violationCostPerExtraSlot";
+  @jakarta.annotation.Nonnull
   private Double violationCostPerExtraSlot;
 
   public static final String JSON_PROPERTY_MINIMUM_BUFFER_DURATION = "minimumBufferDuration";
+  @jakarta.annotation.Nullable
   private Integer minimumBufferDuration = 0;
 
   public RouteOptimizationStopConcurrency() { 
   }
 
-  public RouteOptimizationStopConcurrency vehicleSlots(List<RouteOptimizationVehicleSlot> vehicleSlots) {
+  public RouteOptimizationStopConcurrency vehicleSlots(@jakarta.annotation.Nullable List<RouteOptimizationVehicleSlot> vehicleSlots) {
     this.vehicleSlots = vehicleSlots;
     return this;
   }
@@ -66,74 +70,71 @@ public class RouteOptimizationStopConcurrency {
     return this;
   }
 
-   /**
+  /**
    * A list of available vehicle slots.
    * @return vehicleSlots
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationVehicleSlot> getVehicleSlots() {
     return vehicleSlots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleSlots(List<RouteOptimizationVehicleSlot> vehicleSlots) {
+  public void setVehicleSlots(@jakarta.annotation.Nullable List<RouteOptimizationVehicleSlot> vehicleSlots) {
     this.vehicleSlots = vehicleSlots;
   }
 
 
-  public RouteOptimizationStopConcurrency violationCostPerExtraSlot(Double violationCostPerExtraSlot) {
+  public RouteOptimizationStopConcurrency violationCostPerExtraSlot(@jakarta.annotation.Nonnull Double violationCostPerExtraSlot) {
     this.violationCostPerExtraSlot = violationCostPerExtraSlot;
     return this;
   }
 
-   /**
+  /**
    * The additional cost incurred for using an extra vehicle slot beyond the available ones. This must be greater than or equal to the cost of each vehicle slot.
    * minimum: 0
    * @return violationCostPerExtraSlot
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getViolationCostPerExtraSlot() {
     return violationCostPerExtraSlot;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATION_COST_PER_EXTRA_SLOT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setViolationCostPerExtraSlot(Double violationCostPerExtraSlot) {
+  public void setViolationCostPerExtraSlot(@jakarta.annotation.Nonnull Double violationCostPerExtraSlot) {
     this.violationCostPerExtraSlot = violationCostPerExtraSlot;
   }
 
 
-  public RouteOptimizationStopConcurrency minimumBufferDuration(Integer minimumBufferDuration) {
+  public RouteOptimizationStopConcurrency minimumBufferDuration(@jakarta.annotation.Nullable Integer minimumBufferDuration) {
     this.minimumBufferDuration = minimumBufferDuration;
     return this;
   }
 
-   /**
+  /**
    * The minimum duration [s] between the end of the last appointment of a stop and the start of the first appointment of another stop assigned to the same vehicle slot.
    * minimum: 0
    * @return minimumBufferDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BUFFER_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BUFFER_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMinimumBufferDuration() {
     return minimumBufferDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BUFFER_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BUFFER_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumBufferDuration(Integer minimumBufferDuration) {
+  public void setMinimumBufferDuration(@jakarta.annotation.Nullable Integer minimumBufferDuration) {
     this.minimumBufferDuration = minimumBufferDuration;
   }
 
@@ -176,10 +177,7 @@ public class RouteOptimizationStopConcurrency {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -218,20 +216,20 @@ public class RouteOptimizationStopConcurrency {
     if (getVehicleSlots() != null) {
       for (int i = 0; i < getVehicleSlots().size(); i++) {
         if (getVehicleSlots().get(i) != null) {
-          joiner.add(getVehicleSlots().get(i).toUrlQueryString(String.format("%svehicleSlots%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getVehicleSlots().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%svehicleSlots%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `violationCostPerExtraSlot` to the URL query string
     if (getViolationCostPerExtraSlot() != null) {
-      joiner.add(String.format("%sviolationCostPerExtraSlot%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getViolationCostPerExtraSlot()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sviolationCostPerExtraSlot%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getViolationCostPerExtraSlot()))));
     }
 
     // add `minimumBufferDuration` to the URL query string
     if (getMinimumBufferDuration() != null) {
-      joiner.add(String.format("%sminimumBufferDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimumBufferDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimumBufferDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimumBufferDuration()))));
     }
 
     return joiner.toString();

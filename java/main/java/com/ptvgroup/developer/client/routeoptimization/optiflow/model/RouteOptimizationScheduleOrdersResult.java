@@ -34,6 +34,7 @@ import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The result of a schedule-orders request.
  */
@@ -43,74 +44,76 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationScheduleOrdersResult.JSON_PROPERTY_OPTIONS,
   RouteOptimizationScheduleOrdersResult.JSON_PROPERTY_ERROR
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationScheduleOrdersResult {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private UUID id;
 
   public static final String JSON_PROPERTY_STATUS = "status";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationScheduleOrdersStatus status;
 
   public static final String JSON_PROPERTY_OPTIONS = "options";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationScheduleOrdersOption> options = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ERROR = "error";
+  @jakarta.annotation.Nullable
   private RouteOptimizationError error;
 
   public RouteOptimizationScheduleOrdersResult() { 
   }
 
-  public RouteOptimizationScheduleOrdersResult id(UUID id) {
+  public RouteOptimizationScheduleOrdersResult id(@jakarta.annotation.Nonnull UUID id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the schedule-orders request.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public UUID getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(UUID id) {
+  public void setId(@jakarta.annotation.Nonnull UUID id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationScheduleOrdersResult status(RouteOptimizationScheduleOrdersStatus status) {
+  public RouteOptimizationScheduleOrdersResult status(@jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersStatus status) {
     this.status = status;
     return this;
   }
 
-   /**
+  /**
    * Get status
    * @return status
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationScheduleOrdersStatus getStatus() {
     return status;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setStatus(RouteOptimizationScheduleOrdersStatus status) {
+  public void setStatus(@jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersStatus status) {
     this.status = status;
   }
 
 
-  public RouteOptimizationScheduleOrdersResult options(List<RouteOptimizationScheduleOrdersOption> options) {
+  public RouteOptimizationScheduleOrdersResult options(@jakarta.annotation.Nullable List<RouteOptimizationScheduleOrdersOption> options) {
     this.options = options;
     return this;
   }
@@ -123,47 +126,45 @@ public class RouteOptimizationScheduleOrdersResult {
     return this;
   }
 
-   /**
+  /**
    * The distinct ways of scheduling the requested orders that were found. While the request is running, this list may be empty or incomplete.
    * @return options
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationScheduleOrdersOption> getOptions() {
     return options;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOptions(List<RouteOptimizationScheduleOrdersOption> options) {
+  public void setOptions(@jakarta.annotation.Nullable List<RouteOptimizationScheduleOrdersOption> options) {
     this.options = options;
   }
 
 
-  public RouteOptimizationScheduleOrdersResult error(RouteOptimizationError error) {
+  public RouteOptimizationScheduleOrdersResult error(@jakarta.annotation.Nullable RouteOptimizationError error) {
     this.error = error;
     return this;
   }
 
-   /**
+  /**
    * Get error
    * @return error
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ERROR)
+  @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationError getError() {
     return error;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ERROR)
+  @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setError(RouteOptimizationError error) {
+  public void setError(@jakarta.annotation.Nullable RouteOptimizationError error) {
     this.error = error;
   }
 
@@ -208,10 +209,7 @@ public class RouteOptimizationScheduleOrdersResult {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -248,20 +246,20 @@ public class RouteOptimizationScheduleOrdersResult {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `status` to the URL query string
     if (getStatus() != null) {
-      joiner.add(String.format("%sstatus%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStatus()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
     }
 
     // add `options` to the URL query string
     if (getOptions() != null) {
       for (int i = 0; i < getOptions().size(); i++) {
         if (getOptions().get(i) != null) {
-          joiner.add(getOptions().get(i).toUrlQueryString(String.format("%soptions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOptions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soptions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

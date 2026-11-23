@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A constraint on the combination of vehicles and charging stations belonging to a certain category.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleChargingStationCombinationConstraint.JSON_PROPERTY_VEHICLE_CATEGORY,
   RouteOptimizationVehicleChargingStationCombinationConstraint.JSON_PROPERTY_CHARGING_STATION_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleChargingStationCombinationConstraint {
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationVehicleChargingStationCombinationConstraintType type;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nonnull
   private String vehicleCategory;
 
   public static final String JSON_PROPERTY_CHARGING_STATION_CATEGORY = "chargingStationCategory";
+  @jakarta.annotation.Nonnull
   private String chargingStationCategory;
 
   public RouteOptimizationVehicleChargingStationCombinationConstraint() { 
   }
 
-  public RouteOptimizationVehicleChargingStationCombinationConstraint type(RouteOptimizationVehicleChargingStationCombinationConstraintType type) {
+  public RouteOptimizationVehicleChargingStationCombinationConstraint type(@jakarta.annotation.Nonnull RouteOptimizationVehicleChargingStationCombinationConstraintType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationVehicleChargingStationCombinationConstraintType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationVehicleChargingStationCombinationConstraintType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationVehicleChargingStationCombinationConstraintType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationVehicleChargingStationCombinationConstraint vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationVehicleChargingStationCombinationConstraint vehicleCategory(@jakarta.annotation.Nonnull String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nonnull String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
 
-  public RouteOptimizationVehicleChargingStationCombinationConstraint chargingStationCategory(String chargingStationCategory) {
+  public RouteOptimizationVehicleChargingStationCombinationConstraint chargingStationCategory(@jakarta.annotation.Nonnull String chargingStationCategory) {
     this.chargingStationCategory = chargingStationCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to charging stations whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches charging stations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches charging stations that **do not** have that category. If no charging station matches this condition, the constraint is ignored.
    * @return chargingStationCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATION_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getChargingStationCategory() {
     return chargingStationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATION_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setChargingStationCategory(String chargingStationCategory) {
+  public void setChargingStationCategory(@jakarta.annotation.Nonnull String chargingStationCategory) {
     this.chargingStationCategory = chargingStationCategory;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationVehicleChargingStationCombinationConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationVehicleChargingStationCombinationConstraint {
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     // add `chargingStationCategory` to the URL query string
     if (getChargingStationCategory() != null) {
-      joiner.add(String.format("%schargingStationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getChargingStationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%schargingStationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getChargingStationCategory()))));
     }
 
     return joiner.toString();

@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes an intrinsic conflict between an order and another API entity such as vehicles, depots, resources, etc. When a conflict between an order and an entity is detected, the order can never be combined with this entity.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationUnscheduledOrderImpossibleCombination.JSON_PROPERTY_ABSOLUTE,
   RouteOptimizationUnscheduledOrderImpossibleCombination.JSON_PROPERTY_RELATIVE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationUnscheduledOrderImpossibleCombination {
   public static final String JSON_PROPERTY_ENTITY = "entity";
+  @jakarta.annotation.Nullable
   private String entity;
 
   public static final String JSON_PROPERTY_ABSOLUTE = "absolute";
+  @jakarta.annotation.Nullable
   private Integer absolute;
 
   public static final String JSON_PROPERTY_RELATIVE = "relative";
+  @jakarta.annotation.Nullable
   private Double relative;
 
   public RouteOptimizationUnscheduledOrderImpossibleCombination() { 
   }
 
-  public RouteOptimizationUnscheduledOrderImpossibleCombination entity(String entity) {
+  public RouteOptimizationUnscheduledOrderImpossibleCombination entity(@jakarta.annotation.Nullable String entity) {
     this.entity = entity;
     return this;
   }
 
-   /**
+  /**
    * The conflicting entity type.
    * @return entity
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ENTITY)
+  @JsonProperty(value = JSON_PROPERTY_ENTITY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getEntity() {
     return entity;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ENTITY)
+  @JsonProperty(value = JSON_PROPERTY_ENTITY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEntity(String entity) {
+  public void setEntity(@jakarta.annotation.Nullable String entity) {
     this.entity = entity;
   }
 
 
-  public RouteOptimizationUnscheduledOrderImpossibleCombination absolute(Integer absolute) {
+  public RouteOptimizationUnscheduledOrderImpossibleCombination absolute(@jakarta.annotation.Nullable Integer absolute) {
     this.absolute = absolute;
     return this;
   }
 
-   /**
+  /**
    * The number of entities conflicting with the order.
    * minimum: 0
    * @return absolute
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ABSOLUTE)
+  @JsonProperty(value = JSON_PROPERTY_ABSOLUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getAbsolute() {
     return absolute;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ABSOLUTE)
+  @JsonProperty(value = JSON_PROPERTY_ABSOLUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAbsolute(Integer absolute) {
+  public void setAbsolute(@jakarta.annotation.Nullable Integer absolute) {
     this.absolute = absolute;
   }
 
 
-  public RouteOptimizationUnscheduledOrderImpossibleCombination relative(Double relative) {
+  public RouteOptimizationUnscheduledOrderImpossibleCombination relative(@jakarta.annotation.Nullable Double relative) {
     this.relative = relative;
     return this;
   }
 
-   /**
+  /**
    * The relative number of detected conflicts, with respect to the total number of entities.
    * minimum: 0
    * maximum: 1
    * @return relative
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RELATIVE)
+  @JsonProperty(value = JSON_PROPERTY_RELATIVE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRelative() {
     return relative;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RELATIVE)
+  @JsonProperty(value = JSON_PROPERTY_RELATIVE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRelative(Double relative) {
+  public void setRelative(@jakarta.annotation.Nullable Double relative) {
     this.relative = relative;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationUnscheduledOrderImpossibleCombination {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationUnscheduledOrderImpossibleCombination {
 
     // add `entity` to the URL query string
     if (getEntity() != null) {
-      joiner.add(String.format("%sentity%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEntity()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sentity%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEntity()))));
     }
 
     // add `absolute` to the URL query string
     if (getAbsolute() != null) {
-      joiner.add(String.format("%sabsolute%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAbsolute()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sabsolute%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAbsolute()))));
     }
 
     // add `relative` to the URL query string
     if (getRelative() != null) {
-      joiner.add(String.format("%srelative%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRelative()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%srelative%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRelative()))));
     }
 
     return joiner.toString();

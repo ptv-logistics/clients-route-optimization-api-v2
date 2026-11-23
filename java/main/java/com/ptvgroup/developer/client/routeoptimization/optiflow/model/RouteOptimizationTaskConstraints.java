@@ -34,6 +34,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Constraints on the way tasks can be scheduled together on routes.
  */
@@ -43,24 +44,28 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskConstraints.JSON_PROPERTY_FORBIDDEN_SEQUENCES,
   RouteOptimizationTaskConstraints.JSON_PROPERTY_LOADING_INCOMPATIBILITIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTaskConstraints {
   public static final String JSON_PROPERTY_GROUPS = "groups";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTaskGroup> groups = new ArrayList<>();
 
   public static final String JSON_PROPERTY_RESPECTED_SEQUENCES = "respectedSequences";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRespectedTaskSequence> respectedSequences = new ArrayList<>();
 
   public static final String JSON_PROPERTY_FORBIDDEN_SEQUENCES = "forbiddenSequences";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LOADING_INCOMPATIBILITIES = "loadingIncompatibilities";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities = new ArrayList<>();
 
   public RouteOptimizationTaskConstraints() { 
   }
 
-  public RouteOptimizationTaskConstraints groups(List<RouteOptimizationTaskGroup> groups) {
+  public RouteOptimizationTaskConstraints groups(@jakarta.annotation.Nullable List<RouteOptimizationTaskGroup> groups) {
     this.groups = groups;
     return this;
   }
@@ -73,27 +78,26 @@ public class RouteOptimizationTaskConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of task groups. Tasks belonging to the same task group must be scheduled on the same route, or consecutively if they are on the same route, depending on the constraint defined in the task group.
    * @return groups
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_GROUPS)
+  @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTaskGroup> getGroups() {
     return groups;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_GROUPS)
+  @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setGroups(List<RouteOptimizationTaskGroup> groups) {
+  public void setGroups(@jakarta.annotation.Nullable List<RouteOptimizationTaskGroup> groups) {
     this.groups = groups;
   }
 
 
-  public RouteOptimizationTaskConstraints respectedSequences(List<RouteOptimizationRespectedTaskSequence> respectedSequences) {
+  public RouteOptimizationTaskConstraints respectedSequences(@jakarta.annotation.Nullable List<RouteOptimizationRespectedTaskSequence> respectedSequences) {
     this.respectedSequences = respectedSequences;
     return this;
   }
@@ -106,27 +110,26 @@ public class RouteOptimizationTaskConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of sequences that must be respected when scheduling routes. Tasks belonging to a category that occurs earlier in the sequence must be scheduled on the route before a task belonging to a category later in the sequence.
    * @return respectedSequences
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESPECTED_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_RESPECTED_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRespectedTaskSequence> getRespectedSequences() {
     return respectedSequences;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESPECTED_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_RESPECTED_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRespectedSequences(List<RouteOptimizationRespectedTaskSequence> respectedSequences) {
+  public void setRespectedSequences(@jakarta.annotation.Nullable List<RouteOptimizationRespectedTaskSequence> respectedSequences) {
     this.respectedSequences = respectedSequences;
   }
 
 
-  public RouteOptimizationTaskConstraints forbiddenSequences(List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences) {
+  public RouteOptimizationTaskConstraints forbiddenSequences(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences) {
     this.forbiddenSequences = forbiddenSequences;
     return this;
   }
@@ -139,27 +142,26 @@ public class RouteOptimizationTaskConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of sequences that are forbidden to be scheduled on a route. Tasks belonging to certain categories must not be scheduled before, or immediately before, tasks belonging to another specific category.
    * @return forbiddenSequences
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationForbiddenTaskSequence> getForbiddenSequences() {
     return forbiddenSequences;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setForbiddenSequences(List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences) {
+  public void setForbiddenSequences(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences) {
     this.forbiddenSequences = forbiddenSequences;
   }
 
 
-  public RouteOptimizationTaskConstraints loadingIncompatibilities(List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities) {
+  public RouteOptimizationTaskConstraints loadingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities) {
     this.loadingIncompatibilities = loadingIncompatibilities;
     return this;
   }
@@ -172,22 +174,21 @@ public class RouteOptimizationTaskConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that prevent tasks to be loaded or unloaded depending on which other orders are loaded in the vehicle or in a compartment of a vehicle.
    * @return loadingIncompatibilities
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTaskLoadingIncompatibilityConstraint> getLoadingIncompatibilities() {
     return loadingIncompatibilities;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoadingIncompatibilities(List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities) {
+  public void setLoadingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities) {
     this.loadingIncompatibilities = loadingIncompatibilities;
   }
 
@@ -232,10 +233,7 @@ public class RouteOptimizationTaskConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -274,8 +272,8 @@ public class RouteOptimizationTaskConstraints {
     if (getGroups() != null) {
       for (int i = 0; i < getGroups().size(); i++) {
         if (getGroups().get(i) != null) {
-          joiner.add(getGroups().get(i).toUrlQueryString(String.format("%sgroups%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getGroups().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sgroups%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -284,8 +282,8 @@ public class RouteOptimizationTaskConstraints {
     if (getRespectedSequences() != null) {
       for (int i = 0; i < getRespectedSequences().size(); i++) {
         if (getRespectedSequences().get(i) != null) {
-          joiner.add(getRespectedSequences().get(i).toUrlQueryString(String.format("%srespectedSequences%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getRespectedSequences().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srespectedSequences%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -294,8 +292,8 @@ public class RouteOptimizationTaskConstraints {
     if (getForbiddenSequences() != null) {
       for (int i = 0; i < getForbiddenSequences().size(); i++) {
         if (getForbiddenSequences().get(i) != null) {
-          joiner.add(getForbiddenSequences().get(i).toUrlQueryString(String.format("%sforbiddenSequences%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getForbiddenSequences().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sforbiddenSequences%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -304,8 +302,8 @@ public class RouteOptimizationTaskConstraints {
     if (getLoadingIncompatibilities() != null) {
       for (int i = 0; i < getLoadingIncompatibilities().size(); i++) {
         if (getLoadingIncompatibilities().get(i) != null) {
-          joiner.add(getLoadingIncompatibilities().get(i).toUrlQueryString(String.format("%sloadingIncompatibilities%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLoadingIncompatibilities().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sloadingIncompatibilities%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

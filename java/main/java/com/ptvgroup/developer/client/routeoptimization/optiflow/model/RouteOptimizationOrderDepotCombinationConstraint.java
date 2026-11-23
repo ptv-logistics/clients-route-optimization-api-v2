@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A constraint on the combination of orders and depots belonging to a certain category.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderDepotCombinationConstraint.JSON_PROPERTY_ORDER_CATEGORY,
   RouteOptimizationOrderDepotCombinationConstraint.JSON_PROPERTY_DEPOT_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderDepotCombinationConstraint {
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationOrderDepotCombinationConstraintType type;
 
   public static final String JSON_PROPERTY_ORDER_CATEGORY = "orderCategory";
+  @jakarta.annotation.Nonnull
   private String orderCategory;
 
   public static final String JSON_PROPERTY_DEPOT_CATEGORY = "depotCategory";
+  @jakarta.annotation.Nonnull
   private String depotCategory;
 
   public RouteOptimizationOrderDepotCombinationConstraint() { 
   }
 
-  public RouteOptimizationOrderDepotCombinationConstraint type(RouteOptimizationOrderDepotCombinationConstraintType type) {
+  public RouteOptimizationOrderDepotCombinationConstraint type(@jakarta.annotation.Nonnull RouteOptimizationOrderDepotCombinationConstraintType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationOrderDepotCombinationConstraintType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationOrderDepotCombinationConstraintType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationOrderDepotCombinationConstraintType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationOrderDepotCombinationConstraint orderCategory(String orderCategory) {
+  public RouteOptimizationOrderDepotCombinationConstraint orderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
    * @return orderCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getOrderCategory() {
     return orderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderCategory(String orderCategory) {
+  public void setOrderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
   }
 
 
-  public RouteOptimizationOrderDepotCombinationConstraint depotCategory(String depotCategory) {
+  public RouteOptimizationOrderDepotCombinationConstraint depotCategory(@jakarta.annotation.Nonnull String depotCategory) {
     this.depotCategory = depotCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to depots whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches depots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches depots that **do not** have that category. If no depot matches this condition, the constraint is ignored.
    * @return depotCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DEPOT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDepotCategory() {
     return depotCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPOT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDepotCategory(String depotCategory) {
+  public void setDepotCategory(@jakarta.annotation.Nonnull String depotCategory) {
     this.depotCategory = depotCategory;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationOrderDepotCombinationConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationOrderDepotCombinationConstraint {
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `orderCategory` to the URL query string
     if (getOrderCategory() != null) {
-      joiner.add(String.format("%sorderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderCategory()))));
     }
 
     // add `depotCategory` to the URL query string
     if (getDepotCategory() != null) {
-      joiner.add(String.format("%sdepotCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDepotCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdepotCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDepotCategory()))));
     }
 
     return joiner.toString();

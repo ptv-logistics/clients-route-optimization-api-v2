@@ -29,41 +29,42 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines the policy on how the routes should be reconstructed before starting the optimization.
  */
 @JsonPropertyOrder({
   RouteOptimizationRouteReconstructionPolicy.JSON_PROPERTY_VIOLATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteReconstructionPolicy {
   public static final String JSON_PROPERTY_VIOLATIONS = "violations";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteReconstructionViolationsPolicy violations = RouteOptimizationRouteReconstructionViolationsPolicy.CLEANUP;
 
   public RouteOptimizationRouteReconstructionPolicy() { 
   }
 
-  public RouteOptimizationRouteReconstructionPolicy violations(RouteOptimizationRouteReconstructionViolationsPolicy violations) {
+  public RouteOptimizationRouteReconstructionPolicy violations(@jakarta.annotation.Nullable RouteOptimizationRouteReconstructionViolationsPolicy violations) {
     this.violations = violations;
     return this;
   }
 
-   /**
+  /**
    * Get violations
    * @return violations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VIOLATIONS)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteReconstructionViolationsPolicy getViolations() {
     return violations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VIOLATIONS)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setViolations(RouteOptimizationRouteReconstructionViolationsPolicy violations) {
+  public void setViolations(@jakarta.annotation.Nullable RouteOptimizationRouteReconstructionViolationsPolicy violations) {
     this.violations = violations;
   }
 
@@ -102,10 +103,7 @@ public class RouteOptimizationRouteReconstructionPolicy {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -142,7 +140,7 @@ public class RouteOptimizationRouteReconstructionPolicy {
 
     // add `violations` to the URL query string
     if (getViolations() != null) {
-      joiner.add(String.format("%sviolations%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getViolations()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sviolations%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getViolations()))));
     }
 
     return joiner.toString();

@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A group of tasks identified by a category. Tasks belonging to the same task group must be scheduled on the same route, or consecutively if they are on the same route, depending on the constraints defined in the task group.
  */
@@ -36,63 +37,63 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskGroup.JSON_PROPERTY_TASK_CATEGORY,
   RouteOptimizationTaskGroup.JSON_PROPERTY_CONSTRAINT
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTaskGroup {
   public static final String JSON_PROPERTY_TASK_CATEGORY = "taskCategory";
+  @jakarta.annotation.Nonnull
   private String taskCategory;
 
   public static final String JSON_PROPERTY_CONSTRAINT = "constraint";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationTaskGroupConstraint constraint;
 
   public RouteOptimizationTaskGroup() { 
   }
 
-  public RouteOptimizationTaskGroup taskCategory(String taskCategory) {
+  public RouteOptimizationTaskGroup taskCategory(@jakarta.annotation.Nonnull String taskCategory) {
     this.taskCategory = taskCategory;
     return this;
   }
 
-   /**
+  /**
    * The category that defines which tasks belong to this task group. The constraint will be ignored if no task belongs to this category.
    * @return taskCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getTaskCategory() {
     return taskCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTaskCategory(String taskCategory) {
+  public void setTaskCategory(@jakarta.annotation.Nonnull String taskCategory) {
     this.taskCategory = taskCategory;
   }
 
 
-  public RouteOptimizationTaskGroup constraint(RouteOptimizationTaskGroupConstraint constraint) {
+  public RouteOptimizationTaskGroup constraint(@jakarta.annotation.Nonnull RouteOptimizationTaskGroupConstraint constraint) {
     this.constraint = constraint;
     return this;
   }
 
-   /**
+  /**
    * Get constraint
    * @return constraint
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CONSTRAINT)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationTaskGroupConstraint getConstraint() {
     return constraint;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSTRAINT)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setConstraint(RouteOptimizationTaskGroupConstraint constraint) {
+  public void setConstraint(@jakarta.annotation.Nonnull RouteOptimizationTaskGroupConstraint constraint) {
     this.constraint = constraint;
   }
 
@@ -133,10 +134,7 @@ public class RouteOptimizationTaskGroup {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -173,12 +171,12 @@ public class RouteOptimizationTaskGroup {
 
     // add `taskCategory` to the URL query string
     if (getTaskCategory() != null) {
-      joiner.add(String.format("%staskCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTaskCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%staskCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTaskCategory()))));
     }
 
     // add `constraint` to the URL query string
     if (getConstraint() != null) {
-      joiner.add(String.format("%sconstraint%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getConstraint()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sconstraint%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getConstraint()))));
     }
 
     return joiner.toString();

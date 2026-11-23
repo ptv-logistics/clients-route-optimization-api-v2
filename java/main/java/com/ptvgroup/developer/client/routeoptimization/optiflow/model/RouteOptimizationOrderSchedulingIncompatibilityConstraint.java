@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines a set of order options, where each option identifies a group of orders by category. The optimization selects at most the specified number of options to schedule. Orders belonging to non-selected options are excluded by the optimization.
  */
@@ -38,18 +39,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderSchedulingIncompatibilityConstraint.JSON_PROPERTY_OPTIONS,
   RouteOptimizationOrderSchedulingIncompatibilityConstraint.JSON_PROPERTY_MAXIMUM_OPTIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderSchedulingIncompatibilityConstraint {
   public static final String JSON_PROPERTY_OPTIONS = "options";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationOrderSchedulingIncompatibilityOption> options;
 
   public static final String JSON_PROPERTY_MAXIMUM_OPTIONS = "maximumOptions";
+  @jakarta.annotation.Nullable
   private Integer maximumOptions = 1;
 
   public RouteOptimizationOrderSchedulingIncompatibilityConstraint() { 
   }
 
-  public RouteOptimizationOrderSchedulingIncompatibilityConstraint options(List<RouteOptimizationOrderSchedulingIncompatibilityOption> options) {
+  public RouteOptimizationOrderSchedulingIncompatibilityConstraint options(@jakarta.annotation.Nonnull List<RouteOptimizationOrderSchedulingIncompatibilityOption> options) {
     this.options = options;
     return this;
   }
@@ -62,48 +65,46 @@ public class RouteOptimizationOrderSchedulingIncompatibilityConstraint {
     return this;
   }
 
-   /**
+  /**
    * The competing options available for selection by the optimization. Orders belonging to non-selected options are excluded by the optimization.
    * @return options
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationOrderSchedulingIncompatibilityOption> getOptions() {
     return options;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOptions(List<RouteOptimizationOrderSchedulingIncompatibilityOption> options) {
+  public void setOptions(@jakarta.annotation.Nonnull List<RouteOptimizationOrderSchedulingIncompatibilityOption> options) {
     this.options = options;
   }
 
 
-  public RouteOptimizationOrderSchedulingIncompatibilityConstraint maximumOptions(Integer maximumOptions) {
+  public RouteOptimizationOrderSchedulingIncompatibilityConstraint maximumOptions(@jakarta.annotation.Nullable Integer maximumOptions) {
     this.maximumOptions = maximumOptions;
     return this;
   }
 
-   /**
+  /**
    * The maximum number of options that may be selected by the optimization. Orders belonging to non-selected options are excluded by the optimization.
    * minimum: 1
    * @return maximumOptions
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumOptions() {
     return maximumOptions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumOptions(Integer maximumOptions) {
+  public void setMaximumOptions(@jakarta.annotation.Nullable Integer maximumOptions) {
     this.maximumOptions = maximumOptions;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationOrderSchedulingIncompatibilityConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -186,15 +184,15 @@ public class RouteOptimizationOrderSchedulingIncompatibilityConstraint {
     if (getOptions() != null) {
       for (int i = 0; i < getOptions().size(); i++) {
         if (getOptions().get(i) != null) {
-          joiner.add(getOptions().get(i).toUrlQueryString(String.format("%soptions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOptions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soptions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `maximumOptions` to the URL query string
     if (getMaximumOptions() != null) {
-      joiner.add(String.format("%smaximumOptions%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumOptions()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumOptions%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumOptions()))));
     }
 
     return joiner.toString();

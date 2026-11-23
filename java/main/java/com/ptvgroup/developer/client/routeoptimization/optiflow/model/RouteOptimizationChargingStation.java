@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies the type of charging station that can be used to charge an electric vehicle.
  */
@@ -44,58 +45,64 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationChargingStation.JSON_PROPERTY_COMPLETION_DURATION,
   RouteOptimizationChargingStation.JSON_PROPERTY_BREAKS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationChargingStation {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MAXIMUM_POWER = "maximumPower";
+  @jakarta.annotation.Nonnull
   private Double maximumPower;
 
   public static final String JSON_PROPERTY_COSTS = "costs";
+  @jakarta.annotation.Nullable
   private RouteOptimizationChargingStationCosts costs;
 
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nullable
   private Integer preparationDuration;
 
   public static final String JSON_PROPERTY_COMPLETION_DURATION = "completionDuration";
+  @jakarta.annotation.Nullable
   private Integer completionDuration;
 
   public static final String JSON_PROPERTY_BREAKS = "breaks";
+  @jakarta.annotation.Nullable
   private RouteOptimizationChargingStationBreaks breaks = RouteOptimizationChargingStationBreaks.ALLOW;
 
   public RouteOptimizationChargingStation() { 
   }
 
-  public RouteOptimizationChargingStation id(String id) {
+  public RouteOptimizationChargingStation id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the charging station. This must be unique across all charging stations of one location.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationChargingStation categories(List<String> categories) {
+  public RouteOptimizationChargingStation categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -108,151 +115,145 @@ public class RouteOptimizationChargingStation {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the charging station belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
 
-  public RouteOptimizationChargingStation maximumPower(Double maximumPower) {
+  public RouteOptimizationChargingStation maximumPower(@jakarta.annotation.Nonnull Double maximumPower) {
     this.maximumPower = maximumPower;
     return this;
   }
 
-   /**
+  /**
    * The maximum power output [kW] of the charging station.
    * minimum: 0
    * maximum: 10000
    * @return maximumPower
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_POWER)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_POWER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getMaximumPower() {
     return maximumPower;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_POWER)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_POWER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMaximumPower(Double maximumPower) {
+  public void setMaximumPower(@jakarta.annotation.Nonnull Double maximumPower) {
     this.maximumPower = maximumPower;
   }
 
 
-  public RouteOptimizationChargingStation costs(RouteOptimizationChargingStationCosts costs) {
+  public RouteOptimizationChargingStation costs(@jakarta.annotation.Nullable RouteOptimizationChargingStationCosts costs) {
     this.costs = costs;
     return this;
   }
 
-   /**
+  /**
    * Get costs
    * @return costs
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationChargingStationCosts getCosts() {
     return costs;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCosts(RouteOptimizationChargingStationCosts costs) {
+  public void setCosts(@jakarta.annotation.Nullable RouteOptimizationChargingStationCosts costs) {
     this.costs = costs;
   }
 
 
-  public RouteOptimizationChargingStation preparationDuration(Integer preparationDuration) {
+  public RouteOptimizationChargingStation preparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * A period of time [s] required before charging can begin after the vehicle arrives at the charging station. This duration accounts for activities such as positioning the vehicle and connecting the charger.
    * minimum: 0
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreparationDuration(Integer preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
 
-  public RouteOptimizationChargingStation completionDuration(Integer completionDuration) {
+  public RouteOptimizationChargingStation completionDuration(@jakarta.annotation.Nullable Integer completionDuration) {
     this.completionDuration = completionDuration;
     return this;
   }
 
-   /**
+  /**
    * A period of time [s] required after charging is completed before the vehicle can depart. This duration accounts for activities such as disconnecting the charger and preparing the vehicle for departure.
    * minimum: 0
    * @return completionDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMPLETION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getCompletionDuration() {
     return completionDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPLETION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_COMPLETION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCompletionDuration(Integer completionDuration) {
+  public void setCompletionDuration(@jakarta.annotation.Nullable Integer completionDuration) {
     this.completionDuration = completionDuration;
   }
 
 
-  public RouteOptimizationChargingStation breaks(RouteOptimizationChargingStationBreaks breaks) {
+  public RouteOptimizationChargingStation breaks(@jakarta.annotation.Nullable RouteOptimizationChargingStationBreaks breaks) {
     this.breaks = breaks;
     return this;
   }
 
-   /**
+  /**
    * Get breaks
    * @return breaks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationChargingStationBreaks getBreaks() {
     return breaks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBreaks(RouteOptimizationChargingStationBreaks breaks) {
+  public void setBreaks(@jakarta.annotation.Nullable RouteOptimizationChargingStationBreaks breaks) {
     this.breaks = breaks;
   }
 
@@ -303,10 +304,7 @@ public class RouteOptimizationChargingStation {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -343,21 +341,21 @@ public class RouteOptimizationChargingStation {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 
     // add `maximumPower` to the URL query string
     if (getMaximumPower() != null) {
-      joiner.add(String.format("%smaximumPower%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumPower()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumPower%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumPower()))));
     }
 
     // add `costs` to the URL query string
@@ -367,17 +365,17 @@ public class RouteOptimizationChargingStation {
 
     // add `preparationDuration` to the URL query string
     if (getPreparationDuration() != null) {
-      joiner.add(String.format("%spreparationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreparationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreparationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreparationDuration()))));
     }
 
     // add `completionDuration` to the URL query string
     if (getCompletionDuration() != null) {
-      joiner.add(String.format("%scompletionDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompletionDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompletionDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompletionDuration()))));
     }
 
     // add `breaks` to the URL query string
     if (getBreaks() != null) {
-      joiner.add(String.format("%sbreaks%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getBreaks()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbreaks%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBreaks()))));
     }
 
     return joiner.toString();

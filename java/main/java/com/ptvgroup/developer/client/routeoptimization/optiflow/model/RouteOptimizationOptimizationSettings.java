@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * General settings of the optimization.
  */
@@ -35,67 +36,67 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOptimizationSettings.JSON_PROPERTY_DURATION,
   RouteOptimizationOptimizationSettings.JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOptimizationSettings {
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nonnull
   private Integer duration;
 
   public static final String JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION = "maximumStagnationDuration";
+  @jakarta.annotation.Nullable
   private Integer maximumStagnationDuration;
 
   public RouteOptimizationOptimizationSettings() { 
   }
 
-  public RouteOptimizationOptimizationSettings duration(Integer duration) {
+  public RouteOptimizationOptimizationSettings duration(@jakarta.annotation.Nonnull Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * Defines the maximum duration [s] the optimization can use to reduce the cost of the scheduled routes. Please note that the upper bound on optimization duration is a technical limit. Check your individual price plan or contract to see which limits apply. The optimization will automatically stop when this duration is spent in the &#x60;RUNNING&#x60; status but can also be stopped manually using the *stopOptimization* endpoint.
    * minimum: 0
    * maximum: 86400
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nonnull Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationOptimizationSettings maximumStagnationDuration(Integer maximumStagnationDuration) {
+  public RouteOptimizationOptimizationSettings maximumStagnationDuration(@jakarta.annotation.Nullable Integer maximumStagnationDuration) {
     this.maximumStagnationDuration = maximumStagnationDuration;
     return this;
   }
 
-   /**
+  /**
    * Defines the maximum duration [s] the optimization may continue without improving the best-known solution. If no better solution is found within this period, the optimization will stop early - even if the overall duration limit has not yet been reached. This mechanism helps reduce unnecessary computation time when progress stalls. The stagnation timer starts when the optimization enters the &#x60;RUNNING&#x60; status and resets each time a better solution is found. *Use with caution:* This feature may prematurely terminate optimizations that could still yield better solutions given more time. Since the timing of improvements is inherently unpredictable, relying on this setting can lead to suboptimal results. It is recommended to disable this feature or set a conservative value unless you have strong reasons to limit runtime based on stagnation.
    * minimum: 1
    * maximum: 86400
    * @return maximumStagnationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumStagnationDuration() {
     return maximumStagnationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_STAGNATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumStagnationDuration(Integer maximumStagnationDuration) {
+  public void setMaximumStagnationDuration(@jakarta.annotation.Nullable Integer maximumStagnationDuration) {
     this.maximumStagnationDuration = maximumStagnationDuration;
   }
 
@@ -136,10 +137,7 @@ public class RouteOptimizationOptimizationSettings {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -176,12 +174,12 @@ public class RouteOptimizationOptimizationSettings {
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `maximumStagnationDuration` to the URL query string
     if (getMaximumStagnationDuration() != null) {
-      joiner.add(String.format("%smaximumStagnationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumStagnationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumStagnationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumStagnationDuration()))));
     }
 
     return joiner.toString();

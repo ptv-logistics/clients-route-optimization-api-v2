@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines and constrains the battery energy level.
  */
@@ -37,127 +38,127 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationBatteryStateOfCharge.JSON_PROPERTY_MINIMUM_AFTER_CHARGING,
   RouteOptimizationBatteryStateOfCharge.JSON_PROPERTY_MINIMUM_AT_END
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationBatteryStateOfCharge {
   public static final String JSON_PROPERTY_INITIAL = "initial";
+  @jakarta.annotation.Nullable
   private Double initial = 1d;
 
   public static final String JSON_PROPERTY_MINIMUM = "minimum";
+  @jakarta.annotation.Nullable
   private Double minimum = 0d;
 
   public static final String JSON_PROPERTY_MINIMUM_AFTER_CHARGING = "minimumAfterCharging";
+  @jakarta.annotation.Nullable
   private Double minimumAfterCharging = 0d;
 
   public static final String JSON_PROPERTY_MINIMUM_AT_END = "minimumAtEnd";
+  @jakarta.annotation.Nullable
   private Double minimumAtEnd = 0d;
 
   public RouteOptimizationBatteryStateOfCharge() { 
   }
 
-  public RouteOptimizationBatteryStateOfCharge initial(Double initial) {
+  public RouteOptimizationBatteryStateOfCharge initial(@jakarta.annotation.Nullable Double initial) {
     this.initial = initial;
     return this;
   }
 
-   /**
+  /**
    * The initial battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * minimum: 0
    * maximum: 1
    * @return initial
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INITIAL)
+  @JsonProperty(value = JSON_PROPERTY_INITIAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getInitial() {
     return initial;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INITIAL)
+  @JsonProperty(value = JSON_PROPERTY_INITIAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setInitial(Double initial) {
+  public void setInitial(@jakarta.annotation.Nullable Double initial) {
     this.initial = initial;
   }
 
 
-  public RouteOptimizationBatteryStateOfCharge minimum(Double minimum) {
+  public RouteOptimizationBatteryStateOfCharge minimum(@jakarta.annotation.Nullable Double minimum) {
     this.minimum = minimum;
     return this;
   }
 
-   /**
+  /**
    * The minimum allowed battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * minimum: 0
    * maximum: 1
    * @return minimum
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getMinimum() {
     return minimum;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimum(Double minimum) {
+  public void setMinimum(@jakarta.annotation.Nullable Double minimum) {
     this.minimum = minimum;
   }
 
 
-  public RouteOptimizationBatteryStateOfCharge minimumAfterCharging(Double minimumAfterCharging) {
+  public RouteOptimizationBatteryStateOfCharge minimumAfterCharging(@jakarta.annotation.Nullable Double minimumAfterCharging) {
     this.minimumAfterCharging = minimumAfterCharging;
     return this;
   }
 
-   /**
+  /**
    * The minimum allowed battery energy level after charging as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * minimum: 0
    * maximum: 1
    * @return minimumAfterCharging
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_AFTER_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_AFTER_CHARGING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getMinimumAfterCharging() {
     return minimumAfterCharging;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_AFTER_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_AFTER_CHARGING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumAfterCharging(Double minimumAfterCharging) {
+  public void setMinimumAfterCharging(@jakarta.annotation.Nullable Double minimumAfterCharging) {
     this.minimumAfterCharging = minimumAfterCharging;
   }
 
 
-  public RouteOptimizationBatteryStateOfCharge minimumAtEnd(Double minimumAtEnd) {
+  public RouteOptimizationBatteryStateOfCharge minimumAtEnd(@jakarta.annotation.Nullable Double minimumAtEnd) {
     this.minimumAtEnd = minimumAtEnd;
     return this;
   }
 
-   /**
+  /**
    * The minimum allowed battery energy level at the end of the route as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * minimum: 0
    * maximum: 1
    * @return minimumAtEnd
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_AT_END)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_AT_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getMinimumAtEnd() {
     return minimumAtEnd;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_AT_END)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_AT_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumAtEnd(Double minimumAtEnd) {
+  public void setMinimumAtEnd(@jakarta.annotation.Nullable Double minimumAtEnd) {
     this.minimumAtEnd = minimumAtEnd;
   }
 
@@ -202,10 +203,7 @@ public class RouteOptimizationBatteryStateOfCharge {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -242,22 +240,22 @@ public class RouteOptimizationBatteryStateOfCharge {
 
     // add `initial` to the URL query string
     if (getInitial() != null) {
-      joiner.add(String.format("%sinitial%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getInitial()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinitial%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInitial()))));
     }
 
     // add `minimum` to the URL query string
     if (getMinimum() != null) {
-      joiner.add(String.format("%sminimum%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimum()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimum%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimum()))));
     }
 
     // add `minimumAfterCharging` to the URL query string
     if (getMinimumAfterCharging() != null) {
-      joiner.add(String.format("%sminimumAfterCharging%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimumAfterCharging()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimumAfterCharging%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimumAfterCharging()))));
     }
 
     // add `minimumAtEnd` to the URL query string
     if (getMinimumAtEnd() != null) {
-      joiner.add(String.format("%sminimumAtEnd%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimumAtEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimumAtEnd%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimumAtEnd()))));
     }
 
     return joiner.toString();

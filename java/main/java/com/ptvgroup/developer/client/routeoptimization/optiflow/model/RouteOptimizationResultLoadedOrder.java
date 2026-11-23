@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * An order that is already loaded onto the vehicle at the start location.
  */
@@ -35,63 +36,63 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResultLoadedOrder.JSON_PROPERTY_ORDER_ID,
   RouteOptimizationResultLoadedOrder.JSON_PROPERTY_COMPARTMENT_ID
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResultLoadedOrder {
   public static final String JSON_PROPERTY_ORDER_ID = "orderId";
+  @jakarta.annotation.Nullable
   private String orderId;
 
   public static final String JSON_PROPERTY_COMPARTMENT_ID = "compartmentId";
+  @jakarta.annotation.Nullable
   private String compartmentId;
 
   public RouteOptimizationResultLoadedOrder() { 
   }
 
-  public RouteOptimizationResultLoadedOrder orderId(String orderId) {
+  public RouteOptimizationResultLoadedOrder orderId(@jakarta.annotation.Nullable String orderId) {
     this.orderId = orderId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the loaded order.
    * @return orderId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getOrderId() {
     return orderId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderId(String orderId) {
+  public void setOrderId(@jakarta.annotation.Nullable String orderId) {
     this.orderId = orderId;
   }
 
 
-  public RouteOptimizationResultLoadedOrder compartmentId(String compartmentId) {
+  public RouteOptimizationResultLoadedOrder compartmentId(@jakarta.annotation.Nullable String compartmentId) {
     this.compartmentId = compartmentId;
     return this;
   }
 
-   /**
+  /**
    * The compartment the order is loaded in.
    * @return compartmentId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getCompartmentId() {
     return compartmentId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCompartmentId(String compartmentId) {
+  public void setCompartmentId(@jakarta.annotation.Nullable String compartmentId) {
     this.compartmentId = compartmentId;
   }
 
@@ -132,10 +133,7 @@ public class RouteOptimizationResultLoadedOrder {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -172,12 +170,12 @@ public class RouteOptimizationResultLoadedOrder {
 
     // add `orderId` to the URL query string
     if (getOrderId() != null) {
-      joiner.add(String.format("%sorderId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderId()))));
     }
 
     // add `compartmentId` to the URL query string
     if (getCompartmentId() != null) {
-      joiner.add(String.format("%scompartmentId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompartmentId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompartmentId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompartmentId()))));
     }
 
     return joiner.toString();

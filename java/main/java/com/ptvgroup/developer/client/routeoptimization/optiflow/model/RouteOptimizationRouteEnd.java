@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the end of a route.
  */
@@ -40,148 +41,148 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteEnd.JSON_PROPERTY_DURATION,
   RouteOptimizationRouteEnd.JSON_PROPERTY_END
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteEnd {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
+  @jakarta.annotation.Nullable
   private String locationId;
 
   public static final String JSON_PROPERTY_APPROACH = "approach";
+  @jakarta.annotation.Nullable
   private RouteOptimizationLeg approach;
 
   public static final String JSON_PROPERTY_ARRIVAL = "arrival";
+  @jakarta.annotation.Nullable
   private OffsetDateTime arrival;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nullable
   private OffsetDateTime end;
 
   public RouteOptimizationRouteEnd() { 
   }
 
-  public RouteOptimizationRouteEnd locationId(String locationId) {
+  public RouteOptimizationRouteEnd locationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the location where the route ends.
    * @return locationId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getLocationId() {
     return locationId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocationId(String locationId) {
+  public void setLocationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
   }
 
 
-  public RouteOptimizationRouteEnd approach(RouteOptimizationLeg approach) {
+  public RouteOptimizationRouteEnd approach(@jakarta.annotation.Nullable RouteOptimizationLeg approach) {
     this.approach = approach;
     return this;
   }
 
-   /**
+  /**
    * Get approach
    * @return approach
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_APPROACH)
+  @JsonProperty(value = JSON_PROPERTY_APPROACH, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationLeg getApproach() {
     return approach;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPROACH)
+  @JsonProperty(value = JSON_PROPERTY_APPROACH, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setApproach(RouteOptimizationLeg approach) {
+  public void setApproach(@jakarta.annotation.Nullable RouteOptimizationLeg approach) {
     this.approach = approach;
   }
 
 
-  public RouteOptimizationRouteEnd arrival(OffsetDateTime arrival) {
+  public RouteOptimizationRouteEnd arrival(@jakarta.annotation.Nullable OffsetDateTime arrival) {
     this.arrival = arrival;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the vehicle arrives at its end location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return arrival
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getArrival() {
     return arrival;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setArrival(OffsetDateTime arrival) {
+  public void setArrival(@jakarta.annotation.Nullable OffsetDateTime arrival) {
     this.arrival = arrival;
   }
 
 
-  public RouteOptimizationRouteEnd duration(Integer duration) {
+  public RouteOptimizationRouteEnd duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * The duration [s] between the arrival at the end location and the end of the route.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationRouteEnd end(OffsetDateTime end) {
+  public RouteOptimizationRouteEnd end(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the route ends. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return end
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnd(OffsetDateTime end) {
+  public void setEnd(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
   }
 
@@ -228,10 +229,7 @@ public class RouteOptimizationRouteEnd {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -268,7 +266,7 @@ public class RouteOptimizationRouteEnd {
 
     // add `locationId` to the URL query string
     if (getLocationId() != null) {
-      joiner.add(String.format("%slocationId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationId()))));
     }
 
     // add `approach` to the URL query string
@@ -278,17 +276,17 @@ public class RouteOptimizationRouteEnd {
 
     // add `arrival` to the URL query string
     if (getArrival() != null) {
-      joiner.add(String.format("%sarrival%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getArrival()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sarrival%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getArrival()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `end` to the URL query string
     if (getEnd() != null) {
-      joiner.add(String.format("%send%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
     }
 
     return joiner.toString();

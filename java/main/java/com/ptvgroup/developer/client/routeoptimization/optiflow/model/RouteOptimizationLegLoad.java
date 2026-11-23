@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the used capacity of the vehicle for a certain dimension.
  */
@@ -36,93 +37,93 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLegLoad.JSON_PROPERTY_ABSOLUTE,
   RouteOptimizationLegLoad.JSON_PROPERTY_RELATIVE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLegLoad {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
+  @jakarta.annotation.Nonnull
   private String dimension;
 
   public static final String JSON_PROPERTY_ABSOLUTE = "absolute";
+  @jakarta.annotation.Nonnull
   private Double absolute;
 
   public static final String JSON_PROPERTY_RELATIVE = "relative";
+  @jakarta.annotation.Nonnull
   private Double relative;
 
   public RouteOptimizationLegLoad() { 
   }
 
-  public RouteOptimizationLegLoad dimension(String dimension) {
+  public RouteOptimizationLegLoad dimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
     return this;
   }
 
-   /**
+  /**
    * Indicates the specific dimension of the load, such as its volume, weight, or size.
    * @return dimension
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDimension() {
     return dimension;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDimension(String dimension) {
+  public void setDimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
   }
 
 
-  public RouteOptimizationLegLoad absolute(Double absolute) {
+  public RouteOptimizationLegLoad absolute(@jakarta.annotation.Nonnull Double absolute) {
     this.absolute = absolute;
     return this;
   }
 
-   /**
+  /**
    * Describes the sum of loads for all orders in the vehicle, for a given dimension.
    * minimum: 0
    * @return absolute
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ABSOLUTE)
+  @JsonProperty(value = JSON_PROPERTY_ABSOLUTE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getAbsolute() {
     return absolute;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ABSOLUTE)
+  @JsonProperty(value = JSON_PROPERTY_ABSOLUTE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAbsolute(Double absolute) {
+  public void setAbsolute(@jakarta.annotation.Nonnull Double absolute) {
     this.absolute = absolute;
   }
 
 
-  public RouteOptimizationLegLoad relative(Double relative) {
+  public RouteOptimizationLegLoad relative(@jakarta.annotation.Nonnull Double relative) {
     this.relative = relative;
     return this;
   }
 
-   /**
+  /**
    * Describes the relative load of the vehicle, for a given dimension. This is defined as the ratio of the absolute load and the maximum load of the vehicle.
    * minimum: 0
    * @return relative
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_RELATIVE)
+  @JsonProperty(value = JSON_PROPERTY_RELATIVE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getRelative() {
     return relative;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RELATIVE)
+  @JsonProperty(value = JSON_PROPERTY_RELATIVE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRelative(Double relative) {
+  public void setRelative(@jakarta.annotation.Nonnull Double relative) {
     this.relative = relative;
   }
 
@@ -165,10 +166,7 @@ public class RouteOptimizationLegLoad {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -205,17 +203,17 @@ public class RouteOptimizationLegLoad {
 
     // add `dimension` to the URL query string
     if (getDimension() != null) {
-      joiner.add(String.format("%sdimension%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDimension()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdimension%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDimension()))));
     }
 
     // add `absolute` to the URL query string
     if (getAbsolute() != null) {
-      joiner.add(String.format("%sabsolute%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAbsolute()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sabsolute%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAbsolute()))));
     }
 
     // add `relative` to the URL query string
     if (getRelative() != null) {
-      joiner.add(String.format("%srelative%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRelative()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%srelative%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRelative()))));
     }
 
     return joiner.toString();

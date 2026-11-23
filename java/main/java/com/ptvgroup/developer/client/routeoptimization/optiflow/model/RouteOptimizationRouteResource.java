@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A description of a resource assigned to the route.
  */
@@ -36,92 +37,92 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteResource.JSON_PROPERTY_INDEX,
   RouteOptimizationRouteResource.JSON_PROPERTY_AVAILABILITY_ID
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteResource {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nullable
   private String id;
 
   public static final String JSON_PROPERTY_INDEX = "index";
+  @jakarta.annotation.Nullable
   private Integer index;
 
   public static final String JSON_PROPERTY_AVAILABILITY_ID = "availabilityId";
+  @jakarta.annotation.Nullable
   private String availabilityId;
 
   public RouteOptimizationRouteResource() { 
   }
 
-  public RouteOptimizationRouteResource id(String id) {
+  public RouteOptimizationRouteResource id(@jakarta.annotation.Nullable String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the resource assigned to the route.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nullable String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationRouteResource index(Integer index) {
+  public RouteOptimizationRouteResource index(@jakarta.annotation.Nullable Integer index) {
     this.index = index;
     return this;
   }
 
-   /**
+  /**
    * The position that the resource holds in the list of resources.
    * minimum: 0
    * @return index
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INDEX)
+  @JsonProperty(value = JSON_PROPERTY_INDEX, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getIndex() {
     return index;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INDEX)
+  @JsonProperty(value = JSON_PROPERTY_INDEX, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setIndex(Integer index) {
+  public void setIndex(@jakarta.annotation.Nullable Integer index) {
     this.index = index;
   }
 
 
-  public RouteOptimizationRouteResource availabilityId(String availabilityId) {
+  public RouteOptimizationRouteResource availabilityId(@jakarta.annotation.Nullable String availabilityId) {
     this.availabilityId = availabilityId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the availability of the resource the route is scheduled in. Omitted when the resource has no availabilities.
    * @return availabilityId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_AVAILABILITY_ID)
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getAvailabilityId() {
     return availabilityId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_AVAILABILITY_ID)
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAvailabilityId(String availabilityId) {
+  public void setAvailabilityId(@jakarta.annotation.Nullable String availabilityId) {
     this.availabilityId = availabilityId;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationRouteResource {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationRouteResource {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `index` to the URL query string
     if (getIndex() != null) {
-      joiner.add(String.format("%sindex%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getIndex()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sindex%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIndex()))));
     }
 
     // add `availabilityId` to the URL query string
     if (getAvailabilityId() != null) {
-      joiner.add(String.format("%savailabilityId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAvailabilityId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%savailabilityId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAvailabilityId()))));
     }
 
     return joiner.toString();

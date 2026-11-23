@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Settings that control the search for options.
  */
@@ -35,67 +36,67 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationScheduleOrdersSettings.JSON_PROPERTY_DURATION,
   RouteOptimizationScheduleOrdersSettings.JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationScheduleOrdersSettings {
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Double duration = 10d;
 
   public static final String JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS = "maximumNumberOfOptions";
+  @jakarta.annotation.Nullable
   private Integer maximumNumberOfOptions = 1;
 
   public RouteOptimizationScheduleOrdersSettings() { 
   }
 
-  public RouteOptimizationScheduleOrdersSettings duration(Double duration) {
+  public RouteOptimizationScheduleOrdersSettings duration(@jakarta.annotation.Nullable Double duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * The maximum duration [s] the request may use to search for options.
    * minimum: 0
    * maximum: 60
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Double duration) {
+  public void setDuration(@jakarta.annotation.Nullable Double duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationScheduleOrdersSettings maximumNumberOfOptions(Integer maximumNumberOfOptions) {
+  public RouteOptimizationScheduleOrdersSettings maximumNumberOfOptions(@jakarta.annotation.Nullable Integer maximumNumberOfOptions) {
     this.maximumNumberOfOptions = maximumNumberOfOptions;
     return this;
   }
 
-   /**
+  /**
    * The maximum number of options that may be returned.
    * minimum: 1
    * maximum: 10
    * @return maximumNumberOfOptions
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumNumberOfOptions() {
     return maximumNumberOfOptions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_NUMBER_OF_OPTIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumNumberOfOptions(Integer maximumNumberOfOptions) {
+  public void setMaximumNumberOfOptions(@jakarta.annotation.Nullable Integer maximumNumberOfOptions) {
     this.maximumNumberOfOptions = maximumNumberOfOptions;
   }
 
@@ -136,10 +137,7 @@ public class RouteOptimizationScheduleOrdersSettings {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -176,12 +174,12 @@ public class RouteOptimizationScheduleOrdersSettings {
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `maximumNumberOfOptions` to the URL query string
     if (getMaximumNumberOfOptions() != null) {
-      joiner.add(String.format("%smaximumNumberOfOptions%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumNumberOfOptions()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumNumberOfOptions%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumNumberOfOptions()))));
     }
 
     return joiner.toString();

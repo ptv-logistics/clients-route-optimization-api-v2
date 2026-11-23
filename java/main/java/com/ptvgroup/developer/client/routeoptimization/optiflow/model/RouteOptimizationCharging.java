@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Charging planned in the route based on the vehicle&#39;s requirements.
  */
@@ -40,148 +41,148 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationCharging.JSON_PROPERTY_CHARGING_STATION_ID,
   RouteOptimizationCharging.JSON_PROPERTY_END
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationCharging {
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nullable
   private OffsetDateTime start;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration;
 
   public static final String JSON_PROPERTY_STATE_OF_CHARGE = "stateOfCharge";
+  @jakarta.annotation.Nullable
   private RouteOptimizationChargingStateOfCharge stateOfCharge;
 
   public static final String JSON_PROPERTY_CHARGING_STATION_ID = "chargingStationId";
+  @jakarta.annotation.Nullable
   private String chargingStationId;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nullable
   private OffsetDateTime end;
 
   public RouteOptimizationCharging() { 
   }
 
-  public RouteOptimizationCharging start(OffsetDateTime start) {
+  public RouteOptimizationCharging start(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the charging starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return start
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStart(OffsetDateTime start) {
+  public void setStart(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationCharging duration(Integer duration) {
+  public RouteOptimizationCharging duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * The duration [s] of charging.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationCharging stateOfCharge(RouteOptimizationChargingStateOfCharge stateOfCharge) {
+  public RouteOptimizationCharging stateOfCharge(@jakarta.annotation.Nullable RouteOptimizationChargingStateOfCharge stateOfCharge) {
     this.stateOfCharge = stateOfCharge;
     return this;
   }
 
-   /**
+  /**
    * Get stateOfCharge
    * @return stateOfCharge
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STATE_OF_CHARGE)
+  @JsonProperty(value = JSON_PROPERTY_STATE_OF_CHARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationChargingStateOfCharge getStateOfCharge() {
     return stateOfCharge;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STATE_OF_CHARGE)
+  @JsonProperty(value = JSON_PROPERTY_STATE_OF_CHARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStateOfCharge(RouteOptimizationChargingStateOfCharge stateOfCharge) {
+  public void setStateOfCharge(@jakarta.annotation.Nullable RouteOptimizationChargingStateOfCharge stateOfCharge) {
     this.stateOfCharge = stateOfCharge;
   }
 
 
-  public RouteOptimizationCharging chargingStationId(String chargingStationId) {
+  public RouteOptimizationCharging chargingStationId(@jakarta.annotation.Nullable String chargingStationId) {
     this.chargingStationId = chargingStationId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the charging station where charging is taking place.
    * @return chargingStationId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getChargingStationId() {
     return chargingStationId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setChargingStationId(String chargingStationId) {
+  public void setChargingStationId(@jakarta.annotation.Nullable String chargingStationId) {
     this.chargingStationId = chargingStationId;
   }
 
 
-  public RouteOptimizationCharging end(OffsetDateTime end) {
+  public RouteOptimizationCharging end(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * The point in time when charging ends. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return end
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnd(OffsetDateTime end) {
+  public void setEnd(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
   }
 
@@ -228,10 +229,7 @@ public class RouteOptimizationCharging {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -268,12 +266,12 @@ public class RouteOptimizationCharging {
 
     // add `start` to the URL query string
     if (getStart() != null) {
-      joiner.add(String.format("%sstart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStart()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `stateOfCharge` to the URL query string
@@ -283,12 +281,12 @@ public class RouteOptimizationCharging {
 
     // add `chargingStationId` to the URL query string
     if (getChargingStationId() != null) {
-      joiner.add(String.format("%schargingStationId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getChargingStationId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%schargingStationId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getChargingStationId()))));
     }
 
     // add `end` to the URL query string
     if (getEnd() != null) {
-      joiner.add(String.format("%send%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
     }
 
     return joiner.toString();

@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the consumption rate of the battery.
  */
@@ -38,45 +39,46 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationBatteryConsumption.JSON_PROPERTY_PER_HUNDRED_KILOMETERS,
   RouteOptimizationBatteryConsumption.JSON_PROPERTY_LOADS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationBatteryConsumption {
   public static final String JSON_PROPERTY_PER_HUNDRED_KILOMETERS = "perHundredKilometers";
+  @jakarta.annotation.Nonnull
   private Double perHundredKilometers;
 
   public static final String JSON_PROPERTY_LOADS = "loads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoadBatteryConsumption> loads = new ArrayList<>();
 
   public RouteOptimizationBatteryConsumption() { 
   }
 
-  public RouteOptimizationBatteryConsumption perHundredKilometers(Double perHundredKilometers) {
+  public RouteOptimizationBatteryConsumption perHundredKilometers(@jakarta.annotation.Nonnull Double perHundredKilometers) {
     this.perHundredKilometers = perHundredKilometers;
     return this;
   }
 
-   /**
+  /**
    * Describes the kWh consumed by driving 100km.
    * minimum: 0
    * maximum: 1000
    * @return perHundredKilometers
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PER_HUNDRED_KILOMETERS)
+  @JsonProperty(value = JSON_PROPERTY_PER_HUNDRED_KILOMETERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getPerHundredKilometers() {
     return perHundredKilometers;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_HUNDRED_KILOMETERS)
+  @JsonProperty(value = JSON_PROPERTY_PER_HUNDRED_KILOMETERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPerHundredKilometers(Double perHundredKilometers) {
+  public void setPerHundredKilometers(@jakarta.annotation.Nonnull Double perHundredKilometers) {
     this.perHundredKilometers = perHundredKilometers;
   }
 
 
-  public RouteOptimizationBatteryConsumption loads(List<RouteOptimizationLoadBatteryConsumption> loads) {
+  public RouteOptimizationBatteryConsumption loads(@jakarta.annotation.Nullable List<RouteOptimizationLoadBatteryConsumption> loads) {
     this.loads = loads;
     return this;
   }
@@ -89,22 +91,21 @@ public class RouteOptimizationBatteryConsumption {
     return this;
   }
 
-   /**
+  /**
    * Describes how the battery consumption increases based on the load that is carried.
    * @return loads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoadBatteryConsumption> getLoads() {
     return loads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoads(List<RouteOptimizationLoadBatteryConsumption> loads) {
+  public void setLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoadBatteryConsumption> loads) {
     this.loads = loads;
   }
 
@@ -145,10 +146,7 @@ public class RouteOptimizationBatteryConsumption {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -185,15 +183,15 @@ public class RouteOptimizationBatteryConsumption {
 
     // add `perHundredKilometers` to the URL query string
     if (getPerHundredKilometers() != null) {
-      joiner.add(String.format("%sperHundredKilometers%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerHundredKilometers()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperHundredKilometers%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerHundredKilometers()))));
     }
 
     // add `loads` to the URL query string
     if (getLoads() != null) {
       for (int i = 0; i < getLoads().size(); i++) {
         if (getLoads().get(i) != null) {
-          joiner.add(getLoads().get(i).toUrlQueryString(String.format("%sloads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLoads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sloads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

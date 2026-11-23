@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies an increased cost per effort if the route&#39;s repositioning effort goes above a threshold. When two orders are loaded into the same compartment and delivered in the reverse order, we refer to them as a non-last-in-first-out (non-LIFO) pair. Any non-LIFO pair of orders requires repositioning, as the last picked-up order obstructs the first order that needs to be delivered. The effort involved in this repositioning is the minimum effort required for the two orders. The total repositioning effort for the route is the sum of the repositioning efforts for all non-LIFO pairs of orders.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRepositioningEffortCost.JSON_PROPERTY_THRESHOLD,
   RouteOptimizationRepositioningEffortCost.JSON_PROPERTY_EXTRA_PER_EFFORT
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRepositioningEffortCost {
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Integer threshold;
 
   public static final String JSON_PROPERTY_EXTRA_PER_EFFORT = "extraPerEffort";
+  @jakarta.annotation.Nonnull
   private Double extraPerEffort;
 
   public RouteOptimizationRepositioningEffortCost() { 
   }
 
-  public RouteOptimizationRepositioningEffortCost threshold(Integer threshold) {
+  public RouteOptimizationRepositioningEffortCost threshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the repositioning effort from which the cost per effort applies.
    * minimum: 0
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Integer threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationRepositioningEffortCost extraPerEffort(Double extraPerEffort) {
+  public RouteOptimizationRepositioningEffortCost extraPerEffort(@jakarta.annotation.Nonnull Double extraPerEffort) {
     this.extraPerEffort = extraPerEffort;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost for every unit of effort above the threshold. If the threshold of multiple repositioning effort costs is exceeded, the extra costs per effort are added.
    * minimum: 0
    * @return extraPerEffort
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_EFFORT)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_EFFORT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getExtraPerEffort() {
     return extraPerEffort;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_EFFORT)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_EFFORT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setExtraPerEffort(Double extraPerEffort) {
+  public void setExtraPerEffort(@jakarta.annotation.Nonnull Double extraPerEffort) {
     this.extraPerEffort = extraPerEffort;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationRepositioningEffortCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationRepositioningEffortCost {
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraPerEffort` to the URL query string
     if (getExtraPerEffort() != null) {
-      joiner.add(String.format("%sextraPerEffort%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerEffort()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerEffort%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerEffort()))));
     }
 
     return joiner.toString();

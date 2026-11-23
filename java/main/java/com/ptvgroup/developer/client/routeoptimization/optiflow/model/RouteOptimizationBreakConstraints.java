@@ -31,21 +31,23 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes constraints on where breaks can be scheduled on routes.
  */
 @JsonPropertyOrder({
   RouteOptimizationBreakConstraints.JSON_PROPERTY_FORBIDDEN_POSITIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationBreakConstraints {
   public static final String JSON_PROPERTY_FORBIDDEN_POSITIONS = "forbiddenPositions";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions = new ArrayList<>();
 
   public RouteOptimizationBreakConstraints() { 
   }
 
-  public RouteOptimizationBreakConstraints forbiddenPositions(List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions) {
+  public RouteOptimizationBreakConstraints forbiddenPositions(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions) {
     this.forbiddenPositions = forbiddenPositions;
     return this;
   }
@@ -58,24 +60,23 @@ public class RouteOptimizationBreakConstraints {
     return this;
   }
 
-   /**
+  /**
    * **Deprecated, instead use &#x60;locations.forbiddenBreakPositions&#x60;.** A list of constraints that prevent breaks from being scheduled at certain positions on a route. Only one of &#x60;breaks.forbiddenPositions&#x60; and &#x60;locations.forbiddenBreakPositions&#x60; may be set. Setting both results in a validation error.
    * @return forbiddenPositions
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationForbiddenBreakPosition> getForbiddenPositions() {
     return forbiddenPositions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setForbiddenPositions(List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions) {
+  public void setForbiddenPositions(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions) {
     this.forbiddenPositions = forbiddenPositions;
   }
 
@@ -114,10 +115,7 @@ public class RouteOptimizationBreakConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -156,8 +154,8 @@ public class RouteOptimizationBreakConstraints {
     if (getForbiddenPositions() != null) {
       for (int i = 0; i < getForbiddenPositions().size(); i++) {
         if (getForbiddenPositions().get(i) != null) {
-          joiner.add(getForbiddenPositions().get(i).toUrlQueryString(String.format("%sforbiddenPositions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getForbiddenPositions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sforbiddenPositions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

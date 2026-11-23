@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A paginated list of optimization summaries returned by the *listOptimization* operation.
  */
@@ -38,18 +39,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOptimizationSummaries.JSON_PROPERTY_OPTIMIZATIONS,
   RouteOptimizationOptimizationSummaries.JSON_PROPERTY_NEXT_CURSOR
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOptimizationSummaries {
   public static final String JSON_PROPERTY_OPTIMIZATIONS = "optimizations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOptimizationSummary> optimizations;
 
   public static final String JSON_PROPERTY_NEXT_CURSOR = "nextCursor";
+  @jakarta.annotation.Nullable
   private String nextCursor;
 
   public RouteOptimizationOptimizationSummaries() { 
   }
 
-  public RouteOptimizationOptimizationSummaries optimizations(List<RouteOptimizationOptimizationSummary> optimizations) {
+  public RouteOptimizationOptimizationSummaries optimizations(@jakarta.annotation.Nullable List<RouteOptimizationOptimizationSummary> optimizations) {
     this.optimizations = optimizations;
     return this;
   }
@@ -62,47 +65,45 @@ public class RouteOptimizationOptimizationSummaries {
     return this;
   }
 
-   /**
+  /**
    * A list of optimization summaries.
    * @return optimizations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OPTIMIZATIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIMIZATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOptimizationSummary> getOptimizations() {
     return optimizations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OPTIMIZATIONS)
+  @JsonProperty(value = JSON_PROPERTY_OPTIMIZATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOptimizations(List<RouteOptimizationOptimizationSummary> optimizations) {
+  public void setOptimizations(@jakarta.annotation.Nullable List<RouteOptimizationOptimizationSummary> optimizations) {
     this.optimizations = optimizations;
   }
 
 
-  public RouteOptimizationOptimizationSummaries nextCursor(String nextCursor) {
+  public RouteOptimizationOptimizationSummaries nextCursor(@jakarta.annotation.Nullable String nextCursor) {
     this.nextCursor = nextCursor;
     return this;
   }
 
-   /**
+  /**
    * Pagination cursor for the next page of results. Present when additional results exist beyond the current page. Pass this value as the &#x60;cursor&#x60; parameter in the next request to continue pagination. Null indicates the final page.
    * @return nextCursor
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NEXT_CURSOR)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_CURSOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getNextCursor() {
     return nextCursor;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NEXT_CURSOR)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_CURSOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNextCursor(String nextCursor) {
+  public void setNextCursor(@jakarta.annotation.Nullable String nextCursor) {
     this.nextCursor = nextCursor;
   }
 
@@ -143,10 +144,7 @@ public class RouteOptimizationOptimizationSummaries {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -185,15 +183,15 @@ public class RouteOptimizationOptimizationSummaries {
     if (getOptimizations() != null) {
       for (int i = 0; i < getOptimizations().size(); i++) {
         if (getOptimizations().get(i) != null) {
-          joiner.add(getOptimizations().get(i).toUrlQueryString(String.format("%soptimizations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOptimizations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soptimizations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `nextCursor` to the URL query string
     if (getNextCursor() != null) {
-      joiner.add(String.format("%snextCursor%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNextCursor()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snextCursor%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNextCursor()))));
     }
 
     return joiner.toString();

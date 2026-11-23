@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A constraint on the combination of orders and resources belonging to a certain category.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderResourceCombinationConstraint.JSON_PROPERTY_ORDER_CATEGORY,
   RouteOptimizationOrderResourceCombinationConstraint.JSON_PROPERTY_RESOURCE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderResourceCombinationConstraint {
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationOrderResourceCombinationConstraintType type;
 
   public static final String JSON_PROPERTY_ORDER_CATEGORY = "orderCategory";
+  @jakarta.annotation.Nonnull
   private String orderCategory;
 
   public static final String JSON_PROPERTY_RESOURCE_CATEGORY = "resourceCategory";
+  @jakarta.annotation.Nonnull
   private String resourceCategory;
 
   public RouteOptimizationOrderResourceCombinationConstraint() { 
   }
 
-  public RouteOptimizationOrderResourceCombinationConstraint type(RouteOptimizationOrderResourceCombinationConstraintType type) {
+  public RouteOptimizationOrderResourceCombinationConstraint type(@jakarta.annotation.Nonnull RouteOptimizationOrderResourceCombinationConstraintType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationOrderResourceCombinationConstraintType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationOrderResourceCombinationConstraintType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationOrderResourceCombinationConstraintType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationOrderResourceCombinationConstraint orderCategory(String orderCategory) {
+  public RouteOptimizationOrderResourceCombinationConstraint orderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
    * @return orderCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getOrderCategory() {
     return orderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderCategory(String orderCategory) {
+  public void setOrderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
   }
 
 
-  public RouteOptimizationOrderResourceCombinationConstraint resourceCategory(String resourceCategory) {
+  public RouteOptimizationOrderResourceCombinationConstraint resourceCategory(@jakarta.annotation.Nonnull String resourceCategory) {
     this.resourceCategory = resourceCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to resources whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches resources that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches resources that **do not** have that category. If no resource matches this condition, the constraint is ignored.
    * @return resourceCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_RESOURCE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getResourceCategory() {
     return resourceCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESOURCE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setResourceCategory(String resourceCategory) {
+  public void setResourceCategory(@jakarta.annotation.Nonnull String resourceCategory) {
     this.resourceCategory = resourceCategory;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationOrderResourceCombinationConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationOrderResourceCombinationConstraint {
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `orderCategory` to the URL query string
     if (getOrderCategory() != null) {
-      joiner.add(String.format("%sorderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderCategory()))));
     }
 
     // add `resourceCategory` to the URL query string
     if (getResourceCategory() != null) {
-      joiner.add(String.format("%sresourceCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getResourceCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sresourceCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getResourceCategory()))));
     }
 
     return joiner.toString();

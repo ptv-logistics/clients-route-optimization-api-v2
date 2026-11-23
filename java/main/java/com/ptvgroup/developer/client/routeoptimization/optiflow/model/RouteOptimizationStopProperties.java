@@ -33,6 +33,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies the necessary information needed to schedule a stop at this location. This information is not relevant when the location is the start or end location of a vehicle.
  */
@@ -42,50 +43,53 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationStopProperties.JSON_PROPERTY_TASK_AGGREGATION,
   RouteOptimizationStopProperties.JSON_PROPERTY_CONCURRENCY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationStopProperties {
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nullable
   private Integer preparationDuration = 0;
 
   public static final String JSON_PROPERTY_TIME_SLOTS = "timeSlots";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTimeSlot> timeSlots = new ArrayList<>();
 
   public static final String JSON_PROPERTY_TASK_AGGREGATION = "taskAggregation";
+  @jakarta.annotation.Nullable
   private RouteOptimizationStopTaskAggregation taskAggregation = RouteOptimizationStopTaskAggregation.OPTIONAL;
 
   public static final String JSON_PROPERTY_CONCURRENCY = "concurrency";
+  @jakarta.annotation.Nullable
   private RouteOptimizationStopConcurrency concurrency;
 
   public RouteOptimizationStopProperties() { 
   }
 
-  public RouteOptimizationStopProperties preparationDuration(Integer preparationDuration) {
+  public RouteOptimizationStopProperties preparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * Defines a duration [s] that is needed before an appointment (one or more tasks) can start at this location. This duration is needed once per stop whenever tasks are executed.
    * minimum: 0
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreparationDuration(Integer preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
 
-  public RouteOptimizationStopProperties timeSlots(List<RouteOptimizationTimeSlot> timeSlots) {
+  public RouteOptimizationStopProperties timeSlots(@jakarta.annotation.Nullable List<RouteOptimizationTimeSlot> timeSlots) {
     this.timeSlots = timeSlots;
     return this;
   }
@@ -98,72 +102,69 @@ public class RouteOptimizationStopProperties {
     return this;
   }
 
-   /**
+  /**
    * A list of time intervals that describe when tasks can be executed at this location. Consecutive tasks with the same time slot are grouped to an appointment. The timings of the appointment must satisfy the restrictions of the time slot. When omitted or empty, all tasks within a stop at this location will be grouped into one appointment and the timings of this appointment are unrestricted.
    * @return timeSlots
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTimeSlot> getTimeSlots() {
     return timeSlots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimeSlots(List<RouteOptimizationTimeSlot> timeSlots) {
+  public void setTimeSlots(@jakarta.annotation.Nullable List<RouteOptimizationTimeSlot> timeSlots) {
     this.timeSlots = timeSlots;
   }
 
 
-  public RouteOptimizationStopProperties taskAggregation(RouteOptimizationStopTaskAggregation taskAggregation) {
+  public RouteOptimizationStopProperties taskAggregation(@jakarta.annotation.Nullable RouteOptimizationStopTaskAggregation taskAggregation) {
     this.taskAggregation = taskAggregation;
     return this;
   }
 
-   /**
+  /**
    * Get taskAggregation
    * @return taskAggregation
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TASK_AGGREGATION)
+  @JsonProperty(value = JSON_PROPERTY_TASK_AGGREGATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationStopTaskAggregation getTaskAggregation() {
     return taskAggregation;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASK_AGGREGATION)
+  @JsonProperty(value = JSON_PROPERTY_TASK_AGGREGATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTaskAggregation(RouteOptimizationStopTaskAggregation taskAggregation) {
+  public void setTaskAggregation(@jakarta.annotation.Nullable RouteOptimizationStopTaskAggregation taskAggregation) {
     this.taskAggregation = taskAggregation;
   }
 
 
-  public RouteOptimizationStopProperties concurrency(RouteOptimizationStopConcurrency concurrency) {
+  public RouteOptimizationStopProperties concurrency(@jakarta.annotation.Nullable RouteOptimizationStopConcurrency concurrency) {
     this.concurrency = concurrency;
     return this;
   }
 
-   /**
+  /**
    * Get concurrency
    * @return concurrency
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CONCURRENCY)
+  @JsonProperty(value = JSON_PROPERTY_CONCURRENCY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationStopConcurrency getConcurrency() {
     return concurrency;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONCURRENCY)
+  @JsonProperty(value = JSON_PROPERTY_CONCURRENCY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setConcurrency(RouteOptimizationStopConcurrency concurrency) {
+  public void setConcurrency(@jakarta.annotation.Nullable RouteOptimizationStopConcurrency concurrency) {
     this.concurrency = concurrency;
   }
 
@@ -208,10 +209,7 @@ public class RouteOptimizationStopProperties {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -248,22 +246,22 @@ public class RouteOptimizationStopProperties {
 
     // add `preparationDuration` to the URL query string
     if (getPreparationDuration() != null) {
-      joiner.add(String.format("%spreparationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreparationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreparationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreparationDuration()))));
     }
 
     // add `timeSlots` to the URL query string
     if (getTimeSlots() != null) {
       for (int i = 0; i < getTimeSlots().size(); i++) {
         if (getTimeSlots().get(i) != null) {
-          joiner.add(getTimeSlots().get(i).toUrlQueryString(String.format("%stimeSlots%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getTimeSlots().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stimeSlots%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `taskAggregation` to the URL query string
     if (getTaskAggregation() != null) {
-      joiner.add(String.format("%staskAggregation%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTaskAggregation()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%staskAggregation%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTaskAggregation()))));
     }
 
     // add `concurrency` to the URL query string

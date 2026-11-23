@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the vehicle&#39;s battery energy level before and after a charging event.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationChargingStateOfCharge.JSON_PROPERTY_BEFORE,
   RouteOptimizationChargingStateOfCharge.JSON_PROPERTY_AFTER
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationChargingStateOfCharge {
   public static final String JSON_PROPERTY_BEFORE = "before";
+  @jakarta.annotation.Nullable
   private Double before;
 
   public static final String JSON_PROPERTY_AFTER = "after";
+  @jakarta.annotation.Nullable
   private Double after;
 
   public RouteOptimizationChargingStateOfCharge() { 
   }
 
-  public RouteOptimizationChargingStateOfCharge before(Double before) {
+  public RouteOptimizationChargingStateOfCharge before(@jakarta.annotation.Nullable Double before) {
     this.before = before;
     return this;
   }
 
-   /**
+  /**
    * The battery energy level immediately before charging begins, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * maximum: 1
    * @return before
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BEFORE)
+  @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getBefore() {
     return before;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BEFORE)
+  @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBefore(Double before) {
+  public void setBefore(@jakarta.annotation.Nullable Double before) {
     this.before = before;
   }
 
 
-  public RouteOptimizationChargingStateOfCharge after(Double after) {
+  public RouteOptimizationChargingStateOfCharge after(@jakarta.annotation.Nullable Double after) {
     this.after = after;
     return this;
   }
 
-   /**
+  /**
    * The battery energy level immediately after charging has finished, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * maximum: 1
    * @return after
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_AFTER)
+  @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getAfter() {
     return after;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_AFTER)
+  @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAfter(Double after) {
+  public void setAfter(@jakarta.annotation.Nullable Double after) {
     this.after = after;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationChargingStateOfCharge {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationChargingStateOfCharge {
 
     // add `before` to the URL query string
     if (getBefore() != null) {
-      joiner.add(String.format("%sbefore%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getBefore()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbefore%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBefore()))));
     }
 
     // add `after` to the URL query string
     if (getAfter() != null) {
-      joiner.add(String.format("%safter%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAfter()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%safter%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAfter()))));
     }
 
     return joiner.toString();

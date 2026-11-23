@@ -40,6 +40,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A vehicle that can be used to schedule routes. The optimization can only assign a single route to a vehicle while respecting the properties and constraints of the vehicle.
  */
@@ -58,176 +59,184 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicle.JSON_PROPERTY_CATEGORIES,
   RouteOptimizationVehicle.JSON_PROPERTY_ANNOTATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicle {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationVehicleStart start;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationVehicleEnd end;
 
   public static final String JSON_PROPERTY_ROUTING = "routing";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationVehicleRouting routing;
 
   public static final String JSON_PROPERTY_BATTERY = "battery";
+  @jakarta.annotation.Nullable
   private RouteOptimizationVehicleBattery battery;
 
   public static final String JSON_PROPERTY_REQUIRED_RESOURCE_CATEGORIES = "requiredResourceCategories";
+  @jakarta.annotation.Nullable
   private List<String> requiredResourceCategories = new ArrayList<>();
 
   public static final String JSON_PROPERTY_COSTS = "costs";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationVehicleCosts costs;
 
   public static final String JSON_PROPERTY_PREFERENCES = "preferences";
+  @jakarta.annotation.Nullable
   private RouteOptimizationVehiclePreferences preferences;
 
   public static final String JSON_PROPERTY_BREAKS = "breaks";
+  @jakarta.annotation.Nullable
   private RouteOptimizationBreakSettings breaks;
 
   public static final String JSON_PROPERTY_COMPARTMENTS = "compartments";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationCompartment> compartments = new ArrayList<>();
 
   public static final String JSON_PROPERTY_CONSTRAINTS = "constraints";
+  @jakarta.annotation.Nullable
   private RouteOptimizationVehicleConstraints constraints;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAnnotation> annotations = new ArrayList<>();
 
   public RouteOptimizationVehicle() { 
   }
 
-  public RouteOptimizationVehicle id(String id) {
+  public RouteOptimizationVehicle id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the vehicle.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationVehicle start(RouteOptimizationVehicleStart start) {
+  public RouteOptimizationVehicle start(@jakarta.annotation.Nonnull RouteOptimizationVehicleStart start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * Get start
    * @return start
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationVehicleStart getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setStart(RouteOptimizationVehicleStart start) {
+  public void setStart(@jakarta.annotation.Nonnull RouteOptimizationVehicleStart start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationVehicle end(RouteOptimizationVehicleEnd end) {
+  public RouteOptimizationVehicle end(@jakarta.annotation.Nonnull RouteOptimizationVehicleEnd end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * Get end
    * @return end
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationVehicleEnd getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setEnd(RouteOptimizationVehicleEnd end) {
+  public void setEnd(@jakarta.annotation.Nonnull RouteOptimizationVehicleEnd end) {
     this.end = end;
   }
 
 
-  public RouteOptimizationVehicle routing(RouteOptimizationVehicleRouting routing) {
+  public RouteOptimizationVehicle routing(@jakarta.annotation.Nonnull RouteOptimizationVehicleRouting routing) {
     this.routing = routing;
     return this;
   }
 
-   /**
+  /**
    * Get routing
    * @return routing
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ROUTING)
+  @JsonProperty(value = JSON_PROPERTY_ROUTING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationVehicleRouting getRouting() {
     return routing;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTING)
+  @JsonProperty(value = JSON_PROPERTY_ROUTING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRouting(RouteOptimizationVehicleRouting routing) {
+  public void setRouting(@jakarta.annotation.Nonnull RouteOptimizationVehicleRouting routing) {
     this.routing = routing;
   }
 
 
-  public RouteOptimizationVehicle battery(RouteOptimizationVehicleBattery battery) {
+  public RouteOptimizationVehicle battery(@jakarta.annotation.Nullable RouteOptimizationVehicleBattery battery) {
     this.battery = battery;
     return this;
   }
 
-   /**
+  /**
    * Get battery
    * @return battery
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BATTERY)
+  @JsonProperty(value = JSON_PROPERTY_BATTERY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationVehicleBattery getBattery() {
     return battery;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BATTERY)
+  @JsonProperty(value = JSON_PROPERTY_BATTERY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBattery(RouteOptimizationVehicleBattery battery) {
+  public void setBattery(@jakarta.annotation.Nullable RouteOptimizationVehicleBattery battery) {
     this.battery = battery;
   }
 
 
-  public RouteOptimizationVehicle requiredResourceCategories(List<String> requiredResourceCategories) {
+  public RouteOptimizationVehicle requiredResourceCategories(@jakarta.annotation.Nullable List<String> requiredResourceCategories) {
     this.requiredResourceCategories = requiredResourceCategories;
     return this;
   }
@@ -240,102 +249,98 @@ public class RouteOptimizationVehicle {
     return this;
   }
 
-   /**
+  /**
    * A list of resource categories specifying the resources required by the vehicle. For each category in this list exactly one matching resource will be assigned to the vehicle.
    * @return requiredResourceCategories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_REQUIRED_RESOURCE_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_REQUIRED_RESOURCE_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getRequiredResourceCategories() {
     return requiredResourceCategories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REQUIRED_RESOURCE_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_REQUIRED_RESOURCE_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRequiredResourceCategories(List<String> requiredResourceCategories) {
+  public void setRequiredResourceCategories(@jakarta.annotation.Nullable List<String> requiredResourceCategories) {
     this.requiredResourceCategories = requiredResourceCategories;
   }
 
 
-  public RouteOptimizationVehicle costs(RouteOptimizationVehicleCosts costs) {
+  public RouteOptimizationVehicle costs(@jakarta.annotation.Nonnull RouteOptimizationVehicleCosts costs) {
     this.costs = costs;
     return this;
   }
 
-   /**
+  /**
    * Get costs
    * @return costs
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationVehicleCosts getCosts() {
     return costs;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCosts(RouteOptimizationVehicleCosts costs) {
+  public void setCosts(@jakarta.annotation.Nonnull RouteOptimizationVehicleCosts costs) {
     this.costs = costs;
   }
 
 
-  public RouteOptimizationVehicle preferences(RouteOptimizationVehiclePreferences preferences) {
+  public RouteOptimizationVehicle preferences(@jakarta.annotation.Nullable RouteOptimizationVehiclePreferences preferences) {
     this.preferences = preferences;
     return this;
   }
 
-   /**
+  /**
    * Get preferences
    * @return preferences
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREFERENCES)
+  @JsonProperty(value = JSON_PROPERTY_PREFERENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationVehiclePreferences getPreferences() {
     return preferences;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREFERENCES)
+  @JsonProperty(value = JSON_PROPERTY_PREFERENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreferences(RouteOptimizationVehiclePreferences preferences) {
+  public void setPreferences(@jakarta.annotation.Nullable RouteOptimizationVehiclePreferences preferences) {
     this.preferences = preferences;
   }
 
 
-  public RouteOptimizationVehicle breaks(RouteOptimizationBreakSettings breaks) {
+  public RouteOptimizationVehicle breaks(@jakarta.annotation.Nullable RouteOptimizationBreakSettings breaks) {
     this.breaks = breaks;
     return this;
   }
 
-   /**
+  /**
    * Get breaks
    * @return breaks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationBreakSettings getBreaks() {
     return breaks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBreaks(RouteOptimizationBreakSettings breaks) {
+  public void setBreaks(@jakarta.annotation.Nullable RouteOptimizationBreakSettings breaks) {
     this.breaks = breaks;
   }
 
 
-  public RouteOptimizationVehicle compartments(List<RouteOptimizationCompartment> compartments) {
+  public RouteOptimizationVehicle compartments(@jakarta.annotation.Nullable List<RouteOptimizationCompartment> compartments) {
     this.compartments = compartments;
     return this;
   }
@@ -348,52 +353,50 @@ public class RouteOptimizationVehicle {
     return this;
   }
 
-   /**
+  /**
    * A list of compartments available for loading orders. Orders placed into the same compartment must follow the compartment&#39;s loading strategy, which may impose restrictions on the unloading sequence. If orders are loaded into separate compartments, no restrictions apply to the unloading sequence. When unspecified or empty, the vehicle is assumed to have a single compartment with loading strategy &#x60;NONE&#x60;.
    * @return compartments
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMPARTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationCompartment> getCompartments() {
     return compartments;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPARTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCompartments(List<RouteOptimizationCompartment> compartments) {
+  public void setCompartments(@jakarta.annotation.Nullable List<RouteOptimizationCompartment> compartments) {
     this.compartments = compartments;
   }
 
 
-  public RouteOptimizationVehicle constraints(RouteOptimizationVehicleConstraints constraints) {
+  public RouteOptimizationVehicle constraints(@jakarta.annotation.Nullable RouteOptimizationVehicleConstraints constraints) {
     this.constraints = constraints;
     return this;
   }
 
-   /**
+  /**
    * Get constraints
    * @return constraints
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationVehicleConstraints getConstraints() {
     return constraints;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setConstraints(RouteOptimizationVehicleConstraints constraints) {
+  public void setConstraints(@jakarta.annotation.Nullable RouteOptimizationVehicleConstraints constraints) {
     this.constraints = constraints;
   }
 
 
-  public RouteOptimizationVehicle categories(List<String> categories) {
+  public RouteOptimizationVehicle categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -406,27 +409,26 @@ public class RouteOptimizationVehicle {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the vehicle belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
 
-  public RouteOptimizationVehicle annotations(List<RouteOptimizationAnnotation> annotations) {
+  public RouteOptimizationVehicle annotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
     return this;
   }
@@ -439,22 +441,21 @@ public class RouteOptimizationVehicle {
     return this;
   }
 
-   /**
+  /**
    * Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
    * @return annotations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAnnotation> getAnnotations() {
     return annotations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAnnotations(List<RouteOptimizationAnnotation> annotations) {
+  public void setAnnotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
   }
 
@@ -517,10 +518,7 @@ public class RouteOptimizationVehicle {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -557,7 +555,7 @@ public class RouteOptimizationVehicle {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `start` to the URL query string
@@ -583,9 +581,9 @@ public class RouteOptimizationVehicle {
     // add `requiredResourceCategories` to the URL query string
     if (getRequiredResourceCategories() != null) {
       for (int i = 0; i < getRequiredResourceCategories().size(); i++) {
-        joiner.add(String.format("%srequiredResourceCategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getRequiredResourceCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%srequiredResourceCategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getRequiredResourceCategories().get(i)))));
       }
     }
 
@@ -608,8 +606,8 @@ public class RouteOptimizationVehicle {
     if (getCompartments() != null) {
       for (int i = 0; i < getCompartments().size(); i++) {
         if (getCompartments().get(i) != null) {
-          joiner.add(getCompartments().get(i).toUrlQueryString(String.format("%scompartments%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getCompartments().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%scompartments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -622,9 +620,9 @@ public class RouteOptimizationVehicle {
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 
@@ -632,8 +630,8 @@ public class RouteOptimizationVehicle {
     if (getAnnotations() != null) {
       for (int i = 0; i < getAnnotations().size(); i++) {
         if (getAnnotations().get(i) != null) {
-          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format("%sannotations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sannotations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

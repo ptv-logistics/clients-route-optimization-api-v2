@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Information about the order.
  */
@@ -40,76 +41,78 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationServiceOrderProperties.JSON_PROPERTY_CATEGORIES,
   RouteOptimizationServiceOrderProperties.JSON_PROPERTY_ANNOTATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationServiceOrderProperties {
   public static final String JSON_PROPERTY_OUTSOURCING_COST = "outsourcingCost";
+  @jakarta.annotation.Nullable
   private Double outsourcingCost;
 
   public static final String JSON_PROPERTY_INSOURCING_REVENUE = "insourcingRevenue";
+  @jakarta.annotation.Nullable
   private Double insourcingRevenue;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAnnotation> annotations = new ArrayList<>();
 
   public RouteOptimizationServiceOrderProperties() { 
   }
 
-  public RouteOptimizationServiceOrderProperties outsourcingCost(Double outsourcingCost) {
+  public RouteOptimizationServiceOrderProperties outsourcingCost(@jakarta.annotation.Nullable Double outsourcingCost) {
     this.outsourcingCost = outsourcingCost;
     return this;
   }
 
-   /**
+  /**
    * Defines the cost for not scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.
    * minimum: 0
    * @return outsourcingCost
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OUTSOURCING_COST)
+  @JsonProperty(value = JSON_PROPERTY_OUTSOURCING_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getOutsourcingCost() {
     return outsourcingCost;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OUTSOURCING_COST)
+  @JsonProperty(value = JSON_PROPERTY_OUTSOURCING_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOutsourcingCost(Double outsourcingCost) {
+  public void setOutsourcingCost(@jakarta.annotation.Nullable Double outsourcingCost) {
     this.outsourcingCost = outsourcingCost;
   }
 
 
-  public RouteOptimizationServiceOrderProperties insourcingRevenue(Double insourcingRevenue) {
+  public RouteOptimizationServiceOrderProperties insourcingRevenue(@jakarta.annotation.Nullable Double insourcingRevenue) {
     this.insourcingRevenue = insourcingRevenue;
     return this;
   }
 
-   /**
+  /**
    * Defines the revenue for scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.
    * minimum: 0
    * @return insourcingRevenue
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INSOURCING_REVENUE)
+  @JsonProperty(value = JSON_PROPERTY_INSOURCING_REVENUE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getInsourcingRevenue() {
     return insourcingRevenue;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INSOURCING_REVENUE)
+  @JsonProperty(value = JSON_PROPERTY_INSOURCING_REVENUE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setInsourcingRevenue(Double insourcingRevenue) {
+  public void setInsourcingRevenue(@jakarta.annotation.Nullable Double insourcingRevenue) {
     this.insourcingRevenue = insourcingRevenue;
   }
 
 
-  public RouteOptimizationServiceOrderProperties categories(List<String> categories) {
+  public RouteOptimizationServiceOrderProperties categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -122,27 +125,26 @@ public class RouteOptimizationServiceOrderProperties {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the order belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
 
-  public RouteOptimizationServiceOrderProperties annotations(List<RouteOptimizationAnnotation> annotations) {
+  public RouteOptimizationServiceOrderProperties annotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
     return this;
   }
@@ -155,22 +157,21 @@ public class RouteOptimizationServiceOrderProperties {
     return this;
   }
 
-   /**
+  /**
    * Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
    * @return annotations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAnnotation> getAnnotations() {
     return annotations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAnnotations(List<RouteOptimizationAnnotation> annotations) {
+  public void setAnnotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
   }
 
@@ -215,10 +216,7 @@ public class RouteOptimizationServiceOrderProperties {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -255,20 +253,20 @@ public class RouteOptimizationServiceOrderProperties {
 
     // add `outsourcingCost` to the URL query string
     if (getOutsourcingCost() != null) {
-      joiner.add(String.format("%soutsourcingCost%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOutsourcingCost()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%soutsourcingCost%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOutsourcingCost()))));
     }
 
     // add `insourcingRevenue` to the URL query string
     if (getInsourcingRevenue() != null) {
-      joiner.add(String.format("%sinsourcingRevenue%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getInsourcingRevenue()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinsourcingRevenue%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInsourcingRevenue()))));
     }
 
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 
@@ -276,8 +274,8 @@ public class RouteOptimizationServiceOrderProperties {
     if (getAnnotations() != null) {
       for (int i = 0; i < getAnnotations().size(); i++) {
         if (getAnnotations().get(i) != null) {
-          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format("%sannotations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sannotations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

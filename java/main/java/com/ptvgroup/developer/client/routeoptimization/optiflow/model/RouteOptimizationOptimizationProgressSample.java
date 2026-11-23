@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A snapshot of optimization metrics at a specific point in time.
  */
@@ -37,63 +38,63 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOptimizationProgressSample.JSON_PROPERTY_TIME,
   RouteOptimizationOptimizationProgressSample.JSON_PROPERTY_METRICS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOptimizationProgressSample {
   public static final String JSON_PROPERTY_TIME = "time";
+  @jakarta.annotation.Nullable
   private OffsetDateTime time;
 
   public static final String JSON_PROPERTY_METRICS = "metrics";
+  @jakarta.annotation.Nullable
   private RouteOptimizationMetrics metrics;
 
   public RouteOptimizationOptimizationProgressSample() { 
   }
 
-  public RouteOptimizationOptimizationProgressSample time(OffsetDateTime time) {
+  public RouteOptimizationOptimizationProgressSample time(@jakarta.annotation.Nullable OffsetDateTime time) {
     this.time = time;
     return this;
   }
 
-   /**
+  /**
    * The time at which the metrics were captured. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return time
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME)
+  @JsonProperty(value = JSON_PROPERTY_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getTime() {
     return time;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME)
+  @JsonProperty(value = JSON_PROPERTY_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTime(OffsetDateTime time) {
+  public void setTime(@jakarta.annotation.Nullable OffsetDateTime time) {
     this.time = time;
   }
 
 
-  public RouteOptimizationOptimizationProgressSample metrics(RouteOptimizationMetrics metrics) {
+  public RouteOptimizationOptimizationProgressSample metrics(@jakarta.annotation.Nullable RouteOptimizationMetrics metrics) {
     this.metrics = metrics;
     return this;
   }
 
-   /**
+  /**
    * Get metrics
    * @return metrics
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationMetrics getMetrics() {
     return metrics;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMetrics(RouteOptimizationMetrics metrics) {
+  public void setMetrics(@jakarta.annotation.Nullable RouteOptimizationMetrics metrics) {
     this.metrics = metrics;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationOptimizationProgressSample {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,7 +172,7 @@ public class RouteOptimizationOptimizationProgressSample {
 
     // add `time` to the URL query string
     if (getTime() != null) {
-      joiner.add(String.format("%stime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTime()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTime()))));
     }
 
     // add `metrics` to the URL query string

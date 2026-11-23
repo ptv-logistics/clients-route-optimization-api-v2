@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The costs of the optimization result.
  */
@@ -44,324 +45,324 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResultCosts.JSON_PROPERTY_RESOURCES,
   RouteOptimizationResultCosts.JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResultCosts {
   public static final String JSON_PROPERTY_GROSS_TOTAL = "grossTotal";
+  @jakarta.annotation.Nullable
   private Double grossTotal;
 
   public static final String JSON_PROPERTY_NET_TOTAL = "netTotal";
+  @jakarta.annotation.Nullable
   private Double netTotal;
 
   public static final String JSON_PROPERTY_ROUTES = "routes";
+  @jakarta.annotation.Nullable
   private Double routes;
 
   public static final String JSON_PROPERTY_OUTSOURCING = "outsourcing";
+  @jakarta.annotation.Nullable
   private Double outsourcing;
 
   public static final String JSON_PROPERTY_INSOURCING = "insourcing";
+  @jakarta.annotation.Nullable
   private Double insourcing;
 
   public static final String JSON_PROPERTY_UNUSED_VEHICLES = "unusedVehicles";
+  @jakarta.annotation.Nullable
   private Double unusedVehicles;
 
   public static final String JSON_PROPERTY_UNUSED_RESOURCES = "unusedResources";
+  @jakarta.annotation.Nullable
   private Double unusedResources;
 
   public static final String JSON_PROPERTY_VEHICLE_SLOTS = "vehicleSlots";
+  @jakarta.annotation.Nullable
   private Double vehicleSlots;
 
   public static final String JSON_PROPERTY_DEPOT_LOADS = "depotLoads";
+  @jakarta.annotation.Nullable
   private Double depotLoads;
 
   public static final String JSON_PROPERTY_RESOURCES = "resources";
+  @jakarta.annotation.Nullable
   private Double resources;
 
   public static final String JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES = "orderSchedulingIncompatibilities";
+  @jakarta.annotation.Nullable
   private Double orderSchedulingIncompatibilities;
 
   public RouteOptimizationResultCosts() { 
   }
 
-  public RouteOptimizationResultCosts grossTotal(Double grossTotal) {
+  public RouteOptimizationResultCosts grossTotal(@jakarta.annotation.Nullable Double grossTotal) {
     this.grossTotal = grossTotal;
     return this;
   }
 
-   /**
+  /**
    * The total gross cost of the optimization result.
    * @return grossTotal
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_GROSS_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_GROSS_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getGrossTotal() {
     return grossTotal;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_GROSS_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_GROSS_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setGrossTotal(Double grossTotal) {
+  public void setGrossTotal(@jakarta.annotation.Nullable Double grossTotal) {
     this.grossTotal = grossTotal;
   }
 
 
-  public RouteOptimizationResultCosts netTotal(Double netTotal) {
+  public RouteOptimizationResultCosts netTotal(@jakarta.annotation.Nullable Double netTotal) {
     this.netTotal = netTotal;
     return this;
   }
 
-   /**
+  /**
    * The total net cost of the optimization result expressed as the total gross cost minus the insourcing revenue.
    * @return netTotal
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NET_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_NET_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getNetTotal() {
     return netTotal;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NET_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_NET_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNetTotal(Double netTotal) {
+  public void setNetTotal(@jakarta.annotation.Nullable Double netTotal) {
     this.netTotal = netTotal;
   }
 
 
-  public RouteOptimizationResultCosts routes(Double routes) {
+  public RouteOptimizationResultCosts routes(@jakarta.annotation.Nullable Double routes) {
     this.routes = routes;
     return this;
   }
 
-   /**
+  /**
    * The total route cost. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return routes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRoutes() {
     return routes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoutes(Double routes) {
+  public void setRoutes(@jakarta.annotation.Nullable Double routes) {
     this.routes = routes;
   }
 
 
-  public RouteOptimizationResultCosts outsourcing(Double outsourcing) {
+  public RouteOptimizationResultCosts outsourcing(@jakarta.annotation.Nullable Double outsourcing) {
     this.outsourcing = outsourcing;
     return this;
   }
 
-   /**
+  /**
    * The total outsourcing cost. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return outsourcing
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OUTSOURCING)
+  @JsonProperty(value = JSON_PROPERTY_OUTSOURCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getOutsourcing() {
     return outsourcing;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OUTSOURCING)
+  @JsonProperty(value = JSON_PROPERTY_OUTSOURCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOutsourcing(Double outsourcing) {
+  public void setOutsourcing(@jakarta.annotation.Nullable Double outsourcing) {
     this.outsourcing = outsourcing;
   }
 
 
-  public RouteOptimizationResultCosts insourcing(Double insourcing) {
+  public RouteOptimizationResultCosts insourcing(@jakarta.annotation.Nullable Double insourcing) {
     this.insourcing = insourcing;
     return this;
   }
 
-   /**
+  /**
    * The total insourcing revenue of the optimization result.
    * minimum: 0
    * @return insourcing
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INSOURCING)
+  @JsonProperty(value = JSON_PROPERTY_INSOURCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getInsourcing() {
     return insourcing;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INSOURCING)
+  @JsonProperty(value = JSON_PROPERTY_INSOURCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setInsourcing(Double insourcing) {
+  public void setInsourcing(@jakarta.annotation.Nullable Double insourcing) {
     this.insourcing = insourcing;
   }
 
 
-  public RouteOptimizationResultCosts unusedVehicles(Double unusedVehicles) {
+  public RouteOptimizationResultCosts unusedVehicles(@jakarta.annotation.Nullable Double unusedVehicles) {
     this.unusedVehicles = unusedVehicles;
     return this;
   }
 
-   /**
+  /**
    * The total cost of unused vehicles. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return unusedVehicles
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UNUSED_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getUnusedVehicles() {
     return unusedVehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_UNUSED_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUnusedVehicles(Double unusedVehicles) {
+  public void setUnusedVehicles(@jakarta.annotation.Nullable Double unusedVehicles) {
     this.unusedVehicles = unusedVehicles;
   }
 
 
-  public RouteOptimizationResultCosts unusedResources(Double unusedResources) {
+  public RouteOptimizationResultCosts unusedResources(@jakarta.annotation.Nullable Double unusedResources) {
     this.unusedResources = unusedResources;
     return this;
   }
 
-   /**
+  /**
    * The total cost of unused resources. A resource is unused when the optimization does not assign it to any route, and its cost is defined by the resource&#39;s &#x60;unused&#x60; cost. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return unusedResources
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UNUSED_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getUnusedResources() {
     return unusedResources;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_UNUSED_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUnusedResources(Double unusedResources) {
+  public void setUnusedResources(@jakarta.annotation.Nullable Double unusedResources) {
     this.unusedResources = unusedResources;
   }
 
 
-  public RouteOptimizationResultCosts vehicleSlots(Double vehicleSlots) {
+  public RouteOptimizationResultCosts vehicleSlots(@jakarta.annotation.Nullable Double vehicleSlots) {
     this.vehicleSlots = vehicleSlots;
     return this;
   }
 
-   /**
+  /**
    * The cost incurred by all vehicle slots used in the optimization result, as defined by the locations&#39; stop concurrency. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return vehicleSlots
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getVehicleSlots() {
     return vehicleSlots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleSlots(Double vehicleSlots) {
+  public void setVehicleSlots(@jakarta.annotation.Nullable Double vehicleSlots) {
     this.vehicleSlots = vehicleSlots;
   }
 
 
-  public RouteOptimizationResultCosts depotLoads(Double depotLoads) {
+  public RouteOptimizationResultCosts depotLoads(@jakarta.annotation.Nullable Double depotLoads) {
     this.depotLoads = depotLoads;
     return this;
   }
 
-   /**
+  /**
    * The total depot load cost. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return depotLoads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPOT_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDepotLoads() {
     return depotLoads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPOT_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDepotLoads(Double depotLoads) {
+  public void setDepotLoads(@jakarta.annotation.Nullable Double depotLoads) {
     this.depotLoads = depotLoads;
   }
 
 
-  public RouteOptimizationResultCosts resources(Double resources) {
+  public RouteOptimizationResultCosts resources(@jakarta.annotation.Nullable Double resources) {
     this.resources = resources;
     return this;
   }
 
-   /**
+  /**
    * The total resource cost. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return resources
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getResources() {
     return resources;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResources(Double resources) {
+  public void setResources(@jakarta.annotation.Nullable Double resources) {
     this.resources = resources;
   }
 
 
-  public RouteOptimizationResultCosts orderSchedulingIncompatibilities(Double orderSchedulingIncompatibilities) {
+  public RouteOptimizationResultCosts orderSchedulingIncompatibilities(@jakarta.annotation.Nullable Double orderSchedulingIncompatibilities) {
     this.orderSchedulingIncompatibilities = orderSchedulingIncompatibilities;
     return this;
   }
 
-   /**
+  /**
    * The total cost incurred by scheduled options, defined by order scheduling incompatibilities. Contributes to the total gross cost of the optimization result.
    * minimum: 0
    * @return orderSchedulingIncompatibilities
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getOrderSchedulingIncompatibilities() {
     return orderSchedulingIncompatibilities;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_SCHEDULING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderSchedulingIncompatibilities(Double orderSchedulingIncompatibilities) {
+  public void setOrderSchedulingIncompatibilities(@jakarta.annotation.Nullable Double orderSchedulingIncompatibilities) {
     this.orderSchedulingIncompatibilities = orderSchedulingIncompatibilities;
   }
 
@@ -420,10 +421,7 @@ public class RouteOptimizationResultCosts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -460,57 +458,57 @@ public class RouteOptimizationResultCosts {
 
     // add `grossTotal` to the URL query string
     if (getGrossTotal() != null) {
-      joiner.add(String.format("%sgrossTotal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getGrossTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sgrossTotal%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getGrossTotal()))));
     }
 
     // add `netTotal` to the URL query string
     if (getNetTotal() != null) {
-      joiner.add(String.format("%snetTotal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNetTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snetTotal%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNetTotal()))));
     }
 
     // add `routes` to the URL query string
     if (getRoutes() != null) {
-      joiner.add(String.format("%sroutes%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRoutes()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sroutes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRoutes()))));
     }
 
     // add `outsourcing` to the URL query string
     if (getOutsourcing() != null) {
-      joiner.add(String.format("%soutsourcing%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOutsourcing()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%soutsourcing%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOutsourcing()))));
     }
 
     // add `insourcing` to the URL query string
     if (getInsourcing() != null) {
-      joiner.add(String.format("%sinsourcing%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getInsourcing()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinsourcing%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInsourcing()))));
     }
 
     // add `unusedVehicles` to the URL query string
     if (getUnusedVehicles() != null) {
-      joiner.add(String.format("%sunusedVehicles%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getUnusedVehicles()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sunusedVehicles%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getUnusedVehicles()))));
     }
 
     // add `unusedResources` to the URL query string
     if (getUnusedResources() != null) {
-      joiner.add(String.format("%sunusedResources%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getUnusedResources()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sunusedResources%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getUnusedResources()))));
     }
 
     // add `vehicleSlots` to the URL query string
     if (getVehicleSlots() != null) {
-      joiner.add(String.format("%svehicleSlots%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleSlots()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleSlots%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleSlots()))));
     }
 
     // add `depotLoads` to the URL query string
     if (getDepotLoads() != null) {
-      joiner.add(String.format("%sdepotLoads%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDepotLoads()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdepotLoads%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDepotLoads()))));
     }
 
     // add `resources` to the URL query string
     if (getResources() != null) {
-      joiner.add(String.format("%sresources%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getResources()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sresources%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getResources()))));
     }
 
     // add `orderSchedulingIncompatibilities` to the URL query string
     if (getOrderSchedulingIncompatibilities() != null) {
-      joiner.add(String.format("%sorderSchedulingIncompatibilities%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderSchedulingIncompatibilities()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderSchedulingIncompatibilities%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderSchedulingIncompatibilities()))));
     }
 
     return joiner.toString();

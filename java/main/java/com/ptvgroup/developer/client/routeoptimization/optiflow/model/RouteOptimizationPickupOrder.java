@@ -31,6 +31,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A request to pickup an order and transport it to a depot. A pickup is required if the order is not already loaded, and must not be provided if it is.
  */
@@ -40,119 +41,119 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationPickupOrder.JSON_PROPERTY_DELIVERY,
   RouteOptimizationPickupOrder.JSON_PROPERTY_PROPERTIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationPickupOrder {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_PICKUP = "pickup";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTaskProperties pickup;
 
   public static final String JSON_PROPERTY_DELIVERY = "delivery";
+  @jakarta.annotation.Nullable
   private RouteOptimizationDepotTaskProperties delivery;
 
   public static final String JSON_PROPERTY_PROPERTIES = "properties";
+  @jakarta.annotation.Nullable
   private RouteOptimizationOrderProperties properties;
 
   public RouteOptimizationPickupOrder() { 
   }
 
-  public RouteOptimizationPickupOrder id(String id) {
+  public RouteOptimizationPickupOrder id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the order. This must be unique across all orders.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationPickupOrder pickup(RouteOptimizationTaskProperties pickup) {
+  public RouteOptimizationPickupOrder pickup(@jakarta.annotation.Nullable RouteOptimizationTaskProperties pickup) {
     this.pickup = pickup;
     return this;
   }
 
-   /**
+  /**
    * Get pickup
    * @return pickup
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PICKUP)
+  @JsonProperty(value = JSON_PROPERTY_PICKUP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTaskProperties getPickup() {
     return pickup;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PICKUP)
+  @JsonProperty(value = JSON_PROPERTY_PICKUP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPickup(RouteOptimizationTaskProperties pickup) {
+  public void setPickup(@jakarta.annotation.Nullable RouteOptimizationTaskProperties pickup) {
     this.pickup = pickup;
   }
 
 
-  public RouteOptimizationPickupOrder delivery(RouteOptimizationDepotTaskProperties delivery) {
+  public RouteOptimizationPickupOrder delivery(@jakarta.annotation.Nullable RouteOptimizationDepotTaskProperties delivery) {
     this.delivery = delivery;
     return this;
   }
 
-   /**
+  /**
    * Get delivery
    * @return delivery
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DELIVERY)
+  @JsonProperty(value = JSON_PROPERTY_DELIVERY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationDepotTaskProperties getDelivery() {
     return delivery;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DELIVERY)
+  @JsonProperty(value = JSON_PROPERTY_DELIVERY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDelivery(RouteOptimizationDepotTaskProperties delivery) {
+  public void setDelivery(@jakarta.annotation.Nullable RouteOptimizationDepotTaskProperties delivery) {
     this.delivery = delivery;
   }
 
 
-  public RouteOptimizationPickupOrder properties(RouteOptimizationOrderProperties properties) {
+  public RouteOptimizationPickupOrder properties(@jakarta.annotation.Nullable RouteOptimizationOrderProperties properties) {
     this.properties = properties;
     return this;
   }
 
-   /**
+  /**
    * Get properties
    * @return properties
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PROPERTIES)
+  @JsonProperty(value = JSON_PROPERTY_PROPERTIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationOrderProperties getProperties() {
     return properties;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PROPERTIES)
+  @JsonProperty(value = JSON_PROPERTY_PROPERTIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setProperties(RouteOptimizationOrderProperties properties) {
+  public void setProperties(@jakarta.annotation.Nullable RouteOptimizationOrderProperties properties) {
     this.properties = properties;
   }
 
@@ -197,10 +198,7 @@ public class RouteOptimizationPickupOrder {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -237,7 +235,7 @@ public class RouteOptimizationPickupOrder {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `pickup` to the URL query string

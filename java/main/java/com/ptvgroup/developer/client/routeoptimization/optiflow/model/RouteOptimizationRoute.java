@@ -38,6 +38,7 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A route is a sequence of tasks assigned to a vehicle.
  */
@@ -50,58 +51,64 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRoute.JSON_PROPERTY_END,
   RouteOptimizationRoute.JSON_PROPERTY_METRICS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRoute {
   public static final String JSON_PROPERTY_VEHICLE_ID = "vehicleId";
+  @jakarta.annotation.Nullable
   private String vehicleId;
 
   public static final String JSON_PROPERTY_RESOURCES = "resources";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRouteResource> resources;
 
   public static final String JSON_PROPERTY_RESOURCE_IDS = "resourceIds";
+  @jakarta.annotation.Nullable
   private Set<String> resourceIds;
 
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteStart start;
 
   public static final String JSON_PROPERTY_STOPS = "stops";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationStop> stops = new ArrayList<>();
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteEnd end;
 
   public static final String JSON_PROPERTY_METRICS = "metrics";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteMetrics metrics;
 
   public RouteOptimizationRoute() { 
   }
 
-  public RouteOptimizationRoute vehicleId(String vehicleId) {
+  public RouteOptimizationRoute vehicleId(@jakarta.annotation.Nullable String vehicleId) {
     this.vehicleId = vehicleId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the vehicle assigned to the route.
    * @return vehicleId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleId() {
     return vehicleId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleId(String vehicleId) {
+  public void setVehicleId(@jakarta.annotation.Nullable String vehicleId) {
     this.vehicleId = vehicleId;
   }
 
 
-  public RouteOptimizationRoute resources(List<RouteOptimizationRouteResource> resources) {
+  public RouteOptimizationRoute resources(@jakarta.annotation.Nullable List<RouteOptimizationRouteResource> resources) {
     this.resources = resources;
     return this;
   }
@@ -114,27 +121,26 @@ public class RouteOptimizationRoute {
     return this;
   }
 
-   /**
+  /**
    * Describes the resources assigned to the route.
    * @return resources
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRouteResource> getResources() {
     return resources;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResources(List<RouteOptimizationRouteResource> resources) {
+  public void setResources(@jakarta.annotation.Nullable List<RouteOptimizationRouteResource> resources) {
     this.resources = resources;
   }
 
 
-  public RouteOptimizationRoute resourceIds(Set<String> resourceIds) {
+  public RouteOptimizationRoute resourceIds(@jakarta.annotation.Nullable Set<String> resourceIds) {
     this.resourceIds = resourceIds;
     return this;
   }
@@ -147,55 +153,53 @@ public class RouteOptimizationRoute {
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use resources instead.** The unique identifiers of the resources assigned to the vehicle executing the route.
    * @return resourceIds
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESOURCE_IDS)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_IDS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Set<String> getResourceIds() {
     return resourceIds;
   }
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(JSON_PROPERTY_RESOURCE_IDS)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_IDS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResourceIds(Set<String> resourceIds) {
+  public void setResourceIds(@jakarta.annotation.Nullable Set<String> resourceIds) {
     this.resourceIds = resourceIds;
   }
 
 
-  public RouteOptimizationRoute start(RouteOptimizationRouteStart start) {
+  public RouteOptimizationRoute start(@jakarta.annotation.Nullable RouteOptimizationRouteStart start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * Get start
    * @return start
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteStart getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStart(RouteOptimizationRouteStart start) {
+  public void setStart(@jakarta.annotation.Nullable RouteOptimizationRouteStart start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationRoute stops(List<RouteOptimizationStop> stops) {
+  public RouteOptimizationRoute stops(@jakarta.annotation.Nullable List<RouteOptimizationStop> stops) {
     this.stops = stops;
     return this;
   }
@@ -208,72 +212,69 @@ public class RouteOptimizationRoute {
     return this;
   }
 
-   /**
+  /**
    * The list of stops scheduled on the route. A stop describes the visit of a location on a route where one or more tasks are scheduled. Its approach describes how to reach the location from the previous location visited on the route. Consecutive tasks are grouped to an appointment if they are assigned to the same time slot. Consecutive appointments are grouped as a stop if they are scheduled at the same location.
    * @return stops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationStop> getStops() {
     return stops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStops(List<RouteOptimizationStop> stops) {
+  public void setStops(@jakarta.annotation.Nullable List<RouteOptimizationStop> stops) {
     this.stops = stops;
   }
 
 
-  public RouteOptimizationRoute end(RouteOptimizationRouteEnd end) {
+  public RouteOptimizationRoute end(@jakarta.annotation.Nullable RouteOptimizationRouteEnd end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * Get end
    * @return end
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteEnd getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnd(RouteOptimizationRouteEnd end) {
+  public void setEnd(@jakarta.annotation.Nullable RouteOptimizationRouteEnd end) {
     this.end = end;
   }
 
 
-  public RouteOptimizationRoute metrics(RouteOptimizationRouteMetrics metrics) {
+  public RouteOptimizationRoute metrics(@jakarta.annotation.Nullable RouteOptimizationRouteMetrics metrics) {
     this.metrics = metrics;
     return this;
   }
 
-   /**
+  /**
    * Get metrics
    * @return metrics
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteMetrics getMetrics() {
     return metrics;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMetrics(RouteOptimizationRouteMetrics metrics) {
+  public void setMetrics(@jakarta.annotation.Nullable RouteOptimizationRouteMetrics metrics) {
     this.metrics = metrics;
   }
 
@@ -324,10 +325,7 @@ public class RouteOptimizationRoute {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -364,15 +362,15 @@ public class RouteOptimizationRoute {
 
     // add `vehicleId` to the URL query string
     if (getVehicleId() != null) {
-      joiner.add(String.format("%svehicleId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleId()))));
     }
 
     // add `resources` to the URL query string
     if (getResources() != null) {
       for (int i = 0; i < getResources().size(); i++) {
         if (getResources().get(i) != null) {
-          joiner.add(getResources().get(i).toUrlQueryString(String.format("%sresources%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getResources().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sresources%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -381,9 +379,9 @@ public class RouteOptimizationRoute {
     if (getResourceIds() != null) {
       int i = 0;
       for (String _item : getResourceIds()) {
-        joiner.add(String.format("%sresourceIds%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(_item), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sresourceIds%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(_item))));
       }
       i++;
     }
@@ -397,8 +395,8 @@ public class RouteOptimizationRoute {
     if (getStops() != null) {
       for (int i = 0; i < getStops().size(); i++) {
         if (getStops().get(i) != null) {
-          joiner.add(getStops().get(i).toUrlQueryString(String.format("%sstops%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getStops().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sstops%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

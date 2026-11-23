@@ -29,41 +29,42 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines constraints on the tasks that can be executed at the depot.
  */
 @JsonPropertyOrder({
   RouteOptimizationDepotConstraints.JSON_PROPERTY_MAXIMUM_LOADS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationDepotConstraints {
   public static final String JSON_PROPERTY_MAXIMUM_LOADS = "maximumLoads";
+  @jakarta.annotation.Nullable
   private RouteOptimizationDepotMaximumLoads maximumLoads;
 
   public RouteOptimizationDepotConstraints() { 
   }
 
-  public RouteOptimizationDepotConstraints maximumLoads(RouteOptimizationDepotMaximumLoads maximumLoads) {
+  public RouteOptimizationDepotConstraints maximumLoads(@jakarta.annotation.Nullable RouteOptimizationDepotMaximumLoads maximumLoads) {
     this.maximumLoads = maximumLoads;
     return this;
   }
 
-   /**
+  /**
    * Get maximumLoads
    * @return maximumLoads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationDepotMaximumLoads getMaximumLoads() {
     return maximumLoads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumLoads(RouteOptimizationDepotMaximumLoads maximumLoads) {
+  public void setMaximumLoads(@jakarta.annotation.Nullable RouteOptimizationDepotMaximumLoads maximumLoads) {
     this.maximumLoads = maximumLoads;
   }
 
@@ -102,10 +103,7 @@ public class RouteOptimizationDepotConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**

@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes a preference towards a specific duration of the route.
  */
@@ -35,66 +36,66 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteDurationPreference.JSON_PROPERTY_IMPORTANCE,
   RouteOptimizationRouteDurationPreference.JSON_PROPERTY_PREFERRED_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteDurationPreference {
   public static final String JSON_PROPERTY_IMPORTANCE = "importance";
+  @jakarta.annotation.Nullable
   private Double importance = 0d;
 
   public static final String JSON_PROPERTY_PREFERRED_DURATION = "preferredDuration";
+  @jakarta.annotation.Nullable
   private Integer preferredDuration;
 
   public RouteOptimizationRouteDurationPreference() { 
   }
 
-  public RouteOptimizationRouteDurationPreference importance(Double importance) {
+  public RouteOptimizationRouteDurationPreference importance(@jakarta.annotation.Nullable Double importance) {
     this.importance = importance;
     return this;
   }
 
-   /**
+  /**
    * A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and steering towards the preferred duration. Higher values indicate a stronger preference for a route duration close to the preferred one. As the cost per hour increases, the influence of this tradeoff becomes more significant.
    * minimum: 0
    * maximum: 1
    * @return importance
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_IMPORTANCE)
+  @JsonProperty(value = JSON_PROPERTY_IMPORTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getImportance() {
     return importance;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_IMPORTANCE)
+  @JsonProperty(value = JSON_PROPERTY_IMPORTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setImportance(Double importance) {
+  public void setImportance(@jakarta.annotation.Nullable Double importance) {
     this.importance = importance;
   }
 
 
-  public RouteOptimizationRouteDurationPreference preferredDuration(Integer preferredDuration) {
+  public RouteOptimizationRouteDurationPreference preferredDuration(@jakarta.annotation.Nullable Integer preferredDuration) {
     this.preferredDuration = preferredDuration;
     return this;
   }
 
-   /**
+  /**
    * The preferred duration [s] of the route. If omitted, the preferred duration is the average route duration.
    * minimum: 0
    * @return preferredDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREFERRED_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREFERRED_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreferredDuration() {
     return preferredDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREFERRED_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREFERRED_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreferredDuration(Integer preferredDuration) {
+  public void setPreferredDuration(@jakarta.annotation.Nullable Integer preferredDuration) {
     this.preferredDuration = preferredDuration;
   }
 
@@ -135,10 +136,7 @@ public class RouteOptimizationRouteDurationPreference {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -175,12 +173,12 @@ public class RouteOptimizationRouteDurationPreference {
 
     // add `importance` to the URL query string
     if (getImportance() != null) {
-      joiner.add(String.format("%simportance%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getImportance()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%simportance%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getImportance()))));
     }
 
     // add `preferredDuration` to the URL query string
     if (getPreferredDuration() != null) {
-      joiner.add(String.format("%spreferredDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreferredDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreferredDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreferredDuration()))));
     }
 
     return joiner.toString();

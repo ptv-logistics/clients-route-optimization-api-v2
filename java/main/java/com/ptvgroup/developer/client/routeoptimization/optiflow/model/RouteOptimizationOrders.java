@@ -34,6 +34,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A list of orders that should be scheduled by the optimization on the routes. If pickup orders or delivery orders are provided, at least one depot must be provided where the pickup orders can be delivered to or the delivery orders can be picked up from. The unique identifiers of the orders must by unique across the three types.
  */
@@ -43,24 +44,28 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrders.JSON_PROPERTY_PICKUP_DELIVERIES,
   RouteOptimizationOrders.JSON_PROPERTY_SERVICES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrders {
   public static final String JSON_PROPERTY_PICKUPS = "pickups";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationPickupOrder> pickups = new ArrayList<>();
 
   public static final String JSON_PROPERTY_DELIVERIES = "deliveries";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationDeliveryOrder> deliveries = new ArrayList<>();
 
   public static final String JSON_PROPERTY_PICKUP_DELIVERIES = "pickupDeliveries";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SERVICES = "services";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationServiceOrder> services = new ArrayList<>();
 
   public RouteOptimizationOrders() { 
   }
 
-  public RouteOptimizationOrders pickups(List<RouteOptimizationPickupOrder> pickups) {
+  public RouteOptimizationOrders pickups(@jakarta.annotation.Nullable List<RouteOptimizationPickupOrder> pickups) {
     this.pickups = pickups;
     return this;
   }
@@ -73,27 +78,26 @@ public class RouteOptimizationOrders {
     return this;
   }
 
-   /**
+  /**
    * A list of orders that must be picked up from a specific location and transported to a depot. Please note that the upper bound on the number of pickups is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return pickups
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PICKUPS)
+  @JsonProperty(value = JSON_PROPERTY_PICKUPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationPickupOrder> getPickups() {
     return pickups;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PICKUPS)
+  @JsonProperty(value = JSON_PROPERTY_PICKUPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPickups(List<RouteOptimizationPickupOrder> pickups) {
+  public void setPickups(@jakarta.annotation.Nullable List<RouteOptimizationPickupOrder> pickups) {
     this.pickups = pickups;
   }
 
 
-  public RouteOptimizationOrders deliveries(List<RouteOptimizationDeliveryOrder> deliveries) {
+  public RouteOptimizationOrders deliveries(@jakarta.annotation.Nullable List<RouteOptimizationDeliveryOrder> deliveries) {
     this.deliveries = deliveries;
     return this;
   }
@@ -106,27 +110,26 @@ public class RouteOptimizationOrders {
     return this;
   }
 
-   /**
+  /**
    * A list of orders that must be delivered to a specific location and transported from a depot. Please note that the upper bound on the number of deliveries is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return deliveries
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DELIVERIES)
+  @JsonProperty(value = JSON_PROPERTY_DELIVERIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationDeliveryOrder> getDeliveries() {
     return deliveries;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DELIVERIES)
+  @JsonProperty(value = JSON_PROPERTY_DELIVERIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeliveries(List<RouteOptimizationDeliveryOrder> deliveries) {
+  public void setDeliveries(@jakarta.annotation.Nullable List<RouteOptimizationDeliveryOrder> deliveries) {
     this.deliveries = deliveries;
   }
 
 
-  public RouteOptimizationOrders pickupDeliveries(List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries) {
+  public RouteOptimizationOrders pickupDeliveries(@jakarta.annotation.Nullable List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries) {
     this.pickupDeliveries = pickupDeliveries;
     return this;
   }
@@ -139,27 +142,26 @@ public class RouteOptimizationOrders {
     return this;
   }
 
-   /**
+  /**
    * A list of orders that must be picked up at a specific location and delivered to a specific location. Please note that the upper bound on the number of pickup-deliveries is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return pickupDeliveries
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PICKUP_DELIVERIES)
+  @JsonProperty(value = JSON_PROPERTY_PICKUP_DELIVERIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationPickupDeliveryOrder> getPickupDeliveries() {
     return pickupDeliveries;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PICKUP_DELIVERIES)
+  @JsonProperty(value = JSON_PROPERTY_PICKUP_DELIVERIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPickupDeliveries(List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries) {
+  public void setPickupDeliveries(@jakarta.annotation.Nullable List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries) {
     this.pickupDeliveries = pickupDeliveries;
   }
 
 
-  public RouteOptimizationOrders services(List<RouteOptimizationServiceOrder> services) {
+  public RouteOptimizationOrders services(@jakarta.annotation.Nullable List<RouteOptimizationServiceOrder> services) {
     this.services = services;
     return this;
   }
@@ -172,22 +174,21 @@ public class RouteOptimizationOrders {
     return this;
   }
 
-   /**
+  /**
    * A list of orders each representing a service task that must be executed at a specific location. Please note that the upper bound on the number of services is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return services
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SERVICES)
+  @JsonProperty(value = JSON_PROPERTY_SERVICES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationServiceOrder> getServices() {
     return services;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SERVICES)
+  @JsonProperty(value = JSON_PROPERTY_SERVICES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setServices(List<RouteOptimizationServiceOrder> services) {
+  public void setServices(@jakarta.annotation.Nullable List<RouteOptimizationServiceOrder> services) {
     this.services = services;
   }
 
@@ -232,10 +233,7 @@ public class RouteOptimizationOrders {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -274,8 +272,8 @@ public class RouteOptimizationOrders {
     if (getPickups() != null) {
       for (int i = 0; i < getPickups().size(); i++) {
         if (getPickups().get(i) != null) {
-          joiner.add(getPickups().get(i).toUrlQueryString(String.format("%spickups%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getPickups().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spickups%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -284,8 +282,8 @@ public class RouteOptimizationOrders {
     if (getDeliveries() != null) {
       for (int i = 0; i < getDeliveries().size(); i++) {
         if (getDeliveries().get(i) != null) {
-          joiner.add(getDeliveries().get(i).toUrlQueryString(String.format("%sdeliveries%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getDeliveries().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdeliveries%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -294,8 +292,8 @@ public class RouteOptimizationOrders {
     if (getPickupDeliveries() != null) {
       for (int i = 0; i < getPickupDeliveries().size(); i++) {
         if (getPickupDeliveries().get(i) != null) {
-          joiner.add(getPickupDeliveries().get(i).toUrlQueryString(String.format("%spickupDeliveries%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getPickupDeliveries().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spickupDeliveries%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -304,8 +302,8 @@ public class RouteOptimizationOrders {
     if (getServices() != null) {
       for (int i = 0; i < getServices().size(); i++) {
         if (getServices().get(i) != null) {
-          joiner.add(getServices().get(i).toUrlQueryString(String.format("%sservices%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getServices().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sservices%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

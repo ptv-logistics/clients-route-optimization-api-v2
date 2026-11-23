@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines a cost that is applied per batch of load handled at a depot for a specific dimension.
  */
@@ -37,122 +38,122 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationDepotLoadCost.JSON_PROPERTY_COST_PER_BATCH,
   RouteOptimizationDepotLoadCost.JSON_PROPERTY_ORDER_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationDepotLoadCost {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
+  @jakarta.annotation.Nonnull
   private String dimension;
 
   public static final String JSON_PROPERTY_BATCH_SIZE = "batchSize";
+  @jakarta.annotation.Nonnull
   private Double batchSize;
 
   public static final String JSON_PROPERTY_COST_PER_BATCH = "costPerBatch";
+  @jakarta.annotation.Nonnull
   private Double costPerBatch;
 
   public static final String JSON_PROPERTY_ORDER_CATEGORY = "orderCategory";
+  @jakarta.annotation.Nullable
   private String orderCategory;
 
   public RouteOptimizationDepotLoadCost() { 
   }
 
-  public RouteOptimizationDepotLoadCost dimension(String dimension) {
+  public RouteOptimizationDepotLoadCost dimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
     return this;
   }
 
-   /**
+  /**
    * Indicates the specific dimension of the load, such as its volume, weight, or size.
    * @return dimension
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDimension() {
     return dimension;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDimension(String dimension) {
+  public void setDimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
   }
 
 
-  public RouteOptimizationDepotLoadCost batchSize(Double batchSize) {
+  public RouteOptimizationDepotLoadCost batchSize(@jakarta.annotation.Nonnull Double batchSize) {
     this.batchSize = batchSize;
     return this;
   }
 
-   /**
+  /**
    * The size of a batch for which the cost is applied.
    * minimum: 0
    * maximum: 1000000
    * @return batchSize
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_BATCH_SIZE)
+  @JsonProperty(value = JSON_PROPERTY_BATCH_SIZE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getBatchSize() {
     return batchSize;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BATCH_SIZE)
+  @JsonProperty(value = JSON_PROPERTY_BATCH_SIZE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setBatchSize(Double batchSize) {
+  public void setBatchSize(@jakarta.annotation.Nonnull Double batchSize) {
     this.batchSize = batchSize;
   }
 
 
-  public RouteOptimizationDepotLoadCost costPerBatch(Double costPerBatch) {
+  public RouteOptimizationDepotLoadCost costPerBatch(@jakarta.annotation.Nonnull Double costPerBatch) {
     this.costPerBatch = costPerBatch;
     return this;
   }
 
-   /**
+  /**
    * The cost incurred for each batch of load handled at the depot.
    * minimum: 0
    * @return costPerBatch
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_COST_PER_BATCH)
+  @JsonProperty(value = JSON_PROPERTY_COST_PER_BATCH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getCostPerBatch() {
     return costPerBatch;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COST_PER_BATCH)
+  @JsonProperty(value = JSON_PROPERTY_COST_PER_BATCH, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCostPerBatch(Double costPerBatch) {
+  public void setCostPerBatch(@jakarta.annotation.Nonnull Double costPerBatch) {
     this.costPerBatch = costPerBatch;
   }
 
 
-  public RouteOptimizationDepotLoadCost orderCategory(String orderCategory) {
+  public RouteOptimizationDepotLoadCost orderCategory(@jakarta.annotation.Nullable String orderCategory) {
     this.orderCategory = orderCategory;
     return this;
   }
 
-   /**
+  /**
    * The cost applies only to orders whose categories match this condition. When omitted, the cost applies to all orders. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category.
    * @return orderCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getOrderCategory() {
     return orderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderCategory(String orderCategory) {
+  public void setOrderCategory(@jakarta.annotation.Nullable String orderCategory) {
     this.orderCategory = orderCategory;
   }
 
@@ -197,10 +198,7 @@ public class RouteOptimizationDepotLoadCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -237,22 +235,22 @@ public class RouteOptimizationDepotLoadCost {
 
     // add `dimension` to the URL query string
     if (getDimension() != null) {
-      joiner.add(String.format("%sdimension%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDimension()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdimension%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDimension()))));
     }
 
     // add `batchSize` to the URL query string
     if (getBatchSize() != null) {
-      joiner.add(String.format("%sbatchSize%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getBatchSize()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbatchSize%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBatchSize()))));
     }
 
     // add `costPerBatch` to the URL query string
     if (getCostPerBatch() != null) {
-      joiner.add(String.format("%scostPerBatch%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCostPerBatch()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scostPerBatch%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCostPerBatch()))));
     }
 
     // add `orderCategory` to the URL query string
     if (getOrderCategory() != null) {
-      joiner.add(String.format("%sorderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderCategory()))));
     }
 
     return joiner.toString();

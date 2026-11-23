@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A rule that conditionally modifies task properties.
  */
@@ -39,18 +40,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskRule.JSON_PROPERTY_CONDITIONS,
   RouteOptimizationTaskRule.JSON_PROPERTY_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTaskRule {
   public static final String JSON_PROPERTY_CONDITIONS = "conditions";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationTaskRuleCondition> conditions;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationDurationModifier duration;
 
   public RouteOptimizationTaskRule() { 
   }
 
-  public RouteOptimizationTaskRule conditions(List<RouteOptimizationTaskRuleCondition> conditions) {
+  public RouteOptimizationTaskRule conditions(@jakarta.annotation.Nonnull List<RouteOptimizationTaskRuleCondition> conditions) {
     this.conditions = conditions;
     return this;
   }
@@ -63,47 +66,45 @@ public class RouteOptimizationTaskRule {
     return this;
   }
 
-   /**
+  /**
    * A list of conditions that describes when the rule applies. The rule applies if any of the conditions are met. A condition is met if all of its properties are matched.
    * @return conditions
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CONDITIONS)
+  @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationTaskRuleCondition> getConditions() {
     return conditions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONDITIONS)
+  @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setConditions(List<RouteOptimizationTaskRuleCondition> conditions) {
+  public void setConditions(@jakarta.annotation.Nonnull List<RouteOptimizationTaskRuleCondition> conditions) {
     this.conditions = conditions;
   }
 
 
-  public RouteOptimizationTaskRule duration(RouteOptimizationDurationModifier duration) {
+  public RouteOptimizationTaskRule duration(@jakarta.annotation.Nonnull RouteOptimizationDurationModifier duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * Get duration
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationDurationModifier getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDuration(RouteOptimizationDurationModifier duration) {
+  public void setDuration(@jakarta.annotation.Nonnull RouteOptimizationDurationModifier duration) {
     this.duration = duration;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationTaskRule {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -186,8 +184,8 @@ public class RouteOptimizationTaskRule {
     if (getConditions() != null) {
       for (int i = 0; i < getConditions().size(); i++) {
         if (getConditions().get(i) != null) {
-          joiner.add(getConditions().get(i).toUrlQueryString(String.format("%sconditions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getConditions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sconditions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

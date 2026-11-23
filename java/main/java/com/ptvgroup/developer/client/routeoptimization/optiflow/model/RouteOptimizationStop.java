@@ -35,6 +35,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A location visit on a route where one or more tasks are scheduled.
  */
@@ -49,140 +50,145 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationStop.JSON_PROPERTY_VEHICLE_SLOT_INDEX,
   RouteOptimizationStop.JSON_PROPERTY_DEPARTURE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationStop {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
+  @jakarta.annotation.Nullable
   private String locationId;
 
   public static final String JSON_PROPERTY_APPROACH = "approach";
+  @jakarta.annotation.Nullable
   private RouteOptimizationLeg approach;
 
   public static final String JSON_PROPERTY_ARRIVAL = "arrival";
+  @jakarta.annotation.Nullable
   private OffsetDateTime arrival;
 
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nullable
   private Integer preparationDuration;
 
   public static final String JSON_PROPERTY_APPOINTMENTS = "appointments";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAppointment> appointments;
 
   public static final String JSON_PROPERTY_CHARGING = "charging";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationCharging> charging;
 
   public static final String JSON_PROPERTY_BREAKS = "breaks";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationBreak> breaks;
 
   public static final String JSON_PROPERTY_VEHICLE_SLOT_INDEX = "vehicleSlotIndex";
+  @jakarta.annotation.Nullable
   private Integer vehicleSlotIndex;
 
   public static final String JSON_PROPERTY_DEPARTURE = "departure";
+  @jakarta.annotation.Nullable
   private OffsetDateTime departure;
 
   public RouteOptimizationStop() { 
   }
 
-  public RouteOptimizationStop locationId(String locationId) {
+  public RouteOptimizationStop locationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the location where this stop is taking place.
    * @return locationId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getLocationId() {
     return locationId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocationId(String locationId) {
+  public void setLocationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
   }
 
 
-  public RouteOptimizationStop approach(RouteOptimizationLeg approach) {
+  public RouteOptimizationStop approach(@jakarta.annotation.Nullable RouteOptimizationLeg approach) {
     this.approach = approach;
     return this;
   }
 
-   /**
+  /**
    * Get approach
    * @return approach
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_APPROACH)
+  @JsonProperty(value = JSON_PROPERTY_APPROACH, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationLeg getApproach() {
     return approach;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPROACH)
+  @JsonProperty(value = JSON_PROPERTY_APPROACH, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setApproach(RouteOptimizationLeg approach) {
+  public void setApproach(@jakarta.annotation.Nullable RouteOptimizationLeg approach) {
     this.approach = approach;
   }
 
 
-  public RouteOptimizationStop arrival(OffsetDateTime arrival) {
+  public RouteOptimizationStop arrival(@jakarta.annotation.Nullable OffsetDateTime arrival) {
     this.arrival = arrival;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the vehicle arrives at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return arrival
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getArrival() {
     return arrival;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setArrival(OffsetDateTime arrival) {
+  public void setArrival(@jakarta.annotation.Nullable OffsetDateTime arrival) {
     this.arrival = arrival;
   }
 
 
-  public RouteOptimizationStop preparationDuration(Integer preparationDuration) {
+  public RouteOptimizationStop preparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * A period of time [s] that is required between the arrival at the location and the start of the first appointment. The preparation duration is scheduled before tasks can be executed at the stop.
    * minimum: 0
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreparationDuration(Integer preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
 
-  public RouteOptimizationStop appointments(List<RouteOptimizationAppointment> appointments) {
+  public RouteOptimizationStop appointments(@jakarta.annotation.Nullable List<RouteOptimizationAppointment> appointments) {
     this.appointments = appointments;
     return this;
   }
@@ -195,27 +201,26 @@ public class RouteOptimizationStop {
     return this;
   }
 
-   /**
+  /**
    * A list of appointments that describe the tasks that are scheduled for execution at this stop. Consecutive tasks are grouped into an appointment if they have been assigned to the same time slot.
    * @return appointments
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_APPOINTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAppointment> getAppointments() {
     return appointments;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPOINTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAppointments(List<RouteOptimizationAppointment> appointments) {
+  public void setAppointments(@jakarta.annotation.Nullable List<RouteOptimizationAppointment> appointments) {
     this.appointments = appointments;
   }
 
 
-  public RouteOptimizationStop charging(List<RouteOptimizationCharging> charging) {
+  public RouteOptimizationStop charging(@jakarta.annotation.Nullable List<RouteOptimizationCharging> charging) {
     this.charging = charging;
     return this;
   }
@@ -228,27 +233,26 @@ public class RouteOptimizationStop {
     return this;
   }
 
-   /**
+  /**
    * Indicates when the vehicle battery is recharged at the current stop. Charging can take place at the very beginning or at the very end of the stop.
    * @return charging
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationCharging> getCharging() {
     return charging;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCharging(List<RouteOptimizationCharging> charging) {
+  public void setCharging(@jakarta.annotation.Nullable List<RouteOptimizationCharging> charging) {
     this.charging = charging;
   }
 
 
-  public RouteOptimizationStop breaks(List<RouteOptimizationBreak> breaks) {
+  public RouteOptimizationStop breaks(@jakarta.annotation.Nullable List<RouteOptimizationBreak> breaks) {
     this.breaks = breaks;
     return this;
   }
@@ -261,72 +265,69 @@ public class RouteOptimizationStop {
     return this;
   }
 
-   /**
+  /**
    * Indicates when a break is taken at the current stop. A break can take place during charging or while waiting.
    * @return breaks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationBreak> getBreaks() {
     return breaks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBreaks(List<RouteOptimizationBreak> breaks) {
+  public void setBreaks(@jakarta.annotation.Nullable List<RouteOptimizationBreak> breaks) {
     this.breaks = breaks;
   }
 
 
-  public RouteOptimizationStop vehicleSlotIndex(Integer vehicleSlotIndex) {
+  public RouteOptimizationStop vehicleSlotIndex(@jakarta.annotation.Nullable Integer vehicleSlotIndex) {
     this.vehicleSlotIndex = vehicleSlotIndex;
     return this;
   }
 
-   /**
+  /**
    * Describes the index of the vehicle slot this stop is assigned to. If there is no vehicle slot provided for this index, the stop is assigned to an extra vehicle slot.
    * @return vehicleSlotIndex
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOT_INDEX)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOT_INDEX, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getVehicleSlotIndex() {
     return vehicleSlotIndex;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_SLOT_INDEX)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_SLOT_INDEX, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleSlotIndex(Integer vehicleSlotIndex) {
+  public void setVehicleSlotIndex(@jakarta.annotation.Nullable Integer vehicleSlotIndex) {
     this.vehicleSlotIndex = vehicleSlotIndex;
   }
 
 
-  public RouteOptimizationStop departure(OffsetDateTime departure) {
+  public RouteOptimizationStop departure(@jakarta.annotation.Nullable OffsetDateTime departure) {
     this.departure = departure;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the vehicle departs at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return departure
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPARTURE)
+  @JsonProperty(value = JSON_PROPERTY_DEPARTURE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getDeparture() {
     return departure;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPARTURE)
+  @JsonProperty(value = JSON_PROPERTY_DEPARTURE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeparture(OffsetDateTime departure) {
+  public void setDeparture(@jakarta.annotation.Nullable OffsetDateTime departure) {
     this.departure = departure;
   }
 
@@ -381,10 +382,7 @@ public class RouteOptimizationStop {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -421,7 +419,7 @@ public class RouteOptimizationStop {
 
     // add `locationId` to the URL query string
     if (getLocationId() != null) {
-      joiner.add(String.format("%slocationId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationId()))));
     }
 
     // add `approach` to the URL query string
@@ -431,20 +429,20 @@ public class RouteOptimizationStop {
 
     // add `arrival` to the URL query string
     if (getArrival() != null) {
-      joiner.add(String.format("%sarrival%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getArrival()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sarrival%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getArrival()))));
     }
 
     // add `preparationDuration` to the URL query string
     if (getPreparationDuration() != null) {
-      joiner.add(String.format("%spreparationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreparationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreparationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreparationDuration()))));
     }
 
     // add `appointments` to the URL query string
     if (getAppointments() != null) {
       for (int i = 0; i < getAppointments().size(); i++) {
         if (getAppointments().get(i) != null) {
-          joiner.add(getAppointments().get(i).toUrlQueryString(String.format("%sappointments%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAppointments().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sappointments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -453,8 +451,8 @@ public class RouteOptimizationStop {
     if (getCharging() != null) {
       for (int i = 0; i < getCharging().size(); i++) {
         if (getCharging().get(i) != null) {
-          joiner.add(getCharging().get(i).toUrlQueryString(String.format("%scharging%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getCharging().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%scharging%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -463,20 +461,20 @@ public class RouteOptimizationStop {
     if (getBreaks() != null) {
       for (int i = 0; i < getBreaks().size(); i++) {
         if (getBreaks().get(i) != null) {
-          joiner.add(getBreaks().get(i).toUrlQueryString(String.format("%sbreaks%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getBreaks().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sbreaks%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `vehicleSlotIndex` to the URL query string
     if (getVehicleSlotIndex() != null) {
-      joiner.add(String.format("%svehicleSlotIndex%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleSlotIndex()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleSlotIndex%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleSlotIndex()))));
     }
 
     // add `departure` to the URL query string
     if (getDeparture() != null) {
-      joiner.add(String.format("%sdeparture%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDeparture()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdeparture%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDeparture()))));
     }
 
     return joiner.toString();

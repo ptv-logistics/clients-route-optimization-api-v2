@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A condition used to select which locations should be modified by a rule. A condition is met if all its properties are matched.
  */
@@ -36,91 +37,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLocationRuleCondition.JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY,
   RouteOptimizationLocationRuleCondition.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLocationRuleCondition {
   public static final String JSON_PROPERTY_LOCATION_CATEGORY = "locationCategory";
+  @jakarta.annotation.Nullable
   private String locationCategory;
 
   public static final String JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY = "previousLocationCategory";
+  @jakarta.annotation.Nullable
   private String previousLocationCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationLocationRuleCondition() { 
   }
 
-  public RouteOptimizationLocationRuleCondition locationCategory(String locationCategory) {
+  public RouteOptimizationLocationRuleCondition locationCategory(@jakarta.annotation.Nullable String locationCategory) {
     this.locationCategory = locationCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to locations whose categories match this condition. When omitted, the rule applies to all locations. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the rule is ignored.
    * @return locationCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getLocationCategory() {
     return locationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocationCategory(String locationCategory) {
+  public void setLocationCategory(@jakarta.annotation.Nullable String locationCategory) {
     this.locationCategory = locationCategory;
   }
 
 
-  public RouteOptimizationLocationRuleCondition previousLocationCategory(String previousLocationCategory) {
+  public RouteOptimizationLocationRuleCondition previousLocationCategory(@jakarta.annotation.Nullable String previousLocationCategory) {
     this.previousLocationCategory = previousLocationCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only if the categories of the previous location in the route match this condition. When omitted, the rule applies independently of the previous location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the rule is ignored.
    * @return previousLocationCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getPreviousLocationCategory() {
     return previousLocationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreviousLocationCategory(String previousLocationCategory) {
+  public void setPreviousLocationCategory(@jakarta.annotation.Nullable String previousLocationCategory) {
     this.previousLocationCategory = previousLocationCategory;
   }
 
 
-  public RouteOptimizationLocationRuleCondition vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationLocationRuleCondition vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -163,10 +164,7 @@ public class RouteOptimizationLocationRuleCondition {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -203,17 +201,17 @@ public class RouteOptimizationLocationRuleCondition {
 
     // add `locationCategory` to the URL query string
     if (getLocationCategory() != null) {
-      joiner.add(String.format("%slocationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationCategory()))));
     }
 
     // add `previousLocationCategory` to the URL query string
     if (getPreviousLocationCategory() != null) {
-      joiner.add(String.format("%spreviousLocationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreviousLocationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreviousLocationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreviousLocationCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

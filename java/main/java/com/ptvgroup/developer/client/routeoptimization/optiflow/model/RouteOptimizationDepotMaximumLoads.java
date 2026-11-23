@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies the maximum loads that can be either picked up from or delivered to this depot.
  */
@@ -38,18 +39,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationDepotMaximumLoads.JSON_PROPERTY_INBOUND,
   RouteOptimizationDepotMaximumLoads.JSON_PROPERTY_OUTBOUND
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationDepotMaximumLoads {
   public static final String JSON_PROPERTY_INBOUND = "inbound";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoad> inbound = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OUTBOUND = "outbound";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoad> outbound = new ArrayList<>();
 
   public RouteOptimizationDepotMaximumLoads() { 
   }
 
-  public RouteOptimizationDepotMaximumLoads inbound(List<RouteOptimizationLoad> inbound) {
+  public RouteOptimizationDepotMaximumLoads inbound(@jakarta.annotation.Nullable List<RouteOptimizationLoad> inbound) {
     this.inbound = inbound;
     return this;
   }
@@ -62,27 +65,26 @@ public class RouteOptimizationDepotMaximumLoads {
     return this;
   }
 
-   /**
+  /**
    * Defines the maximum loads that can be delivered to this depot.
    * @return inbound
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INBOUND)
+  @JsonProperty(value = JSON_PROPERTY_INBOUND, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoad> getInbound() {
     return inbound;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INBOUND)
+  @JsonProperty(value = JSON_PROPERTY_INBOUND, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setInbound(List<RouteOptimizationLoad> inbound) {
+  public void setInbound(@jakarta.annotation.Nullable List<RouteOptimizationLoad> inbound) {
     this.inbound = inbound;
   }
 
 
-  public RouteOptimizationDepotMaximumLoads outbound(List<RouteOptimizationLoad> outbound) {
+  public RouteOptimizationDepotMaximumLoads outbound(@jakarta.annotation.Nullable List<RouteOptimizationLoad> outbound) {
     this.outbound = outbound;
     return this;
   }
@@ -95,22 +97,21 @@ public class RouteOptimizationDepotMaximumLoads {
     return this;
   }
 
-   /**
+  /**
    * Defines the maximum loads that can be picked up at this depot.
    * @return outbound
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OUTBOUND)
+  @JsonProperty(value = JSON_PROPERTY_OUTBOUND, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoad> getOutbound() {
     return outbound;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OUTBOUND)
+  @JsonProperty(value = JSON_PROPERTY_OUTBOUND, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOutbound(List<RouteOptimizationLoad> outbound) {
+  public void setOutbound(@jakarta.annotation.Nullable List<RouteOptimizationLoad> outbound) {
     this.outbound = outbound;
   }
 
@@ -151,10 +152,7 @@ public class RouteOptimizationDepotMaximumLoads {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -193,8 +191,8 @@ public class RouteOptimizationDepotMaximumLoads {
     if (getInbound() != null) {
       for (int i = 0; i < getInbound().size(); i++) {
         if (getInbound().get(i) != null) {
-          joiner.add(getInbound().get(i).toUrlQueryString(String.format("%sinbound%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getInbound().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sinbound%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -203,8 +201,8 @@ public class RouteOptimizationDepotMaximumLoads {
     if (getOutbound() != null) {
       for (int i = 0; i < getOutbound().size(); i++) {
         if (getOutbound().get(i) != null) {
-          joiner.add(getOutbound().get(i).toUrlQueryString(String.format("%soutbound%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOutbound().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soutbound%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

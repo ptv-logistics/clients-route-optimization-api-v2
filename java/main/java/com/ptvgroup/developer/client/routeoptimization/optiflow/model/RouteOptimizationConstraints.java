@@ -33,6 +33,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Constraints that should be taken into account by optimization.
  */
@@ -43,147 +44,147 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationConstraints.JSON_PROPERTY_BREAKS,
   RouteOptimizationConstraints.JSON_PROPERTY_LOCATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationConstraints {
   public static final String JSON_PROPERTY_COMBINATIONS = "combinations";
+  @jakarta.annotation.Nullable
   private RouteOptimizationCombinationConstraints combinations;
 
   public static final String JSON_PROPERTY_ORDERS = "orders";
+  @jakarta.annotation.Nullable
   private RouteOptimizationOrderConstraints orders;
 
   public static final String JSON_PROPERTY_TASKS = "tasks";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTaskConstraints tasks;
 
   public static final String JSON_PROPERTY_BREAKS = "breaks";
+  @jakarta.annotation.Nullable
   private RouteOptimizationBreakConstraints breaks;
 
   public static final String JSON_PROPERTY_LOCATIONS = "locations";
+  @jakarta.annotation.Nullable
   private RouteOptimizationLocationConstraints locations;
 
   public RouteOptimizationConstraints() { 
   }
 
-  public RouteOptimizationConstraints combinations(RouteOptimizationCombinationConstraints combinations) {
+  public RouteOptimizationConstraints combinations(@jakarta.annotation.Nullable RouteOptimizationCombinationConstraints combinations) {
     this.combinations = combinations;
     return this;
   }
 
-   /**
+  /**
    * Get combinations
    * @return combinations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMBINATIONS)
+  @JsonProperty(value = JSON_PROPERTY_COMBINATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationCombinationConstraints getCombinations() {
     return combinations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMBINATIONS)
+  @JsonProperty(value = JSON_PROPERTY_COMBINATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCombinations(RouteOptimizationCombinationConstraints combinations) {
+  public void setCombinations(@jakarta.annotation.Nullable RouteOptimizationCombinationConstraints combinations) {
     this.combinations = combinations;
   }
 
 
-  public RouteOptimizationConstraints orders(RouteOptimizationOrderConstraints orders) {
+  public RouteOptimizationConstraints orders(@jakarta.annotation.Nullable RouteOptimizationOrderConstraints orders) {
     this.orders = orders;
     return this;
   }
 
-   /**
+  /**
    * Get orders
    * @return orders
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationOrderConstraints getOrders() {
     return orders;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrders(RouteOptimizationOrderConstraints orders) {
+  public void setOrders(@jakarta.annotation.Nullable RouteOptimizationOrderConstraints orders) {
     this.orders = orders;
   }
 
 
-  public RouteOptimizationConstraints tasks(RouteOptimizationTaskConstraints tasks) {
+  public RouteOptimizationConstraints tasks(@jakarta.annotation.Nullable RouteOptimizationTaskConstraints tasks) {
     this.tasks = tasks;
     return this;
   }
 
-   /**
+  /**
    * Get tasks
    * @return tasks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTaskConstraints getTasks() {
     return tasks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTasks(RouteOptimizationTaskConstraints tasks) {
+  public void setTasks(@jakarta.annotation.Nullable RouteOptimizationTaskConstraints tasks) {
     this.tasks = tasks;
   }
 
 
-  public RouteOptimizationConstraints breaks(RouteOptimizationBreakConstraints breaks) {
+  public RouteOptimizationConstraints breaks(@jakarta.annotation.Nullable RouteOptimizationBreakConstraints breaks) {
     this.breaks = breaks;
     return this;
   }
 
-   /**
+  /**
    * Get breaks
    * @return breaks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationBreakConstraints getBreaks() {
     return breaks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setBreaks(RouteOptimizationBreakConstraints breaks) {
+  public void setBreaks(@jakarta.annotation.Nullable RouteOptimizationBreakConstraints breaks) {
     this.breaks = breaks;
   }
 
 
-  public RouteOptimizationConstraints locations(RouteOptimizationLocationConstraints locations) {
+  public RouteOptimizationConstraints locations(@jakarta.annotation.Nullable RouteOptimizationLocationConstraints locations) {
     this.locations = locations;
     return this;
   }
 
-   /**
+  /**
    * Get locations
    * @return locations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationLocationConstraints getLocations() {
     return locations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocations(RouteOptimizationLocationConstraints locations) {
+  public void setLocations(@jakarta.annotation.Nullable RouteOptimizationLocationConstraints locations) {
     this.locations = locations;
   }
 
@@ -230,10 +231,7 @@ public class RouteOptimizationConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**

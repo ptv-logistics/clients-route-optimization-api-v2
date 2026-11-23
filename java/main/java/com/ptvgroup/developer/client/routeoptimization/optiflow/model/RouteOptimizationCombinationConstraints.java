@@ -37,6 +37,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes constraints on combinations of entities (e.g. orders, vehicles or depots).
  */
@@ -49,33 +50,40 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationCombinationConstraints.JSON_PROPERTY_RESOURCE_VEHICLE,
   RouteOptimizationCombinationConstraints.JSON_PROPERTY_VEHICLE_CHARGING_STATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationCombinationConstraints {
   public static final String JSON_PROPERTY_ORDER_COMPARTMENT = "orderCompartment";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ORDER_VEHICLE = "orderVehicle";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ORDER_DEPOT = "orderDepot";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ORDER_RESOURCE = "orderResource";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderResourceCombinationConstraint> orderResource = new ArrayList<>();
 
   public static final String JSON_PROPERTY_DEPOT_VEHICLE = "depotVehicle";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle = new ArrayList<>();
 
   public static final String JSON_PROPERTY_RESOURCE_VEHICLE = "resourceVehicle";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle = new ArrayList<>();
 
   public static final String JSON_PROPERTY_VEHICLE_CHARGING_STATION = "vehicleChargingStation";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation = new ArrayList<>();
 
   public RouteOptimizationCombinationConstraints() { 
   }
 
-  public RouteOptimizationCombinationConstraints orderCompartment(List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment) {
+  public RouteOptimizationCombinationConstraints orderCompartment(@jakarta.annotation.Nullable List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment) {
     this.orderCompartment = orderCompartment;
     return this;
   }
@@ -88,27 +96,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of orders and compartments.
    * @return orderCompartment
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_COMPARTMENT)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_COMPARTMENT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderCompartmentCombinationConstraint> getOrderCompartment() {
     return orderCompartment;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_COMPARTMENT)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_COMPARTMENT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderCompartment(List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment) {
+  public void setOrderCompartment(@jakarta.annotation.Nullable List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment) {
     this.orderCompartment = orderCompartment;
   }
 
 
-  public RouteOptimizationCombinationConstraints orderVehicle(List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle) {
+  public RouteOptimizationCombinationConstraints orderVehicle(@jakarta.annotation.Nullable List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle) {
     this.orderVehicle = orderVehicle;
     return this;
   }
@@ -121,27 +128,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of orders and vehicles.
    * @return orderVehicle
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderVehicleCombinationConstraint> getOrderVehicle() {
     return orderVehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderVehicle(List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle) {
+  public void setOrderVehicle(@jakarta.annotation.Nullable List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle) {
     this.orderVehicle = orderVehicle;
   }
 
 
-  public RouteOptimizationCombinationConstraints orderDepot(List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot) {
+  public RouteOptimizationCombinationConstraints orderDepot(@jakarta.annotation.Nullable List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot) {
     this.orderDepot = orderDepot;
     return this;
   }
@@ -154,27 +160,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of orders and depots.
    * @return orderDepot
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_DEPOT)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_DEPOT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderDepotCombinationConstraint> getOrderDepot() {
     return orderDepot;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_DEPOT)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_DEPOT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderDepot(List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot) {
+  public void setOrderDepot(@jakarta.annotation.Nullable List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot) {
     this.orderDepot = orderDepot;
   }
 
 
-  public RouteOptimizationCombinationConstraints orderResource(List<RouteOptimizationOrderResourceCombinationConstraint> orderResource) {
+  public RouteOptimizationCombinationConstraints orderResource(@jakarta.annotation.Nullable List<RouteOptimizationOrderResourceCombinationConstraint> orderResource) {
     this.orderResource = orderResource;
     return this;
   }
@@ -187,27 +192,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of orders and resources.
    * @return orderResource
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_RESOURCE)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_RESOURCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderResourceCombinationConstraint> getOrderResource() {
     return orderResource;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_RESOURCE)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_RESOURCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderResource(List<RouteOptimizationOrderResourceCombinationConstraint> orderResource) {
+  public void setOrderResource(@jakarta.annotation.Nullable List<RouteOptimizationOrderResourceCombinationConstraint> orderResource) {
     this.orderResource = orderResource;
   }
 
 
-  public RouteOptimizationCombinationConstraints depotVehicle(List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle) {
+  public RouteOptimizationCombinationConstraints depotVehicle(@jakarta.annotation.Nullable List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle) {
     this.depotVehicle = depotVehicle;
     return this;
   }
@@ -220,27 +224,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of depots and vehicles.
    * @return depotVehicle
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPOT_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationDepotVehicleCombinationConstraint> getDepotVehicle() {
     return depotVehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPOT_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDepotVehicle(List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle) {
+  public void setDepotVehicle(@jakarta.annotation.Nullable List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle) {
     this.depotVehicle = depotVehicle;
   }
 
 
-  public RouteOptimizationCombinationConstraints resourceVehicle(List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle) {
+  public RouteOptimizationCombinationConstraints resourceVehicle(@jakarta.annotation.Nullable List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle) {
     this.resourceVehicle = resourceVehicle;
     return this;
   }
@@ -253,27 +256,26 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of resources and vehicles.
    * @return resourceVehicle
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESOURCE_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationResourceVehicleCombinationConstraint> getResourceVehicle() {
     return resourceVehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESOURCE_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCE_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResourceVehicle(List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle) {
+  public void setResourceVehicle(@jakarta.annotation.Nullable List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle) {
     this.resourceVehicle = resourceVehicle;
   }
 
 
-  public RouteOptimizationCombinationConstraints vehicleChargingStation(List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation) {
+  public RouteOptimizationCombinationConstraints vehicleChargingStation(@jakarta.annotation.Nullable List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation) {
     this.vehicleChargingStation = vehicleChargingStation;
     return this;
   }
@@ -286,22 +288,21 @@ public class RouteOptimizationCombinationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints on combinations of vehicles and charging stations.
    * @return vehicleChargingStation
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CHARGING_STATION)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CHARGING_STATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationVehicleChargingStationCombinationConstraint> getVehicleChargingStation() {
     return vehicleChargingStation;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CHARGING_STATION)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CHARGING_STATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleChargingStation(List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation) {
+  public void setVehicleChargingStation(@jakarta.annotation.Nullable List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation) {
     this.vehicleChargingStation = vehicleChargingStation;
   }
 
@@ -352,10 +353,7 @@ public class RouteOptimizationCombinationConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -394,8 +392,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getOrderCompartment() != null) {
       for (int i = 0; i < getOrderCompartment().size(); i++) {
         if (getOrderCompartment().get(i) != null) {
-          joiner.add(getOrderCompartment().get(i).toUrlQueryString(String.format("%sorderCompartment%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOrderCompartment().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sorderCompartment%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -404,8 +402,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getOrderVehicle() != null) {
       for (int i = 0; i < getOrderVehicle().size(); i++) {
         if (getOrderVehicle().get(i) != null) {
-          joiner.add(getOrderVehicle().get(i).toUrlQueryString(String.format("%sorderVehicle%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOrderVehicle().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sorderVehicle%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -414,8 +412,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getOrderDepot() != null) {
       for (int i = 0; i < getOrderDepot().size(); i++) {
         if (getOrderDepot().get(i) != null) {
-          joiner.add(getOrderDepot().get(i).toUrlQueryString(String.format("%sorderDepot%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOrderDepot().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sorderDepot%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -424,8 +422,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getOrderResource() != null) {
       for (int i = 0; i < getOrderResource().size(); i++) {
         if (getOrderResource().get(i) != null) {
-          joiner.add(getOrderResource().get(i).toUrlQueryString(String.format("%sorderResource%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOrderResource().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sorderResource%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -434,8 +432,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getDepotVehicle() != null) {
       for (int i = 0; i < getDepotVehicle().size(); i++) {
         if (getDepotVehicle().get(i) != null) {
-          joiner.add(getDepotVehicle().get(i).toUrlQueryString(String.format("%sdepotVehicle%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getDepotVehicle().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdepotVehicle%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -444,8 +442,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getResourceVehicle() != null) {
       for (int i = 0; i < getResourceVehicle().size(); i++) {
         if (getResourceVehicle().get(i) != null) {
-          joiner.add(getResourceVehicle().get(i).toUrlQueryString(String.format("%sresourceVehicle%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getResourceVehicle().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sresourceVehicle%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -454,8 +452,8 @@ public class RouteOptimizationCombinationConstraints {
     if (getVehicleChargingStation() != null) {
       for (int i = 0; i < getVehicleChargingStation().size(); i++) {
         if (getVehicleChargingStation().get(i) != null) {
-          joiner.add(getVehicleChargingStation().get(i).toUrlQueryString(String.format("%svehicleChargingStation%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getVehicleChargingStation().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%svehicleChargingStation%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

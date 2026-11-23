@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A condition used to select which tasks should be modified by a rule. A condition is met if all its properties are matched.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskRuleCondition.JSON_PROPERTY_VEHICLE_CATEGORY,
   RouteOptimizationTaskRuleCondition.JSON_PROPERTY_APPOINTMENT_POSITION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTaskRuleCondition {
   public static final String JSON_PROPERTY_TASK_CATEGORY = "taskCategory";
+  @jakarta.annotation.Nullable
   private String taskCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public static final String JSON_PROPERTY_APPOINTMENT_POSITION = "appointmentPosition";
+  @jakarta.annotation.Nullable
   private RouteOptimizationAppointmentPositionCondition appointmentPosition = RouteOptimizationAppointmentPositionCondition.ANY;
 
   public RouteOptimizationTaskRuleCondition() { 
   }
 
-  public RouteOptimizationTaskRuleCondition taskCategory(String taskCategory) {
+  public RouteOptimizationTaskRuleCondition taskCategory(@jakarta.annotation.Nullable String taskCategory) {
     this.taskCategory = taskCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to tasks whose categories match this condition. When omitted, the rule applies to all tasks. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches tasks that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches tasks that **do not** have that category. If no task matches this condition, the rule is ignored.
    * @return taskCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getTaskCategory() {
     return taskCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTaskCategory(String taskCategory) {
+  public void setTaskCategory(@jakarta.annotation.Nullable String taskCategory) {
     this.taskCategory = taskCategory;
   }
 
 
-  public RouteOptimizationTaskRuleCondition vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationTaskRuleCondition vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
 
-  public RouteOptimizationTaskRuleCondition appointmentPosition(RouteOptimizationAppointmentPositionCondition appointmentPosition) {
+  public RouteOptimizationTaskRuleCondition appointmentPosition(@jakarta.annotation.Nullable RouteOptimizationAppointmentPositionCondition appointmentPosition) {
     this.appointmentPosition = appointmentPosition;
     return this;
   }
 
-   /**
+  /**
    * Get appointmentPosition
    * @return appointmentPosition
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_POSITION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_POSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationAppointmentPositionCondition getAppointmentPosition() {
     return appointmentPosition;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_POSITION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_POSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAppointmentPosition(RouteOptimizationAppointmentPositionCondition appointmentPosition) {
+  public void setAppointmentPosition(@jakarta.annotation.Nullable RouteOptimizationAppointmentPositionCondition appointmentPosition) {
     this.appointmentPosition = appointmentPosition;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationTaskRuleCondition {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationTaskRuleCondition {
 
     // add `taskCategory` to the URL query string
     if (getTaskCategory() != null) {
-      joiner.add(String.format("%staskCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTaskCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%staskCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTaskCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     // add `appointmentPosition` to the URL query string
     if (getAppointmentPosition() != null) {
-      joiner.add(String.format("%sappointmentPosition%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAppointmentPosition()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sappointmentPosition%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAppointmentPosition()))));
     }
 
     return joiner.toString();

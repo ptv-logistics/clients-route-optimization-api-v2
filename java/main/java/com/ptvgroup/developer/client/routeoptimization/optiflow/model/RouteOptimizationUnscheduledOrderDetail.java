@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes why the optimization struggles to schedule the order.
  */
@@ -38,43 +39,44 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationUnscheduledOrderDetail.JSON_PROPERTY_REASON,
   RouteOptimizationUnscheduledOrderDetail.JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationUnscheduledOrderDetail {
   public static final String JSON_PROPERTY_REASON = "reason";
+  @jakarta.annotation.Nullable
   private String reason;
 
   public static final String JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS = "impossibleCombinations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations = new ArrayList<>();
 
   public RouteOptimizationUnscheduledOrderDetail() { 
   }
 
-  public RouteOptimizationUnscheduledOrderDetail reason(String reason) {
+  public RouteOptimizationUnscheduledOrderDetail reason(@jakarta.annotation.Nullable String reason) {
     this.reason = reason;
     return this;
   }
 
-   /**
+  /**
    * The reason why the optimization struggles to schedule the order. Note that the contents of this property may change at any time.
    * @return reason
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_REASON)
+  @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getReason() {
     return reason;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REASON)
+  @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setReason(String reason) {
+  public void setReason(@jakarta.annotation.Nullable String reason) {
     this.reason = reason;
   }
 
 
-  public RouteOptimizationUnscheduledOrderDetail impossibleCombinations(List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations) {
+  public RouteOptimizationUnscheduledOrderDetail impossibleCombinations(@jakarta.annotation.Nullable List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations) {
     this.impossibleCombinations = impossibleCombinations;
     return this;
   }
@@ -87,22 +89,21 @@ public class RouteOptimizationUnscheduledOrderDetail {
     return this;
   }
 
-   /**
+  /**
    * Describes impossible combinations between the order and other API entities for this specific reason. An impossible combination represents an intrinsic conflict between two entities that prevents their combination, regardless of other entities. If no impossible combinations are reported, the order is not intrinsically unschedulable; in this case, scheduling difficulties arise from interactions with other scheduled entities.
    * @return impossibleCombinations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS)
+  @JsonProperty(value = JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationUnscheduledOrderImpossibleCombination> getImpossibleCombinations() {
     return impossibleCombinations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS)
+  @JsonProperty(value = JSON_PROPERTY_IMPOSSIBLE_COMBINATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setImpossibleCombinations(List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations) {
+  public void setImpossibleCombinations(@jakarta.annotation.Nullable List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations) {
     this.impossibleCombinations = impossibleCombinations;
   }
 
@@ -143,10 +144,7 @@ public class RouteOptimizationUnscheduledOrderDetail {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -183,15 +181,15 @@ public class RouteOptimizationUnscheduledOrderDetail {
 
     // add `reason` to the URL query string
     if (getReason() != null) {
-      joiner.add(String.format("%sreason%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getReason()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sreason%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getReason()))));
     }
 
     // add `impossibleCombinations` to the URL query string
     if (getImpossibleCombinations() != null) {
       for (int i = 0; i < getImpossibleCombinations().size(); i++) {
         if (getImpossibleCombinations().get(i) != null) {
-          joiner.add(getImpossibleCombinations().get(i).toUrlQueryString(String.format("%simpossibleCombinations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getImpossibleCombinations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%simpossibleCombinations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

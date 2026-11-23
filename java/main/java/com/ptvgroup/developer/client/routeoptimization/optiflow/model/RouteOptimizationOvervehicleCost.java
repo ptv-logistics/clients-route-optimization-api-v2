@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * **Deprecated: use &#x60;OverrouteCost&#x60; instead.** Specifies an extra fixed cost and an increased cost per vehicle if the number of vehicles assigned to the resource exceeds a threshold. Either the fixed cost or the extra cost per vehicle must not be zero.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOvervehicleCost.JSON_PROPERTY_EXTRA_FIXED,
   RouteOptimizationOvervehicleCost.JSON_PROPERTY_EXTRA_PER_VEHICLE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOvervehicleCost {
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Integer threshold;
 
   public static final String JSON_PROPERTY_EXTRA_FIXED = "extraFixed";
+  @jakarta.annotation.Nullable
   private Double extraFixed = 0d;
 
   public static final String JSON_PROPERTY_EXTRA_PER_VEHICLE = "extraPerVehicle";
+  @jakarta.annotation.Nullable
   private Double extraPerVehicle = 0d;
 
   public RouteOptimizationOvervehicleCost() { 
   }
 
-  public RouteOptimizationOvervehicleCost threshold(Integer threshold) {
+  public RouteOptimizationOvervehicleCost threshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the number of vehicles assigned to the resource above which the extra costs apply.
    * minimum: 0
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Integer threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationOvervehicleCost extraFixed(Double extraFixed) {
+  public RouteOptimizationOvervehicleCost extraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra fixed cost when exceeding the threshold.
    * minimum: 0
    * @return extraFixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraFixed() {
     return extraFixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraFixed(Double extraFixed) {
+  public void setExtraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
   }
 
 
-  public RouteOptimizationOvervehicleCost extraPerVehicle(Double extraPerVehicle) {
+  public RouteOptimizationOvervehicleCost extraPerVehicle(@jakarta.annotation.Nullable Double extraPerVehicle) {
     this.extraPerVehicle = extraPerVehicle;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost for every assigned vehicle above the threshold.
    * minimum: 0
    * @return extraPerVehicle
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraPerVehicle() {
     return extraPerVehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraPerVehicle(Double extraPerVehicle) {
+  public void setExtraPerVehicle(@jakarta.annotation.Nullable Double extraPerVehicle) {
     this.extraPerVehicle = extraPerVehicle;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationOvervehicleCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationOvervehicleCost {
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraFixed` to the URL query string
     if (getExtraFixed() != null) {
-      joiner.add(String.format("%sextraFixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraFixed()))));
     }
 
     // add `extraPerVehicle` to the URL query string
     if (getExtraPerVehicle() != null) {
-      joiner.add(String.format("%sextraPerVehicle%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerVehicle()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerVehicle%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerVehicle()))));
     }
 
     return joiner.toString();

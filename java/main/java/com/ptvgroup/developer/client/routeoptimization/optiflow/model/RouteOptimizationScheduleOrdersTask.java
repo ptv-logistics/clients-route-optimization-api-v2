@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The task of an order whose placement is controlled by this request. Provide exactly one task per order; when the order has both a pickup and a delivery, either of them may be chosen. The positions and grouping constraints apply to the chosen task, while the remaining tasks of the order are inserted automatically at a suitable position.  The order must exist in the current result of the optimization, and the &#x60;type&#x60; must identify a task that exists for it: &#x60;SERVICE&#x60; for a service order, &#x60;DELIVERY&#x60; for an order that is already loaded, and either &#x60;PICKUP&#x60; or &#x60;DELIVERY&#x60; for any other order.
  */
@@ -36,63 +37,63 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationScheduleOrdersTask.JSON_PROPERTY_ORDER_ID,
   RouteOptimizationScheduleOrdersTask.JSON_PROPERTY_TYPE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationScheduleOrdersTask {
   public static final String JSON_PROPERTY_ORDER_ID = "orderId";
+  @jakarta.annotation.Nonnull
   private String orderId;
 
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationTaskType type;
 
   public RouteOptimizationScheduleOrdersTask() { 
   }
 
-  public RouteOptimizationScheduleOrdersTask orderId(String orderId) {
+  public RouteOptimizationScheduleOrdersTask orderId(@jakarta.annotation.Nonnull String orderId) {
     this.orderId = orderId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the order to schedule.
    * @return orderId
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getOrderId() {
     return orderId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderId(String orderId) {
+  public void setOrderId(@jakarta.annotation.Nonnull String orderId) {
     this.orderId = orderId;
   }
 
 
-  public RouteOptimizationScheduleOrdersTask type(RouteOptimizationTaskType type) {
+  public RouteOptimizationScheduleOrdersTask type(@jakarta.annotation.Nonnull RouteOptimizationTaskType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationTaskType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationTaskType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationTaskType type) {
     this.type = type;
   }
 
@@ -133,10 +134,7 @@ public class RouteOptimizationScheduleOrdersTask {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -173,12 +171,12 @@ public class RouteOptimizationScheduleOrdersTask {
 
     // add `orderId` to the URL query string
     if (getOrderId() != null) {
-      joiner.add(String.format("%sorderId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderId()))));
     }
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     return joiner.toString();

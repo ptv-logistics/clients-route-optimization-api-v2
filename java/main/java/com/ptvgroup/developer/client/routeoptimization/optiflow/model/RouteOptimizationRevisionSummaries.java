@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A paginated list of revision summaries returned by the *listRevisions* operation, along with the current revision of the optimization. The current revision is always returned, regardless of the search criteria, and is also listed in &#x60;revisions&#x60; when it matches those criteria and falls on the requested page.
  */
@@ -39,46 +40,48 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRevisionSummaries.JSON_PROPERTY_REVISIONS,
   RouteOptimizationRevisionSummaries.JSON_PROPERTY_NEXT_CURSOR
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRevisionSummaries {
   public static final String JSON_PROPERTY_CURRENT_REVISION = "currentRevision";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRevisionSummary currentRevision;
 
   public static final String JSON_PROPERTY_REVISIONS = "revisions";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRevisionSummary> revisions;
 
   public static final String JSON_PROPERTY_NEXT_CURSOR = "nextCursor";
+  @jakarta.annotation.Nullable
   private String nextCursor;
 
   public RouteOptimizationRevisionSummaries() { 
   }
 
-  public RouteOptimizationRevisionSummaries currentRevision(RouteOptimizationRevisionSummary currentRevision) {
+  public RouteOptimizationRevisionSummaries currentRevision(@jakarta.annotation.Nullable RouteOptimizationRevisionSummary currentRevision) {
     this.currentRevision = currentRevision;
     return this;
   }
 
-   /**
+  /**
    * Get currentRevision
    * @return currentRevision
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CURRENT_REVISION)
+  @JsonProperty(value = JSON_PROPERTY_CURRENT_REVISION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRevisionSummary getCurrentRevision() {
     return currentRevision;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CURRENT_REVISION)
+  @JsonProperty(value = JSON_PROPERTY_CURRENT_REVISION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCurrentRevision(RouteOptimizationRevisionSummary currentRevision) {
+  public void setCurrentRevision(@jakarta.annotation.Nullable RouteOptimizationRevisionSummary currentRevision) {
     this.currentRevision = currentRevision;
   }
 
 
-  public RouteOptimizationRevisionSummaries revisions(List<RouteOptimizationRevisionSummary> revisions) {
+  public RouteOptimizationRevisionSummaries revisions(@jakarta.annotation.Nullable List<RouteOptimizationRevisionSummary> revisions) {
     this.revisions = revisions;
     return this;
   }
@@ -91,47 +94,45 @@ public class RouteOptimizationRevisionSummaries {
     return this;
   }
 
-   /**
+  /**
    * A list of revision summaries.
    * @return revisions
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_REVISIONS)
+  @JsonProperty(value = JSON_PROPERTY_REVISIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRevisionSummary> getRevisions() {
     return revisions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REVISIONS)
+  @JsonProperty(value = JSON_PROPERTY_REVISIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRevisions(List<RouteOptimizationRevisionSummary> revisions) {
+  public void setRevisions(@jakarta.annotation.Nullable List<RouteOptimizationRevisionSummary> revisions) {
     this.revisions = revisions;
   }
 
 
-  public RouteOptimizationRevisionSummaries nextCursor(String nextCursor) {
+  public RouteOptimizationRevisionSummaries nextCursor(@jakarta.annotation.Nullable String nextCursor) {
     this.nextCursor = nextCursor;
     return this;
   }
 
-   /**
+  /**
    * Pagination cursor for the next page of results. Present when additional results exist beyond the current page. Pass this value as the &#x60;cursor&#x60; parameter in the next request to continue pagination. Null indicates the final page.
    * @return nextCursor
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NEXT_CURSOR)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_CURSOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getNextCursor() {
     return nextCursor;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NEXT_CURSOR)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_CURSOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNextCursor(String nextCursor) {
+  public void setNextCursor(@jakarta.annotation.Nullable String nextCursor) {
     this.nextCursor = nextCursor;
   }
 
@@ -174,10 +175,7 @@ public class RouteOptimizationRevisionSummaries {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -221,15 +219,15 @@ public class RouteOptimizationRevisionSummaries {
     if (getRevisions() != null) {
       for (int i = 0; i < getRevisions().size(); i++) {
         if (getRevisions().get(i) != null) {
-          joiner.add(getRevisions().get(i).toUrlQueryString(String.format("%srevisions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getRevisions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srevisions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `nextCursor` to the URL query string
     if (getNextCursor() != null) {
-      joiner.add(String.format("%snextCursor%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNextCursor()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snextCursor%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNextCursor()))));
     }
 
     return joiner.toString();

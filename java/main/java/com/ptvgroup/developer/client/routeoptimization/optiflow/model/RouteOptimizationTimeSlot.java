@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes a possibility to schedule an appointment to execute tasks at a location.
  */
@@ -44,214 +45,215 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTimeSlot.JSON_PROPERTY_PREPARATION_DURATION,
   RouteOptimizationTimeSlot.JSON_PROPERTY_CATEGORIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTimeSlot {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_EARLIEST_START = "earliestStart";
+  @jakarta.annotation.Nullable
   private OffsetDateTime earliestStart;
 
   public static final String JSON_PROPERTY_LATEST_START = "latestStart";
+  @jakarta.annotation.Nullable
   private OffsetDateTime latestStart;
 
   public static final String JSON_PROPERTY_LATEST_END = "latestEnd";
+  @jakarta.annotation.Nullable
   private OffsetDateTime latestEnd;
 
   public static final String JSON_PROPERTY_MAXIMUM_APPOINTMENTS = "maximumAppointments";
+  @jakarta.annotation.Nullable
   private Integer maximumAppointments;
 
   public static final String JSON_PROPERTY_COST_PER_APPOINTMENT = "costPerAppointment";
+  @jakarta.annotation.Nullable
   private Double costPerAppointment = 0d;
 
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nullable
   private Integer preparationDuration = 0;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public RouteOptimizationTimeSlot() { 
   }
 
-  public RouteOptimizationTimeSlot id(String id) {
+  public RouteOptimizationTimeSlot id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the time slot. Must be unique within each location.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationTimeSlot earliestStart(OffsetDateTime earliestStart) {
+  public RouteOptimizationTimeSlot earliestStart(@jakarta.annotation.Nullable OffsetDateTime earliestStart) {
     this.earliestStart = earliestStart;
     return this;
   }
 
-   /**
+  /**
    * The earliest point in time an appointment may start in this time slot. When omitted, the appointment may start as early as desired. When used in conjunction with a latest start time, the earliest start time of a time slot must not be later than its latest start time. When used in conjunction with a latest end time, the earliest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return earliestStart
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEarliestStart() {
     return earliestStart;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEarliestStart(OffsetDateTime earliestStart) {
+  public void setEarliestStart(@jakarta.annotation.Nullable OffsetDateTime earliestStart) {
     this.earliestStart = earliestStart;
   }
 
 
-  public RouteOptimizationTimeSlot latestStart(OffsetDateTime latestStart) {
+  public RouteOptimizationTimeSlot latestStart(@jakarta.annotation.Nullable OffsetDateTime latestStart) {
     this.latestStart = latestStart;
     return this;
   }
 
-   /**
+  /**
    * The latest point in time an appointment may start in this time slot. When omitted, the appointment may start as late as desired. When used in conjunction with an earliest start time, the latest start time of a time slot must not be earlier than its earliest start time. When used in conjunction with a latest end time, the latest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return latestStart
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LATEST_START)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getLatestStart() {
     return latestStart;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATEST_START)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLatestStart(OffsetDateTime latestStart) {
+  public void setLatestStart(@jakarta.annotation.Nullable OffsetDateTime latestStart) {
     this.latestStart = latestStart;
   }
 
 
-  public RouteOptimizationTimeSlot latestEnd(OffsetDateTime latestEnd) {
+  public RouteOptimizationTimeSlot latestEnd(@jakarta.annotation.Nullable OffsetDateTime latestEnd) {
     this.latestEnd = latestEnd;
     return this;
   }
 
-   /**
+  /**
    * The latest point in time an appointment may end in this time slot. When omitted, the appointment may end as late as desired. When used in conjunction with an earliest start time, the latest end time of a time slot must not be earlier than its earliest start time. When used in conjunction with an latest start time, the latest end time of a time slot must not be earlier than its latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return latestEnd
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LATEST_END)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getLatestEnd() {
     return latestEnd;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATEST_END)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLatestEnd(OffsetDateTime latestEnd) {
+  public void setLatestEnd(@jakarta.annotation.Nullable OffsetDateTime latestEnd) {
     this.latestEnd = latestEnd;
   }
 
 
-  public RouteOptimizationTimeSlot maximumAppointments(Integer maximumAppointments) {
+  public RouteOptimizationTimeSlot maximumAppointments(@jakarta.annotation.Nullable Integer maximumAppointments) {
     this.maximumAppointments = maximumAppointments;
     return this;
   }
 
-   /**
+  /**
    * Describes how many appointments may be assigned to this time slot. When omitted, an unlimited number of appointments may be assigned to this time slot.
    * minimum: 1
    * @return maximumAppointments
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_APPOINTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_APPOINTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumAppointments() {
     return maximumAppointments;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_APPOINTMENTS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_APPOINTMENTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumAppointments(Integer maximumAppointments) {
+  public void setMaximumAppointments(@jakarta.annotation.Nullable Integer maximumAppointments) {
     this.maximumAppointments = maximumAppointments;
   }
 
 
-  public RouteOptimizationTimeSlot costPerAppointment(Double costPerAppointment) {
+  public RouteOptimizationTimeSlot costPerAppointment(@jakarta.annotation.Nullable Double costPerAppointment) {
     this.costPerAppointment = costPerAppointment;
     return this;
   }
 
-   /**
+  /**
    * Describes the cost for assigning an appointment to this time slot.
    * minimum: 0
    * @return costPerAppointment
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COST_PER_APPOINTMENT)
+  @JsonProperty(value = JSON_PROPERTY_COST_PER_APPOINTMENT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getCostPerAppointment() {
     return costPerAppointment;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COST_PER_APPOINTMENT)
+  @JsonProperty(value = JSON_PROPERTY_COST_PER_APPOINTMENT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCostPerAppointment(Double costPerAppointment) {
+  public void setCostPerAppointment(@jakarta.annotation.Nullable Double costPerAppointment) {
     this.costPerAppointment = costPerAppointment;
   }
 
 
-  public RouteOptimizationTimeSlot preparationDuration(Integer preparationDuration) {
+  public RouteOptimizationTimeSlot preparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * Describes how long [s] it takes before the first task can be executed after starting the appointment.
    * minimum: 0
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreparationDuration(Integer preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
 
-  public RouteOptimizationTimeSlot categories(List<String> categories) {
+  public RouteOptimizationTimeSlot categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -264,22 +266,21 @@ public class RouteOptimizationTimeSlot {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the time slot belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
@@ -332,10 +333,7 @@ public class RouteOptimizationTimeSlot {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -372,45 +370,45 @@ public class RouteOptimizationTimeSlot {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `earliestStart` to the URL query string
     if (getEarliestStart() != null) {
-      joiner.add(String.format("%searliestStart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEarliestStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%searliestStart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEarliestStart()))));
     }
 
     // add `latestStart` to the URL query string
     if (getLatestStart() != null) {
-      joiner.add(String.format("%slatestStart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatestStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatestStart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatestStart()))));
     }
 
     // add `latestEnd` to the URL query string
     if (getLatestEnd() != null) {
-      joiner.add(String.format("%slatestEnd%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatestEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatestEnd%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatestEnd()))));
     }
 
     // add `maximumAppointments` to the URL query string
     if (getMaximumAppointments() != null) {
-      joiner.add(String.format("%smaximumAppointments%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumAppointments()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumAppointments%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumAppointments()))));
     }
 
     // add `costPerAppointment` to the URL query string
     if (getCostPerAppointment() != null) {
-      joiner.add(String.format("%scostPerAppointment%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCostPerAppointment()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scostPerAppointment%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCostPerAppointment()))));
     }
 
     // add `preparationDuration` to the URL query string
     if (getPreparationDuration() != null) {
-      joiner.add(String.format("%spreparationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreparationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreparationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreparationDuration()))));
     }
 
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 

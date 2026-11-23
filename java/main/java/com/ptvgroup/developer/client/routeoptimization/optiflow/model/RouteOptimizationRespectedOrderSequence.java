@@ -31,6 +31,7 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A sequence that must be respected when scheduling routes. Orders belonging to a category that occurs earlier in the sequence must be delivered before an order belonging to a category later in the sequence can be picked up.
  */
@@ -38,18 +39,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRespectedOrderSequence.JSON_PROPERTY_ORDER_CATEGORIES,
   RouteOptimizationRespectedOrderSequence.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRespectedOrderSequence {
   public static final String JSON_PROPERTY_ORDER_CATEGORIES = "orderCategories";
+  @jakarta.annotation.Nonnull
   private Set<String> orderCategories;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationRespectedOrderSequence() { 
   }
 
-  public RouteOptimizationRespectedOrderSequence orderCategories(Set<String> orderCategories) {
+  public RouteOptimizationRespectedOrderSequence orderCategories(@jakarta.annotation.Nonnull Set<String> orderCategories) {
     this.orderCategories = orderCategories;
     return this;
   }
@@ -62,48 +65,46 @@ public class RouteOptimizationRespectedOrderSequence {
     return this;
   }
 
-   /**
+  /**
    * The sequence of order categories that has to be respected within a route. The index of the category in the list determines the sequence. Categories that do not correspond to any order will be ignored.
    * @return orderCategories
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Set<String> getOrderCategories() {
     return orderCategories;
   }
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderCategories(Set<String> orderCategories) {
+  public void setOrderCategories(@jakarta.annotation.Nonnull Set<String> orderCategories) {
     this.orderCategories = orderCategories;
   }
 
 
-  public RouteOptimizationRespectedOrderSequence vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationRespectedOrderSequence vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationRespectedOrderSequence {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -186,16 +184,16 @@ public class RouteOptimizationRespectedOrderSequence {
     if (getOrderCategories() != null) {
       int i = 0;
       for (String _item : getOrderCategories()) {
-        joiner.add(String.format("%sorderCategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(_item), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(_item))));
       }
       i++;
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

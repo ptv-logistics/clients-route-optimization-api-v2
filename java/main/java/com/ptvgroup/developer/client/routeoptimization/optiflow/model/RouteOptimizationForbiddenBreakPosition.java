@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Constrains breaks from being scheduled between locations belonging to certain categories on a route.
  */
@@ -36,91 +37,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationForbiddenBreakPosition.JSON_PROPERTY_NEXT_LOCATION_CATEGORY,
   RouteOptimizationForbiddenBreakPosition.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationForbiddenBreakPosition {
   public static final String JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY = "previousLocationCategory";
+  @jakarta.annotation.Nullable
   private String previousLocationCategory;
 
   public static final String JSON_PROPERTY_NEXT_LOCATION_CATEGORY = "nextLocationCategory";
+  @jakarta.annotation.Nullable
   private String nextLocationCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationForbiddenBreakPosition() { 
   }
 
-  public RouteOptimizationForbiddenBreakPosition previousLocationCategory(String previousLocationCategory) {
+  public RouteOptimizationForbiddenBreakPosition previousLocationCategory(@jakarta.annotation.Nullable String previousLocationCategory) {
     this.previousLocationCategory = previousLocationCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only if the categories of the location preceding the break match this condition. When omitted, the constraint applies independently of the preceding location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.
    * @return previousLocationCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getPreviousLocationCategory() {
     return previousLocationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_PREVIOUS_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreviousLocationCategory(String previousLocationCategory) {
+  public void setPreviousLocationCategory(@jakarta.annotation.Nullable String previousLocationCategory) {
     this.previousLocationCategory = previousLocationCategory;
   }
 
 
-  public RouteOptimizationForbiddenBreakPosition nextLocationCategory(String nextLocationCategory) {
+  public RouteOptimizationForbiddenBreakPosition nextLocationCategory(@jakarta.annotation.Nullable String nextLocationCategory) {
     this.nextLocationCategory = nextLocationCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only if the categories of the location following the break match this condition. When omitted, the constraint applies independently of the following location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.
    * @return nextLocationCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NEXT_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getNextLocationCategory() {
     return nextLocationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NEXT_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_NEXT_LOCATION_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNextLocationCategory(String nextLocationCategory) {
+  public void setNextLocationCategory(@jakarta.annotation.Nullable String nextLocationCategory) {
     this.nextLocationCategory = nextLocationCategory;
   }
 
 
-  public RouteOptimizationForbiddenBreakPosition vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationForbiddenBreakPosition vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -163,10 +164,7 @@ public class RouteOptimizationForbiddenBreakPosition {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -203,17 +201,17 @@ public class RouteOptimizationForbiddenBreakPosition {
 
     // add `previousLocationCategory` to the URL query string
     if (getPreviousLocationCategory() != null) {
-      joiner.add(String.format("%spreviousLocationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreviousLocationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreviousLocationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreviousLocationCategory()))));
     }
 
     // add `nextLocationCategory` to the URL query string
     if (getNextLocationCategory() != null) {
-      joiner.add(String.format("%snextLocationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNextLocationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snextLocationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNextLocationCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

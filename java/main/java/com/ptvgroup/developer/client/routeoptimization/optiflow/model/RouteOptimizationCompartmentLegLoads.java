@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the used capacities of a single compartment of the vehicle on a leg.
  */
@@ -38,43 +39,44 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationCompartmentLegLoads.JSON_PROPERTY_COMPARTMENT_ID,
   RouteOptimizationCompartmentLegLoads.JSON_PROPERTY_LOADS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationCompartmentLegLoads {
   public static final String JSON_PROPERTY_COMPARTMENT_ID = "compartmentId";
+  @jakarta.annotation.Nonnull
   private String compartmentId;
 
   public static final String JSON_PROPERTY_LOADS = "loads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLegLoad> loads;
 
   public RouteOptimizationCompartmentLegLoads() { 
   }
 
-  public RouteOptimizationCompartmentLegLoads compartmentId(String compartmentId) {
+  public RouteOptimizationCompartmentLegLoads compartmentId(@jakarta.annotation.Nonnull String compartmentId) {
     this.compartmentId = compartmentId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the compartment.
    * @return compartmentId
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getCompartmentId() {
     return compartmentId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCompartmentId(String compartmentId) {
+  public void setCompartmentId(@jakarta.annotation.Nonnull String compartmentId) {
     this.compartmentId = compartmentId;
   }
 
 
-  public RouteOptimizationCompartmentLegLoads loads(List<RouteOptimizationLegLoad> loads) {
+  public RouteOptimizationCompartmentLegLoads loads(@jakarta.annotation.Nullable List<RouteOptimizationLegLoad> loads) {
     this.loads = loads;
     return this;
   }
@@ -87,22 +89,21 @@ public class RouteOptimizationCompartmentLegLoads {
     return this;
   }
 
-   /**
+  /**
    * A list of used capacities of the compartment.
    * @return loads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLegLoad> getLoads() {
     return loads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoads(List<RouteOptimizationLegLoad> loads) {
+  public void setLoads(@jakarta.annotation.Nullable List<RouteOptimizationLegLoad> loads) {
     this.loads = loads;
   }
 
@@ -143,10 +144,7 @@ public class RouteOptimizationCompartmentLegLoads {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -183,15 +181,15 @@ public class RouteOptimizationCompartmentLegLoads {
 
     // add `compartmentId` to the URL query string
     if (getCompartmentId() != null) {
-      joiner.add(String.format("%scompartmentId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompartmentId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompartmentId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompartmentId()))));
     }
 
     // add `loads` to the URL query string
     if (getLoads() != null) {
       for (int i = 0; i < getLoads().size(); i++) {
         if (getLoads().get(i) != null) {
-          joiner.add(getLoads().get(i).toUrlQueryString(String.format("%sloads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLoads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sloads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

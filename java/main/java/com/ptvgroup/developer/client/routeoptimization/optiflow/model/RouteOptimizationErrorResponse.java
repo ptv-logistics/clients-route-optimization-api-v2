@@ -33,6 +33,7 @@ import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * RouteOptimizationErrorResponse
  */
@@ -44,130 +45,132 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationErrorResponse.JSON_PROPERTY_CAUSES,
   RouteOptimizationErrorResponse.JSON_PROPERTY_DETAILS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationErrorResponse {
   public static final String JSON_PROPERTY_TRACE_ID = "traceId";
+  @jakarta.annotation.Nonnull
   private String traceId;
 
   public static final String JSON_PROPERTY_ERROR_ID = "errorId";
+  @jakarta.annotation.Nullable
   private String errorId;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
+  @jakarta.annotation.Nonnull
   private String description;
 
   public static final String JSON_PROPERTY_ERROR_CODE = "errorCode";
+  @jakarta.annotation.Nonnull
   private String errorCode;
 
   public static final String JSON_PROPERTY_CAUSES = "causes";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationCausingError> causes;
 
   public static final String JSON_PROPERTY_DETAILS = "details";
+  @jakarta.annotation.Nullable
   private Map<String, Object> details;
 
   public RouteOptimizationErrorResponse() { 
   }
 
-  public RouteOptimizationErrorResponse traceId(String traceId) {
+  public RouteOptimizationErrorResponse traceId(@jakarta.annotation.Nonnull String traceId) {
     this.traceId = traceId;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the corresponding trace forest. It can be used to trace errors by the support.
    * @return traceId
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TRACE_ID)
+  @JsonProperty(value = JSON_PROPERTY_TRACE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getTraceId() {
     return traceId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TRACE_ID)
+  @JsonProperty(value = JSON_PROPERTY_TRACE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTraceId(String traceId) {
+  public void setTraceId(@jakarta.annotation.Nonnull String traceId) {
     this.traceId = traceId;
   }
 
 
-  public RouteOptimizationErrorResponse errorId(String errorId) {
+  public RouteOptimizationErrorResponse errorId(@jakarta.annotation.Nullable String errorId) {
     this.errorId = errorId;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier specific to this error instance. It can be used to trace errors by the support.
    * @return errorId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ERROR_ID)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getErrorId() {
     return errorId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ERROR_ID)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setErrorId(String errorId) {
+  public void setErrorId(@jakarta.annotation.Nullable String errorId) {
     this.errorId = errorId;
   }
 
 
-  public RouteOptimizationErrorResponse description(String description) {
+  public RouteOptimizationErrorResponse description(@jakarta.annotation.Nonnull String description) {
     this.description = description;
     return this;
   }
 
-   /**
+  /**
    * A human readable message that describes the error.
    * @return description
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDescription() {
     return description;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDescription(String description) {
+  public void setDescription(@jakarta.annotation.Nonnull String description) {
     this.description = description;
   }
 
 
-  public RouteOptimizationErrorResponse errorCode(String errorCode) {
+  public RouteOptimizationErrorResponse errorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
     return this;
   }
 
-   /**
+  /**
    * A constant string that can be used to identify this error class programmatically.  If additional information is available for an errorCode, it will be provided as key-value pairs with the parameter **details**. The keys available for a specific errorCode are documented directly with the errorCode. Unless stated otherwise, the values are of type string.  As an example, the following errorCode provides one key-value pair in the **details**. The key is called **message**. * &#x60;GENERAL_UNAUTHENTICATED&#x60; - Invalid or missing authentication credentials.   * &#x60;message&#x60; - An additional error message.  Note that additional errorCodes as well as the **details** of existing errorCodes may be added at any time. Furthermore, the **description** may change at any time.  **HTTP status code: 400** * &#x60;GENERAL_VALIDATION_ERROR&#x60; - The validation of the request failed. Details can be found in **causes**. * &#x60;GENERAL_PARSING_ERROR&#x60; - The JSON syntax is invalid.  **HTTP status code: 401** * &#x60;GENERAL_UNAUTHENTICATED&#x60; - Invalid or missing authentication credentials.   * &#x60;message&#x60; - An additional error message.  **HTTP status code: 403** * &#x60;GENERAL_FORBIDDEN&#x60; - Insufficient access rights. * &#x60;GENERAL_QUOTA_EXCEEDED&#x60; - The transaction limit is exceeded.   * &#x60;message&#x60; - An additional error message. * &#x60;ROUTE_OPTIMIZATION_RESTRICTION_EXCEEDED&#x60; - A product-specific restriction is exceeded.  **HTTP status code: 404** * &#x60;GENERAL_RESOURCE_NOT_FOUND&#x60; - A requested resource does not exist.   * &#x60;message&#x60; - An additional error message.  **HTTP status code: 409** * &#x60;GENERAL_RESOURCE_STATE_CONFLICT&#x60; - The request could not be completed due to a conflict with the current state of the resource.  **HTTP status code: 413** * &#x60;GENERAL_CONTENT_TOO_LARGE&#x60; - The request is too large.   * &#x60;limit&#x60; - The maximum size of the request.  **HTTP status code: 415** * &#x60;GENERAL_UNSUPPORTED_MEDIA_TYPE&#x60; - The content format of the request is not supported. Details can be found in &#39;causes&#39;.  **HTTP status code: 429** * &#x60;GENERAL_RATE_LIMIT_EXCEEDED&#x60; - The rate limit is exceeded.  **HTTP status code: 500** * &#x60;GENERAL_INTERNAL_SERVER_ERROR&#x60; - The request could not be processed due to an internal error.   * &#x60;message&#x60; - An additional error message.   * &#x60;hint&#x60; - A hint how to solve the problem.  **HTTP status code: 503** * &#x60;GENERAL_SERVICE_UNAVAILABLE&#x60; - The service is temporarily unavailable.  **HTTP status code: 4xx-5xx**  * &#x60;GENERAL_INTERNAL_GATEWAY_ERROR&#x60; - The request could not be processed due to an internal gateway error.   * &#x60;hint&#x60; - A hint how to solve the problem.
    * @return errorCode
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getErrorCode() {
     return errorCode;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
   }
 
 
-  public RouteOptimizationErrorResponse causes(List<RouteOptimizationCausingError> causes) {
+  public RouteOptimizationErrorResponse causes(@jakarta.annotation.Nullable List<RouteOptimizationCausingError> causes) {
     this.causes = causes;
     return this;
   }
@@ -180,27 +183,26 @@ public class RouteOptimizationErrorResponse {
     return this;
   }
 
-   /**
+  /**
    * A list of affected parameters and/or properties that caused this error.
    * @return causes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CAUSES)
+  @JsonProperty(value = JSON_PROPERTY_CAUSES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationCausingError> getCauses() {
     return causes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CAUSES)
+  @JsonProperty(value = JSON_PROPERTY_CAUSES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCauses(List<RouteOptimizationCausingError> causes) {
+  public void setCauses(@jakarta.annotation.Nullable List<RouteOptimizationCausingError> causes) {
     this.causes = causes;
   }
 
 
-  public RouteOptimizationErrorResponse details(Map<String, Object> details) {
+  public RouteOptimizationErrorResponse details(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
     return this;
   }
@@ -213,22 +215,21 @@ public class RouteOptimizationErrorResponse {
     return this;
   }
 
-   /**
+  /**
    * Additional properties specific to this error class.
    * @return details
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-
   public Map<String, Object> getDetails() {
     return details;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDetails(Map<String, Object> details) {
+  public void setDetails(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
   }
 
@@ -277,10 +278,7 @@ public class RouteOptimizationErrorResponse {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -317,30 +315,30 @@ public class RouteOptimizationErrorResponse {
 
     // add `traceId` to the URL query string
     if (getTraceId() != null) {
-      joiner.add(String.format("%straceId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTraceId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%straceId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTraceId()))));
     }
 
     // add `errorId` to the URL query string
     if (getErrorId() != null) {
-      joiner.add(String.format("%serrorId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getErrorId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%serrorId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorId()))));
     }
 
     // add `description` to the URL query string
     if (getDescription() != null) {
-      joiner.add(String.format("%sdescription%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDescription()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdescription%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDescription()))));
     }
 
     // add `errorCode` to the URL query string
     if (getErrorCode() != null) {
-      joiner.add(String.format("%serrorCode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getErrorCode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%serrorCode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorCode()))));
     }
 
     // add `causes` to the URL query string
     if (getCauses() != null) {
       for (int i = 0; i < getCauses().size(); i++) {
         if (getCauses().get(i) != null) {
-          joiner.add(getCauses().get(i).toUrlQueryString(String.format("%scauses%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getCauses().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%scauses%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -348,9 +346,9 @@ public class RouteOptimizationErrorResponse {
     // add `details` to the URL query string
     if (getDetails() != null) {
       for (String _key : getDetails().keySet()) {
-        joiner.add(String.format("%sdetails%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, _key, containerSuffix),
-            getDetails().get(_key), URLEncoder.encode(String.valueOf(getDetails().get(_key)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sdetails%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getDetails().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getDetails().get(_key)))));
       }
     }
 

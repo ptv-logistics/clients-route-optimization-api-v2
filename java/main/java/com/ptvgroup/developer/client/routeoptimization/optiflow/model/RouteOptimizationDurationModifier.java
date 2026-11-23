@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The modifications that should be made to the duration. At least one property should be provided.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationDurationModifier.JSON_PROPERTY_FACTOR,
   RouteOptimizationDurationModifier.JSON_PROPERTY_EXTRA
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationDurationModifier {
   public static final String JSON_PROPERTY_FACTOR = "factor";
+  @jakarta.annotation.Nullable
   private Double factor = 1d;
 
   public static final String JSON_PROPERTY_EXTRA = "extra";
+  @jakarta.annotation.Nullable
   private Integer extra = 0;
 
   public RouteOptimizationDurationModifier() { 
   }
 
-  public RouteOptimizationDurationModifier factor(Double factor) {
+  public RouteOptimizationDurationModifier factor(@jakarta.annotation.Nullable Double factor) {
     this.factor = factor;
     return this;
   }
 
-   /**
+  /**
    * The factor that should be applied to the original duration before any extra durations are added. If multiple rules apply, their factors are multiplied.
    * minimum: 0
    * @return factor
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FACTOR)
+  @JsonProperty(value = JSON_PROPERTY_FACTOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getFactor() {
     return factor;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FACTOR)
+  @JsonProperty(value = JSON_PROPERTY_FACTOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFactor(Double factor) {
+  public void setFactor(@jakarta.annotation.Nullable Double factor) {
     this.factor = factor;
   }
 
 
-  public RouteOptimizationDurationModifier extra(Integer extra) {
+  public RouteOptimizationDurationModifier extra(@jakarta.annotation.Nullable Integer extra) {
     this.extra = extra;
     return this;
   }
 
-   /**
+  /**
    * The extra duration [s] that should be added. If multiple rules apply, their extra durations are added.
    * minimum: 0
    * @return extra
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getExtra() {
     return extra;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtra(Integer extra) {
+  public void setExtra(@jakarta.annotation.Nullable Integer extra) {
     this.extra = extra;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationDurationModifier {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationDurationModifier {
 
     // add `factor` to the URL query string
     if (getFactor() != null) {
-      joiner.add(String.format("%sfactor%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFactor()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfactor%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFactor()))));
     }
 
     // add `extra` to the URL query string
     if (getExtra() != null) {
-      joiner.add(String.format("%sextra%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtra()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextra%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtra()))));
     }
 
     return joiner.toString();

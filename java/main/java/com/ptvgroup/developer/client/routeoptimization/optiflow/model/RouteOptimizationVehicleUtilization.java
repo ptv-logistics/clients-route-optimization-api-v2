@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Indicates how much the vehicle constraints affect route optimization potential.
  */
@@ -38,152 +39,152 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleUtilization.JSON_PROPERTY_STOPS,
   RouteOptimizationVehicleUtilization.JSON_PROPERTY_LOAD
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleUtilization {
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Double duration;
 
   public static final String JSON_PROPERTY_DRIVING_DURATION = "drivingDuration";
+  @jakarta.annotation.Nullable
   private Double drivingDuration;
 
   public static final String JSON_PROPERTY_DISTANCE = "distance";
+  @jakarta.annotation.Nullable
   private Double distance;
 
   public static final String JSON_PROPERTY_STOPS = "stops";
+  @jakarta.annotation.Nullable
   private Double stops;
 
   public static final String JSON_PROPERTY_LOAD = "load";
+  @jakarta.annotation.Nullable
   private Double load;
 
   public RouteOptimizationVehicleUtilization() { 
   }
 
-  public RouteOptimizationVehicleUtilization duration(Double duration) {
+  public RouteOptimizationVehicleUtilization duration(@jakarta.annotation.Nullable Double duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the vehicle&#39;s maximum available duration affects route optimization potential. The maximum available duration is defined as the minimum of the vehicle&#39;s maximum route duration and  the duration between the earliest start and the latest end of the vehicle.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Double duration) {
+  public void setDuration(@jakarta.annotation.Nullable Double duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationVehicleUtilization drivingDuration(Double drivingDuration) {
+  public RouteOptimizationVehicleUtilization drivingDuration(@jakarta.annotation.Nullable Double drivingDuration) {
     this.drivingDuration = drivingDuration;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the vehicle&#39;s maximum driving duration constraint affects route optimization potential. This is defined as the ratio of the route&#39;s driving duration and the maximum driving duration of the vehicle. Omitted if no maximum driving duration constraint is defined on the vehicle.
    * minimum: 0
    * @return drivingDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DRIVING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDrivingDuration() {
     return drivingDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DRIVING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDrivingDuration(Double drivingDuration) {
+  public void setDrivingDuration(@jakarta.annotation.Nullable Double drivingDuration) {
     this.drivingDuration = drivingDuration;
   }
 
 
-  public RouteOptimizationVehicleUtilization distance(Double distance) {
+  public RouteOptimizationVehicleUtilization distance(@jakarta.annotation.Nullable Double distance) {
     this.distance = distance;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the vehicle&#39;s maximum distance constraint affects route optimization potential. This is defined as the ratio of the route&#39;s distance and the maximum distance of the vehicle. Omitted if no maximum distance constraint is defined on the vehicle.
    * minimum: 0
    * @return distance
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDistance() {
     return distance;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDistance(Double distance) {
+  public void setDistance(@jakarta.annotation.Nullable Double distance) {
     this.distance = distance;
   }
 
 
-  public RouteOptimizationVehicleUtilization stops(Double stops) {
+  public RouteOptimizationVehicleUtilization stops(@jakarta.annotation.Nullable Double stops) {
     this.stops = stops;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the vehicle&#39;s maximum number of stops constraint affects route optimization potential. This is defined as the ratio of the route&#39;s number of stops and the maximum number of stops of the vehicle. Omitted if no maximum number of stops constraint is defined on the vehicle.
    * minimum: 0
    * @return stops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getStops() {
     return stops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStops(Double stops) {
+  public void setStops(@jakarta.annotation.Nullable Double stops) {
     this.stops = stops;
   }
 
 
-  public RouteOptimizationVehicleUtilization load(Double load) {
+  public RouteOptimizationVehicleUtilization load(@jakarta.annotation.Nullable Double load) {
     this.load = load;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the vehicle&#39;s maximum load constraints affect route optimization potential. This is defined as the maximum load utilization over all dimensions with a positive maximum load. The load utilization per dimension is defined as the ratio of the peak load and the vehicle&#39;s maximum load for that dimension. Omitted if no dimension is defined with a positive maximum load.
    * minimum: 0
    * @return load
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOAD)
+  @JsonProperty(value = JSON_PROPERTY_LOAD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getLoad() {
     return load;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOAD)
+  @JsonProperty(value = JSON_PROPERTY_LOAD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoad(Double load) {
+  public void setLoad(@jakarta.annotation.Nullable Double load) {
     this.load = load;
   }
 
@@ -230,10 +231,7 @@ public class RouteOptimizationVehicleUtilization {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -270,27 +268,27 @@ public class RouteOptimizationVehicleUtilization {
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `drivingDuration` to the URL query string
     if (getDrivingDuration() != null) {
-      joiner.add(String.format("%sdrivingDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDrivingDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdrivingDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDrivingDuration()))));
     }
 
     // add `distance` to the URL query string
     if (getDistance() != null) {
-      joiner.add(String.format("%sdistance%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDistance()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdistance%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDistance()))));
     }
 
     // add `stops` to the URL query string
     if (getStops() != null) {
-      joiner.add(String.format("%sstops%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStops()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstops%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStops()))));
     }
 
     // add `load` to the URL query string
     if (getLoad() != null) {
-      joiner.add(String.format("%sload%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLoad()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sload%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLoad()))));
     }
 
     return joiner.toString();

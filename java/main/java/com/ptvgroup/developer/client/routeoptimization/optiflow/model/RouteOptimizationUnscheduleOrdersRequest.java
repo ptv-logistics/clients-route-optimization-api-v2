@@ -31,21 +31,23 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes which orders should be unscheduled from the current result of the optimization. All tasks belonging to the referenced orders are removed from their routes.
  */
 @JsonPropertyOrder({
   RouteOptimizationUnscheduleOrdersRequest.JSON_PROPERTY_ORDER_IDS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationUnscheduleOrdersRequest {
   public static final String JSON_PROPERTY_ORDER_IDS = "orderIds";
+  @jakarta.annotation.Nonnull
   private Set<String> orderIds;
 
   public RouteOptimizationUnscheduleOrdersRequest() { 
   }
 
-  public RouteOptimizationUnscheduleOrdersRequest orderIds(Set<String> orderIds) {
+  public RouteOptimizationUnscheduleOrdersRequest orderIds(@jakarta.annotation.Nonnull Set<String> orderIds) {
     this.orderIds = orderIds;
     return this;
   }
@@ -58,23 +60,22 @@ public class RouteOptimizationUnscheduleOrdersRequest {
     return this;
   }
 
-   /**
+  /**
    * The identifiers of the orders that should be unscheduled.
    * @return orderIds
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_IDS)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Set<String> getOrderIds() {
     return orderIds;
   }
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(JSON_PROPERTY_ORDER_IDS)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_IDS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderIds(Set<String> orderIds) {
+  public void setOrderIds(@jakarta.annotation.Nonnull Set<String> orderIds) {
     this.orderIds = orderIds;
   }
 
@@ -113,10 +114,7 @@ public class RouteOptimizationUnscheduleOrdersRequest {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -155,9 +153,9 @@ public class RouteOptimizationUnscheduleOrdersRequest {
     if (getOrderIds() != null) {
       int i = 0;
       for (String _item : getOrderIds()) {
-        joiner.add(String.format("%sorderIds%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(_item), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sorderIds%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(_item))));
       }
       i++;
     }

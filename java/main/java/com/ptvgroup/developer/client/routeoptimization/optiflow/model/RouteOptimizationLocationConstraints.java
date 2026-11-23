@@ -34,6 +34,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes constraints on the way locations can be visited on routes.
  */
@@ -43,24 +44,28 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLocationConstraints.JSON_PROPERTY_MAXIMUM_DISTANCES,
   RouteOptimizationLocationConstraints.JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLocationConstraints {
   public static final String JSON_PROPERTY_FORBIDDEN_BREAK_POSITIONS = "forbiddenBreakPositions";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MAXIMUM_STOPS = "maximumStops";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MAXIMUM_DISTANCES = "maximumDistances";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances = new ArrayList<>();
 
   public static final String JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES = "maximumApproachDistances";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances = new ArrayList<>();
 
   public RouteOptimizationLocationConstraints() { 
   }
 
-  public RouteOptimizationLocationConstraints forbiddenBreakPositions(List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions) {
+  public RouteOptimizationLocationConstraints forbiddenBreakPositions(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions) {
     this.forbiddenBreakPositions = forbiddenBreakPositions;
     return this;
   }
@@ -73,27 +78,26 @@ public class RouteOptimizationLocationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that prevent breaks from being scheduled at certain positions on a route. Only one of &#x60;breaks.forbiddenPositions&#x60; and &#x60;locations.forbiddenBreakPositions&#x60; may be set. Setting both results in a validation error.
    * @return forbiddenBreakPositions
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_BREAK_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_BREAK_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> getForbiddenBreakPositions() {
     return forbiddenBreakPositions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_BREAK_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_BREAK_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setForbiddenBreakPositions(List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions) {
+  public void setForbiddenBreakPositions(@jakarta.annotation.Nullable List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions) {
     this.forbiddenBreakPositions = forbiddenBreakPositions;
   }
 
 
-  public RouteOptimizationLocationConstraints maximumStops(List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops) {
+  public RouteOptimizationLocationConstraints maximumStops(@jakarta.annotation.Nullable List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops) {
     this.maximumStops = maximumStops;
     return this;
   }
@@ -106,27 +110,26 @@ public class RouteOptimizationLocationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that restrict the maximum number of stops a vehicle may make at locations matching a specified category.
    * @return maximumStops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationMaximumStopsLocationConstraint> getMaximumStops() {
     return maximumStops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumStops(List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops) {
+  public void setMaximumStops(@jakarta.annotation.Nullable List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops) {
     this.maximumStops = maximumStops;
   }
 
 
-  public RouteOptimizationLocationConstraints maximumDistances(List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances) {
+  public RouteOptimizationLocationConstraints maximumDistances(@jakarta.annotation.Nullable List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances) {
     this.maximumDistances = maximumDistances;
     return this;
   }
@@ -139,27 +142,26 @@ public class RouteOptimizationLocationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that restrict the maximum distance a vehicle may travel without visiting a location matching a specified category condition. Optionally filtered to vehicles matching a vehicle category condition.
    * @return maximumDistances
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationMaximumDistanceLocationConstraint> getMaximumDistances() {
     return maximumDistances;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumDistances(List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances) {
+  public void setMaximumDistances(@jakarta.annotation.Nullable List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances) {
     this.maximumDistances = maximumDistances;
   }
 
 
-  public RouteOptimizationLocationConstraints maximumApproachDistances(List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances) {
+  public RouteOptimizationLocationConstraints maximumApproachDistances(@jakarta.annotation.Nullable List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances) {
     this.maximumApproachDistances = maximumApproachDistances;
     return this;
   }
@@ -172,22 +174,21 @@ public class RouteOptimizationLocationConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that restrict the maximum distance a vehicle may travel on a single approach between locations matching specified categories. Optionally filtered to vehicles matching a vehicle category.
    * @return maximumApproachDistances
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationMaximumApproachDistanceLocationConstraint> getMaximumApproachDistances() {
     return maximumApproachDistances;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_APPROACH_DISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumApproachDistances(List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances) {
+  public void setMaximumApproachDistances(@jakarta.annotation.Nullable List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances) {
     this.maximumApproachDistances = maximumApproachDistances;
   }
 
@@ -232,10 +233,7 @@ public class RouteOptimizationLocationConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -274,8 +272,8 @@ public class RouteOptimizationLocationConstraints {
     if (getForbiddenBreakPositions() != null) {
       for (int i = 0; i < getForbiddenBreakPositions().size(); i++) {
         if (getForbiddenBreakPositions().get(i) != null) {
-          joiner.add(getForbiddenBreakPositions().get(i).toUrlQueryString(String.format("%sforbiddenBreakPositions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getForbiddenBreakPositions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sforbiddenBreakPositions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -284,8 +282,8 @@ public class RouteOptimizationLocationConstraints {
     if (getMaximumStops() != null) {
       for (int i = 0; i < getMaximumStops().size(); i++) {
         if (getMaximumStops().get(i) != null) {
-          joiner.add(getMaximumStops().get(i).toUrlQueryString(String.format("%smaximumStops%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumStops().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumStops%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -294,8 +292,8 @@ public class RouteOptimizationLocationConstraints {
     if (getMaximumDistances() != null) {
       for (int i = 0; i < getMaximumDistances().size(); i++) {
         if (getMaximumDistances().get(i) != null) {
-          joiner.add(getMaximumDistances().get(i).toUrlQueryString(String.format("%smaximumDistances%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumDistances().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumDistances%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -304,8 +302,8 @@ public class RouteOptimizationLocationConstraints {
     if (getMaximumApproachDistances() != null) {
       for (int i = 0; i < getMaximumApproachDistances().size(); i++) {
         if (getMaximumApproachDistances().get(i) != null) {
-          joiner.add(getMaximumApproachDistances().get(i).toUrlQueryString(String.format("%smaximumApproachDistances%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumApproachDistances().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumApproachDistances%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Physical properties of the battery of an electric vehicle. Check your individual price plan or contract to see whether or not the request may contain a battery.
  */
@@ -38,93 +39,93 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleBattery.JSON_PROPERTY_STATE_OF_CHARGE,
   RouteOptimizationVehicleBattery.JSON_PROPERTY_CONSUMPTION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleBattery {
   public static final String JSON_PROPERTY_CAPACITY = "capacity";
+  @jakarta.annotation.Nonnull
   private Double capacity;
 
   public static final String JSON_PROPERTY_STATE_OF_CHARGE = "stateOfCharge";
+  @jakarta.annotation.Nullable
   private RouteOptimizationBatteryStateOfCharge stateOfCharge;
 
   public static final String JSON_PROPERTY_CONSUMPTION = "consumption";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationBatteryConsumption consumption;
 
   public RouteOptimizationVehicleBattery() { 
   }
 
-  public RouteOptimizationVehicleBattery capacity(Double capacity) {
+  public RouteOptimizationVehicleBattery capacity(@jakarta.annotation.Nonnull Double capacity) {
     this.capacity = capacity;
     return this;
   }
 
-   /**
+  /**
    * The total battery capacity [kWh].
    * minimum: 0
    * maximum: 10000
    * @return capacity
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CAPACITY)
+  @JsonProperty(value = JSON_PROPERTY_CAPACITY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getCapacity() {
     return capacity;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CAPACITY)
+  @JsonProperty(value = JSON_PROPERTY_CAPACITY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCapacity(Double capacity) {
+  public void setCapacity(@jakarta.annotation.Nonnull Double capacity) {
     this.capacity = capacity;
   }
 
 
-  public RouteOptimizationVehicleBattery stateOfCharge(RouteOptimizationBatteryStateOfCharge stateOfCharge) {
+  public RouteOptimizationVehicleBattery stateOfCharge(@jakarta.annotation.Nullable RouteOptimizationBatteryStateOfCharge stateOfCharge) {
     this.stateOfCharge = stateOfCharge;
     return this;
   }
 
-   /**
+  /**
    * Get stateOfCharge
    * @return stateOfCharge
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STATE_OF_CHARGE)
+  @JsonProperty(value = JSON_PROPERTY_STATE_OF_CHARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationBatteryStateOfCharge getStateOfCharge() {
     return stateOfCharge;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STATE_OF_CHARGE)
+  @JsonProperty(value = JSON_PROPERTY_STATE_OF_CHARGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStateOfCharge(RouteOptimizationBatteryStateOfCharge stateOfCharge) {
+  public void setStateOfCharge(@jakarta.annotation.Nullable RouteOptimizationBatteryStateOfCharge stateOfCharge) {
     this.stateOfCharge = stateOfCharge;
   }
 
 
-  public RouteOptimizationVehicleBattery consumption(RouteOptimizationBatteryConsumption consumption) {
+  public RouteOptimizationVehicleBattery consumption(@jakarta.annotation.Nonnull RouteOptimizationBatteryConsumption consumption) {
     this.consumption = consumption;
     return this;
   }
 
-   /**
+  /**
    * Get consumption
    * @return consumption
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CONSUMPTION)
+  @JsonProperty(value = JSON_PROPERTY_CONSUMPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationBatteryConsumption getConsumption() {
     return consumption;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSUMPTION)
+  @JsonProperty(value = JSON_PROPERTY_CONSUMPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setConsumption(RouteOptimizationBatteryConsumption consumption) {
+  public void setConsumption(@jakarta.annotation.Nonnull RouteOptimizationBatteryConsumption consumption) {
     this.consumption = consumption;
   }
 
@@ -167,10 +168,7 @@ public class RouteOptimizationVehicleBattery {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -207,7 +205,7 @@ public class RouteOptimizationVehicleBattery {
 
     // add `capacity` to the URL query string
     if (getCapacity() != null) {
-      joiner.add(String.format("%scapacity%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCapacity()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scapacity%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCapacity()))));
     }
 
     // add `stateOfCharge` to the URL query string

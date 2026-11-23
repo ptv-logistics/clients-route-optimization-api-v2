@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies an extra fixed cost and an increased cost per hour if the route duration exceeds a threshold. Either the fixed cost or the extra cost per hour must not be zero.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOvertimeCost.JSON_PROPERTY_EXTRA_FIXED,
   RouteOptimizationOvertimeCost.JSON_PROPERTY_EXTRA_PER_HOUR
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOvertimeCost {
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Integer threshold;
 
   public static final String JSON_PROPERTY_EXTRA_FIXED = "extraFixed";
+  @jakarta.annotation.Nullable
   private Double extraFixed = 0d;
 
   public static final String JSON_PROPERTY_EXTRA_PER_HOUR = "extraPerHour";
+  @jakarta.annotation.Nullable
   private Double extraPerHour = 0d;
 
   public RouteOptimizationOvertimeCost() { 
   }
 
-  public RouteOptimizationOvertimeCost threshold(Integer threshold) {
+  public RouteOptimizationOvertimeCost threshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the route duration [s] above which the extra costs apply.
    * minimum: 0
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Integer threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationOvertimeCost extraFixed(Double extraFixed) {
+  public RouteOptimizationOvertimeCost extraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra fixed cost when exceeding the threshold.
    * minimum: 0
    * @return extraFixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraFixed() {
     return extraFixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraFixed(Double extraFixed) {
+  public void setExtraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
   }
 
 
-  public RouteOptimizationOvertimeCost extraPerHour(Double extraPerHour) {
+  public RouteOptimizationOvertimeCost extraPerHour(@jakarta.annotation.Nullable Double extraPerHour) {
     this.extraPerHour = extraPerHour;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost for every hour above the threshold.
    * minimum: 0
    * @return extraPerHour
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_HOUR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraPerHour() {
     return extraPerHour;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_HOUR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraPerHour(Double extraPerHour) {
+  public void setExtraPerHour(@jakarta.annotation.Nullable Double extraPerHour) {
     this.extraPerHour = extraPerHour;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationOvertimeCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationOvertimeCost {
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraFixed` to the URL query string
     if (getExtraFixed() != null) {
-      joiner.add(String.format("%sextraFixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraFixed()))));
     }
 
     // add `extraPerHour` to the URL query string
     if (getExtraPerHour() != null) {
-      joiner.add(String.format("%sextraPerHour%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerHour()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerHour%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerHour()))));
     }
 
     return joiner.toString();

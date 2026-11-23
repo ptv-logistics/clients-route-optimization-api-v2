@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The result metadata of a revision.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRevisionResultMetadata.JSON_PROPERTY_STARTED,
   RouteOptimizationRevisionResultMetadata.JSON_PROPERTY_FINISHED
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRevisionResultMetadata {
   public static final String JSON_PROPERTY_CREATED = "created";
+  @jakarta.annotation.Nullable
   private OffsetDateTime created;
 
   public static final String JSON_PROPERTY_STARTED = "started";
+  @jakarta.annotation.Nullable
   private OffsetDateTime started;
 
   public static final String JSON_PROPERTY_FINISHED = "finished";
+  @jakarta.annotation.Nullable
   private OffsetDateTime finished;
 
   public RouteOptimizationRevisionResultMetadata() { 
   }
 
-  public RouteOptimizationRevisionResultMetadata created(OffsetDateTime created) {
+  public RouteOptimizationRevisionResultMetadata created(@jakarta.annotation.Nullable OffsetDateTime created) {
     this.created = created;
     return this;
   }
 
-   /**
+  /**
    * The creation time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return created
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CREATED)
+  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getCreated() {
     return created;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CREATED)
+  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreated(OffsetDateTime created) {
+  public void setCreated(@jakarta.annotation.Nullable OffsetDateTime created) {
     this.created = created;
   }
 
 
-  public RouteOptimizationRevisionResultMetadata started(OffsetDateTime started) {
+  public RouteOptimizationRevisionResultMetadata started(@jakarta.annotation.Nullable OffsetDateTime started) {
     this.started = started;
     return this;
   }
 
-   /**
+  /**
    * The start time of the revision. It corresponds to the point in time when the revision status changed from &#x60;PREPARING&#x60; to &#x60;RUNNING&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return started
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STARTED)
+  @JsonProperty(value = JSON_PROPERTY_STARTED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getStarted() {
     return started;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STARTED)
+  @JsonProperty(value = JSON_PROPERTY_STARTED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStarted(OffsetDateTime started) {
+  public void setStarted(@jakarta.annotation.Nullable OffsetDateTime started) {
     this.started = started;
   }
 
 
-  public RouteOptimizationRevisionResultMetadata finished(OffsetDateTime finished) {
+  public RouteOptimizationRevisionResultMetadata finished(@jakarta.annotation.Nullable OffsetDateTime finished) {
     this.finished = finished;
     return this;
   }
 
-   /**
+  /**
    * The finish time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return finished
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FINISHED)
+  @JsonProperty(value = JSON_PROPERTY_FINISHED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getFinished() {
     return finished;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FINISHED)
+  @JsonProperty(value = JSON_PROPERTY_FINISHED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFinished(OffsetDateTime finished) {
+  public void setFinished(@jakarta.annotation.Nullable OffsetDateTime finished) {
     this.finished = finished;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationRevisionResultMetadata {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationRevisionResultMetadata {
 
     // add `created` to the URL query string
     if (getCreated() != null) {
-      joiner.add(String.format("%screated%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCreated()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%screated%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCreated()))));
     }
 
     // add `started` to the URL query string
     if (getStarted() != null) {
-      joiner.add(String.format("%sstarted%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStarted()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstarted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStarted()))));
     }
 
     // add `finished` to the URL query string
     if (getFinished() != null) {
-      joiner.add(String.format("%sfinished%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFinished()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfinished%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFinished()))));
     }
 
     return joiner.toString();

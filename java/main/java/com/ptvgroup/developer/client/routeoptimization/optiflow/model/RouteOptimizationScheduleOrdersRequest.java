@@ -37,6 +37,7 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A request to schedule a set of orders into the routes of the current result of an optimization.
  */
@@ -46,49 +47,52 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationScheduleOrdersRequest.JSON_PROPERTY_POSITIONS,
   RouteOptimizationScheduleOrdersRequest.JSON_PROPERTY_GROUPING
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationScheduleOrdersRequest {
   public static final String JSON_PROPERTY_SETTINGS = "settings";
+  @jakarta.annotation.Nullable
   private RouteOptimizationScheduleOrdersSettings settings;
 
   public static final String JSON_PROPERTY_TASKS = "tasks";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationScheduleOrdersTask> tasks;
 
   public static final String JSON_PROPERTY_POSITIONS = "positions";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationScheduleOrdersPosition> positions = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GROUPING = "grouping";
+  @jakarta.annotation.Nullable
   private Set<RouteOptimizationScheduleOrdersGrouping> grouping = new LinkedHashSet<>();
 
   public RouteOptimizationScheduleOrdersRequest() { 
   }
 
-  public RouteOptimizationScheduleOrdersRequest settings(RouteOptimizationScheduleOrdersSettings settings) {
+  public RouteOptimizationScheduleOrdersRequest settings(@jakarta.annotation.Nullable RouteOptimizationScheduleOrdersSettings settings) {
     this.settings = settings;
     return this;
   }
 
-   /**
+  /**
    * Get settings
    * @return settings
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationScheduleOrdersSettings getSettings() {
     return settings;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSettings(RouteOptimizationScheduleOrdersSettings settings) {
+  public void setSettings(@jakarta.annotation.Nullable RouteOptimizationScheduleOrdersSettings settings) {
     this.settings = settings;
   }
 
 
-  public RouteOptimizationScheduleOrdersRequest tasks(List<RouteOptimizationScheduleOrdersTask> tasks) {
+  public RouteOptimizationScheduleOrdersRequest tasks(@jakarta.annotation.Nonnull List<RouteOptimizationScheduleOrdersTask> tasks) {
     this.tasks = tasks;
     return this;
   }
@@ -101,27 +105,26 @@ public class RouteOptimizationScheduleOrdersRequest {
     return this;
   }
 
-   /**
+  /**
    * The tasks to schedule, exactly one for each order that should be scheduled.
    * @return tasks
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationScheduleOrdersTask> getTasks() {
     return tasks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTasks(List<RouteOptimizationScheduleOrdersTask> tasks) {
+  public void setTasks(@jakarta.annotation.Nonnull List<RouteOptimizationScheduleOrdersTask> tasks) {
     this.tasks = tasks;
   }
 
 
-  public RouteOptimizationScheduleOrdersRequest positions(List<RouteOptimizationScheduleOrdersPosition> positions) {
+  public RouteOptimizationScheduleOrdersRequest positions(@jakarta.annotation.Nullable List<RouteOptimizationScheduleOrdersPosition> positions) {
     this.positions = positions;
     return this;
   }
@@ -134,27 +137,26 @@ public class RouteOptimizationScheduleOrdersRequest {
     return this;
   }
 
-   /**
+  /**
    * The positions to consider when scheduling the requested tasks. Each position is considered for every requested task, and each requested task is scheduled at one of the provided positions. When omitted, any position is allowed. A position must provide at least one of &#x60;vehicleId&#x60;, &#x60;after&#x60; or &#x60;before&#x60;, and may combine them. * &#x60;after&#x60; - The requested task must be scheduled on the same route as the referenced task and later than it, but not necessarily immediately after it. * &#x60;before&#x60; - The requested task must be scheduled on the same route as the referenced task and earlier than it, but not necessarily immediately before it.  The tasks referenced by &#x60;after&#x60; and &#x60;before&#x60; must already be scheduled in the current result of the optimization. When both are provided they must reference tasks on the same route, with the &#x60;after&#x60; task preceding the &#x60;before&#x60; task, so the requested task is scheduled between them.
    * @return positions
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationScheduleOrdersPosition> getPositions() {
     return positions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_POSITIONS)
+  @JsonProperty(value = JSON_PROPERTY_POSITIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPositions(List<RouteOptimizationScheduleOrdersPosition> positions) {
+  public void setPositions(@jakarta.annotation.Nullable List<RouteOptimizationScheduleOrdersPosition> positions) {
     this.positions = positions;
   }
 
 
-  public RouteOptimizationScheduleOrdersRequest grouping(Set<RouteOptimizationScheduleOrdersGrouping> grouping) {
+  public RouteOptimizationScheduleOrdersRequest grouping(@jakarta.annotation.Nullable Set<RouteOptimizationScheduleOrdersGrouping> grouping) {
     this.grouping = grouping;
     return this;
   }
@@ -167,23 +169,22 @@ public class RouteOptimizationScheduleOrdersRequest {
     return this;
   }
 
-   /**
+  /**
    * The grouping constraints that all requested tasks must satisfy. * &#x60;SAME_ROUTE&#x60; - All requested tasks must be scheduled on the same route. * &#x60;CONSECUTIVE&#x60; - Requested tasks that are scheduled on the same route must be scheduled consecutively. The remaining tasks of their orders may be scheduled anywhere.
    * @return grouping
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_GROUPING)
+  @JsonProperty(value = JSON_PROPERTY_GROUPING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Set<RouteOptimizationScheduleOrdersGrouping> getGrouping() {
     return grouping;
   }
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(JSON_PROPERTY_GROUPING)
+  @JsonProperty(value = JSON_PROPERTY_GROUPING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setGrouping(Set<RouteOptimizationScheduleOrdersGrouping> grouping) {
+  public void setGrouping(@jakarta.annotation.Nullable Set<RouteOptimizationScheduleOrdersGrouping> grouping) {
     this.grouping = grouping;
   }
 
@@ -228,10 +229,7 @@ public class RouteOptimizationScheduleOrdersRequest {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -275,8 +273,8 @@ public class RouteOptimizationScheduleOrdersRequest {
     if (getTasks() != null) {
       for (int i = 0; i < getTasks().size(); i++) {
         if (getTasks().get(i) != null) {
-          joiner.add(getTasks().get(i).toUrlQueryString(String.format("%stasks%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getTasks().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stasks%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -285,8 +283,8 @@ public class RouteOptimizationScheduleOrdersRequest {
     if (getPositions() != null) {
       for (int i = 0; i < getPositions().size(); i++) {
         if (getPositions().get(i) != null) {
-          joiner.add(getPositions().get(i).toUrlQueryString(String.format("%spositions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getPositions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spositions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -296,9 +294,9 @@ public class RouteOptimizationScheduleOrdersRequest {
       int i = 0;
       for (RouteOptimizationScheduleOrdersGrouping _item : getGrouping()) {
         if (_item != null) {
-          joiner.add(String.format("%sgrouping%s%s=%s", prefix, suffix,
-              "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-              URLEncoder.encode(String.valueOf(_item), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+          joiner.add(String.format(java.util.Locale.ROOT, "%sgrouping%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+              ApiClient.urlEncode(ApiClient.valueToString(_item))));
         }
         i++;
       }

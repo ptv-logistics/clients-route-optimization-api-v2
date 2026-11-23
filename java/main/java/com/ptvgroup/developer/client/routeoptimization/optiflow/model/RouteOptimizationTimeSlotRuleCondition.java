@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A condition used to select which time slots should be modified by a rule. A condition is met if all its properties are matched.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTimeSlotRuleCondition.JSON_PROPERTY_VEHICLE_CATEGORY,
   RouteOptimizationTimeSlotRuleCondition.JSON_PROPERTY_APPOINTMENT_POSITION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTimeSlotRuleCondition {
   public static final String JSON_PROPERTY_TIME_SLOT_CATEGORY = "timeSlotCategory";
+  @jakarta.annotation.Nullable
   private String timeSlotCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public static final String JSON_PROPERTY_APPOINTMENT_POSITION = "appointmentPosition";
+  @jakarta.annotation.Nullable
   private RouteOptimizationAppointmentPositionCondition appointmentPosition = RouteOptimizationAppointmentPositionCondition.ANY;
 
   public RouteOptimizationTimeSlotRuleCondition() { 
   }
 
-  public RouteOptimizationTimeSlotRuleCondition timeSlotCategory(String timeSlotCategory) {
+  public RouteOptimizationTimeSlotRuleCondition timeSlotCategory(@jakarta.annotation.Nullable String timeSlotCategory) {
     this.timeSlotCategory = timeSlotCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to time slots whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches time slots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no time slots matches this condition, the rule is ignored.
    * @return timeSlotCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME_SLOT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOT_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getTimeSlotCategory() {
     return timeSlotCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME_SLOT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOT_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimeSlotCategory(String timeSlotCategory) {
+  public void setTimeSlotCategory(@jakarta.annotation.Nullable String timeSlotCategory) {
     this.timeSlotCategory = timeSlotCategory;
   }
 
 
-  public RouteOptimizationTimeSlotRuleCondition vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationTimeSlotRuleCondition vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
 
-  public RouteOptimizationTimeSlotRuleCondition appointmentPosition(RouteOptimizationAppointmentPositionCondition appointmentPosition) {
+  public RouteOptimizationTimeSlotRuleCondition appointmentPosition(@jakarta.annotation.Nullable RouteOptimizationAppointmentPositionCondition appointmentPosition) {
     this.appointmentPosition = appointmentPosition;
     return this;
   }
 
-   /**
+  /**
    * Get appointmentPosition
    * @return appointmentPosition
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_POSITION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_POSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationAppointmentPositionCondition getAppointmentPosition() {
     return appointmentPosition;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_POSITION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_POSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAppointmentPosition(RouteOptimizationAppointmentPositionCondition appointmentPosition) {
+  public void setAppointmentPosition(@jakarta.annotation.Nullable RouteOptimizationAppointmentPositionCondition appointmentPosition) {
     this.appointmentPosition = appointmentPosition;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationTimeSlotRuleCondition {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationTimeSlotRuleCondition {
 
     // add `timeSlotCategory` to the URL query string
     if (getTimeSlotCategory() != null) {
-      joiner.add(String.format("%stimeSlotCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTimeSlotCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stimeSlotCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTimeSlotCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     // add `appointmentPosition` to the URL query string
     if (getAppointmentPosition() != null) {
-      joiner.add(String.format("%sappointmentPosition%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAppointmentPosition()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sappointmentPosition%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAppointmentPosition()))));
     }
 
     return joiner.toString();

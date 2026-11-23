@@ -33,6 +33,7 @@ import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A summary representation of a revision.
  */
@@ -44,175 +45,175 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRevisionSummary.JSON_PROPERTY_METADATA,
   RouteOptimizationRevisionSummary.JSON_PROPERTY_OPERATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRevisionSummary {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nullable
   private UUID id;
 
   public static final String JSON_PROPERTY_PARENT_REVISION_ID = "parentRevisionId";
+  @jakarta.annotation.Nullable
   private UUID parentRevisionId;
 
   public static final String JSON_PROPERTY_STATUS = "status";
+  @jakarta.annotation.Nullable
   private RouteOptimizationOptimizationStatus status;
 
   public static final String JSON_PROPERTY_METRICS = "metrics";
+  @jakarta.annotation.Nullable
   private RouteOptimizationMetrics metrics;
 
   public static final String JSON_PROPERTY_METADATA = "metadata";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRevisionResultMetadata metadata;
 
   public static final String JSON_PROPERTY_OPERATION = "operation";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRevisionOperation operation;
 
   public RouteOptimizationRevisionSummary() { 
   }
 
-  public RouteOptimizationRevisionSummary id(UUID id) {
+  public RouteOptimizationRevisionSummary id(@jakarta.annotation.Nullable UUID id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the revision.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public UUID getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setId(UUID id) {
+  public void setId(@jakarta.annotation.Nullable UUID id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationRevisionSummary parentRevisionId(UUID parentRevisionId) {
+  public RouteOptimizationRevisionSummary parentRevisionId(@jakarta.annotation.Nullable UUID parentRevisionId) {
     this.parentRevisionId = parentRevisionId;
     return this;
   }
 
-   /**
+  /**
    * The identifier of the revision this revision was derived from. Null for the root revision of the optimization.
    * @return parentRevisionId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PARENT_REVISION_ID)
+  @JsonProperty(value = JSON_PROPERTY_PARENT_REVISION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public UUID getParentRevisionId() {
     return parentRevisionId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PARENT_REVISION_ID)
+  @JsonProperty(value = JSON_PROPERTY_PARENT_REVISION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setParentRevisionId(UUID parentRevisionId) {
+  public void setParentRevisionId(@jakarta.annotation.Nullable UUID parentRevisionId) {
     this.parentRevisionId = parentRevisionId;
   }
 
 
-  public RouteOptimizationRevisionSummary status(RouteOptimizationOptimizationStatus status) {
+  public RouteOptimizationRevisionSummary status(@jakarta.annotation.Nullable RouteOptimizationOptimizationStatus status) {
     this.status = status;
     return this;
   }
 
-   /**
+  /**
    * Get status
    * @return status
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationOptimizationStatus getStatus() {
     return status;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStatus(RouteOptimizationOptimizationStatus status) {
+  public void setStatus(@jakarta.annotation.Nullable RouteOptimizationOptimizationStatus status) {
     this.status = status;
   }
 
 
-  public RouteOptimizationRevisionSummary metrics(RouteOptimizationMetrics metrics) {
+  public RouteOptimizationRevisionSummary metrics(@jakarta.annotation.Nullable RouteOptimizationMetrics metrics) {
     this.metrics = metrics;
     return this;
   }
 
-   /**
+  /**
    * Get metrics
    * @return metrics
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationMetrics getMetrics() {
     return metrics;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METRICS)
+  @JsonProperty(value = JSON_PROPERTY_METRICS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMetrics(RouteOptimizationMetrics metrics) {
+  public void setMetrics(@jakarta.annotation.Nullable RouteOptimizationMetrics metrics) {
     this.metrics = metrics;
   }
 
 
-  public RouteOptimizationRevisionSummary metadata(RouteOptimizationRevisionResultMetadata metadata) {
+  public RouteOptimizationRevisionSummary metadata(@jakarta.annotation.Nullable RouteOptimizationRevisionResultMetadata metadata) {
     this.metadata = metadata;
     return this;
   }
 
-   /**
+  /**
    * Get metadata
    * @return metadata
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRevisionResultMetadata getMetadata() {
     return metadata;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMetadata(RouteOptimizationRevisionResultMetadata metadata) {
+  public void setMetadata(@jakarta.annotation.Nullable RouteOptimizationRevisionResultMetadata metadata) {
     this.metadata = metadata;
   }
 
 
-  public RouteOptimizationRevisionSummary operation(RouteOptimizationRevisionOperation operation) {
+  public RouteOptimizationRevisionSummary operation(@jakarta.annotation.Nullable RouteOptimizationRevisionOperation operation) {
     this.operation = operation;
     return this;
   }
 
-   /**
+  /**
    * Get operation
    * @return operation
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OPERATION)
+  @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRevisionOperation getOperation() {
     return operation;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OPERATION)
+  @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOperation(RouteOptimizationRevisionOperation operation) {
+  public void setOperation(@jakarta.annotation.Nullable RouteOptimizationRevisionOperation operation) {
     this.operation = operation;
   }
 
@@ -261,10 +262,7 @@ public class RouteOptimizationRevisionSummary {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -301,17 +299,17 @@ public class RouteOptimizationRevisionSummary {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `parentRevisionId` to the URL query string
     if (getParentRevisionId() != null) {
-      joiner.add(String.format("%sparentRevisionId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getParentRevisionId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sparentRevisionId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getParentRevisionId()))));
     }
 
     // add `status` to the URL query string
     if (getStatus() != null) {
-      joiner.add(String.format("%sstatus%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStatus()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
     }
 
     // add `metrics` to the URL query string
@@ -326,7 +324,7 @@ public class RouteOptimizationRevisionSummary {
 
     // add `operation` to the URL query string
     if (getOperation() != null) {
-      joiner.add(String.format("%soperation%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOperation()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%soperation%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOperation()))));
     }
 
     return joiner.toString();

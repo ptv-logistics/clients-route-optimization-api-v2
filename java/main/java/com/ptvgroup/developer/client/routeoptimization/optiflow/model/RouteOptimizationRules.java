@@ -33,6 +33,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Rules that conditionally modify properties.
  */
@@ -41,21 +42,24 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRules.JSON_PROPERTY_TASKS,
   RouteOptimizationRules.JSON_PROPERTY_TIME_SLOTS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRules {
   public static final String JSON_PROPERTY_LOCATIONS = "locations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLocationRule> locations = new ArrayList<>();
 
   public static final String JSON_PROPERTY_TASKS = "tasks";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTaskRule> tasks = new ArrayList<>();
 
   public static final String JSON_PROPERTY_TIME_SLOTS = "timeSlots";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTimeSlotRule> timeSlots = new ArrayList<>();
 
   public RouteOptimizationRules() { 
   }
 
-  public RouteOptimizationRules locations(List<RouteOptimizationLocationRule> locations) {
+  public RouteOptimizationRules locations(@jakarta.annotation.Nullable List<RouteOptimizationLocationRule> locations) {
     this.locations = locations;
     return this;
   }
@@ -68,27 +72,26 @@ public class RouteOptimizationRules {
     return this;
   }
 
-   /**
+  /**
    * A list of rules that conditionally modify location properties.
    * @return locations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLocationRule> getLocations() {
     return locations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocations(List<RouteOptimizationLocationRule> locations) {
+  public void setLocations(@jakarta.annotation.Nullable List<RouteOptimizationLocationRule> locations) {
     this.locations = locations;
   }
 
 
-  public RouteOptimizationRules tasks(List<RouteOptimizationTaskRule> tasks) {
+  public RouteOptimizationRules tasks(@jakarta.annotation.Nullable List<RouteOptimizationTaskRule> tasks) {
     this.tasks = tasks;
     return this;
   }
@@ -101,27 +104,26 @@ public class RouteOptimizationRules {
     return this;
   }
 
-   /**
+  /**
    * A list of rules that conditionally modify task properties.
    * @return tasks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTaskRule> getTasks() {
     return tasks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTasks(List<RouteOptimizationTaskRule> tasks) {
+  public void setTasks(@jakarta.annotation.Nullable List<RouteOptimizationTaskRule> tasks) {
     this.tasks = tasks;
   }
 
 
-  public RouteOptimizationRules timeSlots(List<RouteOptimizationTimeSlotRule> timeSlots) {
+  public RouteOptimizationRules timeSlots(@jakarta.annotation.Nullable List<RouteOptimizationTimeSlotRule> timeSlots) {
     this.timeSlots = timeSlots;
     return this;
   }
@@ -134,22 +136,21 @@ public class RouteOptimizationRules {
     return this;
   }
 
-   /**
+  /**
    * A list of rules that conditionally modify time slot properties.
    * @return timeSlots
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTimeSlotRule> getTimeSlots() {
     return timeSlots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME_SLOTS)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimeSlots(List<RouteOptimizationTimeSlotRule> timeSlots) {
+  public void setTimeSlots(@jakarta.annotation.Nullable List<RouteOptimizationTimeSlotRule> timeSlots) {
     this.timeSlots = timeSlots;
   }
 
@@ -192,10 +193,7 @@ public class RouteOptimizationRules {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -234,8 +232,8 @@ public class RouteOptimizationRules {
     if (getLocations() != null) {
       for (int i = 0; i < getLocations().size(); i++) {
         if (getLocations().get(i) != null) {
-          joiner.add(getLocations().get(i).toUrlQueryString(String.format("%slocations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLocations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%slocations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -244,8 +242,8 @@ public class RouteOptimizationRules {
     if (getTasks() != null) {
       for (int i = 0; i < getTasks().size(); i++) {
         if (getTasks().get(i) != null) {
-          joiner.add(getTasks().get(i).toUrlQueryString(String.format("%stasks%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getTasks().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stasks%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -254,8 +252,8 @@ public class RouteOptimizationRules {
     if (getTimeSlots() != null) {
       for (int i = 0; i < getTimeSlots().size(); i++) {
         if (getTimeSlots().get(i) != null) {
-          joiner.add(getTimeSlots().get(i).toUrlQueryString(String.format("%stimeSlots%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getTimeSlots().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stimeSlots%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

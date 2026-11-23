@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A rule that conditionally modifies time slot properties.
  */
@@ -39,18 +40,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTimeSlotRule.JSON_PROPERTY_CONDITIONS,
   RouteOptimizationTimeSlotRule.JSON_PROPERTY_PREPARATION_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTimeSlotRule {
   public static final String JSON_PROPERTY_CONDITIONS = "conditions";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationTimeSlotRuleCondition> conditions;
 
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationDurationModifier preparationDuration;
 
   public RouteOptimizationTimeSlotRule() { 
   }
 
-  public RouteOptimizationTimeSlotRule conditions(List<RouteOptimizationTimeSlotRuleCondition> conditions) {
+  public RouteOptimizationTimeSlotRule conditions(@jakarta.annotation.Nonnull List<RouteOptimizationTimeSlotRuleCondition> conditions) {
     this.conditions = conditions;
     return this;
   }
@@ -63,47 +66,45 @@ public class RouteOptimizationTimeSlotRule {
     return this;
   }
 
-   /**
+  /**
    * A list of conditions that describes when the rule applies. The rule applies if any of the conditions are met. A condition is met if all of its properties are matched.
    * @return conditions
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CONDITIONS)
+  @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationTimeSlotRuleCondition> getConditions() {
     return conditions;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONDITIONS)
+  @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setConditions(List<RouteOptimizationTimeSlotRuleCondition> conditions) {
+  public void setConditions(@jakarta.annotation.Nonnull List<RouteOptimizationTimeSlotRuleCondition> conditions) {
     this.conditions = conditions;
   }
 
 
-  public RouteOptimizationTimeSlotRule preparationDuration(RouteOptimizationDurationModifier preparationDuration) {
+  public RouteOptimizationTimeSlotRule preparationDuration(@jakarta.annotation.Nonnull RouteOptimizationDurationModifier preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * Get preparationDuration
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationDurationModifier getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPreparationDuration(RouteOptimizationDurationModifier preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nonnull RouteOptimizationDurationModifier preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationTimeSlotRule {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -186,8 +184,8 @@ public class RouteOptimizationTimeSlotRule {
     if (getConditions() != null) {
       for (int i = 0; i < getConditions().size(); i++) {
         if (getConditions().get(i) != null) {
-          joiner.add(getConditions().get(i).toUrlQueryString(String.format("%sconditions%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getConditions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sconditions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

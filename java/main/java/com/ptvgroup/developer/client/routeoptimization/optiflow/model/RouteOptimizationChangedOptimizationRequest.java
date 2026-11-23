@@ -37,6 +37,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The changed planning data of an optimization. It replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The routes are not part of it. The new revision starts from the routes of the current result of the optimization, which are reconstructed against the changed request. The settings are not part of it either, since the routes are not optimized any further. They remain unchanged, as does the metadata, which can be changed through the *updateOptimizationMetadata* endpoint.
  */
@@ -49,33 +50,40 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationChangedOptimizationRequest.JSON_PROPERTY_CONSTRAINTS,
   RouteOptimizationChangedOptimizationRequest.JSON_PROPERTY_RULES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationChangedOptimizationRequest {
   public static final String JSON_PROPERTY_LOCATIONS = "locations";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationLocation> locations;
 
   public static final String JSON_PROPERTY_ORDERS = "orders";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationOrders orders;
 
   public static final String JSON_PROPERTY_VEHICLES = "vehicles";
+  @jakarta.annotation.Nonnull
   private List<RouteOptimizationVehicle> vehicles;
 
   public static final String JSON_PROPERTY_RESOURCES = "resources";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationResource> resources;
 
   public static final String JSON_PROPERTY_DEPOTS = "depots";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationDepot> depots = new ArrayList<>();
 
   public static final String JSON_PROPERTY_CONSTRAINTS = "constraints";
+  @jakarta.annotation.Nullable
   private RouteOptimizationConstraints constraints;
 
   public static final String JSON_PROPERTY_RULES = "rules";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRules rules;
 
   public RouteOptimizationChangedOptimizationRequest() { 
   }
 
-  public RouteOptimizationChangedOptimizationRequest locations(List<RouteOptimizationLocation> locations) {
+  public RouteOptimizationChangedOptimizationRequest locations(@jakarta.annotation.Nonnull List<RouteOptimizationLocation> locations) {
     this.locations = locations;
     return this;
   }
@@ -88,52 +96,50 @@ public class RouteOptimizationChangedOptimizationRequest {
     return this;
   }
 
-   /**
+  /**
    * A list of locations where goods have to be picked up or delivered, layovers can be scheduled, or vehicles are located. Please note that the upper bound on the number of locations is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return locations
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationLocation> getLocations() {
     return locations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_LOCATIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLocations(List<RouteOptimizationLocation> locations) {
+  public void setLocations(@jakarta.annotation.Nonnull List<RouteOptimizationLocation> locations) {
     this.locations = locations;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest orders(RouteOptimizationOrders orders) {
+  public RouteOptimizationChangedOptimizationRequest orders(@jakarta.annotation.Nonnull RouteOptimizationOrders orders) {
     this.orders = orders;
     return this;
   }
 
-   /**
+  /**
    * Get orders
    * @return orders
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_ORDERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationOrders getOrders() {
     return orders;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_ORDERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrders(RouteOptimizationOrders orders) {
+  public void setOrders(@jakarta.annotation.Nonnull RouteOptimizationOrders orders) {
     this.orders = orders;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest vehicles(List<RouteOptimizationVehicle> vehicles) {
+  public RouteOptimizationChangedOptimizationRequest vehicles(@jakarta.annotation.Nonnull List<RouteOptimizationVehicle> vehicles) {
     this.vehicles = vehicles;
     return this;
   }
@@ -146,27 +152,26 @@ public class RouteOptimizationChangedOptimizationRequest {
     return this;
   }
 
-   /**
+  /**
    * A list of vehicles that can be used by optimization to schedule routes. Optimization can only assign a single route to a vehicle and must respect the properties and constraints of the vehicle. Please note that the upper bound on the number of vehicles is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return vehicles
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<RouteOptimizationVehicle> getVehicles() {
     return vehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVehicles(List<RouteOptimizationVehicle> vehicles) {
+  public void setVehicles(@jakarta.annotation.Nonnull List<RouteOptimizationVehicle> vehicles) {
     this.vehicles = vehicles;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest resources(List<RouteOptimizationResource> resources) {
+  public RouteOptimizationChangedOptimizationRequest resources(@jakarta.annotation.Nullable List<RouteOptimizationResource> resources) {
     this.resources = resources;
     return this;
   }
@@ -179,27 +184,26 @@ public class RouteOptimizationChangedOptimizationRequest {
     return this;
   }
 
-   /**
+  /**
    * A list of resources that can be assigned to vehicles. Resources are shared assets that cannot be used simultaneously by multiple vehicles. When vehicles share a resource, their routes must be scheduled such that they do not overlap in time. Please note that shared resources count as separate assets in your license allocation. The total asset count for any optimization includes the sum of routes and their distinct assigned resources. The upper bound on number of resources is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return resources
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationResource> getResources() {
     return resources;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResources(List<RouteOptimizationResource> resources) {
+  public void setResources(@jakarta.annotation.Nullable List<RouteOptimizationResource> resources) {
     this.resources = resources;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest depots(List<RouteOptimizationDepot> depots) {
+  public RouteOptimizationChangedOptimizationRequest depots(@jakarta.annotation.Nullable List<RouteOptimizationDepot> depots) {
     this.depots = depots;
     return this;
   }
@@ -212,72 +216,69 @@ public class RouteOptimizationChangedOptimizationRequest {
     return this;
   }
 
-   /**
+  /**
    * A list of depots where pickup orders can be delivered to or delivery orders can be picked up from. When providing pickup or delivery orders, each vehicle must reference at least 1 depot and at most 50 (limiting the depots per vehicle can be done using depot-vehicle combination constraints). When stopping at a depot, first pickup orders are unloaded. Afterwards, delivery orders can be loaded into the vehicle.
    * @return depots
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPOTS)
+  @JsonProperty(value = JSON_PROPERTY_DEPOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationDepot> getDepots() {
     return depots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPOTS)
+  @JsonProperty(value = JSON_PROPERTY_DEPOTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDepots(List<RouteOptimizationDepot> depots) {
+  public void setDepots(@jakarta.annotation.Nullable List<RouteOptimizationDepot> depots) {
     this.depots = depots;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest constraints(RouteOptimizationConstraints constraints) {
+  public RouteOptimizationChangedOptimizationRequest constraints(@jakarta.annotation.Nullable RouteOptimizationConstraints constraints) {
     this.constraints = constraints;
     return this;
   }
 
-   /**
+  /**
    * Get constraints
    * @return constraints
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationConstraints getConstraints() {
     return constraints;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setConstraints(RouteOptimizationConstraints constraints) {
+  public void setConstraints(@jakarta.annotation.Nullable RouteOptimizationConstraints constraints) {
     this.constraints = constraints;
   }
 
 
-  public RouteOptimizationChangedOptimizationRequest rules(RouteOptimizationRules rules) {
+  public RouteOptimizationChangedOptimizationRequest rules(@jakarta.annotation.Nullable RouteOptimizationRules rules) {
     this.rules = rules;
     return this;
   }
 
-   /**
+  /**
    * Get rules
    * @return rules
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RULES)
+  @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRules getRules() {
     return rules;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RULES)
+  @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRules(RouteOptimizationRules rules) {
+  public void setRules(@jakarta.annotation.Nullable RouteOptimizationRules rules) {
     this.rules = rules;
   }
 
@@ -328,10 +329,7 @@ public class RouteOptimizationChangedOptimizationRequest {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -370,8 +368,8 @@ public class RouteOptimizationChangedOptimizationRequest {
     if (getLocations() != null) {
       for (int i = 0; i < getLocations().size(); i++) {
         if (getLocations().get(i) != null) {
-          joiner.add(getLocations().get(i).toUrlQueryString(String.format("%slocations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLocations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%slocations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -385,8 +383,8 @@ public class RouteOptimizationChangedOptimizationRequest {
     if (getVehicles() != null) {
       for (int i = 0; i < getVehicles().size(); i++) {
         if (getVehicles().get(i) != null) {
-          joiner.add(getVehicles().get(i).toUrlQueryString(String.format("%svehicles%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getVehicles().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%svehicles%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -395,8 +393,8 @@ public class RouteOptimizationChangedOptimizationRequest {
     if (getResources() != null) {
       for (int i = 0; i < getResources().size(); i++) {
         if (getResources().get(i) != null) {
-          joiner.add(getResources().get(i).toUrlQueryString(String.format("%sresources%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getResources().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sresources%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -405,8 +403,8 @@ public class RouteOptimizationChangedOptimizationRequest {
     if (getDepots() != null) {
       for (int i = 0; i < getDepots().size(); i++) {
         if (getDepots().get(i) != null) {
-          joiner.add(getDepots().get(i).toUrlQueryString(String.format("%sdepots%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getDepots().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdepots%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

@@ -33,6 +33,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes constraints on the way orders can be scheduled together on routes.
  */
@@ -41,21 +42,24 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderConstraints.JSON_PROPERTY_LOADING_INCOMPATIBILITIES,
   RouteOptimizationOrderConstraints.JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderConstraints {
   public static final String JSON_PROPERTY_RESPECTED_SEQUENCES = "respectedSequences";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRespectedOrderSequence> respectedSequences = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LOADING_INCOMPATIBILITIES = "loadingIncompatibilities";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES = "schedulingIncompatibilities";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities = new ArrayList<>();
 
   public RouteOptimizationOrderConstraints() { 
   }
 
-  public RouteOptimizationOrderConstraints respectedSequences(List<RouteOptimizationRespectedOrderSequence> respectedSequences) {
+  public RouteOptimizationOrderConstraints respectedSequences(@jakarta.annotation.Nullable List<RouteOptimizationRespectedOrderSequence> respectedSequences) {
     this.respectedSequences = respectedSequences;
     return this;
   }
@@ -68,27 +72,26 @@ public class RouteOptimizationOrderConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of sequences that must be respected when scheduling routes. Orders belonging to a category that occurs earlier in the sequence must be delivered in the route before an order belonging to a category later in the sequence can be picked up.
    * @return respectedSequences
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_RESPECTED_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_RESPECTED_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRespectedOrderSequence> getRespectedSequences() {
     return respectedSequences;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RESPECTED_SEQUENCES)
+  @JsonProperty(value = JSON_PROPERTY_RESPECTED_SEQUENCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRespectedSequences(List<RouteOptimizationRespectedOrderSequence> respectedSequences) {
+  public void setRespectedSequences(@jakarta.annotation.Nullable List<RouteOptimizationRespectedOrderSequence> respectedSequences) {
     this.respectedSequences = respectedSequences;
   }
 
 
-  public RouteOptimizationOrderConstraints loadingIncompatibilities(List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities) {
+  public RouteOptimizationOrderConstraints loadingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities) {
     this.loadingIncompatibilities = loadingIncompatibilities;
     return this;
   }
@@ -101,27 +104,26 @@ public class RouteOptimizationOrderConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of constraints that prevent orders to be loaded or unloaded while other orders are loaded in the vehicle or in a compartment of a vehicle.
    * @return loadingIncompatibilities
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderLoadingIncompatibilityConstraint> getLoadingIncompatibilities() {
     return loadingIncompatibilities;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoadingIncompatibilities(List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities) {
+  public void setLoadingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities) {
     this.loadingIncompatibilities = loadingIncompatibilities;
   }
 
 
-  public RouteOptimizationOrderConstraints schedulingIncompatibilities(List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities) {
+  public RouteOptimizationOrderConstraints schedulingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities) {
     this.schedulingIncompatibilities = schedulingIncompatibilities;
     return this;
   }
@@ -134,22 +136,21 @@ public class RouteOptimizationOrderConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of order scheduling incompatibilities. For each incompatibility, the optimization selects at most the specified number of options to schedule. Orders belonging to non-selected options are excluded by the optimization. No order may be matched by more than one option, regardless of which incompatibility it belongs to.
    * @return schedulingIncompatibilities
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> getSchedulingIncompatibilities() {
     return schedulingIncompatibilities;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES)
+  @JsonProperty(value = JSON_PROPERTY_SCHEDULING_INCOMPATIBILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSchedulingIncompatibilities(List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities) {
+  public void setSchedulingIncompatibilities(@jakarta.annotation.Nullable List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities) {
     this.schedulingIncompatibilities = schedulingIncompatibilities;
   }
 
@@ -192,10 +193,7 @@ public class RouteOptimizationOrderConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -234,8 +232,8 @@ public class RouteOptimizationOrderConstraints {
     if (getRespectedSequences() != null) {
       for (int i = 0; i < getRespectedSequences().size(); i++) {
         if (getRespectedSequences().get(i) != null) {
-          joiner.add(getRespectedSequences().get(i).toUrlQueryString(String.format("%srespectedSequences%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getRespectedSequences().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srespectedSequences%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -244,8 +242,8 @@ public class RouteOptimizationOrderConstraints {
     if (getLoadingIncompatibilities() != null) {
       for (int i = 0; i < getLoadingIncompatibilities().size(); i++) {
         if (getLoadingIncompatibilities().get(i) != null) {
-          joiner.add(getLoadingIncompatibilities().get(i).toUrlQueryString(String.format("%sloadingIncompatibilities%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLoadingIncompatibilities().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sloadingIncompatibilities%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -254,8 +252,8 @@ public class RouteOptimizationOrderConstraints {
     if (getSchedulingIncompatibilities() != null) {
       for (int i = 0; i < getSchedulingIncompatibilities().size(); i++) {
         if (getSchedulingIncompatibilities().get(i) != null) {
-          joiner.add(getSchedulingIncompatibilities().get(i).toUrlQueryString(String.format("%sschedulingIncompatibilities%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getSchedulingIncompatibilities().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sschedulingIncompatibilities%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

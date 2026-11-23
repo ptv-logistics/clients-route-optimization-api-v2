@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A description of a task that is scheduled for execution on a route.
  */
@@ -42,204 +43,204 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTask.JSON_PROPERTY_COMPARTMENT_ID,
   RouteOptimizationTask.JSON_PROPERTY_DEPOT_ID
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTask {
   public static final String JSON_PROPERTY_ORDER_ID = "orderId";
+  @jakarta.annotation.Nullable
   private String orderId;
 
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTaskType type;
 
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nullable
   private OffsetDateTime start;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nullable
   private OffsetDateTime end;
 
   public static final String JSON_PROPERTY_COMPARTMENT_ID = "compartmentId";
+  @jakarta.annotation.Nullable
   private String compartmentId;
 
   public static final String JSON_PROPERTY_DEPOT_ID = "depotId";
+  @jakarta.annotation.Nullable
   private String depotId;
 
   public RouteOptimizationTask() { 
   }
 
-  public RouteOptimizationTask orderId(String orderId) {
+  public RouteOptimizationTask orderId(@jakarta.annotation.Nullable String orderId) {
     this.orderId = orderId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the order whose pickup or delivery is described by this task.
    * @return orderId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getOrderId() {
     return orderId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_ID)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOrderId(String orderId) {
+  public void setOrderId(@jakarta.annotation.Nullable String orderId) {
     this.orderId = orderId;
   }
 
 
-  public RouteOptimizationTask type(RouteOptimizationTaskType type) {
+  public RouteOptimizationTask type(@jakarta.annotation.Nullable RouteOptimizationTaskType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTaskType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setType(RouteOptimizationTaskType type) {
+  public void setType(@jakarta.annotation.Nullable RouteOptimizationTaskType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationTask start(OffsetDateTime start) {
+  public RouteOptimizationTask start(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the execution of the task is scheduled to start. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return start
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStart(OffsetDateTime start) {
+  public void setStart(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationTask duration(Integer duration) {
+  public RouteOptimizationTask duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * The scheduled duration [s] for the task to be executed. This is the duration between the start and end of the task.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationTask end(OffsetDateTime end) {
+  public RouteOptimizationTask end(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the execution of the task is scheduled to end. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return end
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnd(OffsetDateTime end) {
+  public void setEnd(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
   }
 
 
-  public RouteOptimizationTask compartmentId(String compartmentId) {
+  public RouteOptimizationTask compartmentId(@jakarta.annotation.Nullable String compartmentId) {
     this.compartmentId = compartmentId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the compartment that the order needs to be loaded in or unloaded from.
    * @return compartmentId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getCompartmentId() {
     return compartmentId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_ID)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCompartmentId(String compartmentId) {
+  public void setCompartmentId(@jakarta.annotation.Nullable String compartmentId) {
     this.compartmentId = compartmentId;
   }
 
 
-  public RouteOptimizationTask depotId(String depotId) {
+  public RouteOptimizationTask depotId(@jakarta.annotation.Nullable String depotId) {
     this.depotId = depotId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the depot in case the task is a pickup or a delivery at a depot.
    * @return depotId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPOT_ID)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getDepotId() {
     return depotId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPOT_ID)
+  @JsonProperty(value = JSON_PROPERTY_DEPOT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDepotId(String depotId) {
+  public void setDepotId(@jakarta.annotation.Nullable String depotId) {
     this.depotId = depotId;
   }
 
@@ -290,10 +291,7 @@ public class RouteOptimizationTask {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -330,37 +328,37 @@ public class RouteOptimizationTask {
 
     // add `orderId` to the URL query string
     if (getOrderId() != null) {
-      joiner.add(String.format("%sorderId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderId()))));
     }
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `start` to the URL query string
     if (getStart() != null) {
-      joiner.add(String.format("%sstart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStart()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `end` to the URL query string
     if (getEnd() != null) {
-      joiner.add(String.format("%send%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
     }
 
     // add `compartmentId` to the URL query string
     if (getCompartmentId() != null) {
-      joiner.add(String.format("%scompartmentId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompartmentId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompartmentId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompartmentId()))));
     }
 
     // add `depotId` to the URL query string
     if (getDepotId() != null) {
-      joiner.add(String.format("%sdepotId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDepotId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdepotId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDepotId()))));
     }
 
     return joiner.toString();

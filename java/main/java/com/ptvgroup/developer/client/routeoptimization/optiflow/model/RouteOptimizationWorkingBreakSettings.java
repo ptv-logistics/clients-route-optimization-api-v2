@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Restricts how long the driver may work without taking a break of at least the specified duration(s). All the time spent during a route is considered working time except for break time. Either a minimum break duration or a list of minimum break durations should be provided.
  */
@@ -40,78 +41,80 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationWorkingBreakSettings.JSON_PROPERTY_MINIMUM_BREAK_DURATIONS,
   RouteOptimizationWorkingBreakSettings.JSON_PROPERTY_INITIAL
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationWorkingBreakSettings {
   public static final String JSON_PROPERTY_MAXIMUM_WORKING_DURATION = "maximumWorkingDuration";
+  @jakarta.annotation.Nonnull
   private Integer maximumWorkingDuration;
 
   public static final String JSON_PROPERTY_MINIMUM_BREAK_DURATION = "minimumBreakDuration";
+  @jakarta.annotation.Nullable
   private Integer minimumBreakDuration;
 
   public static final String JSON_PROPERTY_MINIMUM_BREAK_DURATIONS = "minimumBreakDurations";
+  @jakarta.annotation.Nullable
   private List<Integer> minimumBreakDurations;
 
   public static final String JSON_PROPERTY_INITIAL = "initial";
+  @jakarta.annotation.Nullable
   private RouteOptimizationInitialWorkingBreakSettings initial;
 
   public RouteOptimizationWorkingBreakSettings() { 
   }
 
-  public RouteOptimizationWorkingBreakSettings maximumWorkingDuration(Integer maximumWorkingDuration) {
+  public RouteOptimizationWorkingBreakSettings maximumWorkingDuration(@jakarta.annotation.Nonnull Integer maximumWorkingDuration) {
     this.maximumWorkingDuration = maximumWorkingDuration;
     return this;
   }
 
-   /**
+  /**
    * Describes how long [s] the driver may work without taking a break of at least the specified duration.
    * minimum: 0
    * @return maximumWorkingDuration
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_WORKING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_WORKING_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getMaximumWorkingDuration() {
     return maximumWorkingDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_WORKING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_WORKING_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMaximumWorkingDuration(Integer maximumWorkingDuration) {
+  public void setMaximumWorkingDuration(@jakarta.annotation.Nonnull Integer maximumWorkingDuration) {
     this.maximumWorkingDuration = maximumWorkingDuration;
   }
 
 
-  public RouteOptimizationWorkingBreakSettings minimumBreakDuration(Integer minimumBreakDuration) {
+  public RouteOptimizationWorkingBreakSettings minimumBreakDuration(@jakarta.annotation.Nullable Integer minimumBreakDuration) {
     this.minimumBreakDuration = minimumBreakDuration;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated, instead use &#x60;minimumBreakDurations&#x60; by specifying a list containing only this minimum break duration.** Specifies the duration [s] of a break a driver must take if they exceed the maximum working duration.
    * minimum: 0
    * @return minimumBreakDuration
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BREAK_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BREAK_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMinimumBreakDuration() {
     return minimumBreakDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BREAK_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BREAK_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumBreakDuration(Integer minimumBreakDuration) {
+  public void setMinimumBreakDuration(@jakarta.annotation.Nullable Integer minimumBreakDuration) {
     this.minimumBreakDuration = minimumBreakDuration;
   }
 
 
-  public RouteOptimizationWorkingBreakSettings minimumBreakDurations(List<Integer> minimumBreakDurations) {
+  public RouteOptimizationWorkingBreakSettings minimumBreakDurations(@jakarta.annotation.Nullable List<Integer> minimumBreakDurations) {
     this.minimumBreakDurations = minimumBreakDurations;
     return this;
   }
@@ -124,47 +127,45 @@ public class RouteOptimizationWorkingBreakSettings {
     return this;
   }
 
-   /**
+  /**
    * Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum working duration. The breaks must be taken in the order provided in this list but consecutive elements in this list may be combined into single breaks. For example, when specifying &#x60;[300, 900, 1200]&#x60;, the possible break configurations are &#x60;[300, 900, 1200]&#x60;, &#x60;[300 + 900 &#x3D; 1200, 1200]&#x60;, &#x60;[300, 900 + 1200 &#x3D; 2100]&#x60; and a single break &#x60;[300 + 900 + 1200 &#x3D; 2400]&#x60;.
    * @return minimumBreakDurations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BREAK_DURATIONS)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BREAK_DURATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<Integer> getMinimumBreakDurations() {
     return minimumBreakDurations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BREAK_DURATIONS)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BREAK_DURATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumBreakDurations(List<Integer> minimumBreakDurations) {
+  public void setMinimumBreakDurations(@jakarta.annotation.Nullable List<Integer> minimumBreakDurations) {
     this.minimumBreakDurations = minimumBreakDurations;
   }
 
 
-  public RouteOptimizationWorkingBreakSettings initial(RouteOptimizationInitialWorkingBreakSettings initial) {
+  public RouteOptimizationWorkingBreakSettings initial(@jakarta.annotation.Nullable RouteOptimizationInitialWorkingBreakSettings initial) {
     this.initial = initial;
     return this;
   }
 
-   /**
+  /**
    * Get initial
    * @return initial
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_INITIAL)
+  @JsonProperty(value = JSON_PROPERTY_INITIAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationInitialWorkingBreakSettings getInitial() {
     return initial;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_INITIAL)
+  @JsonProperty(value = JSON_PROPERTY_INITIAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setInitial(RouteOptimizationInitialWorkingBreakSettings initial) {
+  public void setInitial(@jakarta.annotation.Nullable RouteOptimizationInitialWorkingBreakSettings initial) {
     this.initial = initial;
   }
 
@@ -209,10 +210,7 @@ public class RouteOptimizationWorkingBreakSettings {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -249,20 +247,20 @@ public class RouteOptimizationWorkingBreakSettings {
 
     // add `maximumWorkingDuration` to the URL query string
     if (getMaximumWorkingDuration() != null) {
-      joiner.add(String.format("%smaximumWorkingDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumWorkingDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumWorkingDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumWorkingDuration()))));
     }
 
     // add `minimumBreakDuration` to the URL query string
     if (getMinimumBreakDuration() != null) {
-      joiner.add(String.format("%sminimumBreakDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimumBreakDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimumBreakDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimumBreakDuration()))));
     }
 
     // add `minimumBreakDurations` to the URL query string
     if (getMinimumBreakDurations() != null) {
       for (int i = 0; i < getMinimumBreakDurations().size(); i++) {
-        joiner.add(String.format("%sminimumBreakDurations%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getMinimumBreakDurations().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sminimumBreakDurations%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getMinimumBreakDurations().get(i)))));
       }
     }
 

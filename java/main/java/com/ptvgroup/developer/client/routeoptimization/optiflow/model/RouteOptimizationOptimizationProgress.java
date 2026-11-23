@@ -31,21 +31,23 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Time-series record of optimization metrics, tracking how the optimization evolves and converges over time.
  */
 @JsonPropertyOrder({
   RouteOptimizationOptimizationProgress.JSON_PROPERTY_SAMPLES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOptimizationProgress {
   public static final String JSON_PROPERTY_SAMPLES = "samples";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOptimizationProgressSample> samples;
 
   public RouteOptimizationOptimizationProgress() { 
   }
 
-  public RouteOptimizationOptimizationProgress samples(List<RouteOptimizationOptimizationProgressSample> samples) {
+  public RouteOptimizationOptimizationProgress samples(@jakarta.annotation.Nullable List<RouteOptimizationOptimizationProgressSample> samples) {
     this.samples = samples;
     return this;
   }
@@ -58,22 +60,21 @@ public class RouteOptimizationOptimizationProgress {
     return this;
   }
 
-   /**
+  /**
    * A list of samples that describe the optimization metrics at various points in time.
    * @return samples
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SAMPLES)
+  @JsonProperty(value = JSON_PROPERTY_SAMPLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOptimizationProgressSample> getSamples() {
     return samples;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SAMPLES)
+  @JsonProperty(value = JSON_PROPERTY_SAMPLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSamples(List<RouteOptimizationOptimizationProgressSample> samples) {
+  public void setSamples(@jakarta.annotation.Nullable List<RouteOptimizationOptimizationProgressSample> samples) {
     this.samples = samples;
   }
 
@@ -112,10 +113,7 @@ public class RouteOptimizationOptimizationProgress {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -154,8 +152,8 @@ public class RouteOptimizationOptimizationProgress {
     if (getSamples() != null) {
       for (int i = 0; i < getSamples().size(); i++) {
         if (getSamples().get(i) != null) {
-          joiner.add(getSamples().get(i).toUrlQueryString(String.format("%ssamples%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getSamples().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%ssamples%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

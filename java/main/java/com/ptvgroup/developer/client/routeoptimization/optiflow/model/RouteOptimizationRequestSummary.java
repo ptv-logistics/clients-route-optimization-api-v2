@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A summary of the key parameters from the optimization request, providing an overview of the problem size and constraints.
  */
@@ -39,177 +40,177 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRequestSummary.JSON_PROPERTY_NUMBER_OF_RESOURCES,
   RouteOptimizationRequestSummary.JSON_PROPERTY_NUMBER_OF_DEPOTS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRequestSummary {
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nonnull
   private Integer duration;
 
   public static final String JSON_PROPERTY_NUMBER_OF_LOCATIONS = "numberOfLocations";
+  @jakarta.annotation.Nonnull
   private Integer numberOfLocations;
 
   public static final String JSON_PROPERTY_NUMBER_OF_ORDERS = "numberOfOrders";
+  @jakarta.annotation.Nonnull
   private Integer numberOfOrders;
 
   public static final String JSON_PROPERTY_NUMBER_OF_VEHICLES = "numberOfVehicles";
+  @jakarta.annotation.Nonnull
   private Integer numberOfVehicles;
 
   public static final String JSON_PROPERTY_NUMBER_OF_RESOURCES = "numberOfResources";
+  @jakarta.annotation.Nonnull
   private Integer numberOfResources;
 
   public static final String JSON_PROPERTY_NUMBER_OF_DEPOTS = "numberOfDepots";
+  @jakarta.annotation.Nonnull
   private Integer numberOfDepots;
 
   public RouteOptimizationRequestSummary() { 
   }
 
-  public RouteOptimizationRequestSummary duration(Integer duration) {
+  public RouteOptimizationRequestSummary duration(@jakarta.annotation.Nonnull Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated, this field is marked for removal.** The maximum duration [s] of the optimization.
    * @return duration
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nonnull Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationRequestSummary numberOfLocations(Integer numberOfLocations) {
+  public RouteOptimizationRequestSummary numberOfLocations(@jakarta.annotation.Nonnull Integer numberOfLocations) {
     this.numberOfLocations = numberOfLocations;
     return this;
   }
 
-   /**
+  /**
    * The number of locations.
    * @return numberOfLocations
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_LOCATIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getNumberOfLocations() {
     return numberOfLocations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_LOCATIONS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_LOCATIONS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNumberOfLocations(Integer numberOfLocations) {
+  public void setNumberOfLocations(@jakarta.annotation.Nonnull Integer numberOfLocations) {
     this.numberOfLocations = numberOfLocations;
   }
 
 
-  public RouteOptimizationRequestSummary numberOfOrders(Integer numberOfOrders) {
+  public RouteOptimizationRequestSummary numberOfOrders(@jakarta.annotation.Nonnull Integer numberOfOrders) {
     this.numberOfOrders = numberOfOrders;
     return this;
   }
 
-   /**
+  /**
    * The number of orders.
    * @return numberOfOrders
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_ORDERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getNumberOfOrders() {
     return numberOfOrders;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_ORDERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNumberOfOrders(Integer numberOfOrders) {
+  public void setNumberOfOrders(@jakarta.annotation.Nonnull Integer numberOfOrders) {
     this.numberOfOrders = numberOfOrders;
   }
 
 
-  public RouteOptimizationRequestSummary numberOfVehicles(Integer numberOfVehicles) {
+  public RouteOptimizationRequestSummary numberOfVehicles(@jakarta.annotation.Nonnull Integer numberOfVehicles) {
     this.numberOfVehicles = numberOfVehicles;
     return this;
   }
 
-   /**
+  /**
    * The number of vehicles.
    * @return numberOfVehicles
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_VEHICLES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getNumberOfVehicles() {
     return numberOfVehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_VEHICLES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNumberOfVehicles(Integer numberOfVehicles) {
+  public void setNumberOfVehicles(@jakarta.annotation.Nonnull Integer numberOfVehicles) {
     this.numberOfVehicles = numberOfVehicles;
   }
 
 
-  public RouteOptimizationRequestSummary numberOfResources(Integer numberOfResources) {
+  public RouteOptimizationRequestSummary numberOfResources(@jakarta.annotation.Nonnull Integer numberOfResources) {
     this.numberOfResources = numberOfResources;
     return this;
   }
 
-   /**
+  /**
    * The number of resources.
    * @return numberOfResources
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_RESOURCES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getNumberOfResources() {
     return numberOfResources;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_RESOURCES)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_RESOURCES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNumberOfResources(Integer numberOfResources) {
+  public void setNumberOfResources(@jakarta.annotation.Nonnull Integer numberOfResources) {
     this.numberOfResources = numberOfResources;
   }
 
 
-  public RouteOptimizationRequestSummary numberOfDepots(Integer numberOfDepots) {
+  public RouteOptimizationRequestSummary numberOfDepots(@jakarta.annotation.Nonnull Integer numberOfDepots) {
     this.numberOfDepots = numberOfDepots;
     return this;
   }
 
-   /**
+  /**
    * The number of depots.
    * @return numberOfDepots
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_DEPOTS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_DEPOTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getNumberOfDepots() {
     return numberOfDepots;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_DEPOTS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_DEPOTS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNumberOfDepots(Integer numberOfDepots) {
+  public void setNumberOfDepots(@jakarta.annotation.Nonnull Integer numberOfDepots) {
     this.numberOfDepots = numberOfDepots;
   }
 
@@ -258,10 +259,7 @@ public class RouteOptimizationRequestSummary {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -298,32 +296,32 @@ public class RouteOptimizationRequestSummary {
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `numberOfLocations` to the URL query string
     if (getNumberOfLocations() != null) {
-      joiner.add(String.format("%snumberOfLocations%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfLocations()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfLocations%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfLocations()))));
     }
 
     // add `numberOfOrders` to the URL query string
     if (getNumberOfOrders() != null) {
-      joiner.add(String.format("%snumberOfOrders%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfOrders()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfOrders%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfOrders()))));
     }
 
     // add `numberOfVehicles` to the URL query string
     if (getNumberOfVehicles() != null) {
-      joiner.add(String.format("%snumberOfVehicles%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfVehicles()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfVehicles%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfVehicles()))));
     }
 
     // add `numberOfResources` to the URL query string
     if (getNumberOfResources() != null) {
-      joiner.add(String.format("%snumberOfResources%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfResources()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfResources%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfResources()))));
     }
 
     // add `numberOfDepots` to the URL query string
     if (getNumberOfDepots() != null) {
-      joiner.add(String.format("%snumberOfDepots%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfDepots()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfDepots%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfDepots()))));
     }
 
     return joiner.toString();

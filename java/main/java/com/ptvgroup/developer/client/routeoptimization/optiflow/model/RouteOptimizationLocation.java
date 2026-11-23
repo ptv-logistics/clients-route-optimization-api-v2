@@ -34,6 +34,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A specific location where goods have to be picked up or delivered, layovers can be scheduled, or vehicles are located.
  */
@@ -48,168 +49,172 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLocation.JSON_PROPERTY_CATEGORIES,
   RouteOptimizationLocation.JSON_PROPERTY_ANNOTATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLocation {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_LATITUDE = "latitude";
+  @jakarta.annotation.Nonnull
   private Double latitude;
 
   public static final String JSON_PROPERTY_LONGITUDE = "longitude";
+  @jakarta.annotation.Nonnull
   private Double longitude;
 
   public static final String JSON_PROPERTY_MATCH_SIDE_OF_STREET = "matchSideOfStreet";
+  @jakarta.annotation.Nullable
   private Boolean matchSideOfStreet = false;
 
   public static final String JSON_PROPERTY_STOP_PROPERTIES = "stopProperties";
+  @jakarta.annotation.Nullable
   private RouteOptimizationStopProperties stopProperties;
 
   public static final String JSON_PROPERTY_CHARGING_STATIONS = "chargingStations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationChargingStation> chargingStations;
 
   public static final String JSON_PROPERTY_LAYOVER = "layover";
+  @jakarta.annotation.Nullable
   private RouteOptimizationLayoverCondition layover = RouteOptimizationLayoverCondition.DISALLOW;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAnnotation> annotations = new ArrayList<>();
 
   public RouteOptimizationLocation() { 
   }
 
-  public RouteOptimizationLocation id(String id) {
+  public RouteOptimizationLocation id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier of the location.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationLocation latitude(Double latitude) {
+  public RouteOptimizationLocation latitude(@jakarta.annotation.Nonnull Double latitude) {
     this.latitude = latitude;
     return this;
   }
 
-   /**
+  /**
    * The latitude value of the location in degrees (WGS84/EPSG:4326) from south to north.
    * minimum: -90
    * maximum: 90
    * @return latitude
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LATITUDE)
+  @JsonProperty(value = JSON_PROPERTY_LATITUDE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getLatitude() {
     return latitude;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATITUDE)
+  @JsonProperty(value = JSON_PROPERTY_LATITUDE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLatitude(Double latitude) {
+  public void setLatitude(@jakarta.annotation.Nonnull Double latitude) {
     this.latitude = latitude;
   }
 
 
-  public RouteOptimizationLocation longitude(Double longitude) {
+  public RouteOptimizationLocation longitude(@jakarta.annotation.Nonnull Double longitude) {
     this.longitude = longitude;
     return this;
   }
 
-   /**
+  /**
    * The longitude value of the location in degrees (WGS84/EPSG:4326) from west to east.
    * minimum: -180
    * maximum: 180
    * @return longitude
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LONGITUDE)
+  @JsonProperty(value = JSON_PROPERTY_LONGITUDE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getLongitude() {
     return longitude;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LONGITUDE)
+  @JsonProperty(value = JSON_PROPERTY_LONGITUDE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLongitude(Double longitude) {
+  public void setLongitude(@jakarta.annotation.Nonnull Double longitude) {
     this.longitude = longitude;
   }
 
 
-  public RouteOptimizationLocation matchSideOfStreet(Boolean matchSideOfStreet) {
+  public RouteOptimizationLocation matchSideOfStreet(@jakarta.annotation.Nullable Boolean matchSideOfStreet) {
     this.matchSideOfStreet = matchSideOfStreet;
     return this;
   }
 
-   /**
+  /**
    * Requires the vehicle to approach from the side of the street where the location is situated. This prevents the driver from needing to cross the street.
    * @return matchSideOfStreet
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MATCH_SIDE_OF_STREET)
+  @JsonProperty(value = JSON_PROPERTY_MATCH_SIDE_OF_STREET, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Boolean getMatchSideOfStreet() {
     return matchSideOfStreet;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MATCH_SIDE_OF_STREET)
+  @JsonProperty(value = JSON_PROPERTY_MATCH_SIDE_OF_STREET, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMatchSideOfStreet(Boolean matchSideOfStreet) {
+  public void setMatchSideOfStreet(@jakarta.annotation.Nullable Boolean matchSideOfStreet) {
     this.matchSideOfStreet = matchSideOfStreet;
   }
 
 
-  public RouteOptimizationLocation stopProperties(RouteOptimizationStopProperties stopProperties) {
+  public RouteOptimizationLocation stopProperties(@jakarta.annotation.Nullable RouteOptimizationStopProperties stopProperties) {
     this.stopProperties = stopProperties;
     return this;
   }
 
-   /**
+  /**
    * Get stopProperties
    * @return stopProperties
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STOP_PROPERTIES)
+  @JsonProperty(value = JSON_PROPERTY_STOP_PROPERTIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationStopProperties getStopProperties() {
     return stopProperties;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STOP_PROPERTIES)
+  @JsonProperty(value = JSON_PROPERTY_STOP_PROPERTIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStopProperties(RouteOptimizationStopProperties stopProperties) {
+  public void setStopProperties(@jakarta.annotation.Nullable RouteOptimizationStopProperties stopProperties) {
     this.stopProperties = stopProperties;
   }
 
 
-  public RouteOptimizationLocation chargingStations(List<RouteOptimizationChargingStation> chargingStations) {
+  public RouteOptimizationLocation chargingStations(@jakarta.annotation.Nullable List<RouteOptimizationChargingStation> chargingStations) {
     this.chargingStations = chargingStations;
     return this;
   }
@@ -222,52 +227,50 @@ public class RouteOptimizationLocation {
     return this;
   }
 
-   /**
+  /**
    * Specifies the charging capabilities that can be used at the location for electric vehicles.
    * @return chargingStations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATIONS)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationChargingStation> getChargingStations() {
     return chargingStations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CHARGING_STATIONS)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING_STATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setChargingStations(List<RouteOptimizationChargingStation> chargingStations) {
+  public void setChargingStations(@jakarta.annotation.Nullable List<RouteOptimizationChargingStation> chargingStations) {
     this.chargingStations = chargingStations;
   }
 
 
-  public RouteOptimizationLocation layover(RouteOptimizationLayoverCondition layover) {
+  public RouteOptimizationLocation layover(@jakarta.annotation.Nullable RouteOptimizationLayoverCondition layover) {
     this.layover = layover;
     return this;
   }
 
-   /**
+  /**
    * Get layover
    * @return layover
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationLayoverCondition getLayover() {
     return layover;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLayover(RouteOptimizationLayoverCondition layover) {
+  public void setLayover(@jakarta.annotation.Nullable RouteOptimizationLayoverCondition layover) {
     this.layover = layover;
   }
 
 
-  public RouteOptimizationLocation categories(List<String> categories) {
+  public RouteOptimizationLocation categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -280,27 +283,26 @@ public class RouteOptimizationLocation {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the location belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
 
-  public RouteOptimizationLocation annotations(List<RouteOptimizationAnnotation> annotations) {
+  public RouteOptimizationLocation annotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
     return this;
   }
@@ -313,22 +315,21 @@ public class RouteOptimizationLocation {
     return this;
   }
 
-   /**
+  /**
    * Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
    * @return annotations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAnnotation> getAnnotations() {
     return annotations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAnnotations(List<RouteOptimizationAnnotation> annotations) {
+  public void setAnnotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
   }
 
@@ -383,10 +384,7 @@ public class RouteOptimizationLocation {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -423,22 +421,22 @@ public class RouteOptimizationLocation {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `latitude` to the URL query string
     if (getLatitude() != null) {
-      joiner.add(String.format("%slatitude%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatitude()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatitude%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatitude()))));
     }
 
     // add `longitude` to the URL query string
     if (getLongitude() != null) {
-      joiner.add(String.format("%slongitude%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLongitude()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slongitude%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLongitude()))));
     }
 
     // add `matchSideOfStreet` to the URL query string
     if (getMatchSideOfStreet() != null) {
-      joiner.add(String.format("%smatchSideOfStreet%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMatchSideOfStreet()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smatchSideOfStreet%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMatchSideOfStreet()))));
     }
 
     // add `stopProperties` to the URL query string
@@ -450,23 +448,23 @@ public class RouteOptimizationLocation {
     if (getChargingStations() != null) {
       for (int i = 0; i < getChargingStations().size(); i++) {
         if (getChargingStations().get(i) != null) {
-          joiner.add(getChargingStations().get(i).toUrlQueryString(String.format("%schargingStations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getChargingStations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%schargingStations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `layover` to the URL query string
     if (getLayover() != null) {
-      joiner.add(String.format("%slayover%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLayover()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slayover%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLayover()))));
     }
 
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 
@@ -474,8 +472,8 @@ public class RouteOptimizationLocation {
     if (getAnnotations() != null) {
       for (int i = 0; i < getAnnotations().size(); i++) {
         if (getAnnotations().get(i) != null) {
-          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format("%sannotations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sannotations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

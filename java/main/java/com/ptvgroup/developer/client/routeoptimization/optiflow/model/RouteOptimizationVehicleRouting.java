@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies how time-distance data must be calculated for routes driven by the vehicle.
  */
@@ -39,120 +40,120 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleRouting.JSON_PROPERTY_VIOLATIONS,
   RouteOptimizationVehicleRouting.JSON_PROPERTY_TRAFFIC_MODE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleRouting {
   public static final String JSON_PROPERTY_PROFILE = "profile";
+  @jakarta.annotation.Nonnull
   private String profile;
 
   public static final String JSON_PROPERTY_SPEED_FACTOR = "speedFactor";
+  @jakarta.annotation.Nullable
   private Double speedFactor = 1d;
 
   public static final String JSON_PROPERTY_VIOLATIONS = "violations";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRoutingViolationStrategy violations = RouteOptimizationRoutingViolationStrategy.ALLOW;
 
   public static final String JSON_PROPERTY_TRAFFIC_MODE = "trafficMode";
+  @jakarta.annotation.Nullable
   private RouteOptimizationTrafficMode trafficMode = RouteOptimizationTrafficMode.CONSTANT;
 
   public RouteOptimizationVehicleRouting() { 
   }
 
-  public RouteOptimizationVehicleRouting profile(String profile) {
+  public RouteOptimizationVehicleRouting profile(@jakarta.annotation.Nonnull String profile) {
     this.profile = profile;
     return this;
   }
 
-   /**
+  /**
    * A profile defines a vehicle by a set of attributes, matching typical transport situations. It must be the name of one of the predefined profiles &#x60;EUR_PEDESTRIAN&#x60;, &#x60;EUR_BICYCLE&#x60;, &#x60;EUR_CAR&#x60;, &#x60;EUR_VAN&#x60;, &#x60;EUR_TRUCK_7_49T&#x60;, &#x60;EUR_TRUCK_11_99T&#x60;, &#x60;EUR_TRUCK_40T&#x60;, &#x60;EUR_TRAILER_TRUCK&#x60;, &#x60;EUR_TLN_VAN&#x60;, &#x60;EUR_TLN_TRUCK_11_99T&#x60;, &#x60;EUR_TLN_TRUCK_20T&#x60;, &#x60;EUR_TLN_TRUCK_40T&#x60;, &#x60;AUS_LCV_LIGHT_COMMERCIAL&#x60;, &#x60;AUS_MR_MEDIUM_RIGID&#x60;, &#x60;AUS_HR_HEAVY_RIGID&#x60;, &#x60;IMEA_CAR&#x60;, &#x60;IMEA_VAN&#x60;, &#x60;IMEA_TRUCK_7_49T&#x60;, &#x60;IMEA_TRUCK_40T&#x60;, &#x60;USA_1_PICKUP&#x60;, &#x60;USA_5_DELIVERY&#x60;, &#x60;USA_8_SEMITRAILER_5AXLE&#x60;. At most ten profiles may be used within a single optimization. Please note that the upper bound on the number of different routing profiles is a technical limit. Check your individual price plan or contract to see which limits apply.
    * @return profile
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PROFILE)
+  @JsonProperty(value = JSON_PROPERTY_PROFILE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getProfile() {
     return profile;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PROFILE)
+  @JsonProperty(value = JSON_PROPERTY_PROFILE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setProfile(String profile) {
+  public void setProfile(@jakarta.annotation.Nonnull String profile) {
     this.profile = profile;
   }
 
 
-  public RouteOptimizationVehicleRouting speedFactor(Double speedFactor) {
+  public RouteOptimizationVehicleRouting speedFactor(@jakarta.annotation.Nullable Double speedFactor) {
     this.speedFactor = speedFactor;
     return this;
   }
 
-   /**
+  /**
    * An additional factor to apply to the speed of the vehicle. When lower than one, the driving durations of the vehicle will increase, when greater than one, the driving durations of the vehicle will decrease.
    * minimum: 0
    * @return speedFactor
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SPEED_FACTOR)
+  @JsonProperty(value = JSON_PROPERTY_SPEED_FACTOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getSpeedFactor() {
     return speedFactor;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SPEED_FACTOR)
+  @JsonProperty(value = JSON_PROPERTY_SPEED_FACTOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSpeedFactor(Double speedFactor) {
+  public void setSpeedFactor(@jakarta.annotation.Nullable Double speedFactor) {
     this.speedFactor = speedFactor;
   }
 
 
-  public RouteOptimizationVehicleRouting violations(RouteOptimizationRoutingViolationStrategy violations) {
+  public RouteOptimizationVehicleRouting violations(@jakarta.annotation.Nullable RouteOptimizationRoutingViolationStrategy violations) {
     this.violations = violations;
     return this;
   }
 
-   /**
+  /**
    * Get violations
    * @return violations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VIOLATIONS)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRoutingViolationStrategy getViolations() {
     return violations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VIOLATIONS)
+  @JsonProperty(value = JSON_PROPERTY_VIOLATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setViolations(RouteOptimizationRoutingViolationStrategy violations) {
+  public void setViolations(@jakarta.annotation.Nullable RouteOptimizationRoutingViolationStrategy violations) {
     this.violations = violations;
   }
 
 
-  public RouteOptimizationVehicleRouting trafficMode(RouteOptimizationTrafficMode trafficMode) {
+  public RouteOptimizationVehicleRouting trafficMode(@jakarta.annotation.Nullable RouteOptimizationTrafficMode trafficMode) {
     this.trafficMode = trafficMode;
     return this;
   }
 
-   /**
+  /**
    * Get trafficMode
    * @return trafficMode
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TRAFFIC_MODE)
+  @JsonProperty(value = JSON_PROPERTY_TRAFFIC_MODE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationTrafficMode getTrafficMode() {
     return trafficMode;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TRAFFIC_MODE)
+  @JsonProperty(value = JSON_PROPERTY_TRAFFIC_MODE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTrafficMode(RouteOptimizationTrafficMode trafficMode) {
+  public void setTrafficMode(@jakarta.annotation.Nullable RouteOptimizationTrafficMode trafficMode) {
     this.trafficMode = trafficMode;
   }
 
@@ -197,10 +198,7 @@ public class RouteOptimizationVehicleRouting {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -237,22 +235,22 @@ public class RouteOptimizationVehicleRouting {
 
     // add `profile` to the URL query string
     if (getProfile() != null) {
-      joiner.add(String.format("%sprofile%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getProfile()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sprofile%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getProfile()))));
     }
 
     // add `speedFactor` to the URL query string
     if (getSpeedFactor() != null) {
-      joiner.add(String.format("%sspeedFactor%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSpeedFactor()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sspeedFactor%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSpeedFactor()))));
     }
 
     // add `violations` to the URL query string
     if (getViolations() != null) {
-      joiner.add(String.format("%sviolations%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getViolations()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sviolations%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getViolations()))));
     }
 
     // add `trafficMode` to the URL query string
     if (getTrafficMode() != null) {
-      joiner.add(String.format("%strafficMode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTrafficMode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%strafficMode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTrafficMode()))));
     }
 
     return joiner.toString();

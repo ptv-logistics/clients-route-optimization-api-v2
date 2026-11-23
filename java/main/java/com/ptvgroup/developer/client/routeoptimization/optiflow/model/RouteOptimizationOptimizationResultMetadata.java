@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The result metadata which contains the user-defined request metadata.
  */
@@ -45,61 +46,68 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOptimizationResultMetadata.JSON_PROPERTY_DELETION,
   RouteOptimizationOptimizationResultMetadata.JSON_PROPERTY_ANNOTATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOptimizationResultMetadata {
   public static final String JSON_PROPERTY_NAME = "name";
+  @jakarta.annotation.Nullable
   private String name;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
+  @jakarta.annotation.Nullable
   private List<String> tags;
 
   public static final String JSON_PROPERTY_PRIORITY = "priority";
+  @jakarta.annotation.Nullable
   private Integer priority;
 
   public static final String JSON_PROPERTY_CREATED = "created";
+  @jakarta.annotation.Nullable
   private OffsetDateTime created;
 
   public static final String JSON_PROPERTY_STARTED = "started";
+  @jakarta.annotation.Nullable
   private OffsetDateTime started;
 
   public static final String JSON_PROPERTY_FINISHED = "finished";
+  @jakarta.annotation.Nullable
   private OffsetDateTime finished;
 
   public static final String JSON_PROPERTY_DELETION = "deletion";
+  @jakarta.annotation.Nullable
   private OffsetDateTime deletion;
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAnnotation> annotations;
 
   public RouteOptimizationOptimizationResultMetadata() { 
   }
 
-  public RouteOptimizationOptimizationResultMetadata name(String name) {
+  public RouteOptimizationOptimizationResultMetadata name(@jakarta.annotation.Nullable String name) {
     this.name = name;
     return this;
   }
 
-   /**
+  /**
    * The name of the optimization.
    * @return name
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getName() {
     return name;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NAME)
+  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setName(String name) {
+  public void setName(@jakarta.annotation.Nullable String name) {
     this.name = name;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata tags(List<String> tags) {
+  public RouteOptimizationOptimizationResultMetadata tags(@jakarta.annotation.Nullable List<String> tags) {
     this.tags = tags;
     return this;
   }
@@ -112,152 +120,146 @@ public class RouteOptimizationOptimizationResultMetadata {
     return this;
   }
 
-   /**
+  /**
    * A list of tags of the optimization.
    * @return tags
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TAGS)
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getTags() {
     return tags;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TAGS)
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTags(List<String> tags) {
+  public void setTags(@jakarta.annotation.Nullable List<String> tags) {
     this.tags = tags;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata priority(Integer priority) {
+  public RouteOptimizationOptimizationResultMetadata priority(@jakarta.annotation.Nullable Integer priority) {
     this.priority = priority;
     return this;
   }
 
-   /**
+  /**
    * The priority level of the optimization. Higher values indicate higher priority. In the case of queuing optimizations, the higher priority optimizations are taken off the queue first.
    * @return priority
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PRIORITY)
+  @JsonProperty(value = JSON_PROPERTY_PRIORITY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPriority() {
     return priority;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PRIORITY)
+  @JsonProperty(value = JSON_PROPERTY_PRIORITY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPriority(Integer priority) {
+  public void setPriority(@jakarta.annotation.Nullable Integer priority) {
     this.priority = priority;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata created(OffsetDateTime created) {
+  public RouteOptimizationOptimizationResultMetadata created(@jakarta.annotation.Nullable OffsetDateTime created) {
     this.created = created;
     return this;
   }
 
-   /**
+  /**
    * The creation time of the optimization. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return created
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CREATED)
+  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getCreated() {
     return created;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CREATED)
+  @JsonProperty(value = JSON_PROPERTY_CREATED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCreated(OffsetDateTime created) {
+  public void setCreated(@jakarta.annotation.Nullable OffsetDateTime created) {
     this.created = created;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata started(OffsetDateTime started) {
+  public RouteOptimizationOptimizationResultMetadata started(@jakarta.annotation.Nullable OffsetDateTime started) {
     this.started = started;
     return this;
   }
 
-   /**
+  /**
    * The start time of the optimization. It corresponds to the point in time when the optimization status changed from &#x60;PREPARING&#x60; to &#x60;RUNNING&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return started
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STARTED)
+  @JsonProperty(value = JSON_PROPERTY_STARTED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getStarted() {
     return started;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STARTED)
+  @JsonProperty(value = JSON_PROPERTY_STARTED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStarted(OffsetDateTime started) {
+  public void setStarted(@jakarta.annotation.Nullable OffsetDateTime started) {
     this.started = started;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata finished(OffsetDateTime finished) {
+  public RouteOptimizationOptimizationResultMetadata finished(@jakarta.annotation.Nullable OffsetDateTime finished) {
     this.finished = finished;
     return this;
   }
 
-   /**
+  /**
    * The finish time of the optimization. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return finished
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FINISHED)
+  @JsonProperty(value = JSON_PROPERTY_FINISHED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getFinished() {
     return finished;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FINISHED)
+  @JsonProperty(value = JSON_PROPERTY_FINISHED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFinished(OffsetDateTime finished) {
+  public void setFinished(@jakarta.annotation.Nullable OffsetDateTime finished) {
     this.finished = finished;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata deletion(OffsetDateTime deletion) {
+  public RouteOptimizationOptimizationResultMetadata deletion(@jakarta.annotation.Nullable OffsetDateTime deletion) {
     this.deletion = deletion;
     return this;
   }
 
-   /**
+  /**
    * The deletion time of the optimization. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return deletion
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DELETION)
+  @JsonProperty(value = JSON_PROPERTY_DELETION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getDeletion() {
     return deletion;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DELETION)
+  @JsonProperty(value = JSON_PROPERTY_DELETION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeletion(OffsetDateTime deletion) {
+  public void setDeletion(@jakarta.annotation.Nullable OffsetDateTime deletion) {
     this.deletion = deletion;
   }
 
 
-  public RouteOptimizationOptimizationResultMetadata annotations(List<RouteOptimizationAnnotation> annotations) {
+  public RouteOptimizationOptimizationResultMetadata annotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
     return this;
   }
@@ -270,22 +272,21 @@ public class RouteOptimizationOptimizationResultMetadata {
     return this;
   }
 
-   /**
+  /**
    * The annotations of the optimization.
    * @return annotations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAnnotation> getAnnotations() {
     return annotations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAnnotations(List<RouteOptimizationAnnotation> annotations) {
+  public void setAnnotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
   }
 
@@ -338,10 +339,7 @@ public class RouteOptimizationOptimizationResultMetadata {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -378,49 +376,49 @@ public class RouteOptimizationOptimizationResultMetadata {
 
     // add `name` to the URL query string
     if (getName() != null) {
-      joiner.add(String.format("%sname%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getName()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sname%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getName()))));
     }
 
     // add `tags` to the URL query string
     if (getTags() != null) {
       for (int i = 0; i < getTags().size(); i++) {
-        joiner.add(String.format("%stags%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getTags().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%stags%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getTags().get(i)))));
       }
     }
 
     // add `priority` to the URL query string
     if (getPriority() != null) {
-      joiner.add(String.format("%spriority%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPriority()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spriority%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPriority()))));
     }
 
     // add `created` to the URL query string
     if (getCreated() != null) {
-      joiner.add(String.format("%screated%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCreated()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%screated%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCreated()))));
     }
 
     // add `started` to the URL query string
     if (getStarted() != null) {
-      joiner.add(String.format("%sstarted%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStarted()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstarted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStarted()))));
     }
 
     // add `finished` to the URL query string
     if (getFinished() != null) {
-      joiner.add(String.format("%sfinished%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFinished()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfinished%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFinished()))));
     }
 
     // add `deletion` to the URL query string
     if (getDeletion() != null) {
-      joiner.add(String.format("%sdeletion%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDeletion()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdeletion%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDeletion()))));
     }
 
     // add `annotations` to the URL query string
     if (getAnnotations() != null) {
       for (int i = 0; i < getAnnotations().size(); i++) {
         if (getAnnotations().get(i) != null) {
-          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format("%sannotations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sannotations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

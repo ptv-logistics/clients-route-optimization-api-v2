@@ -30,6 +30,7 @@ import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * RouteOptimizationError
  */
@@ -38,71 +39,72 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationError.JSON_PROPERTY_ERROR_CODE,
   RouteOptimizationError.JSON_PROPERTY_DETAILS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationError {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
+  @jakarta.annotation.Nonnull
   private String description;
 
   public static final String JSON_PROPERTY_ERROR_CODE = "errorCode";
+  @jakarta.annotation.Nonnull
   private String errorCode;
 
   public static final String JSON_PROPERTY_DETAILS = "details";
+  @jakarta.annotation.Nullable
   private Map<String, Object> details;
 
   public RouteOptimizationError() { 
   }
 
-  public RouteOptimizationError description(String description) {
+  public RouteOptimizationError description(@jakarta.annotation.Nonnull String description) {
     this.description = description;
     return this;
   }
 
-   /**
+  /**
    * A human readable message that describes the error.
    * @return description
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDescription() {
     return description;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDescription(String description) {
+  public void setDescription(@jakarta.annotation.Nonnull String description) {
     this.description = description;
   }
 
 
-  public RouteOptimizationError errorCode(String errorCode) {
+  public RouteOptimizationError errorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
     return this;
   }
 
-   /**
+  /**
    * A constant string that can be used to identify this error class programmatically.  If additional information is available for an errorCode, it will be provided as key-value pairs with the parameter **details**. The keys available for a specific errorCode are documented directly with the errorCode. Unless stated otherwise, the values are of type string.  Note that additional errorCodes as well as the **details** of existing errorCodes may be added at any time. Furthermore, the **description** may change at any time. * &#x60;ROUTE_OPTIMIZATION_UNEXPECTED_ERROR&#x60; - An unexpected error occurred. * &#x60;ROUTE_OPTIMIZATION_NOTHING_TO_OPTIMIZE&#x60; - No order can be scheduled on any route of the provided vehicles. The optimization stopped because there is nothing to optimize. * &#x60;ROUTE_OPTIMIZATION_STOPPED_UNEXPECTEDLY&#x60; - The optimization stopped unexpectedly. The provided routes are from the last known optimization result. * &#x60;ROUTE_OPTIMIZATION_STOPPED_WHILE_PREPARING&#x60; - Indicates that the optimization was stopped while preparing or queuing. No routes will be returned. This can occur either because a stop was explicitly requested, or because the optimization remained in the queue for longer than the maximum allowed queuing duration of 172800 seconds. * &#x60;ROUTE_OPTIMIZATION_SIZE_LIMIT_EXCEEDED&#x60; - The request is too large for travel‑time calculation. Try lowering the number of unique locations referenced by depots or vehicle start/end, or consider splitting the problem into smaller parts.
    * @return errorCode
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getErrorCode() {
     return errorCode;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
   }
 
 
-  public RouteOptimizationError details(Map<String, Object> details) {
+  public RouteOptimizationError details(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
     return this;
   }
@@ -115,22 +117,21 @@ public class RouteOptimizationError {
     return this;
   }
 
-   /**
+  /**
    * Additional properties specific to this class of errors.
    * @return details
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-
   public Map<String, Object> getDetails() {
     return details;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDetails(Map<String, Object> details) {
+  public void setDetails(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
   }
 
@@ -173,10 +174,7 @@ public class RouteOptimizationError {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -213,20 +211,20 @@ public class RouteOptimizationError {
 
     // add `description` to the URL query string
     if (getDescription() != null) {
-      joiner.add(String.format("%sdescription%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDescription()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdescription%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDescription()))));
     }
 
     // add `errorCode` to the URL query string
     if (getErrorCode() != null) {
-      joiner.add(String.format("%serrorCode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getErrorCode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%serrorCode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorCode()))));
     }
 
     // add `details` to the URL query string
     if (getDetails() != null) {
       for (String _key : getDetails().keySet()) {
-        joiner.add(String.format("%sdetails%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, _key, containerSuffix),
-            getDetails().get(_key), URLEncoder.encode(String.valueOf(getDetails().get(_key)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sdetails%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getDetails().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getDetails().get(_key)))));
       }
     }
 

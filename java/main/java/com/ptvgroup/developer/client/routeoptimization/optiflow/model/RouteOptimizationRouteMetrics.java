@@ -31,6 +31,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Metrics providing insights into the route.
  */
@@ -44,239 +45,239 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteMetrics.JSON_PROPERTY_DURATIONS,
   RouteOptimizationRouteMetrics.JSON_PROPERTY_VEHICLE_UTILIZATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteMetrics {
   public static final String JSON_PROPERTY_NUMBER_OF_STOPS = "numberOfStops";
+  @jakarta.annotation.Nullable
   private Integer numberOfStops;
 
   public static final String JSON_PROPERTY_NUMBER_OF_ORDERS = "numberOfOrders";
+  @jakarta.annotation.Nullable
   private Integer numberOfOrders;
 
   public static final String JSON_PROPERTY_COST = "cost";
+  @jakarta.annotation.Nullable
   private Double cost;
 
   public static final String JSON_PROPERTY_COSTS = "costs";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteCosts costs;
 
   public static final String JSON_PROPERTY_DISTANCE = "distance";
+  @jakarta.annotation.Nullable
   private Integer distance;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration;
 
   public static final String JSON_PROPERTY_DURATIONS = "durations";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteDurations durations;
 
   public static final String JSON_PROPERTY_VEHICLE_UTILIZATION = "vehicleUtilization";
+  @jakarta.annotation.Nullable
   private RouteOptimizationVehicleUtilization vehicleUtilization;
 
   public RouteOptimizationRouteMetrics() { 
   }
 
-  public RouteOptimizationRouteMetrics numberOfStops(Integer numberOfStops) {
+  public RouteOptimizationRouteMetrics numberOfStops(@jakarta.annotation.Nullable Integer numberOfStops) {
     this.numberOfStops = numberOfStops;
     return this;
   }
 
-   /**
+  /**
    * The number of stops in the route. A stop is a visit at a location where one or more tasks are executed.
    * minimum: 0
    * @return numberOfStops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getNumberOfStops() {
     return numberOfStops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNumberOfStops(Integer numberOfStops) {
+  public void setNumberOfStops(@jakarta.annotation.Nullable Integer numberOfStops) {
     this.numberOfStops = numberOfStops;
   }
 
 
-  public RouteOptimizationRouteMetrics numberOfOrders(Integer numberOfOrders) {
+  public RouteOptimizationRouteMetrics numberOfOrders(@jakarta.annotation.Nullable Integer numberOfOrders) {
     this.numberOfOrders = numberOfOrders;
     return this;
   }
 
-   /**
+  /**
    * The number of orders scheduled on the route.
    * minimum: 0
    * @return numberOfOrders
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getNumberOfOrders() {
     return numberOfOrders;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_OF_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNumberOfOrders(Integer numberOfOrders) {
+  public void setNumberOfOrders(@jakarta.annotation.Nullable Integer numberOfOrders) {
     this.numberOfOrders = numberOfOrders;
   }
 
 
-  public RouteOptimizationRouteMetrics cost(Double cost) {
+  public RouteOptimizationRouteMetrics cost(@jakarta.annotation.Nullable Double cost) {
     this.cost = cost;
     return this;
   }
 
-   /**
+  /**
    * The cost of the route. This includes the cost per hour, cost per kilometer and fixed cost of the vehicle.
    * @return cost
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COST)
+  @JsonProperty(value = JSON_PROPERTY_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getCost() {
     return cost;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COST)
+  @JsonProperty(value = JSON_PROPERTY_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCost(Double cost) {
+  public void setCost(@jakarta.annotation.Nullable Double cost) {
     this.cost = cost;
   }
 
 
-  public RouteOptimizationRouteMetrics costs(RouteOptimizationRouteCosts costs) {
+  public RouteOptimizationRouteMetrics costs(@jakarta.annotation.Nullable RouteOptimizationRouteCosts costs) {
     this.costs = costs;
     return this;
   }
 
-   /**
+  /**
    * Get costs
    * @return costs
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteCosts getCosts() {
     return costs;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCosts(RouteOptimizationRouteCosts costs) {
+  public void setCosts(@jakarta.annotation.Nullable RouteOptimizationRouteCosts costs) {
     this.costs = costs;
   }
 
 
-  public RouteOptimizationRouteMetrics distance(Integer distance) {
+  public RouteOptimizationRouteMetrics distance(@jakarta.annotation.Nullable Integer distance) {
     this.distance = distance;
     return this;
   }
 
-   /**
+  /**
    * The distance [m] travelled on the route.
    * minimum: 0
    * @return distance
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDistance() {
     return distance;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDistance(Integer distance) {
+  public void setDistance(@jakarta.annotation.Nullable Integer distance) {
     this.distance = distance;
   }
 
 
-  public RouteOptimizationRouteMetrics duration(Integer duration) {
+  public RouteOptimizationRouteMetrics duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * The duration [s] of the route from start to end.
    * minimum: 0
    * @return duration
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationRouteMetrics durations(RouteOptimizationRouteDurations durations) {
+  public RouteOptimizationRouteMetrics durations(@jakarta.annotation.Nullable RouteOptimizationRouteDurations durations) {
     this.durations = durations;
     return this;
   }
 
-   /**
+  /**
    * Get durations
    * @return durations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATIONS)
+  @JsonProperty(value = JSON_PROPERTY_DURATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteDurations getDurations() {
     return durations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATIONS)
+  @JsonProperty(value = JSON_PROPERTY_DURATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDurations(RouteOptimizationRouteDurations durations) {
+  public void setDurations(@jakarta.annotation.Nullable RouteOptimizationRouteDurations durations) {
     this.durations = durations;
   }
 
 
-  public RouteOptimizationRouteMetrics vehicleUtilization(RouteOptimizationVehicleUtilization vehicleUtilization) {
+  public RouteOptimizationRouteMetrics vehicleUtilization(@jakarta.annotation.Nullable RouteOptimizationVehicleUtilization vehicleUtilization) {
     this.vehicleUtilization = vehicleUtilization;
     return this;
   }
 
-   /**
+  /**
    * Get vehicleUtilization
    * @return vehicleUtilization
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_UTILIZATION)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_UTILIZATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationVehicleUtilization getVehicleUtilization() {
     return vehicleUtilization;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_UTILIZATION)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_UTILIZATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleUtilization(RouteOptimizationVehicleUtilization vehicleUtilization) {
+  public void setVehicleUtilization(@jakarta.annotation.Nullable RouteOptimizationVehicleUtilization vehicleUtilization) {
     this.vehicleUtilization = vehicleUtilization;
   }
 
@@ -329,10 +330,7 @@ public class RouteOptimizationRouteMetrics {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -369,17 +367,17 @@ public class RouteOptimizationRouteMetrics {
 
     // add `numberOfStops` to the URL query string
     if (getNumberOfStops() != null) {
-      joiner.add(String.format("%snumberOfStops%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfStops()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfStops%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfStops()))));
     }
 
     // add `numberOfOrders` to the URL query string
     if (getNumberOfOrders() != null) {
-      joiner.add(String.format("%snumberOfOrders%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getNumberOfOrders()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%snumberOfOrders%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumberOfOrders()))));
     }
 
     // add `cost` to the URL query string
     if (getCost() != null) {
-      joiner.add(String.format("%scost%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCost()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scost%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCost()))));
     }
 
     // add `costs` to the URL query string
@@ -389,12 +387,12 @@ public class RouteOptimizationRouteMetrics {
 
     // add `distance` to the URL query string
     if (getDistance() != null) {
-      joiner.add(String.format("%sdistance%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDistance()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdistance%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDistance()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `durations` to the URL query string

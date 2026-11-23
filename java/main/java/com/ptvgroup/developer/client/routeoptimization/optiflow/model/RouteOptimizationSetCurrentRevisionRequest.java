@@ -29,41 +29,42 @@ import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes which revision should become the current revision of the optimization.
  */
 @JsonPropertyOrder({
   RouteOptimizationSetCurrentRevisionRequest.JSON_PROPERTY_REVISION_ID
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationSetCurrentRevisionRequest {
   public static final String JSON_PROPERTY_REVISION_ID = "revisionId";
+  @jakarta.annotation.Nonnull
   private UUID revisionId;
 
   public RouteOptimizationSetCurrentRevisionRequest() { 
   }
 
-  public RouteOptimizationSetCurrentRevisionRequest revisionId(UUID revisionId) {
+  public RouteOptimizationSetCurrentRevisionRequest revisionId(@jakarta.annotation.Nonnull UUID revisionId) {
     this.revisionId = revisionId;
     return this;
   }
 
-   /**
+  /**
    * The identifier of the revision that should become the current one.
    * @return revisionId
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_REVISION_ID)
+  @JsonProperty(value = JSON_PROPERTY_REVISION_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public UUID getRevisionId() {
     return revisionId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REVISION_ID)
+  @JsonProperty(value = JSON_PROPERTY_REVISION_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRevisionId(UUID revisionId) {
+  public void setRevisionId(@jakarta.annotation.Nonnull UUID revisionId) {
     this.revisionId = revisionId;
   }
 
@@ -102,10 +103,7 @@ public class RouteOptimizationSetCurrentRevisionRequest {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -142,7 +140,7 @@ public class RouteOptimizationSetCurrentRevisionRequest {
 
     // add `revisionId` to the URL query string
     if (getRevisionId() != null) {
-      joiner.add(String.format("%srevisionId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRevisionId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%srevisionId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRevisionId()))));
     }
 
     return joiner.toString();

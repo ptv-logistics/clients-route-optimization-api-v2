@@ -15,6 +15,7 @@ package com.ptvgroup.developer.client.routeoptimization.optiflow.api;
 import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiException;
 import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiResponse;
+import com.ptvgroup.developer.client.routeoptimization.optiflow.Configuration;
 import com.ptvgroup.developer.client.routeoptimization.optiflow.Pair;
 
 import java.time.OffsetDateTime;
@@ -60,18 +61,38 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class OptimizationApi {
+  /**
+   * Utility class for extending HttpRequest.Builder functionality.
+   */
+  private static class HttpRequestBuilderExtensions {
+    /**
+     * Adds additional headers to the provided HttpRequest.Builder. Useful for adding method/endpoint specific headers.
+     *
+     * @param builder the HttpRequest.Builder to which headers will be added
+     * @param headers a map of header names and values to add; may be null
+     * @return the same HttpRequest.Builder instance with the additional headers set
+     */
+    static HttpRequest.Builder withAdditionalHeaders(HttpRequest.Builder builder, Map<String, String> headers) {
+        if (headers != null) {
+            for (Map.Entry<String, String> entry : headers.entrySet()) {
+                builder.header(entry.getKey(), entry.getValue());
+            }
+        }
+        return builder;
+    }
+  }
   private final HttpClient memberVarHttpClient;
   private final ObjectMapper memberVarObjectMapper;
   private final String memberVarBaseUri;
   private final Consumer<HttpRequest.Builder> memberVarInterceptor;
   private final Duration memberVarReadTimeout;
   private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-  private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+  private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
 
   public OptimizationApi() {
-    this(new ApiClient());
+    this(Configuration.getDefaultApiClient());
   }
 
   public OptimizationApi(ApiClient apiClient) {
@@ -84,8 +105,17 @@ public class OptimizationApi {
     memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
   }
 
+
   protected ApiException getApiException(String operationId, HttpResponse<InputStream> response) throws IOException {
-    String body = response.body() == null ? null : new String(response.body().readAllBytes());
+    InputStream responseBody = ApiClient.getResponseBody(response);
+    String body = null;
+    try {
+      body = responseBody == null ? null : new String(responseBody.readAllBytes());
+    } finally {
+      if (responseBody != null) {
+        responseBody.close();
+      }
+    }
     String message = formatExceptionMessage(operationId, response.statusCode(), body);
     return new ApiException(response.statusCode(), message, response.headers(), body);
   }
@@ -98,6 +128,57 @@ public class OptimizationApi {
   }
 
   /**
+   * Download file from the given response.
+   *
+   * @param response Response
+   * @return File
+   * @throws ApiException If fail to read file content from response and write to disk
+   */
+  public File downloadFileFromResponse(HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+    if (responseBody == null) {
+      throw new ApiException(new IOException("Response body is empty"));
+    }
+    try {
+      File file = prepareDownloadFile(response);
+      java.nio.file.Files.copy(responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+      return file;
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+  }
+
+  /**
+   * <p>Prepare the file for download from the response.</p>
+   *
+   * @param response a {@link java.net.http.HttpResponse} object.
+   * @return a {@link java.io.File} object.
+   * @throws java.io.IOException if any.
+   */
+  private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+    String filename = null;
+    java.util.Optional<String> contentDisposition = response.headers().firstValue("Content-Disposition");
+    if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+      // Get filename from the Content-Disposition header.
+      java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+      java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+      if (matcher.find())
+        filename = matcher.group(1);
+    }
+    File file = null;
+    if (filename != null) {
+      java.nio.file.Path tempDir = java.nio.file.Files.createTempDirectory("swagger-gen-native");
+      java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+      file = filePath.toFile();
+      tempDir.toFile().deleteOnExit();   // best effort cleanup
+      file.deleteOnExit(); // best effort cleanup
+    } else {
+      file = java.nio.file.Files.createTempFile("download-", "").toFile();
+      file.deleteOnExit(); // best effort cleanup
+    }
+    return file;
+  }
+
+  /**
    * 
    * **This operation is in an experimental state and may change at any time.**  Changes the request of the optimization and creates a new revision of it in which the routes of the current result are preserved as far as the changed request allows. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to react to a change in your planning, such as a cancelled order, an unavailable vehicle or a shifted time window, without throwing away the routes that were already planned.  The changed request replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The settings of the optimization are not part of it and remain unchanged, and neither is its metadata; use the *updateOptimizationMetadata* endpoint to change the metadata.  The new revision starts from the routes of the current result and cleans them up against the changed request. The routes are not optimized any further, so the new revision describes the existing plan under the changed request and nothing else.  The cleanup removes whatever the changed request can no longer express, such as: - the tasks of orders that are no longer part of the request. If only one task of a pickup-delivery order no longer fits, both of its tasks are removed. - the routes of vehicles that are no longer part of the request. - the orders whose time slot, depot or compartment was removed or is no longer allowed, or whose type or loaded state changed. - the routes of vehicles whose resources no longer match what the vehicle requires.  Orders that were added and orders that were already unscheduled are left unscheduled. Everything else stays on its route, even if it now violates a constraint: those violations are reported in the result, so no order is unscheduled without being asked for. Use the *unscheduleOrders* endpoint to remove specific orders, or the *continueOptimization* endpoint with a reconstruction policy that cleans up violations and a &#x60;duration&#x60; of 0 to remove all orders causing violations without optimizing any further.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of changing the request of a result the request was not based on.  Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
    * @param id A unique identifier of the optimization. (required)
@@ -107,8 +188,23 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult changeOptimizationRequest(UUID id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = changeOptimizationRequestWithHttpInfo(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
+  public RouteOptimizationOptimizationResult changeOptimizationRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return changeOptimizationRequest(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Changes the request of the optimization and creates a new revision of it in which the routes of the current result are preserved as far as the changed request allows. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to react to a change in your planning, such as a cancelled order, an unavailable vehicle or a shifted time window, without throwing away the routes that were already planned.  The changed request replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The settings of the optimization are not part of it and remain unchanged, and neither is its metadata; use the *updateOptimizationMetadata* endpoint to change the metadata.  The new revision starts from the routes of the current result and cleans them up against the changed request. The routes are not optimized any further, so the new revision describes the existing plan under the changed request and nothing else.  The cleanup removes whatever the changed request can no longer express, such as: - the tasks of orders that are no longer part of the request. If only one task of a pickup-delivery order no longer fits, both of its tasks are removed. - the routes of vehicles that are no longer part of the request. - the orders whose time slot, depot or compartment was removed or is no longer allowed, or whose type or loaded state changed. - the routes of vehicles whose resources no longer match what the vehicle requires.  Orders that were added and orders that were already unscheduled are left unscheduled. Everything else stays on its route, even if it now violates a constraint: those violations are reported in the result, so no order is unscheduled without being asked for. Use the *unscheduleOrders* endpoint to remove specific orders, or the *continueOptimization* endpoint with a reconstruction policy that cleans up violations and a &#x60;duration&#x60; of 0 to remove all orders causing violations without optimizing any further.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of changing the request of a result the request was not based on.  Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationChangedOptimizationRequest The changed request of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult changeOptimizationRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = changeOptimizationRequestWithHttpInfo(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     return localVarResponse.getData();
   }
 
@@ -122,8 +218,23 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> changeOptimizationRequestWithHttpInfo(UUID id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = changeOptimizationRequestRequestBuilder(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
+  public ApiResponse<RouteOptimizationOptimizationResult> changeOptimizationRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return changeOptimizationRequestWithHttpInfo(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Changes the request of the optimization and creates a new revision of it in which the routes of the current result are preserved as far as the changed request allows. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to react to a change in your planning, such as a cancelled order, an unavailable vehicle or a shifted time window, without throwing away the routes that were already planned.  The changed request replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The settings of the optimization are not part of it and remain unchanged, and neither is its metadata; use the *updateOptimizationMetadata* endpoint to change the metadata.  The new revision starts from the routes of the current result and cleans them up against the changed request. The routes are not optimized any further, so the new revision describes the existing plan under the changed request and nothing else.  The cleanup removes whatever the changed request can no longer express, such as: - the tasks of orders that are no longer part of the request. If only one task of a pickup-delivery order no longer fits, both of its tasks are removed. - the routes of vehicles that are no longer part of the request. - the orders whose time slot, depot or compartment was removed or is no longer allowed, or whose type or loaded state changed. - the routes of vehicles whose resources no longer match what the vehicle requires.  Orders that were added and orders that were already unscheduled are left unscheduled. Everything else stays on its route, even if it now violates a constraint: those violations are reported in the result, so no order is unscheduled without being asked for. Use the *unscheduleOrders* endpoint to remove specific orders, or the *continueOptimization* endpoint with a reconstruction policy that cleans up violations and a &#x60;duration&#x60; of 0 to remove all orders causing violations without optimizing any further.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of changing the request of a result the request was not based on.  Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationChangedOptimizationRequest The changed request of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> changeOptimizationRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = changeOptimizationRequestRequestBuilder(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -131,16 +242,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("changeOptimizationRequest", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -151,7 +281,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder changeOptimizationRequestRequestBuilder(UUID id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
+  private HttpRequest.Builder changeOptimizationRequestRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling changeOptimizationRequest");
@@ -197,6 +327,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -213,8 +345,23 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult continueOptimization(UUID id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = continueOptimizationWithHttpInfo(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
+  public RouteOptimizationOptimizationResult continueOptimization(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return continueOptimization(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Continues the optimization and creates a new revision of it that starts from the routes of the current result. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to spend more optimization time on a result you already have, for example after an optimization was stopped early. The request of the optimization is not changed, only the settings it is optimized with; use the *changeOptimizationRequest* endpoint to continue with changed data instead. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  Before the optimization continues, the routes of the current result are reconstructed. Orders that cause a constraint violation are kept on their route and the violations are reported in the result, so no order is unscheduled without being asked for. Provide a reconstruction policy for a vehicle to have the orders causing violations on its route removed instead, so that the optimization can improve that route again.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint. Check your individual price plan or contract to see whether or not you may continue optimizations.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationContinueOptimizationRequest The settings to continue the optimization with. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult continueOptimization(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = continueOptimizationWithHttpInfo(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     return localVarResponse.getData();
   }
 
@@ -228,8 +375,23 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> continueOptimizationWithHttpInfo(UUID id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = continueOptimizationRequestBuilder(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
+  public ApiResponse<RouteOptimizationOptimizationResult> continueOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return continueOptimizationWithHttpInfo(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Continues the optimization and creates a new revision of it that starts from the routes of the current result. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to spend more optimization time on a result you already have, for example after an optimization was stopped early. The request of the optimization is not changed, only the settings it is optimized with; use the *changeOptimizationRequest* endpoint to continue with changed data instead. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  Before the optimization continues, the routes of the current result are reconstructed. Orders that cause a constraint violation are kept on their route and the violations are reported in the result, so no order is unscheduled without being asked for. Provide a reconstruction policy for a vehicle to have the orders causing violations on its route removed instead, so that the optimization can improve that route again.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint. Check your individual price plan or contract to see whether or not you may continue optimizations.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationContinueOptimizationRequest The settings to continue the optimization with. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> continueOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = continueOptimizationRequestBuilder(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -237,16 +399,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("continueOptimization", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -257,7 +438,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder continueOptimizationRequestBuilder(UUID id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
+  private HttpRequest.Builder continueOptimizationRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling continueOptimization");
@@ -303,6 +484,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -315,8 +498,19 @@ public class OptimizationApi {
    * @param id A unique identifier of the optimization. (required)
    * @throws ApiException if fails to make API call
    */
-  public void deleteOptimization(UUID id) throws ApiException {
-    deleteOptimizationWithHttpInfo(id);
+  public void deleteOptimization(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    deleteOptimization(id, null);
+  }
+
+  /**
+   * 
+   * Deletes the optimization. Also stops the optimization if it is currently running. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteOptimization(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    deleteOptimizationWithHttpInfo(id, headers);
   }
 
   /**
@@ -326,8 +520,20 @@ public class OptimizationApi {
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Void> deleteOptimizationWithHttpInfo(UUID id) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = deleteOptimizationRequestBuilder(id);
+  public ApiResponse<Void> deleteOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return deleteOptimizationWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * Deletes the optimization. Also stops the optimization if it is currently running. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = deleteOptimizationRequestBuilder(id, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -335,21 +541,24 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("deleteOptimization", localVarResponse);
         }
-        return new ApiResponse<Void>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          null
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
         );
       } finally {
-        // Drain the InputStream
-        while (localVarResponse.body().read() != -1) {
-            // Ignore
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
         }
-        localVarResponse.body().close();
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -360,7 +569,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder deleteOptimizationRequestBuilder(UUID id) throws ApiException {
+  private HttpRequest.Builder deleteOptimizationRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling deleteOptimization");
@@ -379,6 +588,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -392,8 +603,20 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationProgress
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationProgress getOptimizationProgress(UUID id) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationProgress> localVarResponse = getOptimizationProgressWithHttpInfo(id);
+  public RouteOptimizationOptimizationProgress getOptimizationProgress(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getOptimizationProgress(id, null);
+  }
+
+  /**
+   * 
+   * Retrieves the optimization progress. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationProgress
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationProgress getOptimizationProgress(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationProgress> localVarResponse = getOptimizationProgressWithHttpInfo(id, headers);
     return localVarResponse.getData();
   }
 
@@ -404,8 +627,20 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationProgress&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationProgress> getOptimizationProgressWithHttpInfo(UUID id) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getOptimizationProgressRequestBuilder(id);
+  public ApiResponse<RouteOptimizationOptimizationProgress> getOptimizationProgressWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return getOptimizationProgressWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * Retrieves the optimization progress. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationProgress&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationProgress> getOptimizationProgressWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getOptimizationProgressRequestBuilder(id, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -413,16 +648,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getOptimizationProgress", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationProgress>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationProgress responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationProgress>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationProgress>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationProgress>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -433,7 +687,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getOptimizationProgressRequestBuilder(UUID id) throws ApiException {
+  private HttpRequest.Builder getOptimizationProgressRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getOptimizationProgress");
@@ -452,6 +706,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -466,8 +722,21 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationRequest
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationRequest getOptimizationRequest(UUID id, String routes) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = getOptimizationRequestWithHttpInfo(id, routes);
+  public RouteOptimizationOptimizationRequest getOptimizationRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String routes) throws ApiException {
+    return getOptimizationRequest(id, routes, null);
+  }
+
+  /**
+   * 
+   * Retrieves the request for the optimization, optionally with routes from the result included to easily start an optimization from the current state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routes Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationRequest
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationRequest getOptimizationRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = getOptimizationRequestWithHttpInfo(id, routes, headers);
     return localVarResponse.getData();
   }
 
@@ -479,8 +748,21 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationRequest&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationRequest> getOptimizationRequestWithHttpInfo(UUID id, String routes) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getOptimizationRequestRequestBuilder(id, routes);
+  public ApiResponse<RouteOptimizationOptimizationRequest> getOptimizationRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String routes) throws ApiException {
+    return getOptimizationRequestWithHttpInfo(id, routes, null);
+  }
+
+  /**
+   * 
+   * Retrieves the request for the optimization, optionally with routes from the result included to easily start an optimization from the current state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routes Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationRequest&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationRequest> getOptimizationRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getOptimizationRequestRequestBuilder(id, routes, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -488,16 +770,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getOptimizationRequest", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationRequest>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationRequest responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationRequest>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationRequest>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationRequest>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -508,7 +809,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getOptimizationRequestRequestBuilder(UUID id, String routes) throws ApiException {
+  private HttpRequest.Builder getOptimizationRequestRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getOptimizationRequest");
@@ -542,6 +843,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -556,8 +859,21 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult getOptimizationResult(UUID id, Integer longPollingDuration) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = getOptimizationResultWithHttpInfo(id, longPollingDuration);
+  public RouteOptimizationOptimizationResult getOptimizationResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getOptimizationResult(id, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * Retrieves the current result of the optimization. While the optimization is running, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. While a newly created revision of the optimization is still being calculated, the result of the previous revision is returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult getOptimizationResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = getOptimizationResultWithHttpInfo(id, longPollingDuration, headers);
     return localVarResponse.getData();
   }
 
@@ -569,8 +885,21 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> getOptimizationResultWithHttpInfo(UUID id, Integer longPollingDuration) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getOptimizationResultRequestBuilder(id, longPollingDuration);
+  public ApiResponse<RouteOptimizationOptimizationResult> getOptimizationResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getOptimizationResultWithHttpInfo(id, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * Retrieves the current result of the optimization. While the optimization is running, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. While a newly created revision of the optimization is still being calculated, the result of the previous revision is returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> getOptimizationResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getOptimizationResultRequestBuilder(id, longPollingDuration, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -578,16 +907,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getOptimizationResult", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -598,7 +946,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getOptimizationResultRequestBuilder(UUID id, Integer longPollingDuration) throws ApiException {
+  private HttpRequest.Builder getOptimizationResultRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getOptimizationResult");
@@ -632,6 +980,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -640,29 +990,57 @@ public class OptimizationApi {
 
   /**
    * 
-   * Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
    * @param id A unique identifier of the optimization. (required)
    * @param revisionId A unique identifier of the revision of the optimization. (required)
    * @param routes Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
    * @return RouteOptimizationOptimizationRequest
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationRequest getRevisionRequest(UUID id, UUID revisionId, String routes) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = getRevisionRequestWithHttpInfo(id, revisionId, routes);
+  public RouteOptimizationOptimizationRequest getRevisionRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable String routes) throws ApiException {
+    return getRevisionRequest(id, revisionId, routes, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param revisionId A unique identifier of the revision of the optimization. (required)
+   * @param routes Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationRequest
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationRequest getRevisionRequest(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = getRevisionRequestWithHttpInfo(id, revisionId, routes, headers);
     return localVarResponse.getData();
   }
 
   /**
    * 
-   * Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
    * @param id A unique identifier of the optimization. (required)
    * @param revisionId A unique identifier of the revision of the optimization. (required)
    * @param routes Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
    * @return ApiResponse&lt;RouteOptimizationOptimizationRequest&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationRequest> getRevisionRequestWithHttpInfo(UUID id, UUID revisionId, String routes) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getRevisionRequestRequestBuilder(id, revisionId, routes);
+  public ApiResponse<RouteOptimizationOptimizationRequest> getRevisionRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable String routes) throws ApiException {
+    return getRevisionRequestWithHttpInfo(id, revisionId, routes, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param revisionId A unique identifier of the revision of the optimization. (required)
+   * @param routes Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationRequest&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationRequest> getRevisionRequestWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getRevisionRequestRequestBuilder(id, revisionId, routes, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -670,16 +1048,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getRevisionRequest", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationRequest>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationRequest responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationRequest>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationRequest>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationRequest>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -690,7 +1087,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getRevisionRequestRequestBuilder(UUID id, UUID revisionId, String routes) throws ApiException {
+  private HttpRequest.Builder getRevisionRequestRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable String routes, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getRevisionRequest");
@@ -729,6 +1126,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -737,29 +1136,57 @@ public class OptimizationApi {
 
   /**
    * 
-   * Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
    * @param id A unique identifier of the optimization. (required)
    * @param revisionId A unique identifier of the revision of the optimization. (required)
    * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult getRevisionResult(UUID id, UUID revisionId, Integer longPollingDuration) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = getRevisionResultWithHttpInfo(id, revisionId, longPollingDuration);
+  public RouteOptimizationOptimizationResult getRevisionResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getRevisionResult(id, revisionId, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param revisionId A unique identifier of the revision of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult getRevisionResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = getRevisionResultWithHttpInfo(id, revisionId, longPollingDuration, headers);
     return localVarResponse.getData();
   }
 
   /**
    * 
-   * Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
    * @param id A unique identifier of the optimization. (required)
    * @param revisionId A unique identifier of the revision of the optimization. (required)
    * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> getRevisionResultWithHttpInfo(UUID id, UUID revisionId, Integer longPollingDuration) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getRevisionResultRequestBuilder(id, revisionId, longPollingDuration);
+  public ApiResponse<RouteOptimizationOptimizationResult> getRevisionResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getRevisionResultWithHttpInfo(id, revisionId, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param revisionId A unique identifier of the revision of the optimization. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> getRevisionResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getRevisionResultRequestBuilder(id, revisionId, longPollingDuration, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -767,16 +1194,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getRevisionResult", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -787,7 +1233,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getRevisionResultRequestBuilder(UUID id, UUID revisionId, Integer longPollingDuration) throws ApiException {
+  private HttpRequest.Builder getRevisionResultRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID revisionId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getRevisionResult");
@@ -826,6 +1272,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -841,8 +1289,22 @@ public class OptimizationApi {
    * @return RouteOptimizationScheduleOrdersResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationScheduleOrdersResult getScheduleOrdersResult(UUID id, UUID scheduleOrdersId, Integer longPollingDuration) throws ApiException {
-    ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = getScheduleOrdersResultWithHttpInfo(id, scheduleOrdersId, longPollingDuration);
+  public RouteOptimizationScheduleOrdersResult getScheduleOrdersResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID scheduleOrdersId, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getScheduleOrdersResult(id, scheduleOrdersId, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of a schedule-orders request. While the search is running, the list of options is empty. Once succeeded, each option describes a distinct way to schedule the requested orders, including the routes containing those orders, the resulting violations and metrics, and the identifier of the revision it is stored as. Zstd or Gzip-encoded content is returned in the response if accepted by the client.  Use &#x60;longPollingDuration&#x60; to wait for the search to complete within this same call. If it has not completed by then, the current state of the search is returned with status &#x60;RUNNING&#x60;.
+   * @param id A unique identifier of the optimization. (required)
+   * @param scheduleOrdersId A unique identifier of the schedule-orders request. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationScheduleOrdersResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationScheduleOrdersResult getScheduleOrdersResult(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID scheduleOrdersId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = getScheduleOrdersResultWithHttpInfo(id, scheduleOrdersId, longPollingDuration, headers);
     return localVarResponse.getData();
   }
 
@@ -855,8 +1317,22 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationScheduleOrdersResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationScheduleOrdersResult> getScheduleOrdersResultWithHttpInfo(UUID id, UUID scheduleOrdersId, Integer longPollingDuration) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getScheduleOrdersResultRequestBuilder(id, scheduleOrdersId, longPollingDuration);
+  public ApiResponse<RouteOptimizationScheduleOrdersResult> getScheduleOrdersResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID scheduleOrdersId, @jakarta.annotation.Nullable Integer longPollingDuration) throws ApiException {
+    return getScheduleOrdersResultWithHttpInfo(id, scheduleOrdersId, longPollingDuration, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the result of a schedule-orders request. While the search is running, the list of options is empty. Once succeeded, each option describes a distinct way to schedule the requested orders, including the routes containing those orders, the resulting violations and metrics, and the identifier of the revision it is stored as. Zstd or Gzip-encoded content is returned in the response if accepted by the client.  Use &#x60;longPollingDuration&#x60; to wait for the search to complete within this same call. If it has not completed by then, the current state of the search is returned with status &#x60;RUNNING&#x60;.
+   * @param id A unique identifier of the optimization. (required)
+   * @param scheduleOrdersId A unique identifier of the schedule-orders request. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationScheduleOrdersResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationScheduleOrdersResult> getScheduleOrdersResultWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID scheduleOrdersId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getScheduleOrdersResultRequestBuilder(id, scheduleOrdersId, longPollingDuration, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -864,16 +1340,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("getScheduleOrdersResult", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationScheduleOrdersResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationScheduleOrdersResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationScheduleOrdersResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationScheduleOrdersResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationScheduleOrdersResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -884,7 +1379,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder getScheduleOrdersResultRequestBuilder(UUID id, UUID scheduleOrdersId, Integer longPollingDuration) throws ApiException {
+  private HttpRequest.Builder getScheduleOrdersResultRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull UUID scheduleOrdersId, @jakarta.annotation.Nullable Integer longPollingDuration, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getScheduleOrdersResult");
@@ -923,6 +1418,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -945,8 +1442,29 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationSummaries
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationSummaries listOptimizations(String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, OffsetDateTime deletionBefore, OffsetDateTime deletionAfter, String name, List<String> tags, List<RouteOptimizationOptimizationStatus> statuses, List<UUID> optimizationIds) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationSummaries> localVarResponse = listOptimizationsWithHttpInfo(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds);
+  public RouteOptimizationOptimizationSummaries listOptimizations(@jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable OffsetDateTime deletionBefore, @jakarta.annotation.Nullable OffsetDateTime deletionAfter, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable List<String> tags, @jakarta.annotation.Nullable List<RouteOptimizationOptimizationStatus> statuses, @jakarta.annotation.Nullable List<UUID> optimizationIds) throws ApiException {
+    return listOptimizations(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds, null);
+  }
+
+  /**
+   * 
+   * Retrieves a list of optimization summaries that match the specified search criteria. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param cursor A pagination cursor for retrieving the next page of results. Use the &#x60;nextCursor&#x60; value from a previous response to fetch subsequent pages. Omit this parameter to retrieve the first page of optimizations. (optional)
+   * @param limit Maximum number of optimizations to return per page. If more results exist, the response includes a &#x60;nextCursor&#x60; value for pagination. Use this cursor in subsequent requests to retrieve additional pages. (optional, default to 50)
+   * @param createdBefore Filter optimizations created before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param createdAfter Filter optimizations created after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param deletionBefore Filter optimizations which are to be deleted before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param deletionAfter Filter optimizations which are to be deleted after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param name Filter optimizations containing this name. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges). (optional)
+   * @param tags Filter optimizations containing all of these tags. (optional)
+   * @param statuses Filter optimizations having any of these statuses. (optional)
+   * @param optimizationIds Filter optimizations having any of these ids. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationSummaries
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationSummaries listOptimizations(@jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable OffsetDateTime deletionBefore, @jakarta.annotation.Nullable OffsetDateTime deletionAfter, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable List<String> tags, @jakarta.annotation.Nullable List<RouteOptimizationOptimizationStatus> statuses, @jakarta.annotation.Nullable List<UUID> optimizationIds, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationSummaries> localVarResponse = listOptimizationsWithHttpInfo(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds, headers);
     return localVarResponse.getData();
   }
 
@@ -966,8 +1484,29 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationSummaries&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationSummaries> listOptimizationsWithHttpInfo(String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, OffsetDateTime deletionBefore, OffsetDateTime deletionAfter, String name, List<String> tags, List<RouteOptimizationOptimizationStatus> statuses, List<UUID> optimizationIds) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = listOptimizationsRequestBuilder(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds);
+  public ApiResponse<RouteOptimizationOptimizationSummaries> listOptimizationsWithHttpInfo(@jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable OffsetDateTime deletionBefore, @jakarta.annotation.Nullable OffsetDateTime deletionAfter, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable List<String> tags, @jakarta.annotation.Nullable List<RouteOptimizationOptimizationStatus> statuses, @jakarta.annotation.Nullable List<UUID> optimizationIds) throws ApiException {
+    return listOptimizationsWithHttpInfo(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds, null);
+  }
+
+  /**
+   * 
+   * Retrieves a list of optimization summaries that match the specified search criteria. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param cursor A pagination cursor for retrieving the next page of results. Use the &#x60;nextCursor&#x60; value from a previous response to fetch subsequent pages. Omit this parameter to retrieve the first page of optimizations. (optional)
+   * @param limit Maximum number of optimizations to return per page. If more results exist, the response includes a &#x60;nextCursor&#x60; value for pagination. Use this cursor in subsequent requests to retrieve additional pages. (optional, default to 50)
+   * @param createdBefore Filter optimizations created before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param createdAfter Filter optimizations created after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param deletionBefore Filter optimizations which are to be deleted before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param deletionAfter Filter optimizations which are to be deleted after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param name Filter optimizations containing this name. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges). (optional)
+   * @param tags Filter optimizations containing all of these tags. (optional)
+   * @param statuses Filter optimizations having any of these statuses. (optional)
+   * @param optimizationIds Filter optimizations having any of these ids. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationSummaries&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationSummaries> listOptimizationsWithHttpInfo(@jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable OffsetDateTime deletionBefore, @jakarta.annotation.Nullable OffsetDateTime deletionAfter, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable List<String> tags, @jakarta.annotation.Nullable List<RouteOptimizationOptimizationStatus> statuses, @jakarta.annotation.Nullable List<UUID> optimizationIds, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listOptimizationsRequestBuilder(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -975,16 +1514,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("listOptimizations", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationSummaries>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationSummaries responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationSummaries>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationSummaries>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationSummaries>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -995,7 +1553,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder listOptimizationsRequestBuilder(String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, OffsetDateTime deletionBefore, OffsetDateTime deletionAfter, String name, List<String> tags, List<RouteOptimizationOptimizationStatus> statuses, List<UUID> optimizationIds) throws ApiException {
+  private HttpRequest.Builder listOptimizationsRequestBuilder(@jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable OffsetDateTime deletionBefore, @jakarta.annotation.Nullable OffsetDateTime deletionAfter, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable List<String> tags, @jakarta.annotation.Nullable List<RouteOptimizationOptimizationStatus> statuses, @jakarta.annotation.Nullable List<UUID> optimizationIds, Map<String, String> headers) throws ApiException {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1042,6 +1600,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1060,8 +1620,25 @@ public class OptimizationApi {
    * @return RouteOptimizationRevisionSummaries
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationRevisionSummaries listRevisions(UUID id, String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, List<UUID> revisionIds) throws ApiException {
-    ApiResponse<RouteOptimizationRevisionSummaries> localVarResponse = listRevisionsWithHttpInfo(id, cursor, limit, createdBefore, createdAfter, revisionIds);
+  public RouteOptimizationRevisionSummaries listRevisions(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable List<UUID> revisionIds) throws ApiException {
+    return listRevisions(id, cursor, limit, createdBefore, createdAfter, revisionIds, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the revisions of an optimization that match the specified search criteria, along with the current revision of the optimization. Only revisions that have been the current revision of the optimization at some point are listed, so a revision produced by the *scheduleOrders* endpoint appears once it has been applied. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param cursor A pagination cursor for retrieving the next page of results. Use the &#x60;nextCursor&#x60; value from a previous response to fetch subsequent pages. Omit this parameter to retrieve the first page of revisions. (optional)
+   * @param limit Maximum number of revisions to return per page. If more results exist, the response includes a &#x60;nextCursor&#x60; value for pagination. Use this cursor in subsequent requests to retrieve additional pages. (optional, default to 50)
+   * @param createdBefore Filter revisions created before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param createdAfter Filter revisions created after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param revisionIds Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationRevisionSummaries
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationRevisionSummaries listRevisions(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable List<UUID> revisionIds, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationRevisionSummaries> localVarResponse = listRevisionsWithHttpInfo(id, cursor, limit, createdBefore, createdAfter, revisionIds, headers);
     return localVarResponse.getData();
   }
 
@@ -1077,8 +1654,25 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationRevisionSummaries&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationRevisionSummaries> listRevisionsWithHttpInfo(UUID id, String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, List<UUID> revisionIds) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = listRevisionsRequestBuilder(id, cursor, limit, createdBefore, createdAfter, revisionIds);
+  public ApiResponse<RouteOptimizationRevisionSummaries> listRevisionsWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable List<UUID> revisionIds) throws ApiException {
+    return listRevisionsWithHttpInfo(id, cursor, limit, createdBefore, createdAfter, revisionIds, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Retrieves the revisions of an optimization that match the specified search criteria, along with the current revision of the optimization. Only revisions that have been the current revision of the optimization at some point are listed, so a revision produced by the *scheduleOrders* endpoint appears once it has been applied. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param cursor A pagination cursor for retrieving the next page of results. Use the &#x60;nextCursor&#x60; value from a previous response to fetch subsequent pages. Omit this parameter to retrieve the first page of revisions. (optional)
+   * @param limit Maximum number of revisions to return per page. If more results exist, the response includes a &#x60;nextCursor&#x60; value for pagination. Use this cursor in subsequent requests to retrieve additional pages. (optional, default to 50)
+   * @param createdBefore Filter revisions created before this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param createdAfter Filter revisions created after this date and time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). (optional)
+   * @param revisionIds Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationRevisionSummaries&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationRevisionSummaries> listRevisionsWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable List<UUID> revisionIds, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listRevisionsRequestBuilder(id, cursor, limit, createdBefore, createdAfter, revisionIds, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1086,16 +1680,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("listRevisions", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationRevisionSummaries>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationRevisionSummaries responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationRevisionSummaries>() {});
+        
+
         return new ApiResponse<RouteOptimizationRevisionSummaries>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationRevisionSummaries>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1106,7 +1719,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder listRevisionsRequestBuilder(UUID id, String cursor, Integer limit, OffsetDateTime createdBefore, OffsetDateTime createdAfter, List<UUID> revisionIds) throws ApiException {
+  private HttpRequest.Builder listRevisionsRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nullable String cursor, @jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable OffsetDateTime createdBefore, @jakarta.annotation.Nullable OffsetDateTime createdAfter, @jakarta.annotation.Nullable List<UUID> revisionIds, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling listRevisions");
@@ -1148,6 +1761,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1164,8 +1779,23 @@ public class OptimizationApi {
    * @return RouteOptimizationScheduleOrdersResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationScheduleOrdersResult scheduleOrders(UUID id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = scheduleOrdersWithHttpInfo(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
+  public RouteOptimizationScheduleOrdersResult scheduleOrders(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return scheduleOrders(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Explores ways to schedule a set of orders into the routes of the current result of an optimization without re-optimizing all of those routes. The current revision of the optimization must have succeeded. Orders that are currently unscheduled are added to a route, while orders that are already scheduled are moved. In contrast to an optimization, this search also considers options that violate constraints. Each option is stored as a revision of the optimization, which becomes the current result once that option is applied. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The search runs asynchronously, but the response already carries its result: use &#x60;longPollingDuration&#x60; to wait for the search to complete within this same call. If it has not completed by then, the result is returned with status &#x60;RUNNING&#x60; and the remaining options can be retrieved from the *getScheduleOrdersResult* endpoint using the returned &#x60;id&#x60;.  A limited number of schedule-orders searches may run in parallel for the same optimization; a request beyond that limit is rejected with a conflict. A schedule-orders search is also rejected with a conflict while a mutating edit that changes the optimization&#39;s revision (such as *unscheduleOrders*) is still in progress.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of exploring options from a result the request was not based on.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationScheduleOrdersRequest The orders to schedule together with the settings, positions and grouping constraints to consider. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the result is returned immediately, before the search has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationScheduleOrdersResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationScheduleOrdersResult scheduleOrders(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = scheduleOrdersWithHttpInfo(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     return localVarResponse.getData();
   }
 
@@ -1179,8 +1809,23 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationScheduleOrdersResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationScheduleOrdersResult> scheduleOrdersWithHttpInfo(UUID id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = scheduleOrdersRequestBuilder(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
+  public ApiResponse<RouteOptimizationScheduleOrdersResult> scheduleOrdersWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return scheduleOrdersWithHttpInfo(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Explores ways to schedule a set of orders into the routes of the current result of an optimization without re-optimizing all of those routes. The current revision of the optimization must have succeeded. Orders that are currently unscheduled are added to a route, while orders that are already scheduled are moved. In contrast to an optimization, this search also considers options that violate constraints. Each option is stored as a revision of the optimization, which becomes the current result once that option is applied. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The search runs asynchronously, but the response already carries its result: use &#x60;longPollingDuration&#x60; to wait for the search to complete within this same call. If it has not completed by then, the result is returned with status &#x60;RUNNING&#x60; and the remaining options can be retrieved from the *getScheduleOrdersResult* endpoint using the returned &#x60;id&#x60;.  A limited number of schedule-orders searches may run in parallel for the same optimization; a request beyond that limit is rejected with a conflict. A schedule-orders search is also rejected with a conflict while a mutating edit that changes the optimization&#39;s revision (such as *unscheduleOrders*) is still in progress.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of exploring options from a result the request was not based on.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationScheduleOrdersRequest The orders to schedule together with the settings, positions and grouping constraints to consider. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the result is returned immediately, before the search has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationScheduleOrdersResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationScheduleOrdersResult> scheduleOrdersWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = scheduleOrdersRequestBuilder(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1188,16 +1833,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("scheduleOrders", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationScheduleOrdersResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationScheduleOrdersResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationScheduleOrdersResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationScheduleOrdersResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationScheduleOrdersResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1208,7 +1872,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder scheduleOrdersRequestBuilder(UUID id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
+  private HttpRequest.Builder scheduleOrdersRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling scheduleOrders");
@@ -1254,6 +1918,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1270,8 +1936,23 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult setCurrentRevision(UUID id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = setCurrentRevisionWithHttpInfo(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId);
+  public RouteOptimizationOptimizationResult setCurrentRevision(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return setCurrentRevision(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Sets the current revision of the optimization to an existing revision. The referenced revision becomes the current one and its result is returned. The revision must belong to the given optimization. The current revision of the optimization must have succeeded or failed when making this call, otherwise a conflict is returned. A conflict is also returned while an edit that changes the optimization&#39;s revision (such as *unscheduleOrders*) is still in progress. The revision that is set may still be running. Use this endpoint to apply an option found by the *scheduleOrders* endpoint. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  When the revision that is set is still running, use &#x60;longPollingDuration&#x60; to wait for it to complete within this same call. If it has not completed by then, the current state of that revision is returned.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of discarding a revision that another request made current in the meantime.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationSetCurrentRevisionRequest The revision that should become the current one. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision that is set finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, even when that revision is still running. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult setCurrentRevision(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = setCurrentRevisionWithHttpInfo(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     return localVarResponse.getData();
   }
 
@@ -1285,8 +1966,23 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> setCurrentRevisionWithHttpInfo(UUID id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = setCurrentRevisionRequestBuilder(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId);
+  public ApiResponse<RouteOptimizationOptimizationResult> setCurrentRevisionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return setCurrentRevisionWithHttpInfo(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Sets the current revision of the optimization to an existing revision. The referenced revision becomes the current one and its result is returned. The revision must belong to the given optimization. The current revision of the optimization must have succeeded or failed when making this call, otherwise a conflict is returned. A conflict is also returned while an edit that changes the optimization&#39;s revision (such as *unscheduleOrders*) is still in progress. The revision that is set may still be running. Use this endpoint to apply an option found by the *scheduleOrders* endpoint. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  When the revision that is set is still running, use &#x60;longPollingDuration&#x60; to wait for it to complete within this same call. If it has not completed by then, the current state of that revision is returned.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of discarding a revision that another request made current in the meantime.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationSetCurrentRevisionRequest The revision that should become the current one. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision that is set finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, even when that revision is still running. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> setCurrentRevisionWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = setCurrentRevisionRequestBuilder(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1294,16 +1990,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("setCurrentRevision", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1314,7 +2029,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder setCurrentRevisionRequestBuilder(UUID id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
+  private HttpRequest.Builder setCurrentRevisionRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling setCurrentRevision");
@@ -1360,6 +2075,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1373,8 +2090,20 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationIdentifier
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationIdentifier startOptimization(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationIdentifier> localVarResponse = startOptimizationWithHttpInfo(routeOptimizationOptimizationRequest);
+  public RouteOptimizationOptimizationIdentifier startOptimization(@jakarta.annotation.Nonnull RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest) throws ApiException {
+    return startOptimization(routeOptimizationOptimizationRequest, null);
+  }
+
+  /**
+   * 
+   * Initiates a cost-minimizing optimization that efficiently schedules orders onto routes. The routes are assigned to the provided vehicles and satisfy the given constraints. Once the optimization is accepted, the optimization starts for the requested duration after which the resulting routes can be retrieved. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+   * @param routeOptimizationOptimizationRequest The data needed to optimize the routes. (required)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationIdentifier
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationIdentifier startOptimization(@jakarta.annotation.Nonnull RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationIdentifier> localVarResponse = startOptimizationWithHttpInfo(routeOptimizationOptimizationRequest, headers);
     return localVarResponse.getData();
   }
 
@@ -1385,8 +2114,20 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationIdentifier&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationIdentifier> startOptimizationWithHttpInfo(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = startOptimizationRequestBuilder(routeOptimizationOptimizationRequest);
+  public ApiResponse<RouteOptimizationOptimizationIdentifier> startOptimizationWithHttpInfo(@jakarta.annotation.Nonnull RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest) throws ApiException {
+    return startOptimizationWithHttpInfo(routeOptimizationOptimizationRequest, null);
+  }
+
+  /**
+   * 
+   * Initiates a cost-minimizing optimization that efficiently schedules orders onto routes. The routes are assigned to the provided vehicles and satisfy the given constraints. Once the optimization is accepted, the optimization starts for the requested duration after which the resulting routes can be retrieved. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+   * @param routeOptimizationOptimizationRequest The data needed to optimize the routes. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationIdentifier&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationIdentifier> startOptimizationWithHttpInfo(@jakarta.annotation.Nonnull RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = startOptimizationRequestBuilder(routeOptimizationOptimizationRequest, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1394,16 +2135,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("startOptimization", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationIdentifier>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationIdentifier responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationIdentifier>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationIdentifier>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationIdentifier>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1414,7 +2174,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder startOptimizationRequestBuilder(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest) throws ApiException {
+  private HttpRequest.Builder startOptimizationRequestBuilder(@jakarta.annotation.Nonnull RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'routeOptimizationOptimizationRequest' is set
     if (routeOptimizationOptimizationRequest == null) {
       throw new ApiException(400, "Missing the required parameter 'routeOptimizationOptimizationRequest' when calling startOptimization");
@@ -1438,6 +2198,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1450,8 +2212,19 @@ public class OptimizationApi {
    * @param id A unique identifier of the optimization. (required)
    * @throws ApiException if fails to make API call
    */
-  public void stopOptimization(UUID id) throws ApiException {
-    stopOptimizationWithHttpInfo(id);
+  public void stopOptimization(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    stopOptimization(id, null);
+  }
+
+  /**
+   * 
+   * Stops an optimization. Once accepted, the optimization will stop as soon as possible and the final state of the routes can be retrieved. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void stopOptimization(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    stopOptimizationWithHttpInfo(id, headers);
   }
 
   /**
@@ -1461,8 +2234,20 @@ public class OptimizationApi {
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Void> stopOptimizationWithHttpInfo(UUID id) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = stopOptimizationRequestBuilder(id);
+  public ApiResponse<Void> stopOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id) throws ApiException {
+    return stopOptimizationWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * Stops an optimization. Once accepted, the optimization will stop as soon as possible and the final state of the routes can be retrieved. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+   * @param id A unique identifier of the optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> stopOptimizationWithHttpInfo(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = stopOptimizationRequestBuilder(id, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1470,21 +2255,24 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("stopOptimization", localVarResponse);
         }
-        return new ApiResponse<Void>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          null
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
         );
       } finally {
-        // Drain the InputStream
-        while (localVarResponse.body().read() != -1) {
-            // Ignore
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
         }
-        localVarResponse.body().close();
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1495,7 +2283,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder stopOptimizationRequestBuilder(UUID id) throws ApiException {
+  private HttpRequest.Builder stopOptimizationRequestBuilder(@jakarta.annotation.Nonnull UUID id, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling stopOptimization");
@@ -1514,6 +2302,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1530,8 +2320,23 @@ public class OptimizationApi {
    * @return RouteOptimizationOptimizationResult
    * @throws ApiException if fails to make API call
    */
-  public RouteOptimizationOptimizationResult unscheduleOrders(UUID id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = unscheduleOrdersWithHttpInfo(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
+  public RouteOptimizationOptimizationResult unscheduleOrders(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return unscheduleOrders(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Unschedules the specified orders from the current result of an optimization. The current revision of the optimization must have succeeded. This creates a new revision of the optimization in which the given orders are no longer scheduled, while the remaining routes are preserved. The new revision automatically becomes the current one. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  This edit requires exclusive access to the optimization: it is rejected with a conflict while any other edit of the same optimization is still in progress, and while it is in progress any other edit of that optimization (such as *scheduleOrders*) is likewise rejected with a conflict.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of unscheduling the orders from a result the request was not based on.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationUnscheduleOrdersRequest The orders that should be unscheduled. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return RouteOptimizationOptimizationResult
+   * @throws ApiException if fails to make API call
+   */
+  public RouteOptimizationOptimizationResult unscheduleOrders(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = unscheduleOrdersWithHttpInfo(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     return localVarResponse.getData();
   }
 
@@ -1545,8 +2350,23 @@ public class OptimizationApi {
    * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<RouteOptimizationOptimizationResult> unscheduleOrdersWithHttpInfo(UUID id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = unscheduleOrdersRequestBuilder(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
+  public ApiResponse<RouteOptimizationOptimizationResult> unscheduleOrdersWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId) throws ApiException {
+    return unscheduleOrdersWithHttpInfo(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, null);
+  }
+
+  /**
+   * 
+   * **This operation is in an experimental state and may change at any time.**  Unschedules the specified orders from the current result of an optimization. The current revision of the optimization must have succeeded. This creates a new revision of the optimization in which the given orders are no longer scheduled, while the remaining routes are preserved. The new revision automatically becomes the current one. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use &#x60;longPollingDuration&#x60; to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  This edit requires exclusive access to the optimization: it is rejected with a conflict while any other edit of the same optimization is still in progress, and while it is in progress any other edit of that optimization (such as *scheduleOrders*) is likewise rejected with a conflict.  Use &#x60;expectedCurrentRevisionId&#x60; to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of unscheduling the orders from a result the request was not based on.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationUnscheduleOrdersRequest The orders that should be unscheduled. (required)
+   * @param longPollingDuration Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the new revision finishes or new intermediate results become available. When omitted or set to 0, the result is returned immediately, before the new revision has had a chance to finish. (optional, default to 0)
+   * @param expectedCurrentRevisionId Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RouteOptimizationOptimizationResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RouteOptimizationOptimizationResult> unscheduleOrdersWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = unscheduleOrdersRequestBuilder(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1554,16 +2374,35 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("unscheduleOrders", localVarResponse);
         }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RouteOptimizationOptimizationResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RouteOptimizationOptimizationResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RouteOptimizationOptimizationResult>() {});
+        
+
         return new ApiResponse<RouteOptimizationOptimizationResult>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          localVarResponse.body() == null ? null : memberVarObjectMapper.readValue(localVarResponse.body(), new TypeReference<RouteOptimizationOptimizationResult>() {}) // closes the InputStream
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
         );
       } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1574,7 +2413,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder unscheduleOrdersRequestBuilder(UUID id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, Integer longPollingDuration, UUID expectedCurrentRevisionId) throws ApiException {
+  private HttpRequest.Builder unscheduleOrdersRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, @jakarta.annotation.Nullable Integer longPollingDuration, @jakarta.annotation.Nullable UUID expectedCurrentRevisionId, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling unscheduleOrders");
@@ -1620,6 +2459,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
@@ -1633,8 +2474,20 @@ public class OptimizationApi {
    * @param routeOptimizationUpdateMetadataRequest The metadata to update for an optimization. (required)
    * @throws ApiException if fails to make API call
    */
-  public void updateOptimizationMetadata(UUID id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest) throws ApiException {
-    updateOptimizationMetadataWithHttpInfo(id, routeOptimizationUpdateMetadataRequest);
+  public void updateOptimizationMetadata(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest) throws ApiException {
+    updateOptimizationMetadata(id, routeOptimizationUpdateMetadataRequest, null);
+  }
+
+  /**
+   * 
+   * Updates the metadata of an optimization.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationUpdateMetadataRequest The metadata to update for an optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void updateOptimizationMetadata(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, Map<String, String> headers) throws ApiException {
+    updateOptimizationMetadataWithHttpInfo(id, routeOptimizationUpdateMetadataRequest, headers);
   }
 
   /**
@@ -1645,8 +2498,21 @@ public class OptimizationApi {
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Void> updateOptimizationMetadataWithHttpInfo(UUID id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = updateOptimizationMetadataRequestBuilder(id, routeOptimizationUpdateMetadataRequest);
+  public ApiResponse<Void> updateOptimizationMetadataWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest) throws ApiException {
+    return updateOptimizationMetadataWithHttpInfo(id, routeOptimizationUpdateMetadataRequest, null);
+  }
+
+  /**
+   * 
+   * Updates the metadata of an optimization.
+   * @param id A unique identifier of the optimization. (required)
+   * @param routeOptimizationUpdateMetadataRequest The metadata to update for an optimization. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> updateOptimizationMetadataWithHttpInfo(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateOptimizationMetadataRequestBuilder(id, routeOptimizationUpdateMetadataRequest, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1654,21 +2520,24 @@ public class OptimizationApi {
       if (memberVarResponseInterceptor != null) {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
+      InputStream localVarResponseBody = null;
       try {
         if (localVarResponse.statusCode()/ 100 != 2) {
           throw getApiException("updateOptimizationMetadata", localVarResponse);
         }
-        return new ApiResponse<Void>(
-          localVarResponse.statusCode(),
-          localVarResponse.headers().map(),
-          null
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
         );
       } finally {
-        // Drain the InputStream
-        while (localVarResponse.body().read() != -1) {
-            // Ignore
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
         }
-        localVarResponse.body().close();
       }
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1679,7 +2548,7 @@ public class OptimizationApi {
     }
   }
 
-  private HttpRequest.Builder updateOptimizationMetadataRequestBuilder(UUID id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest) throws ApiException {
+  private HttpRequest.Builder updateOptimizationMetadataRequestBuilder(@jakarta.annotation.Nonnull UUID id, @jakarta.annotation.Nonnull RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling updateOptimizationMetadata");
@@ -1708,6 +2577,8 @@ public class OptimizationApi {
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
     if (memberVarInterceptor != null) {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }

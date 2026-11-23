@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Constrains tasks belonging a certain category to be executed before tasks belonging to another category on the route.
  */
@@ -38,119 +39,119 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationForbiddenTaskSequence.JSON_PROPERTY_SECOND_TASK_CATEGORY,
   RouteOptimizationForbiddenTaskSequence.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationForbiddenTaskSequence {
   public static final String JSON_PROPERTY_FIRST_TASK_CATEGORY = "firstTaskCategory";
+  @jakarta.annotation.Nonnull
   private String firstTaskCategory;
 
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationForbiddenTaskSequenceType type;
 
   public static final String JSON_PROPERTY_SECOND_TASK_CATEGORY = "secondTaskCategory";
+  @jakarta.annotation.Nonnull
   private String secondTaskCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationForbiddenTaskSequence() { 
   }
 
-  public RouteOptimizationForbiddenTaskSequence firstTaskCategory(String firstTaskCategory) {
+  public RouteOptimizationForbiddenTaskSequence firstTaskCategory(@jakarta.annotation.Nonnull String firstTaskCategory) {
     this.firstTaskCategory = firstTaskCategory;
     return this;
   }
 
-   /**
+  /**
    * The category of tasks that cannot be scheduled on the route before a task with the second task category. The constraint will be ignored if no task belongs to this category.
    * @return firstTaskCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_FIRST_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_FIRST_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getFirstTaskCategory() {
     return firstTaskCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FIRST_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_FIRST_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFirstTaskCategory(String firstTaskCategory) {
+  public void setFirstTaskCategory(@jakarta.annotation.Nonnull String firstTaskCategory) {
     this.firstTaskCategory = firstTaskCategory;
   }
 
 
-  public RouteOptimizationForbiddenTaskSequence type(RouteOptimizationForbiddenTaskSequenceType type) {
+  public RouteOptimizationForbiddenTaskSequence type(@jakarta.annotation.Nonnull RouteOptimizationForbiddenTaskSequenceType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationForbiddenTaskSequenceType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationForbiddenTaskSequenceType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationForbiddenTaskSequenceType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationForbiddenTaskSequence secondTaskCategory(String secondTaskCategory) {
+  public RouteOptimizationForbiddenTaskSequence secondTaskCategory(@jakarta.annotation.Nonnull String secondTaskCategory) {
     this.secondTaskCategory = secondTaskCategory;
     return this;
   }
 
-   /**
+  /**
    * The category of the tasks that must not be preceded in the route by tasks belonging to the first task category. The constraint will be ignored if no task belongs to this category.
    * @return secondTaskCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_SECOND_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_SECOND_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getSecondTaskCategory() {
     return secondTaskCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SECOND_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_SECOND_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSecondTaskCategory(String secondTaskCategory) {
+  public void setSecondTaskCategory(@jakarta.annotation.Nonnull String secondTaskCategory) {
     this.secondTaskCategory = secondTaskCategory;
   }
 
 
-  public RouteOptimizationForbiddenTaskSequence vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationForbiddenTaskSequence vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -195,10 +196,7 @@ public class RouteOptimizationForbiddenTaskSequence {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -235,22 +233,22 @@ public class RouteOptimizationForbiddenTaskSequence {
 
     // add `firstTaskCategory` to the URL query string
     if (getFirstTaskCategory() != null) {
-      joiner.add(String.format("%sfirstTaskCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFirstTaskCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfirstTaskCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFirstTaskCategory()))));
     }
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `secondTaskCategory` to the URL query string
     if (getSecondTaskCategory() != null) {
-      joiner.add(String.format("%ssecondTaskCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getSecondTaskCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%ssecondTaskCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSecondTaskCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

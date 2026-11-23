@@ -30,6 +30,7 @@ import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * RouteOptimizationWarning
  */
@@ -38,71 +39,72 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationWarning.JSON_PROPERTY_WARNING_CODE,
   RouteOptimizationWarning.JSON_PROPERTY_DETAILS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationWarning {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
+  @jakarta.annotation.Nonnull
   private String description;
 
   public static final String JSON_PROPERTY_WARNING_CODE = "warningCode";
+  @jakarta.annotation.Nonnull
   private String warningCode;
 
   public static final String JSON_PROPERTY_DETAILS = "details";
+  @jakarta.annotation.Nullable
   private Map<String, Object> details;
 
   public RouteOptimizationWarning() { 
   }
 
-  public RouteOptimizationWarning description(String description) {
+  public RouteOptimizationWarning description(@jakarta.annotation.Nonnull String description) {
     this.description = description;
     return this;
   }
 
-   /**
+  /**
    * A human readable message that describes the warning.
    * @return description
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDescription() {
     return description;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDescription(String description) {
+  public void setDescription(@jakarta.annotation.Nonnull String description) {
     this.description = description;
   }
 
 
-  public RouteOptimizationWarning warningCode(String warningCode) {
+  public RouteOptimizationWarning warningCode(@jakarta.annotation.Nonnull String warningCode) {
     this.warningCode = warningCode;
     return this;
   }
 
-   /**
+  /**
    * A constant string that can be used to identify this warning class programmatically.  If additional information is available for a warningCode, it will be provided as key-value pairs with the parameter **details**. The keys available for a specific warningCode are documented directly with the warningCode. Unless stated otherwise, the values are of type string.  As an example, the following warningCode provides four key-value pairs in the **details**. The keys are called **parameter**, **value**, **relatedParameter** and **relatedValue**. * &#x60;GENERAL_PARAMETER_IGNORED&#x60; - A parameter was ignored.   * &#x60;parameter&#x60; - The ignored parameter.   * &#x60;value&#x60; - The value of the ignored parameter.   * &#x60;relatedParameter&#x60; - The parameter which caused the parameter in question to be ignored.   * &#x60;relatedValue&#x60; - The value which caused the parameter in question to be ignored. Not present if the conflict is independent of the value.  Note that additional warningCode as well as the **details** of existing warningCode may be added at any time. Furthermore, the **description** may change at any time. * &#x60;ROUTE_OPTIMIZATION_VEHICLE_EMPTY_ROUTE_VIOLATED&#x60; - A vehicle is excluded from optimization because it cannot drive from start to end without violating constraints.   * &#x60;vehicleId&#x60; - The unique identifier of the vehicle. * &#x60;ROUTE_OPTIMIZATION_NO_VEHICLE_FOR_ORDER&#x60; - An order is excluded from optimization because it cannot be scheduled on any route of the provided vehicles.   * &#x60;orderId&#x60; - The unique identifier of the order.   * &#x60;reasons&#x60; - The reason(s) why this order could not be scheduled on any route of the provided vehicles (object). * &#x60;ROUTE_OPTIMIZATION_NO_ORDER_FOR_VEHICLE&#x60; - A vehicle is excluded from optimization because no order can be scheduled on the route of the vehicle.   * &#x60;vehicleId&#x60; - The unique identifier of the vehicle.   * &#x60;reasons&#x60; - The reason(s) why no orders could be scheduled on the route of this vehicle (object). * &#x60;ROUTE_OPTIMIZATION_NO_DEPOTS_FOR_VEHICLE&#x60; - A vehicle is excluded from optimization because no depot can be scheduled on the route of the vehicle.   * &#x60;vehicleId&#x60; - The unique identifier of the vehicle. * &#x60;ROUTE_OPTIMIZATION_LOCATION_UNREACHABLE&#x60; - Travel times and distances cannot be calculated to or from the provided location.   * &#x60;locationId&#x60; - The unique identifier of the location. * &#x60;ROUTE_OPTIMIZATION_TRAFFIC_DATA_MISSING&#x60; - Traffic data is missing for routes to and from some locations. Optimistic travel times will be used instead.   * &#x60;locationIds&#x60; - The unique identifiers of the locations to and from which traffic data is missing (array).   * &#x60;profile&#x60; - The vehicle routing profile for which traffic data is missing.   * &#x60;trafficMode&#x60; - The vehicle traffic mode for which traffic data is missing.
    * @return warningCode
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_WARNING_CODE)
+  @JsonProperty(value = JSON_PROPERTY_WARNING_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getWarningCode() {
     return warningCode;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_WARNING_CODE)
+  @JsonProperty(value = JSON_PROPERTY_WARNING_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setWarningCode(String warningCode) {
+  public void setWarningCode(@jakarta.annotation.Nonnull String warningCode) {
     this.warningCode = warningCode;
   }
 
 
-  public RouteOptimizationWarning details(Map<String, Object> details) {
+  public RouteOptimizationWarning details(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
     return this;
   }
@@ -115,22 +117,21 @@ public class RouteOptimizationWarning {
     return this;
   }
 
-   /**
+  /**
    * Additional properties specific to this class of warnings.
    * @return details
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-
   public Map<String, Object> getDetails() {
     return details;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDetails(Map<String, Object> details) {
+  public void setDetails(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
   }
 
@@ -173,10 +174,7 @@ public class RouteOptimizationWarning {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -213,20 +211,20 @@ public class RouteOptimizationWarning {
 
     // add `description` to the URL query string
     if (getDescription() != null) {
-      joiner.add(String.format("%sdescription%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDescription()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdescription%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDescription()))));
     }
 
     // add `warningCode` to the URL query string
     if (getWarningCode() != null) {
-      joiner.add(String.format("%swarningCode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getWarningCode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%swarningCode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWarningCode()))));
     }
 
     // add `details` to the URL query string
     if (getDetails() != null) {
       for (String _key : getDetails().keySet()) {
-        joiner.add(String.format("%sdetails%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, _key, containerSuffix),
-            getDetails().get(_key), URLEncoder.encode(String.valueOf(getDetails().get(_key)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sdetails%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getDetails().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getDetails().get(_key)))));
       }
     }
 

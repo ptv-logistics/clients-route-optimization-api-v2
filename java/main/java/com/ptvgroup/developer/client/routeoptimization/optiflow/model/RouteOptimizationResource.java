@@ -34,6 +34,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A resource that can be assigned to routes. Resources are shared assets that cannot be used simultaneously on multiple routes. When the optimization schedules two routes that share a resource, they will be separated in time. Important note: Used resources count as separate assets in your license allocation. The total asset count for any optimization includes the sum of vehicles and distinct shared resources, reflecting the additional resource dimension and optimisation complexity introduced by this feature. To avoid unexpected license impact, this capability requires explicit feature flag activation before use.
  */
@@ -46,86 +47,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResource.JSON_PROPERTY_CATEGORIES,
   RouteOptimizationResource.JSON_PROPERTY_ANNOTATIONS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResource {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_MINIMUM_BUFFER_DURATION = "minimumBufferDuration";
+  @jakarta.annotation.Nullable
   private Integer minimumBufferDuration = 0;
 
   public static final String JSON_PROPERTY_AVAILABILITIES = "availabilities";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationResourceAvailability> availabilities;
 
   public static final String JSON_PROPERTY_CONSTRAINTS = "constraints";
+  @jakarta.annotation.Nullable
   private RouteOptimizationResourceConstraints constraints;
 
   public static final String JSON_PROPERTY_COSTS = "costs";
+  @jakarta.annotation.Nullable
   private RouteOptimizationResourceCosts costs;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nonnull
   private List<String> categories;
 
   public static final String JSON_PROPERTY_ANNOTATIONS = "annotations";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationAnnotation> annotations = new ArrayList<>();
 
   public RouteOptimizationResource() { 
   }
 
-  public RouteOptimizationResource id(String id) {
+  public RouteOptimizationResource id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the resource.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationResource minimumBufferDuration(Integer minimumBufferDuration) {
+  public RouteOptimizationResource minimumBufferDuration(@jakarta.annotation.Nullable Integer minimumBufferDuration) {
     this.minimumBufferDuration = minimumBufferDuration;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;minimumDuration&#x60; in the &#x60;transition&#x60; of the resource&#39;s constraints instead.** The minimum duration [s] that must be scheduled between the end of one route and the start of another route using this resource. This allows for transition time, cleaning, or preparation between uses.
    * minimum: 0
    * @return minimumBufferDuration
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BUFFER_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BUFFER_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMinimumBufferDuration() {
     return minimumBufferDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MINIMUM_BUFFER_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MINIMUM_BUFFER_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinimumBufferDuration(Integer minimumBufferDuration) {
+  public void setMinimumBufferDuration(@jakarta.annotation.Nullable Integer minimumBufferDuration) {
     this.minimumBufferDuration = minimumBufferDuration;
   }
 
 
-  public RouteOptimizationResource availabilities(List<RouteOptimizationResourceAvailability> availabilities) {
+  public RouteOptimizationResource availabilities(@jakarta.annotation.Nullable List<RouteOptimizationResourceAvailability> availabilities) {
     this.availabilities = availabilities;
     return this;
   }
@@ -138,77 +144,74 @@ public class RouteOptimizationResource {
     return this;
   }
 
-   /**
+  /**
    * Defines when the resource is available and can be assigned to routes. An availability can hold several routes. When multiple availabilities are specified, they may not overlap in time. When no availabilities are specified, the resource is assumed to be always available.
    * @return availabilities
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_AVAILABILITIES)
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationResourceAvailability> getAvailabilities() {
     return availabilities;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_AVAILABILITIES)
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAvailabilities(List<RouteOptimizationResourceAvailability> availabilities) {
+  public void setAvailabilities(@jakarta.annotation.Nullable List<RouteOptimizationResourceAvailability> availabilities) {
     this.availabilities = availabilities;
   }
 
 
-  public RouteOptimizationResource constraints(RouteOptimizationResourceConstraints constraints) {
+  public RouteOptimizationResource constraints(@jakarta.annotation.Nullable RouteOptimizationResourceConstraints constraints) {
     this.constraints = constraints;
     return this;
   }
 
-   /**
+  /**
    * Get constraints
    * @return constraints
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationResourceConstraints getConstraints() {
     return constraints;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSTRAINTS)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setConstraints(RouteOptimizationResourceConstraints constraints) {
+  public void setConstraints(@jakarta.annotation.Nullable RouteOptimizationResourceConstraints constraints) {
     this.constraints = constraints;
   }
 
 
-  public RouteOptimizationResource costs(RouteOptimizationResourceCosts costs) {
+  public RouteOptimizationResource costs(@jakarta.annotation.Nullable RouteOptimizationResourceCosts costs) {
     this.costs = costs;
     return this;
   }
 
-   /**
+  /**
    * Get costs
    * @return costs
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationResourceCosts getCosts() {
     return costs;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COSTS)
+  @JsonProperty(value = JSON_PROPERTY_COSTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCosts(RouteOptimizationResourceCosts costs) {
+  public void setCosts(@jakarta.annotation.Nullable RouteOptimizationResourceCosts costs) {
     this.costs = costs;
   }
 
 
-  public RouteOptimizationResource categories(List<String> categories) {
+  public RouteOptimizationResource categories(@jakarta.annotation.Nonnull List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -221,27 +224,26 @@ public class RouteOptimizationResource {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the shared resource belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nonnull List<String> categories) {
     this.categories = categories;
   }
 
 
-  public RouteOptimizationResource annotations(List<RouteOptimizationAnnotation> annotations) {
+  public RouteOptimizationResource annotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
     return this;
   }
@@ -254,22 +256,21 @@ public class RouteOptimizationResource {
     return this;
   }
 
-   /**
+  /**
    * Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
    * @return annotations
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationAnnotation> getAnnotations() {
     return annotations;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ANNOTATIONS)
+  @JsonProperty(value = JSON_PROPERTY_ANNOTATIONS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAnnotations(List<RouteOptimizationAnnotation> annotations) {
+  public void setAnnotations(@jakarta.annotation.Nullable List<RouteOptimizationAnnotation> annotations) {
     this.annotations = annotations;
   }
 
@@ -320,10 +321,7 @@ public class RouteOptimizationResource {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -360,20 +358,20 @@ public class RouteOptimizationResource {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `minimumBufferDuration` to the URL query string
     if (getMinimumBufferDuration() != null) {
-      joiner.add(String.format("%sminimumBufferDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMinimumBufferDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sminimumBufferDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMinimumBufferDuration()))));
     }
 
     // add `availabilities` to the URL query string
     if (getAvailabilities() != null) {
       for (int i = 0; i < getAvailabilities().size(); i++) {
         if (getAvailabilities().get(i) != null) {
-          joiner.add(getAvailabilities().get(i).toUrlQueryString(String.format("%savailabilities%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAvailabilities().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%savailabilities%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -391,9 +389,9 @@ public class RouteOptimizationResource {
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 
@@ -401,8 +399,8 @@ public class RouteOptimizationResource {
     if (getAnnotations() != null) {
       for (int i = 0; i < getAnnotations().size(); i++) {
         if (getAnnotations().get(i) != null) {
-          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format("%sannotations%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getAnnotations().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sannotations%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

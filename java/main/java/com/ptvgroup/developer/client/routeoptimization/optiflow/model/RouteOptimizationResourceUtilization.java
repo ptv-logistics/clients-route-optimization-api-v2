@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Indicates how much the resource constraints affect route optimization potential.
  */
@@ -36,96 +37,96 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResourceUtilization.JSON_PROPERTY_VEHICLES,
   RouteOptimizationResourceUtilization.JSON_PROPERTY_ROUTES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResourceUtilization {
   public static final String JSON_PROPERTY_TOTAL_ROUTE_DURATION = "totalRouteDuration";
+  @jakarta.annotation.Nullable
   private Double totalRouteDuration;
 
   public static final String JSON_PROPERTY_VEHICLES = "vehicles";
+  @jakarta.annotation.Nullable
   private Double vehicles;
 
   public static final String JSON_PROPERTY_ROUTES = "routes";
+  @jakarta.annotation.Nullable
   private Double routes;
 
   public RouteOptimizationResourceUtilization() { 
   }
 
-  public RouteOptimizationResourceUtilization totalRouteDuration(Double totalRouteDuration) {
+  public RouteOptimizationResourceUtilization totalRouteDuration(@jakarta.annotation.Nullable Double totalRouteDuration) {
     this.totalRouteDuration = totalRouteDuration;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the resource&#39;s maximum total route duration affects route optimization potential. This is defined as the ratio of the resource&#39;s total route duration and the maximum total route duration of the resource. Omitted if no maximum total route duration constraint is defined on the resource.
    * minimum: 0
    * @return totalRouteDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TOTAL_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getTotalRouteDuration() {
     return totalRouteDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TOTAL_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTotalRouteDuration(Double totalRouteDuration) {
+  public void setTotalRouteDuration(@jakarta.annotation.Nullable Double totalRouteDuration) {
     this.totalRouteDuration = totalRouteDuration;
   }
 
 
-  public RouteOptimizationResourceUtilization vehicles(Double vehicles) {
+  public RouteOptimizationResourceUtilization vehicles(@jakarta.annotation.Nullable Double vehicles) {
     this.vehicles = vehicles;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;routes&#x60; instead.** Indicates how much the resource&#39;s maximum number of vehicles affects route optimization potential. This is defined as the ratio of the number of vehicles assigned to the resource and the maximum vehicles constraint of the resource. Omitted if no maximum vehicles constraint is defined on the resource.
    * minimum: 0
    * @return vehicles
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getVehicles() {
     return vehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicles(Double vehicles) {
+  public void setVehicles(@jakarta.annotation.Nullable Double vehicles) {
     this.vehicles = vehicles;
   }
 
 
-  public RouteOptimizationResourceUtilization routes(Double routes) {
+  public RouteOptimizationResourceUtilization routes(@jakarta.annotation.Nullable Double routes) {
     this.routes = routes;
     return this;
   }
 
-   /**
+  /**
    * Indicates how much the resource&#39;s maximum number of routes affects route optimization potential. This is defined as the ratio of the number of routes assigned to the resource and the &#x60;maximumRoutes&#x60; constraint of the resource. Omitted if no maximum routes constraint is defined on the resource.
    * minimum: 0
    * @return routes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRoutes() {
     return routes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoutes(Double routes) {
+  public void setRoutes(@jakarta.annotation.Nullable Double routes) {
     this.routes = routes;
   }
 
@@ -168,10 +169,7 @@ public class RouteOptimizationResourceUtilization {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -208,17 +206,17 @@ public class RouteOptimizationResourceUtilization {
 
     // add `totalRouteDuration` to the URL query string
     if (getTotalRouteDuration() != null) {
-      joiner.add(String.format("%stotalRouteDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTotalRouteDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stotalRouteDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotalRouteDuration()))));
     }
 
     // add `vehicles` to the URL query string
     if (getVehicles() != null) {
-      joiner.add(String.format("%svehicles%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicles()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicles%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicles()))));
     }
 
     // add `routes` to the URL query string
     if (getRoutes() != null) {
-      joiner.add(String.format("%sroutes%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRoutes()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sroutes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRoutes()))));
     }
 
     return joiner.toString();

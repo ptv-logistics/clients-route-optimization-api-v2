@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies an extra fixed cost and an increased cost per stop if the number of stops of a route exceeds a threshold. Either the fixed cost or the extra cost per stop must not be zero.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOverstopCost.JSON_PROPERTY_EXTRA_FIXED,
   RouteOptimizationOverstopCost.JSON_PROPERTY_EXTRA_PER_STOP
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOverstopCost {
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Integer threshold;
 
   public static final String JSON_PROPERTY_EXTRA_FIXED = "extraFixed";
+  @jakarta.annotation.Nullable
   private Double extraFixed = 0d;
 
   public static final String JSON_PROPERTY_EXTRA_PER_STOP = "extraPerStop";
+  @jakarta.annotation.Nullable
   private Double extraPerStop = 0d;
 
   public RouteOptimizationOverstopCost() { 
   }
 
-  public RouteOptimizationOverstopCost threshold(Integer threshold) {
+  public RouteOptimizationOverstopCost threshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the route&#39;s number of stops above which the extra costs apply.
    * minimum: 0
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Integer threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationOverstopCost extraFixed(Double extraFixed) {
+  public RouteOptimizationOverstopCost extraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra fixed cost when exceeding the threshold.
    * minimum: 0
    * @return extraFixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraFixed() {
     return extraFixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraFixed(Double extraFixed) {
+  public void setExtraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
   }
 
 
-  public RouteOptimizationOverstopCost extraPerStop(Double extraPerStop) {
+  public RouteOptimizationOverstopCost extraPerStop(@jakarta.annotation.Nullable Double extraPerStop) {
     this.extraPerStop = extraPerStop;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost for every stop above the threshold.
    * minimum: 0
    * @return extraPerStop
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_STOP)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraPerStop() {
     return extraPerStop;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_STOP)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraPerStop(Double extraPerStop) {
+  public void setExtraPerStop(@jakarta.annotation.Nullable Double extraPerStop) {
     this.extraPerStop = extraPerStop;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationOverstopCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationOverstopCost {
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraFixed` to the URL query string
     if (getExtraFixed() != null) {
-      joiner.add(String.format("%sextraFixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraFixed()))));
     }
 
     // add `extraPerStop` to the URL query string
     if (getExtraPerStop() != null) {
-      joiner.add(String.format("%sextraPerStop%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerStop()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerStop%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerStop()))));
     }
 
     return joiner.toString();

@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The settings needed to continue an optimization.
  */
@@ -39,43 +40,44 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationContinueOptimizationRequest.JSON_PROPERTY_SETTINGS,
   RouteOptimizationContinueOptimizationRequest.JSON_PROPERTY_ROUTES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationContinueOptimizationRequest {
   public static final String JSON_PROPERTY_SETTINGS = "settings";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationOptimizationSettings settings;
 
   public static final String JSON_PROPERTY_ROUTES = "routes";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRouteReconstructionStructure> routes = new ArrayList<>();
 
   public RouteOptimizationContinueOptimizationRequest() { 
   }
 
-  public RouteOptimizationContinueOptimizationRequest settings(RouteOptimizationOptimizationSettings settings) {
+  public RouteOptimizationContinueOptimizationRequest settings(@jakarta.annotation.Nonnull RouteOptimizationOptimizationSettings settings) {
     this.settings = settings;
     return this;
   }
 
-   /**
+  /**
    * Get settings
    * @return settings
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationOptimizationSettings getSettings() {
     return settings;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSettings(RouteOptimizationOptimizationSettings settings) {
+  public void setSettings(@jakarta.annotation.Nonnull RouteOptimizationOptimizationSettings settings) {
     this.settings = settings;
   }
 
 
-  public RouteOptimizationContinueOptimizationRequest routes(List<RouteOptimizationRouteReconstructionStructure> routes) {
+  public RouteOptimizationContinueOptimizationRequest routes(@jakarta.annotation.Nullable List<RouteOptimizationRouteReconstructionStructure> routes) {
     this.routes = routes;
     return this;
   }
@@ -88,22 +90,21 @@ public class RouteOptimizationContinueOptimizationRequest {
     return this;
   }
 
-   /**
+  /**
    * Defines how the routes of the current result should be reconstructed before the optimization continues, for each route individually. The route of a vehicle that is not provided here keeps the orders that cause constraint violations.
    * @return routes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRouteReconstructionStructure> getRoutes() {
     return routes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoutes(List<RouteOptimizationRouteReconstructionStructure> routes) {
+  public void setRoutes(@jakarta.annotation.Nullable List<RouteOptimizationRouteReconstructionStructure> routes) {
     this.routes = routes;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationContinueOptimizationRequest {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -191,8 +189,8 @@ public class RouteOptimizationContinueOptimizationRequest {
     if (getRoutes() != null) {
       for (int i = 0; i < getRoutes().size(); i++) {
         if (getRoutes().get(i) != null) {
-          joiner.add(getRoutes().get(i).toUrlQueryString(String.format("%sroutes%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getRoutes().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sroutes%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

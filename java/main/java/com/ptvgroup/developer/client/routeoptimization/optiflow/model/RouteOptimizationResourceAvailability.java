@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines when the resource is available and can be assigned to routes. The provided availabilities may not overlap in time. When no availabilities are specified, the resource is assumed to be always available.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResourceAvailability.JSON_PROPERTY_EARLIEST_START,
   RouteOptimizationResourceAvailability.JSON_PROPERTY_LATEST_END
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResourceAvailability {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_EARLIEST_START = "earliestStart";
+  @jakarta.annotation.Nullable
   private OffsetDateTime earliestStart;
 
   public static final String JSON_PROPERTY_LATEST_END = "latestEnd";
+  @jakarta.annotation.Nullable
   private OffsetDateTime latestEnd;
 
   public RouteOptimizationResourceAvailability() { 
   }
 
-  public RouteOptimizationResourceAvailability id(String id) {
+  public RouteOptimizationResourceAvailability id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the availability.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationResourceAvailability earliestStart(OffsetDateTime earliestStart) {
+  public RouteOptimizationResourceAvailability earliestStart(@jakarta.annotation.Nullable OffsetDateTime earliestStart) {
     this.earliestStart = earliestStart;
     return this;
   }
 
-   /**
+  /**
    * The earliest time assigned routes can start during this availability. This must be not be later than the availability&#39;s latest end time. When omitted the earliest start time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return earliestStart
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEarliestStart() {
     return earliestStart;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEarliestStart(OffsetDateTime earliestStart) {
+  public void setEarliestStart(@jakarta.annotation.Nullable OffsetDateTime earliestStart) {
     this.earliestStart = earliestStart;
   }
 
 
-  public RouteOptimizationResourceAvailability latestEnd(OffsetDateTime latestEnd) {
+  public RouteOptimizationResourceAvailability latestEnd(@jakarta.annotation.Nullable OffsetDateTime latestEnd) {
     this.latestEnd = latestEnd;
     return this;
   }
 
-   /**
+  /**
    * The latest time assigned routes can end during this availability. This must be not be earlier than the availability&#39;s earliest start time. When omitted the latest end time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return latestEnd
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LATEST_END)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getLatestEnd() {
     return latestEnd;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATEST_END)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLatestEnd(OffsetDateTime latestEnd) {
+  public void setLatestEnd(@jakarta.annotation.Nullable OffsetDateTime latestEnd) {
     this.latestEnd = latestEnd;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationResourceAvailability {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationResourceAvailability {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `earliestStart` to the URL query string
     if (getEarliestStart() != null) {
-      joiner.add(String.format("%searliestStart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEarliestStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%searliestStart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEarliestStart()))));
     }
 
     // add `latestEnd` to the URL query string
     if (getLatestEnd() != null) {
-      joiner.add(String.format("%slatestEnd%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatestEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatestEnd%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatestEnd()))));
     }
 
     return joiner.toString();

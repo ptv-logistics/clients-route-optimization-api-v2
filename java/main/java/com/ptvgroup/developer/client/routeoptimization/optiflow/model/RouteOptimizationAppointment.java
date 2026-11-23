@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A collection of consecutive tasks that are allocated to a time slot.
  */
@@ -43,132 +44,134 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationAppointment.JSON_PROPERTY_TASKS,
   RouteOptimizationAppointment.JSON_PROPERTY_END
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationAppointment {
   public static final String JSON_PROPERTY_TIME_SLOT_ID = "timeSlotId";
+  @jakarta.annotation.Nullable
   private String timeSlotId;
 
   public static final String JSON_PROPERTY_WAITING_DURATION = "waitingDuration";
+  @jakarta.annotation.Nullable
   private Integer waitingDuration;
 
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nullable
   private OffsetDateTime start;
 
   public static final String JSON_PROPERTY_PREPARATION_DURATION = "preparationDuration";
+  @jakarta.annotation.Nullable
   private Integer preparationDuration;
 
   public static final String JSON_PROPERTY_TASKS = "tasks";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationTask> tasks;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nullable
   private OffsetDateTime end;
 
   public RouteOptimizationAppointment() { 
   }
 
-  public RouteOptimizationAppointment timeSlotId(String timeSlotId) {
+  public RouteOptimizationAppointment timeSlotId(@jakarta.annotation.Nullable String timeSlotId) {
     this.timeSlotId = timeSlotId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the time slot this appointment is assigned to.
    * @return timeSlotId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME_SLOT_ID)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getTimeSlotId() {
     return timeSlotId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME_SLOT_ID)
+  @JsonProperty(value = JSON_PROPERTY_TIME_SLOT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimeSlotId(String timeSlotId) {
+  public void setTimeSlotId(@jakarta.annotation.Nullable String timeSlotId) {
     this.timeSlotId = timeSlotId;
   }
 
 
-  public RouteOptimizationAppointment waitingDuration(Integer waitingDuration) {
+  public RouteOptimizationAppointment waitingDuration(@jakarta.annotation.Nullable Integer waitingDuration) {
     this.waitingDuration = waitingDuration;
     return this;
   }
 
-   /**
+  /**
    * The duration [s] of the waiting period before the appointment can start.
    * minimum: 0
    * @return waitingDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_WAITING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_WAITING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getWaitingDuration() {
     return waitingDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_WAITING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_WAITING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setWaitingDuration(Integer waitingDuration) {
+  public void setWaitingDuration(@jakarta.annotation.Nullable Integer waitingDuration) {
     this.waitingDuration = waitingDuration;
   }
 
 
-  public RouteOptimizationAppointment start(OffsetDateTime start) {
+  public RouteOptimizationAppointment start(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the appointment starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return start
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStart(OffsetDateTime start) {
+  public void setStart(@jakarta.annotation.Nullable OffsetDateTime start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationAppointment preparationDuration(Integer preparationDuration) {
+  public RouteOptimizationAppointment preparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
     return this;
   }
 
-   /**
+  /**
    * The duration [s] of the preparation period before the first task can start. This is determined by the allocated time slot.
    * minimum: 0
    * @return preparationDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getPreparationDuration() {
     return preparationDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PREPARATION_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_PREPARATION_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPreparationDuration(Integer preparationDuration) {
+  public void setPreparationDuration(@jakarta.annotation.Nullable Integer preparationDuration) {
     this.preparationDuration = preparationDuration;
   }
 
 
-  public RouteOptimizationAppointment tasks(List<RouteOptimizationTask> tasks) {
+  public RouteOptimizationAppointment tasks(@jakarta.annotation.Nullable List<RouteOptimizationTask> tasks) {
     this.tasks = tasks;
     return this;
   }
@@ -181,47 +184,45 @@ public class RouteOptimizationAppointment {
     return this;
   }
 
-   /**
+  /**
    * The list of tasks that are scheduled to be executed within this appointment. Each task can either be a pickup or a delivery. For every order scheduled on the route, the route will contain a task describing the pickup of the order and a task describing the delivery of the order. When the order is a pickup order (resp. delivery order), its delivery task (resp. pickup task) will be scheduled at a depot.
    * @return tasks
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationTask> getTasks() {
     return tasks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTasks(List<RouteOptimizationTask> tasks) {
+  public void setTasks(@jakarta.annotation.Nullable List<RouteOptimizationTask> tasks) {
     this.tasks = tasks;
   }
 
 
-  public RouteOptimizationAppointment end(OffsetDateTime end) {
+  public RouteOptimizationAppointment end(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * The point in time when the appointment ends. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
    * @return end
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnd(OffsetDateTime end) {
+  public void setEnd(@jakarta.annotation.Nullable OffsetDateTime end) {
     this.end = end;
   }
 
@@ -270,10 +271,7 @@ public class RouteOptimizationAppointment {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -310,37 +308,37 @@ public class RouteOptimizationAppointment {
 
     // add `timeSlotId` to the URL query string
     if (getTimeSlotId() != null) {
-      joiner.add(String.format("%stimeSlotId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTimeSlotId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stimeSlotId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTimeSlotId()))));
     }
 
     // add `waitingDuration` to the URL query string
     if (getWaitingDuration() != null) {
-      joiner.add(String.format("%swaitingDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getWaitingDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%swaitingDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWaitingDuration()))));
     }
 
     // add `start` to the URL query string
     if (getStart() != null) {
-      joiner.add(String.format("%sstart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStart()))));
     }
 
     // add `preparationDuration` to the URL query string
     if (getPreparationDuration() != null) {
-      joiner.add(String.format("%spreparationDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPreparationDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%spreparationDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPreparationDuration()))));
     }
 
     // add `tasks` to the URL query string
     if (getTasks() != null) {
       for (int i = 0; i < getTasks().size(); i++) {
         if (getTasks().get(i) != null) {
-          joiner.add(getTasks().get(i).toUrlQueryString(String.format("%stasks%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getTasks().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stasks%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `end` to the URL query string
     if (getEnd() != null) {
-      joiner.add(String.format("%send%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
     }
 
     return joiner.toString();

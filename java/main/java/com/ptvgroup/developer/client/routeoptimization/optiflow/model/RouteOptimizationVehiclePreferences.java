@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines preferences for routes assigned to this vehicle that are not reflected in the cost. These preferences guide the optimization process, which **may result in increased costs** as a tradeoff for meeting them.
  */
@@ -37,97 +38,97 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehiclePreferences.JSON_PROPERTY_ROUTE_DURATION,
   RouteOptimizationVehiclePreferences.JSON_PROPERTY_ROUTE_DURATION_BALANCING
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehiclePreferences {
   public static final String JSON_PROPERTY_COMPACTNESS = "compactness";
+  @jakarta.annotation.Nullable
   private Double compactness = 0d;
 
   public static final String JSON_PROPERTY_ROUTE_DURATION = "routeDuration";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteDurationPreference routeDuration;
 
   public static final String JSON_PROPERTY_ROUTE_DURATION_BALANCING = "routeDurationBalancing";
+  @jakarta.annotation.Nullable
   private Double routeDurationBalancing = 0d;
 
   public RouteOptimizationVehiclePreferences() { 
   }
 
-  public RouteOptimizationVehiclePreferences compactness(Double compactness) {
+  public RouteOptimizationVehiclePreferences compactness(@jakarta.annotation.Nullable Double compactness) {
     this.compactness = compactness;
     return this;
   }
 
-   /**
+  /**
    * A scale between 0 and 1 resembling a tradeoff between minimizing distance cost and maximizing compactness, where higher values indicate a stronger preference for compact routes. As the cost per kilometer increases, the influence of this tradeoff becomes more significant. A route is considered compact if all stops for executing non-depot tasks are close to each other.
    * minimum: 0
    * maximum: 1
    * @return compactness
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COMPACTNESS)
+  @JsonProperty(value = JSON_PROPERTY_COMPACTNESS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getCompactness() {
     return compactness;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPACTNESS)
+  @JsonProperty(value = JSON_PROPERTY_COMPACTNESS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCompactness(Double compactness) {
+  public void setCompactness(@jakarta.annotation.Nullable Double compactness) {
     this.compactness = compactness;
   }
 
 
-  public RouteOptimizationVehiclePreferences routeDuration(RouteOptimizationRouteDurationPreference routeDuration) {
+  public RouteOptimizationVehiclePreferences routeDuration(@jakarta.annotation.Nullable RouteOptimizationRouteDurationPreference routeDuration) {
     this.routeDuration = routeDuration;
     return this;
   }
 
-   /**
+  /**
    * Get routeDuration
    * @return routeDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteDurationPreference getRouteDuration() {
     return routeDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRouteDuration(RouteOptimizationRouteDurationPreference routeDuration) {
+  public void setRouteDuration(@jakarta.annotation.Nullable RouteOptimizationRouteDurationPreference routeDuration) {
     this.routeDuration = routeDuration;
   }
 
 
-  public RouteOptimizationVehiclePreferences routeDurationBalancing(Double routeDurationBalancing) {
+  public RouteOptimizationVehiclePreferences routeDurationBalancing(@jakarta.annotation.Nullable Double routeDurationBalancing) {
     this.routeDurationBalancing = routeDurationBalancing;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated, instead provide this value as &#x60;importance&#x60; in &#x60;routeDuration&#x60; and leave the &#x60;preferredDuration&#x60; undefined.**  A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and balancing the route durations of the vehicles. Higher values indicate a stronger preference for a route duration close to the average route duration. As the cost per hour increases, the influence of this tradeoff becomes more significant.
    * minimum: 0
    * maximum: 1
    * @return routeDurationBalancing
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE_DURATION_BALANCING)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE_DURATION_BALANCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRouteDurationBalancing() {
     return routeDurationBalancing;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE_DURATION_BALANCING)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE_DURATION_BALANCING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRouteDurationBalancing(Double routeDurationBalancing) {
+  public void setRouteDurationBalancing(@jakarta.annotation.Nullable Double routeDurationBalancing) {
     this.routeDurationBalancing = routeDurationBalancing;
   }
 
@@ -170,10 +171,7 @@ public class RouteOptimizationVehiclePreferences {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -210,7 +208,7 @@ public class RouteOptimizationVehiclePreferences {
 
     // add `compactness` to the URL query string
     if (getCompactness() != null) {
-      joiner.add(String.format("%scompactness%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompactness()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompactness%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompactness()))));
     }
 
     // add `routeDuration` to the URL query string
@@ -220,7 +218,7 @@ public class RouteOptimizationVehiclePreferences {
 
     // add `routeDurationBalancing` to the URL query string
     if (getRouteDurationBalancing() != null) {
-      joiner.add(String.format("%srouteDurationBalancing%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRouteDurationBalancing()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%srouteDurationBalancing%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRouteDurationBalancing()))));
     }
 
     return joiner.toString();

@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies an extra fixed cost and an increased cost per route if the number of routes assigned to the asset exceeds a threshold. Either the fixed cost or the extra cost per route must not be zero.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOverrouteCost.JSON_PROPERTY_EXTRA_FIXED,
   RouteOptimizationOverrouteCost.JSON_PROPERTY_EXTRA_PER_ROUTE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOverrouteCost {
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Integer threshold;
 
   public static final String JSON_PROPERTY_EXTRA_FIXED = "extraFixed";
+  @jakarta.annotation.Nullable
   private Double extraFixed = 0d;
 
   public static final String JSON_PROPERTY_EXTRA_PER_ROUTE = "extraPerRoute";
+  @jakarta.annotation.Nullable
   private Double extraPerRoute = 0d;
 
   public RouteOptimizationOverrouteCost() { 
   }
 
-  public RouteOptimizationOverrouteCost threshold(Integer threshold) {
+  public RouteOptimizationOverrouteCost threshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the number of routes assigned to the asset above which the extra costs apply.
    * minimum: 0
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Integer threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationOverrouteCost extraFixed(Double extraFixed) {
+  public RouteOptimizationOverrouteCost extraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra fixed cost when exceeding the threshold.
    * minimum: 0
    * @return extraFixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraFixed() {
     return extraFixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraFixed(Double extraFixed) {
+  public void setExtraFixed(@jakarta.annotation.Nullable Double extraFixed) {
     this.extraFixed = extraFixed;
   }
 
 
-  public RouteOptimizationOverrouteCost extraPerRoute(Double extraPerRoute) {
+  public RouteOptimizationOverrouteCost extraPerRoute(@jakarta.annotation.Nullable Double extraPerRoute) {
     this.extraPerRoute = extraPerRoute;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost for every assigned route above the threshold.
    * minimum: 0
    * @return extraPerRoute
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getExtraPerRoute() {
     return extraPerRoute;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setExtraPerRoute(Double extraPerRoute) {
+  public void setExtraPerRoute(@jakarta.annotation.Nullable Double extraPerRoute) {
     this.extraPerRoute = extraPerRoute;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationOverrouteCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationOverrouteCost {
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraFixed` to the URL query string
     if (getExtraFixed() != null) {
-      joiner.add(String.format("%sextraFixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraFixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraFixed()))));
     }
 
     // add `extraPerRoute` to the URL query string
     if (getExtraPerRoute() != null) {
-      joiner.add(String.format("%sextraPerRoute%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerRoute()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerRoute%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerRoute()))));
     }
 
     return joiner.toString();

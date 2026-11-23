@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * For an order this describes how much capacity for a certain dimension is needed in the vehicle. For a vehicle or a compartment, this describes its capacity for a certain dimension. For each dimension, the sum of the values of orders loaded into the vehicle or compartment must be lower than or equal to the value of the vehicle or compartment.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLoad.JSON_PROPERTY_DIMENSION,
   RouteOptimizationLoad.JSON_PROPERTY_VALUE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLoad {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
+  @jakarta.annotation.Nonnull
   private String dimension;
 
   public static final String JSON_PROPERTY_VALUE = "value";
+  @jakarta.annotation.Nonnull
   private Double value;
 
   public RouteOptimizationLoad() { 
   }
 
-  public RouteOptimizationLoad dimension(String dimension) {
+  public RouteOptimizationLoad dimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
     return this;
   }
 
-   /**
+  /**
    * Indicates the specific dimension of the load, such as its volume, weight, or size.
    * @return dimension
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDimension() {
     return dimension;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDimension(String dimension) {
+  public void setDimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
   }
 
 
-  public RouteOptimizationLoad value(Double value) {
+  public RouteOptimizationLoad value(@jakarta.annotation.Nonnull Double value) {
     this.value = value;
     return this;
   }
 
-   /**
+  /**
    * Represents the numeric value associated with the load&#39;s dimension. This value could be the actual measurement or quantity of the load.
    * minimum: 0
    * maximum: 1000000
    * @return value
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VALUE)
+  @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getValue() {
     return value;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VALUE)
+  @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setValue(Double value) {
+  public void setValue(@jakarta.annotation.Nonnull Double value) {
     this.value = value;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationLoad {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationLoad {
 
     // add `dimension` to the URL query string
     if (getDimension() != null) {
-      joiner.add(String.format("%sdimension%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDimension()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdimension%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDimension()))));
     }
 
     // add `value` to the URL query string
     if (getValue() != null) {
-      joiner.add(String.format("%svalue%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getValue()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svalue%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getValue()))));
     }
 
     return joiner.toString();

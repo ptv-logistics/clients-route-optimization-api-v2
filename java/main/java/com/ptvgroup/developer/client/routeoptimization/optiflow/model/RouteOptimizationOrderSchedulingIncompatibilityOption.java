@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * An option within an order scheduling incompatibility that identifies a group of orders by category. When the option is not selected by the optimization, all orders matching the category are excluded. A single option may match at most 10 orders.
  */
@@ -35,64 +36,64 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderSchedulingIncompatibilityOption.JSON_PROPERTY_ORDER_CATEGORY,
   RouteOptimizationOrderSchedulingIncompatibilityOption.JSON_PROPERTY_COST
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderSchedulingIncompatibilityOption {
   public static final String JSON_PROPERTY_ORDER_CATEGORY = "orderCategory";
+  @jakarta.annotation.Nonnull
   private String orderCategory;
 
   public static final String JSON_PROPERTY_COST = "cost";
+  @jakarta.annotation.Nullable
   private Double cost = 0d;
 
   public RouteOptimizationOrderSchedulingIncompatibilityOption() { 
   }
 
-  public RouteOptimizationOrderSchedulingIncompatibilityOption orderCategory(String orderCategory) {
+  public RouteOptimizationOrderSchedulingIncompatibilityOption orderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
     return this;
   }
 
-   /**
+  /**
    * The category that identifies which orders belong to this option. Orders that have this category are part of the option. If no order matches this condition, the option is ignored.
    * @return orderCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getOrderCategory() {
     return orderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderCategory(String orderCategory) {
+  public void setOrderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
   }
 
 
-  public RouteOptimizationOrderSchedulingIncompatibilityOption cost(Double cost) {
+  public RouteOptimizationOrderSchedulingIncompatibilityOption cost(@jakarta.annotation.Nullable Double cost) {
     this.cost = cost;
     return this;
   }
 
-   /**
+  /**
    * The cost incurred when this option is selected by the optimization. This can be used to express a preference between options, where lower-cost options are preferred.
    * minimum: 0
    * @return cost
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_COST)
+  @JsonProperty(value = JSON_PROPERTY_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getCost() {
     return cost;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COST)
+  @JsonProperty(value = JSON_PROPERTY_COST, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCost(Double cost) {
+  public void setCost(@jakarta.annotation.Nullable Double cost) {
     this.cost = cost;
   }
 
@@ -133,10 +134,7 @@ public class RouteOptimizationOrderSchedulingIncompatibilityOption {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -173,12 +171,12 @@ public class RouteOptimizationOrderSchedulingIncompatibilityOption {
 
     // add `orderCategory` to the URL query string
     if (getOrderCategory() != null) {
-      joiner.add(String.format("%sorderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderCategory()))));
     }
 
     // add `cost` to the URL query string
     if (getCost() != null) {
-      joiner.add(String.format("%scost%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCost()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scost%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCost()))));
     }
 
     return joiner.toString();

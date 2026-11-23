@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the kWh consumption for a specific dimension.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLoadBatteryConsumption.JSON_PROPERTY_DIMENSION,
   RouteOptimizationLoadBatteryConsumption.JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLoadBatteryConsumption {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
+  @jakarta.annotation.Nonnull
   private String dimension;
 
   public static final String JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS = "perUnitPerHundredKilometers";
+  @jakarta.annotation.Nonnull
   private Double perUnitPerHundredKilometers;
 
   public RouteOptimizationLoadBatteryConsumption() { 
   }
 
-  public RouteOptimizationLoadBatteryConsumption dimension(String dimension) {
+  public RouteOptimizationLoadBatteryConsumption dimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
     return this;
   }
 
-   /**
+  /**
    * Indicates the specific dimension of the load, such as its volume, weight, or size.
    * @return dimension
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDimension() {
     return dimension;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDimension(String dimension) {
+  public void setDimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
   }
 
 
-  public RouteOptimizationLoadBatteryConsumption perUnitPerHundredKilometers(Double perUnitPerHundredKilometers) {
+  public RouteOptimizationLoadBatteryConsumption perUnitPerHundredKilometers(@jakarta.annotation.Nonnull Double perUnitPerHundredKilometers) {
     this.perUnitPerHundredKilometers = perUnitPerHundredKilometers;
     return this;
   }
 
-   /**
+  /**
    * Describes the kWh consumed by transporting a single unit of the specified dimension for 100km.
    * minimum: 0.001
    * maximum: 10
    * @return perUnitPerHundredKilometers
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS)
+  @JsonProperty(value = JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getPerUnitPerHundredKilometers() {
     return perUnitPerHundredKilometers;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS)
+  @JsonProperty(value = JSON_PROPERTY_PER_UNIT_PER_HUNDRED_KILOMETERS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPerUnitPerHundredKilometers(Double perUnitPerHundredKilometers) {
+  public void setPerUnitPerHundredKilometers(@jakarta.annotation.Nonnull Double perUnitPerHundredKilometers) {
     this.perUnitPerHundredKilometers = perUnitPerHundredKilometers;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationLoadBatteryConsumption {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationLoadBatteryConsumption {
 
     // add `dimension` to the URL query string
     if (getDimension() != null) {
-      joiner.add(String.format("%sdimension%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDimension()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdimension%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDimension()))));
     }
 
     // add `perUnitPerHundredKilometers` to the URL query string
     if (getPerUnitPerHundredKilometers() != null) {
-      joiner.add(String.format("%sperUnitPerHundredKilometers%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerUnitPerHundredKilometers()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperUnitPerHundredKilometers%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerUnitPerHundredKilometers()))));
     }
 
     return joiner.toString();

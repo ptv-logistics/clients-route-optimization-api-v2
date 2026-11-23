@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Indicates the vehicle&#39;s battery energy level at the start and end of a leg.
  */
@@ -35,65 +36,65 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationLegStateOfCharge.JSON_PROPERTY_DEPARTURE,
   RouteOptimizationLegStateOfCharge.JSON_PROPERTY_ARRIVAL
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationLegStateOfCharge {
   public static final String JSON_PROPERTY_DEPARTURE = "departure";
+  @jakarta.annotation.Nullable
   private Double departure;
 
   public static final String JSON_PROPERTY_ARRIVAL = "arrival";
+  @jakarta.annotation.Nullable
   private Double arrival;
 
   public RouteOptimizationLegStateOfCharge() { 
   }
 
-  public RouteOptimizationLegStateOfCharge departure(Double departure) {
+  public RouteOptimizationLegStateOfCharge departure(@jakarta.annotation.Nullable Double departure) {
     this.departure = departure;
     return this;
   }
 
-   /**
+  /**
    * The battery energy level at the moment the vehicle departs from the leg&#39;s start location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * maximum: 1
    * @return departure
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DEPARTURE)
+  @JsonProperty(value = JSON_PROPERTY_DEPARTURE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDeparture() {
     return departure;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DEPARTURE)
+  @JsonProperty(value = JSON_PROPERTY_DEPARTURE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeparture(Double departure) {
+  public void setDeparture(@jakarta.annotation.Nullable Double departure) {
     this.departure = departure;
   }
 
 
-  public RouteOptimizationLegStateOfCharge arrival(Double arrival) {
+  public RouteOptimizationLegStateOfCharge arrival(@jakarta.annotation.Nullable Double arrival) {
     this.arrival = arrival;
     return this;
   }
 
-   /**
+  /**
    * The battery energy level when the vehicle arrives at the leg&#39;s end location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
    * maximum: 1
    * @return arrival
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getArrival() {
     return arrival;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ARRIVAL)
+  @JsonProperty(value = JSON_PROPERTY_ARRIVAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setArrival(Double arrival) {
+  public void setArrival(@jakarta.annotation.Nullable Double arrival) {
     this.arrival = arrival;
   }
 
@@ -134,10 +135,7 @@ public class RouteOptimizationLegStateOfCharge {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -174,12 +172,12 @@ public class RouteOptimizationLegStateOfCharge {
 
     // add `departure` to the URL query string
     if (getDeparture() != null) {
-      joiner.add(String.format("%sdeparture%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDeparture()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdeparture%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDeparture()))));
     }
 
     // add `arrival` to the URL query string
     if (getArrival() != null) {
-      joiner.add(String.format("%sarrival%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getArrival()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sarrival%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getArrival()))));
     }
 
     return joiner.toString();

@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the end of a route assigned to the vehicle.
  */
@@ -37,92 +38,92 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleEnd.JSON_PROPERTY_LATEST_END_TIME,
   RouteOptimizationVehicleEnd.JSON_PROPERTY_DURATION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleEnd {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
+  @jakarta.annotation.Nullable
   private String locationId;
 
   public static final String JSON_PROPERTY_LATEST_END_TIME = "latestEndTime";
+  @jakarta.annotation.Nonnull
   private OffsetDateTime latestEndTime;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration = 0;
 
   public RouteOptimizationVehicleEnd() { 
   }
 
-  public RouteOptimizationVehicleEnd locationId(String locationId) {
+  public RouteOptimizationVehicleEnd locationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the location where a route assigned to the vehicle must end. When omitted, the route ends at the location of the last stop.
    * @return locationId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getLocationId() {
     return locationId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocationId(String locationId) {
+  public void setLocationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
   }
 
 
-  public RouteOptimizationVehicleEnd latestEndTime(OffsetDateTime latestEndTime) {
+  public RouteOptimizationVehicleEnd latestEndTime(@jakarta.annotation.Nonnull OffsetDateTime latestEndTime) {
     this.latestEndTime = latestEndTime;
     return this;
   }
 
-   /**
+  /**
    * The latest point in time a route assigned to the vehicle may end. This must not be earlier than the vehicle&#39;s earliest start time. When used in conjunction with a latest start time, the latest end time must not be earlier than the latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return latestEndTime
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LATEST_END_TIME)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END_TIME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public OffsetDateTime getLatestEndTime() {
     return latestEndTime;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATEST_END_TIME)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_END_TIME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLatestEndTime(OffsetDateTime latestEndTime) {
+  public void setLatestEndTime(@jakarta.annotation.Nonnull OffsetDateTime latestEndTime) {
     this.latestEndTime = latestEndTime;
   }
 
 
-  public RouteOptimizationVehicleEnd duration(Integer duration) {
+  public RouteOptimizationVehicleEnd duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * Describes how long [s] it takes for the vehicle to wrap up at its end location before the route ends.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
@@ -165,10 +166,7 @@ public class RouteOptimizationVehicleEnd {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -205,17 +203,17 @@ public class RouteOptimizationVehicleEnd {
 
     // add `locationId` to the URL query string
     if (getLocationId() != null) {
-      joiner.add(String.format("%slocationId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationId()))));
     }
 
     // add `latestEndTime` to the URL query string
     if (getLatestEndTime() != null) {
-      joiner.add(String.format("%slatestEndTime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatestEndTime()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatestEndTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatestEndTime()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     return joiner.toString();

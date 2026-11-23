@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes a constraint where tasks are forbidden to be loaded or unloaded depending on other orders which are loaded in the vehicle or in a compartment of a vehicle. If a vehicle has compartments specified, the constraint is applied individually to each compartment. If no compartments are specified, the constraint applies to the vehicle as a whole.
  */
@@ -36,91 +37,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationTaskLoadingIncompatibilityConstraint.JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY,
   RouteOptimizationTaskLoadingIncompatibilityConstraint.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationTaskLoadingIncompatibilityConstraint {
   public static final String JSON_PROPERTY_LOADED_ORDER_CATEGORY = "loadedOrderCategory";
+  @jakarta.annotation.Nonnull
   private String loadedOrderCategory;
 
   public static final String JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY = "forbiddenTaskCategory";
+  @jakarta.annotation.Nonnull
   private String forbiddenTaskCategory;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationTaskLoadingIncompatibilityConstraint() { 
   }
 
-  public RouteOptimizationTaskLoadingIncompatibilityConstraint loadedOrderCategory(String loadedOrderCategory) {
+  public RouteOptimizationTaskLoadingIncompatibilityConstraint loadedOrderCategory(@jakarta.annotation.Nonnull String loadedOrderCategory) {
     this.loadedOrderCategory = loadedOrderCategory;
     return this;
   }
 
-   /**
+  /**
    * Orders belonging to this category must be loaded in the vehicle or in a compartment of the vehicle for this constraint to apply. The constraint will be ignored if no order belongs to this category.
    * @return loadedOrderCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LOADED_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOADED_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getLoadedOrderCategory() {
     return loadedOrderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADED_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOADED_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLoadedOrderCategory(String loadedOrderCategory) {
+  public void setLoadedOrderCategory(@jakarta.annotation.Nonnull String loadedOrderCategory) {
     this.loadedOrderCategory = loadedOrderCategory;
   }
 
 
-  public RouteOptimizationTaskLoadingIncompatibilityConstraint forbiddenTaskCategory(String forbiddenTaskCategory) {
+  public RouteOptimizationTaskLoadingIncompatibilityConstraint forbiddenTaskCategory(@jakarta.annotation.Nonnull String forbiddenTaskCategory) {
     this.forbiddenTaskCategory = forbiddenTaskCategory;
     return this;
   }
 
-   /**
+  /**
    * Tasks belonging to this category cannot be loaded or unloaded while the constraint applies. The constraint will be ignored if no task belongs to this category.
    * @return forbiddenTaskCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getForbiddenTaskCategory() {
     return forbiddenTaskCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_FORBIDDEN_TASK_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setForbiddenTaskCategory(String forbiddenTaskCategory) {
+  public void setForbiddenTaskCategory(@jakarta.annotation.Nonnull String forbiddenTaskCategory) {
     this.forbiddenTaskCategory = forbiddenTaskCategory;
   }
 
 
-  public RouteOptimizationTaskLoadingIncompatibilityConstraint vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationTaskLoadingIncompatibilityConstraint vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. If a vehicle has compartments, the constraint applies to each compartment individually within vehicles matching this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -163,10 +164,7 @@ public class RouteOptimizationTaskLoadingIncompatibilityConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -203,17 +201,17 @@ public class RouteOptimizationTaskLoadingIncompatibilityConstraint {
 
     // add `loadedOrderCategory` to the URL query string
     if (getLoadedOrderCategory() != null) {
-      joiner.add(String.format("%sloadedOrderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLoadedOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sloadedOrderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLoadedOrderCategory()))));
     }
 
     // add `forbiddenTaskCategory` to the URL query string
     if (getForbiddenTaskCategory() != null) {
-      joiner.add(String.format("%sforbiddenTaskCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getForbiddenTaskCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sforbiddenTaskCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getForbiddenTaskCategory()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

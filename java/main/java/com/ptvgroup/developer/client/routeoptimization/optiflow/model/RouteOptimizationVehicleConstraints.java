@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines constraints on the tasks that can be executed with the vehicle.
  */
@@ -39,18 +40,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleConstraints.JSON_PROPERTY_MAXIMUM_LOADS,
   RouteOptimizationVehicleConstraints.JSON_PROPERTY_ROUTE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleConstraints {
   public static final String JSON_PROPERTY_MAXIMUM_LOADS = "maximumLoads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoad> maximumLoads = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ROUTE = "route";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRouteConstraints route;
 
   public RouteOptimizationVehicleConstraints() { 
   }
 
-  public RouteOptimizationVehicleConstraints maximumLoads(List<RouteOptimizationLoad> maximumLoads) {
+  public RouteOptimizationVehicleConstraints maximumLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumLoads) {
     this.maximumLoads = maximumLoads;
     return this;
   }
@@ -63,47 +66,45 @@ public class RouteOptimizationVehicleConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of load dimensions that describe the capacity of the vehicle. For each dimension specified in this list, the sum of the values of the orders loaded in the vehicle must be lower than or equal to the value of the vehicle. For unspecified dimensions, the load of the vehicle is assumed to be unconstrained for this dimension.
    * @return maximumLoads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoad> getMaximumLoads() {
     return maximumLoads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumLoads(List<RouteOptimizationLoad> maximumLoads) {
+  public void setMaximumLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumLoads) {
     this.maximumLoads = maximumLoads;
   }
 
 
-  public RouteOptimizationVehicleConstraints route(RouteOptimizationRouteConstraints route) {
+  public RouteOptimizationVehicleConstraints route(@jakarta.annotation.Nullable RouteOptimizationRouteConstraints route) {
     this.route = route;
     return this;
   }
 
-   /**
+  /**
    * Get route
    * @return route
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRouteConstraints getRoute() {
     return route;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoute(RouteOptimizationRouteConstraints route) {
+  public void setRoute(@jakarta.annotation.Nullable RouteOptimizationRouteConstraints route) {
     this.route = route;
   }
 
@@ -144,10 +145,7 @@ public class RouteOptimizationVehicleConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -186,8 +184,8 @@ public class RouteOptimizationVehicleConstraints {
     if (getMaximumLoads() != null) {
       for (int i = 0; i < getMaximumLoads().size(); i++) {
         if (getMaximumLoads().get(i) != null) {
-          joiner.add(getMaximumLoads().get(i).toUrlQueryString(String.format("%smaximumLoads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumLoads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumLoads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

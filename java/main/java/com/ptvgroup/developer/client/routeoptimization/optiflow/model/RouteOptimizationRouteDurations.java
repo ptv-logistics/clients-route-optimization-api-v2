@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Metrics providing insights into the durations of a route.
  */
@@ -43,297 +44,297 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteDurations.JSON_PROPERTY_APPOINTMENT_PREPARATION,
   RouteOptimizationRouteDurations.JSON_PROPERTY_TASKS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteDurations {
   public static final String JSON_PROPERTY_TOTAL = "total";
+  @jakarta.annotation.Nonnull
   private Integer total;
 
   public static final String JSON_PROPERTY_START = "start";
+  @jakarta.annotation.Nonnull
   private Integer start;
 
   public static final String JSON_PROPERTY_END = "end";
+  @jakarta.annotation.Nonnull
   private Integer end;
 
   public static final String JSON_PROPERTY_DRIVING = "driving";
+  @jakarta.annotation.Nonnull
   private Integer driving;
 
   public static final String JSON_PROPERTY_WAITING = "waiting";
+  @jakarta.annotation.Nonnull
   private Integer waiting;
 
   public static final String JSON_PROPERTY_BREAKS = "breaks";
+  @jakarta.annotation.Nonnull
   private Integer breaks;
 
   public static final String JSON_PROPERTY_CHARGING = "charging";
+  @jakarta.annotation.Nonnull
   private Integer charging;
 
   public static final String JSON_PROPERTY_LOCATION_PREPARATION = "locationPreparation";
+  @jakarta.annotation.Nonnull
   private Integer locationPreparation;
 
   public static final String JSON_PROPERTY_APPOINTMENT_PREPARATION = "appointmentPreparation";
+  @jakarta.annotation.Nonnull
   private Integer appointmentPreparation;
 
   public static final String JSON_PROPERTY_TASKS = "tasks";
+  @jakarta.annotation.Nonnull
   private Integer tasks;
 
   public RouteOptimizationRouteDurations() { 
   }
 
-  public RouteOptimizationRouteDurations total(Integer total) {
+  public RouteOptimizationRouteDurations total(@jakarta.annotation.Nonnull Integer total) {
     this.total = total;
     return this;
   }
 
-   /**
+  /**
    * The total duration of a route.
    * minimum: 0
    * @return total
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getTotal() {
     return total;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTotal(Integer total) {
+  public void setTotal(@jakarta.annotation.Nonnull Integer total) {
     this.total = total;
   }
 
 
-  public RouteOptimizationRouteDurations start(Integer start) {
+  public RouteOptimizationRouteDurations start(@jakarta.annotation.Nonnull Integer start) {
     this.start = start;
     return this;
   }
 
-   /**
+  /**
    * The start duration of the route.
    * minimum: 0
    * @return start
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getStart() {
     return start;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_START)
+  @JsonProperty(value = JSON_PROPERTY_START, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setStart(Integer start) {
+  public void setStart(@jakarta.annotation.Nonnull Integer start) {
     this.start = start;
   }
 
 
-  public RouteOptimizationRouteDurations end(Integer end) {
+  public RouteOptimizationRouteDurations end(@jakarta.annotation.Nonnull Integer end) {
     this.end = end;
     return this;
   }
 
-   /**
+  /**
    * The end duration of the route.
    * minimum: 0
    * @return end
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getEnd() {
     return end;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_END)
+  @JsonProperty(value = JSON_PROPERTY_END, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setEnd(Integer end) {
+  public void setEnd(@jakarta.annotation.Nonnull Integer end) {
     this.end = end;
   }
 
 
-  public RouteOptimizationRouteDurations driving(Integer driving) {
+  public RouteOptimizationRouteDurations driving(@jakarta.annotation.Nonnull Integer driving) {
     this.driving = driving;
     return this;
   }
 
-   /**
+  /**
    * The total driving duration of a route.
    * minimum: 0
    * @return driving
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DRIVING)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getDriving() {
     return driving;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DRIVING)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDriving(Integer driving) {
+  public void setDriving(@jakarta.annotation.Nonnull Integer driving) {
     this.driving = driving;
   }
 
 
-  public RouteOptimizationRouteDurations waiting(Integer waiting) {
+  public RouteOptimizationRouteDurations waiting(@jakarta.annotation.Nonnull Integer waiting) {
     this.waiting = waiting;
     return this;
   }
 
-   /**
+  /**
    * The total waiting duration of a route.
    * minimum: 0
    * @return waiting
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_WAITING)
+  @JsonProperty(value = JSON_PROPERTY_WAITING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getWaiting() {
     return waiting;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_WAITING)
+  @JsonProperty(value = JSON_PROPERTY_WAITING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setWaiting(Integer waiting) {
+  public void setWaiting(@jakarta.annotation.Nonnull Integer waiting) {
     this.waiting = waiting;
   }
 
 
-  public RouteOptimizationRouteDurations breaks(Integer breaks) {
+  public RouteOptimizationRouteDurations breaks(@jakarta.annotation.Nonnull Integer breaks) {
     this.breaks = breaks;
     return this;
   }
 
-   /**
+  /**
    * The total breaks duration of a route.
    * minimum: 0
    * @return breaks
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getBreaks() {
     return breaks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_BREAKS)
+  @JsonProperty(value = JSON_PROPERTY_BREAKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setBreaks(Integer breaks) {
+  public void setBreaks(@jakarta.annotation.Nonnull Integer breaks) {
     this.breaks = breaks;
   }
 
 
-  public RouteOptimizationRouteDurations charging(Integer charging) {
+  public RouteOptimizationRouteDurations charging(@jakarta.annotation.Nonnull Integer charging) {
     this.charging = charging;
     return this;
   }
 
-   /**
+  /**
    * The total charging duration of a route.
    * minimum: 0
    * @return charging
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getCharging() {
     return charging;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CHARGING)
+  @JsonProperty(value = JSON_PROPERTY_CHARGING, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCharging(Integer charging) {
+  public void setCharging(@jakarta.annotation.Nonnull Integer charging) {
     this.charging = charging;
   }
 
 
-  public RouteOptimizationRouteDurations locationPreparation(Integer locationPreparation) {
+  public RouteOptimizationRouteDurations locationPreparation(@jakarta.annotation.Nonnull Integer locationPreparation) {
     this.locationPreparation = locationPreparation;
     return this;
   }
 
-   /**
+  /**
    * The total location preparation duration of a route.
    * minimum: 0
    * @return locationPreparation
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LOCATION_PREPARATION)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_PREPARATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getLocationPreparation() {
     return locationPreparation;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_PREPARATION)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_PREPARATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLocationPreparation(Integer locationPreparation) {
+  public void setLocationPreparation(@jakarta.annotation.Nonnull Integer locationPreparation) {
     this.locationPreparation = locationPreparation;
   }
 
 
-  public RouteOptimizationRouteDurations appointmentPreparation(Integer appointmentPreparation) {
+  public RouteOptimizationRouteDurations appointmentPreparation(@jakarta.annotation.Nonnull Integer appointmentPreparation) {
     this.appointmentPreparation = appointmentPreparation;
     return this;
   }
 
-   /**
+  /**
    * The total appointment preparation duration of a route.
    * minimum: 0
    * @return appointmentPreparation
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_PREPARATION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_PREPARATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getAppointmentPreparation() {
     return appointmentPreparation;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_APPOINTMENT_PREPARATION)
+  @JsonProperty(value = JSON_PROPERTY_APPOINTMENT_PREPARATION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setAppointmentPreparation(Integer appointmentPreparation) {
+  public void setAppointmentPreparation(@jakarta.annotation.Nonnull Integer appointmentPreparation) {
     this.appointmentPreparation = appointmentPreparation;
   }
 
 
-  public RouteOptimizationRouteDurations tasks(Integer tasks) {
+  public RouteOptimizationRouteDurations tasks(@jakarta.annotation.Nonnull Integer tasks) {
     this.tasks = tasks;
     return this;
   }
 
-   /**
+  /**
    * The total task duration of a route.
    * minimum: 0
    * @return tasks
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getTasks() {
     return tasks;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TASKS)
+  @JsonProperty(value = JSON_PROPERTY_TASKS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTasks(Integer tasks) {
+  public void setTasks(@jakarta.annotation.Nonnull Integer tasks) {
     this.tasks = tasks;
   }
 
@@ -390,10 +391,7 @@ public class RouteOptimizationRouteDurations {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -430,52 +428,52 @@ public class RouteOptimizationRouteDurations {
 
     // add `total` to the URL query string
     if (getTotal() != null) {
-      joiner.add(String.format("%stotal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stotal%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotal()))));
     }
 
     // add `start` to the URL query string
     if (getStart() != null) {
-      joiner.add(String.format("%sstart%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStart()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStart()))));
     }
 
     // add `end` to the URL query string
     if (getEnd() != null) {
-      joiner.add(String.format("%send%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEnd()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
     }
 
     // add `driving` to the URL query string
     if (getDriving() != null) {
-      joiner.add(String.format("%sdriving%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDriving()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdriving%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDriving()))));
     }
 
     // add `waiting` to the URL query string
     if (getWaiting() != null) {
-      joiner.add(String.format("%swaiting%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getWaiting()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%swaiting%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWaiting()))));
     }
 
     // add `breaks` to the URL query string
     if (getBreaks() != null) {
-      joiner.add(String.format("%sbreaks%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getBreaks()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbreaks%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBreaks()))));
     }
 
     // add `charging` to the URL query string
     if (getCharging() != null) {
-      joiner.add(String.format("%scharging%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCharging()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scharging%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCharging()))));
     }
 
     // add `locationPreparation` to the URL query string
     if (getLocationPreparation() != null) {
-      joiner.add(String.format("%slocationPreparation%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationPreparation()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationPreparation%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationPreparation()))));
     }
 
     // add `appointmentPreparation` to the URL query string
     if (getAppointmentPreparation() != null) {
-      joiner.add(String.format("%sappointmentPreparation%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getAppointmentPreparation()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sappointmentPreparation%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAppointmentPreparation()))));
     }
 
     // add `tasks` to the URL query string
     if (getTasks() != null) {
-      joiner.add(String.format("%stasks%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTasks()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stasks%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTasks()))));
     }
 
     return joiner.toString();

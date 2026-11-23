@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Restricts the maximum distance a vehicle may travel without visiting a location matching the specified location category condition. Optionally filtered to vehicles matching a vehicle category condition.
  */
@@ -36,92 +37,92 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationMaximumDistanceLocationConstraint.JSON_PROPERTY_VALUE,
   RouteOptimizationMaximumDistanceLocationConstraint.JSON_PROPERTY_VEHICLE_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationMaximumDistanceLocationConstraint {
   public static final String JSON_PROPERTY_LOCATION_CATEGORY = "locationCategory";
+  @jakarta.annotation.Nonnull
   private String locationCategory;
 
   public static final String JSON_PROPERTY_VALUE = "value";
+  @jakarta.annotation.Nonnull
   private Integer value;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public RouteOptimizationMaximumDistanceLocationConstraint() { 
   }
 
-  public RouteOptimizationMaximumDistanceLocationConstraint locationCategory(String locationCategory) {
+  public RouteOptimizationMaximumDistanceLocationConstraint locationCategory(@jakarta.annotation.Nonnull String locationCategory) {
     this.locationCategory = locationCategory;
     return this;
   }
 
-   /**
+  /**
    * The vehicle must visit a location whose categories match this condition within the specified maximum distance. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category.
    * @return locationCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getLocationCategory() {
     return locationCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLocationCategory(String locationCategory) {
+  public void setLocationCategory(@jakarta.annotation.Nonnull String locationCategory) {
     this.locationCategory = locationCategory;
   }
 
 
-  public RouteOptimizationMaximumDistanceLocationConstraint value(Integer value) {
+  public RouteOptimizationMaximumDistanceLocationConstraint value(@jakarta.annotation.Nonnull Integer value) {
     this.value = value;
     return this;
   }
 
-   /**
+  /**
    * The maximum distance [m] a vehicle may travel without visiting a matching location.
    * minimum: 1
    * @return value
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VALUE)
+  @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Integer getValue() {
     return value;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VALUE)
+  @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setValue(Integer value) {
+  public void setValue(@jakarta.annotation.Nonnull Integer value) {
     this.value = value;
   }
 
 
-  public RouteOptimizationMaximumDistanceLocationConstraint vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationMaximumDistanceLocationConstraint vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationMaximumDistanceLocationConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationMaximumDistanceLocationConstraint {
 
     // add `locationCategory` to the URL query string
     if (getLocationCategory() != null) {
-      joiner.add(String.format("%slocationCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationCategory()))));
     }
 
     // add `value` to the URL query string
     if (getValue() != null) {
-      joiner.add(String.format("%svalue%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getValue()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svalue%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getValue()))));
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     return joiner.toString();

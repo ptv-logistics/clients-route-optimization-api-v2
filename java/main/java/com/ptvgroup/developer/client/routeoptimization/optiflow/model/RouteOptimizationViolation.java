@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A constraint violation present in the route optimization result.
  */
@@ -39,71 +40,72 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationViolation.JSON_PROPERTY_CONSTRAINT,
   RouteOptimizationViolation.JSON_PROPERTY_PATHS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationViolation {
   public static final String JSON_PROPERTY_CODE = "code";
+  @jakarta.annotation.Nullable
   private RouteOptimizationViolationCode code;
 
   public static final String JSON_PROPERTY_CONSTRAINT = "constraint";
+  @jakarta.annotation.Nullable
   private String constraint;
 
   public static final String JSON_PROPERTY_PATHS = "paths";
+  @jakarta.annotation.Nullable
   private List<String> paths;
 
   public RouteOptimizationViolation() { 
   }
 
-  public RouteOptimizationViolation code(RouteOptimizationViolationCode code) {
+  public RouteOptimizationViolation code(@jakarta.annotation.Nullable RouteOptimizationViolationCode code) {
     this.code = code;
     return this;
   }
 
-   /**
+  /**
    * Get code
    * @return code
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CODE)
+  @JsonProperty(value = JSON_PROPERTY_CODE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationViolationCode getCode() {
     return code;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CODE)
+  @JsonProperty(value = JSON_PROPERTY_CODE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCode(RouteOptimizationViolationCode code) {
+  public void setCode(@jakarta.annotation.Nullable RouteOptimizationViolationCode code) {
     this.code = code;
   }
 
 
-  public RouteOptimizationViolation constraint(String constraint) {
+  public RouteOptimizationViolation constraint(@jakarta.annotation.Nullable String constraint) {
     this.constraint = constraint;
     return this;
   }
 
-   /**
+  /**
    * JSONPath expression pointing to the constraint in the optimization request that is violated.
    * @return constraint
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CONSTRAINT)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getConstraint() {
     return constraint;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CONSTRAINT)
+  @JsonProperty(value = JSON_PROPERTY_CONSTRAINT, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setConstraint(String constraint) {
+  public void setConstraint(@jakarta.annotation.Nullable String constraint) {
     this.constraint = constraint;
   }
 
 
-  public RouteOptimizationViolation paths(List<String> paths) {
+  public RouteOptimizationViolation paths(@jakarta.annotation.Nullable List<String> paths) {
     this.paths = paths;
     return this;
   }
@@ -116,22 +118,21 @@ public class RouteOptimizationViolation {
     return this;
   }
 
-   /**
+  /**
    * JSONPath expressions pointing to the related entities in the optimization result that are involved in the violation.
    * @return paths
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PATHS)
+  @JsonProperty(value = JSON_PROPERTY_PATHS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getPaths() {
     return paths;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PATHS)
+  @JsonProperty(value = JSON_PROPERTY_PATHS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPaths(List<String> paths) {
+  public void setPaths(@jakarta.annotation.Nullable List<String> paths) {
     this.paths = paths;
   }
 
@@ -174,10 +175,7 @@ public class RouteOptimizationViolation {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -214,20 +212,20 @@ public class RouteOptimizationViolation {
 
     // add `code` to the URL query string
     if (getCode() != null) {
-      joiner.add(String.format("%scode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCode()))));
     }
 
     // add `constraint` to the URL query string
     if (getConstraint() != null) {
-      joiner.add(String.format("%sconstraint%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getConstraint()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sconstraint%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getConstraint()))));
     }
 
     // add `paths` to the URL query string
     if (getPaths() != null) {
       for (int i = 0; i < getPaths().size(); i++) {
-        joiner.add(String.format("%spaths%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getPaths().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%spaths%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPaths().get(i)))));
       }
     }
 

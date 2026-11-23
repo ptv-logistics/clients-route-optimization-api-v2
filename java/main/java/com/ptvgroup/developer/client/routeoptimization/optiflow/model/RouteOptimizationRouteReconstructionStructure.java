@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines how the route of a single vehicle should be reconstructed.
  */
@@ -36,63 +37,63 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteReconstructionStructure.JSON_PROPERTY_VEHICLE_ID,
   RouteOptimizationRouteReconstructionStructure.JSON_PROPERTY_RECONSTRUCTION_POLICY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteReconstructionStructure {
   public static final String JSON_PROPERTY_VEHICLE_ID = "vehicleId";
+  @jakarta.annotation.Nonnull
   private String vehicleId;
 
   public static final String JSON_PROPERTY_RECONSTRUCTION_POLICY = "reconstructionPolicy";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationRouteReconstructionPolicy reconstructionPolicy;
 
   public RouteOptimizationRouteReconstructionStructure() { 
   }
 
-  public RouteOptimizationRouteReconstructionStructure vehicleId(String vehicleId) {
+  public RouteOptimizationRouteReconstructionStructure vehicleId(@jakarta.annotation.Nonnull String vehicleId) {
     this.vehicleId = vehicleId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the vehicle whose route should be reconstructed with this policy. Only a single policy can be provided for each vehicle.
    * @return vehicleId
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getVehicleId() {
     return vehicleId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_ID)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setVehicleId(String vehicleId) {
+  public void setVehicleId(@jakarta.annotation.Nonnull String vehicleId) {
     this.vehicleId = vehicleId;
   }
 
 
-  public RouteOptimizationRouteReconstructionStructure reconstructionPolicy(RouteOptimizationRouteReconstructionPolicy reconstructionPolicy) {
+  public RouteOptimizationRouteReconstructionStructure reconstructionPolicy(@jakarta.annotation.Nonnull RouteOptimizationRouteReconstructionPolicy reconstructionPolicy) {
     this.reconstructionPolicy = reconstructionPolicy;
     return this;
   }
 
-   /**
+  /**
    * Get reconstructionPolicy
    * @return reconstructionPolicy
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_RECONSTRUCTION_POLICY)
+  @JsonProperty(value = JSON_PROPERTY_RECONSTRUCTION_POLICY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationRouteReconstructionPolicy getReconstructionPolicy() {
     return reconstructionPolicy;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_RECONSTRUCTION_POLICY)
+  @JsonProperty(value = JSON_PROPERTY_RECONSTRUCTION_POLICY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setReconstructionPolicy(RouteOptimizationRouteReconstructionPolicy reconstructionPolicy) {
+  public void setReconstructionPolicy(@jakarta.annotation.Nonnull RouteOptimizationRouteReconstructionPolicy reconstructionPolicy) {
     this.reconstructionPolicy = reconstructionPolicy;
   }
 
@@ -133,10 +134,7 @@ public class RouteOptimizationRouteReconstructionStructure {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -173,7 +171,7 @@ public class RouteOptimizationRouteReconstructionStructure {
 
     // add `vehicleId` to the URL query string
     if (getVehicleId() != null) {
-      joiner.add(String.format("%svehicleId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleId()))));
     }
 
     // add `reconstructionPolicy` to the URL query string

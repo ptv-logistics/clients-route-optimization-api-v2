@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * The costs of the resource. Except for the fixed cost, which is charged once, every cost is summed over all the routes the resource is assigned to. Each of these routes is evaluated against the costs defined on this resource only, so the costs of other resources and of the vehicle on the same route are not included.
  */
@@ -43,299 +44,299 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationAssignedResourceCosts.JSON_PROPERTY_ROUTE,
   RouteOptimizationAssignedResourceCosts.JSON_PROPERTY_LAYOVER
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationAssignedResourceCosts {
   public static final String JSON_PROPERTY_TOTAL = "total";
+  @jakarta.annotation.Nullable
   private Double total;
 
   public static final String JSON_PROPERTY_FIXED = "fixed";
+  @jakarta.annotation.Nullable
   private Double fixed;
 
   public static final String JSON_PROPERTY_TIME = "time";
+  @jakarta.annotation.Nullable
   private Double time;
 
   public static final String JSON_PROPERTY_DISTANCE = "distance";
+  @jakarta.annotation.Nullable
   private Double distance;
 
   public static final String JSON_PROPERTY_VEHICLE = "vehicle";
+  @jakarta.annotation.Nullable
   private Double vehicle;
 
   public static final String JSON_PROPERTY_STOP = "stop";
+  @jakarta.annotation.Nullable
   private Double stop;
 
   public static final String JSON_PROPERTY_LOAD = "load";
+  @jakarta.annotation.Nullable
   private Double load;
 
   public static final String JSON_PROPERTY_REPOSITIONING = "repositioning";
+  @jakarta.annotation.Nullable
   private Double repositioning;
 
   public static final String JSON_PROPERTY_ROUTE = "route";
+  @jakarta.annotation.Nullable
   private Double route;
 
   public static final String JSON_PROPERTY_LAYOVER = "layover";
+  @jakarta.annotation.Nullable
   private Double layover;
 
   public RouteOptimizationAssignedResourceCosts() { 
   }
 
-  public RouteOptimizationAssignedResourceCosts total(Double total) {
+  public RouteOptimizationAssignedResourceCosts total(@jakarta.annotation.Nullable Double total) {
     this.total = total;
     return this;
   }
 
-   /**
+  /**
    * The total cost of the resource, summed over all the routes the resource is assigned to.
    * minimum: 0
    * @return total
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getTotal() {
     return total;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TOTAL)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTotal(Double total) {
+  public void setTotal(@jakarta.annotation.Nullable Double total) {
     this.total = total;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts fixed(Double fixed) {
+  public RouteOptimizationAssignedResourceCosts fixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
     return this;
   }
 
-   /**
+  /**
    * The fixed cost of the resource, charged once when the resource is assigned to at least one route.
    * minimum: 0
    * @return fixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getFixed() {
     return fixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFixed(Double fixed) {
+  public void setFixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts time(Double time) {
+  public RouteOptimizationAssignedResourceCosts time(@jakarta.annotation.Nullable Double time) {
     this.time = time;
     return this;
   }
 
-   /**
+  /**
    * The time cost of the resource. Defined as the summed cost per hour of the routes the resource is assigned to, as well as their overtime costs.
    * minimum: 0
    * @return time
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TIME)
+  @JsonProperty(value = JSON_PROPERTY_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getTime() {
     return time;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TIME)
+  @JsonProperty(value = JSON_PROPERTY_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTime(Double time) {
+  public void setTime(@jakarta.annotation.Nullable Double time) {
     this.time = time;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts distance(Double distance) {
+  public RouteOptimizationAssignedResourceCosts distance(@jakarta.annotation.Nullable Double distance) {
     this.distance = distance;
     return this;
   }
 
-   /**
+  /**
    * The distance cost of the resource. Defined as the summed cost per kilometer of the routes the resource is assigned to, as well as their overdistance costs.
    * minimum: 0
    * @return distance
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getDistance() {
     return distance;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDistance(Double distance) {
+  public void setDistance(@jakarta.annotation.Nullable Double distance) {
     this.distance = distance;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts vehicle(Double vehicle) {
+  public RouteOptimizationAssignedResourceCosts vehicle(@jakarta.annotation.Nullable Double vehicle) {
     this.vehicle = vehicle;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;route&#x60; instead.**
    * minimum: 0
    * @return vehicle
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getVehicle() {
     return vehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicle(Double vehicle) {
+  public void setVehicle(@jakarta.annotation.Nullable Double vehicle) {
     this.vehicle = vehicle;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts stop(Double stop) {
+  public RouteOptimizationAssignedResourceCosts stop(@jakarta.annotation.Nullable Double stop) {
     this.stop = stop;
     return this;
   }
 
-   /**
+  /**
    * The stop cost of the resource. Defined as the summed cost per stop of the routes the resource is assigned to, as well as their overstop costs.
    * minimum: 0
    * @return stop
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_STOP)
+  @JsonProperty(value = JSON_PROPERTY_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getStop() {
     return stop;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_STOP)
+  @JsonProperty(value = JSON_PROPERTY_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setStop(Double stop) {
+  public void setStop(@jakarta.annotation.Nullable Double stop) {
     this.stop = stop;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts load(Double load) {
+  public RouteOptimizationAssignedResourceCosts load(@jakarta.annotation.Nullable Double load) {
     this.load = load;
     return this;
   }
 
-   /**
+  /**
    * The load cost of the resource. Defined as the summed overload costs of the routes the resource is assigned to.
    * minimum: 0
    * @return load
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOAD)
+  @JsonProperty(value = JSON_PROPERTY_LOAD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getLoad() {
     return load;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOAD)
+  @JsonProperty(value = JSON_PROPERTY_LOAD, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoad(Double load) {
+  public void setLoad(@jakarta.annotation.Nullable Double load) {
     this.load = load;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts repositioning(Double repositioning) {
+  public RouteOptimizationAssignedResourceCosts repositioning(@jakarta.annotation.Nullable Double repositioning) {
     this.repositioning = repositioning;
     return this;
   }
 
-   /**
+  /**
    * The repositioning effort cost of the resource. Defined as the summed repositioning effort costs of the routes the resource is assigned to.
    * minimum: 0
    * @return repositioning
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_REPOSITIONING)
+  @JsonProperty(value = JSON_PROPERTY_REPOSITIONING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRepositioning() {
     return repositioning;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REPOSITIONING)
+  @JsonProperty(value = JSON_PROPERTY_REPOSITIONING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRepositioning(Double repositioning) {
+  public void setRepositioning(@jakarta.annotation.Nullable Double repositioning) {
     this.repositioning = repositioning;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts route(Double route) {
+  public RouteOptimizationAssignedResourceCosts route(@jakarta.annotation.Nullable Double route) {
     this.route = route;
     return this;
   }
 
-   /**
+  /**
    * The route cost of the resource. Defined as the cost per route for every route the resource is assigned to, as well as its overroute costs.
    * minimum: 0
    * @return route
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getRoute() {
     return route;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoute(Double route) {
+  public void setRoute(@jakarta.annotation.Nullable Double route) {
     this.route = route;
   }
 
 
-  public RouteOptimizationAssignedResourceCosts layover(Double layover) {
+  public RouteOptimizationAssignedResourceCosts layover(@jakarta.annotation.Nullable Double layover) {
     this.layover = layover;
     return this;
   }
 
-   /**
+  /**
    * The layover cost of the resource. Defined as the summed cost per layover for every layover between two consecutive routes sharing the resource.
    * minimum: 0
    * @return layover
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getLayover() {
     return layover;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLayover(Double layover) {
+  public void setLayover(@jakarta.annotation.Nullable Double layover) {
     this.layover = layover;
   }
 
@@ -392,10 +393,7 @@ public class RouteOptimizationAssignedResourceCosts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -432,52 +430,52 @@ public class RouteOptimizationAssignedResourceCosts {
 
     // add `total` to the URL query string
     if (getTotal() != null) {
-      joiner.add(String.format("%stotal%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTotal()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stotal%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotal()))));
     }
 
     // add `fixed` to the URL query string
     if (getFixed() != null) {
-      joiner.add(String.format("%sfixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFixed()))));
     }
 
     // add `time` to the URL query string
     if (getTime() != null) {
-      joiner.add(String.format("%stime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getTime()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTime()))));
     }
 
     // add `distance` to the URL query string
     if (getDistance() != null) {
-      joiner.add(String.format("%sdistance%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDistance()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdistance%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDistance()))));
     }
 
     // add `vehicle` to the URL query string
     if (getVehicle() != null) {
-      joiner.add(String.format("%svehicle%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicle()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicle%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicle()))));
     }
 
     // add `stop` to the URL query string
     if (getStop() != null) {
-      joiner.add(String.format("%sstop%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getStop()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstop%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStop()))));
     }
 
     // add `load` to the URL query string
     if (getLoad() != null) {
-      joiner.add(String.format("%sload%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLoad()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sload%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLoad()))));
     }
 
     // add `repositioning` to the URL query string
     if (getRepositioning() != null) {
-      joiner.add(String.format("%srepositioning%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRepositioning()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%srepositioning%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRepositioning()))));
     }
 
     // add `route` to the URL query string
     if (getRoute() != null) {
-      joiner.add(String.format("%sroute%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getRoute()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sroute%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRoute()))));
     }
 
     // add `layover` to the URL query string
     if (getLayover() != null) {
-      joiner.add(String.format("%slayover%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLayover()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slayover%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLayover()))));
     }
 
     return joiner.toString();

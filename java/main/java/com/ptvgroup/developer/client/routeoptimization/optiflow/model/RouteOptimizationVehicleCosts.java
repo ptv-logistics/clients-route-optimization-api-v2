@@ -35,6 +35,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines the costs for using the vehicle to execute tasks.
  */
@@ -50,172 +51,177 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleCosts.JSON_PROPERTY_OVERLOADS,
   RouteOptimizationVehicleCosts.JSON_PROPERTY_REPOSITIONING_EFFORTS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleCosts {
   public static final String JSON_PROPERTY_PER_HOUR = "perHour";
+  @jakarta.annotation.Nonnull
   private Double perHour;
 
   public static final String JSON_PROPERTY_PER_KILOMETER = "perKilometer";
+  @jakarta.annotation.Nonnull
   private Double perKilometer;
 
   public static final String JSON_PROPERTY_PER_STOP = "perStop";
+  @jakarta.annotation.Nullable
   private Double perStop;
 
   public static final String JSON_PROPERTY_FIXED = "fixed";
+  @jakarta.annotation.Nullable
   private Double fixed = 0d;
 
   public static final String JSON_PROPERTY_UNUSED = "unused";
+  @jakarta.annotation.Nullable
   private Double unused = 0d;
 
   public static final String JSON_PROPERTY_OVERTIMES = "overtimes";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOvertimeCost> overtimes = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OVERDISTANCES = "overdistances";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOverdistanceCost> overdistances = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OVERSTOPS = "overstops";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOverstopCost> overstops = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OVERLOADS = "overloads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOverloadCost> overloads = new ArrayList<>();
 
   public static final String JSON_PROPERTY_REPOSITIONING_EFFORTS = "repositioningEfforts";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationRepositioningEffortCost> repositioningEfforts = new ArrayList<>();
 
   public RouteOptimizationVehicleCosts() { 
   }
 
-  public RouteOptimizationVehicleCosts perHour(Double perHour) {
+  public RouteOptimizationVehicleCosts perHour(@jakarta.annotation.Nonnull Double perHour) {
     this.perHour = perHour;
     return this;
   }
 
-   /**
+  /**
    * Specifies the cost for every hour the vehicle is used.
    * minimum: 0
    * @return perHour
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_PER_HOUR, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getPerHour() {
     return perHour;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_PER_HOUR, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPerHour(Double perHour) {
+  public void setPerHour(@jakarta.annotation.Nonnull Double perHour) {
     this.perHour = perHour;
   }
 
 
-  public RouteOptimizationVehicleCosts perKilometer(Double perKilometer) {
+  public RouteOptimizationVehicleCosts perKilometer(@jakarta.annotation.Nonnull Double perKilometer) {
     this.perKilometer = perKilometer;
     return this;
   }
 
-   /**
+  /**
    * Specifies the cost for every kilometer driven with the vehicle.
    * minimum: 0
    * @return perKilometer
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_PER_KILOMETER)
+  @JsonProperty(value = JSON_PROPERTY_PER_KILOMETER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getPerKilometer() {
     return perKilometer;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_KILOMETER)
+  @JsonProperty(value = JSON_PROPERTY_PER_KILOMETER, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPerKilometer(Double perKilometer) {
+  public void setPerKilometer(@jakarta.annotation.Nonnull Double perKilometer) {
     this.perKilometer = perKilometer;
   }
 
 
-  public RouteOptimizationVehicleCosts perStop(Double perStop) {
+  public RouteOptimizationVehicleCosts perStop(@jakarta.annotation.Nullable Double perStop) {
     this.perStop = perStop;
     return this;
   }
 
-   /**
+  /**
    * Specifies the cost for every stop on the route of the vehicle.
    * minimum: 0
    * @return perStop
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_STOP)
+  @JsonProperty(value = JSON_PROPERTY_PER_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerStop() {
     return perStop;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_STOP)
+  @JsonProperty(value = JSON_PROPERTY_PER_STOP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerStop(Double perStop) {
+  public void setPerStop(@jakarta.annotation.Nullable Double perStop) {
     this.perStop = perStop;
   }
 
 
-  public RouteOptimizationVehicleCosts fixed(Double fixed) {
+  public RouteOptimizationVehicleCosts fixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
     return this;
   }
 
-   /**
+  /**
    * Specifies the fixed cost for assigning a route to the vehicle.
    * minimum: 0
    * @return fixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getFixed() {
     return fixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFixed(Double fixed) {
+  public void setFixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
   }
 
 
-  public RouteOptimizationVehicleCosts unused(Double unused) {
+  public RouteOptimizationVehicleCosts unused(@jakarta.annotation.Nullable Double unused) {
     this.unused = unused;
     return this;
   }
 
-   /**
+  /**
    * Specifies the fixed cost when the vehicle remains unused. A vehicle is unused if the optimization does not assign a route to the vehicle.
    * minimum: 0
    * @return unused
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UNUSED)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getUnused() {
     return unused;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_UNUSED)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUnused(Double unused) {
+  public void setUnused(@jakarta.annotation.Nullable Double unused) {
     this.unused = unused;
   }
 
 
-  public RouteOptimizationVehicleCosts overtimes(List<RouteOptimizationOvertimeCost> overtimes) {
+  public RouteOptimizationVehicleCosts overtimes(@jakarta.annotation.Nullable List<RouteOptimizationOvertimeCost> overtimes) {
     this.overtimes = overtimes;
     return this;
   }
@@ -228,27 +234,26 @@ public class RouteOptimizationVehicleCosts {
     return this;
   }
 
-   /**
+  /**
    * A list of overtime costs that describe an increasing cost if the route duration exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra hours contribute to the total cost of the route.
    * @return overtimes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERTIMES)
+  @JsonProperty(value = JSON_PROPERTY_OVERTIMES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOvertimeCost> getOvertimes() {
     return overtimes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERTIMES)
+  @JsonProperty(value = JSON_PROPERTY_OVERTIMES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOvertimes(List<RouteOptimizationOvertimeCost> overtimes) {
+  public void setOvertimes(@jakarta.annotation.Nullable List<RouteOptimizationOvertimeCost> overtimes) {
     this.overtimes = overtimes;
   }
 
 
-  public RouteOptimizationVehicleCosts overdistances(List<RouteOptimizationOverdistanceCost> overdistances) {
+  public RouteOptimizationVehicleCosts overdistances(@jakarta.annotation.Nullable List<RouteOptimizationOverdistanceCost> overdistances) {
     this.overdistances = overdistances;
     return this;
   }
@@ -261,27 +266,26 @@ public class RouteOptimizationVehicleCosts {
     return this;
   }
 
-   /**
+  /**
    * A list of overdistance costs that describe an increasing cost if the total distance of a route exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra kilometers contribute to the total cost of the route.
    * @return overdistances
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERDISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_OVERDISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOverdistanceCost> getOverdistances() {
     return overdistances;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERDISTANCES)
+  @JsonProperty(value = JSON_PROPERTY_OVERDISTANCES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOverdistances(List<RouteOptimizationOverdistanceCost> overdistances) {
+  public void setOverdistances(@jakarta.annotation.Nullable List<RouteOptimizationOverdistanceCost> overdistances) {
     this.overdistances = overdistances;
   }
 
 
-  public RouteOptimizationVehicleCosts overstops(List<RouteOptimizationOverstopCost> overstops) {
+  public RouteOptimizationVehicleCosts overstops(@jakarta.annotation.Nullable List<RouteOptimizationOverstopCost> overstops) {
     this.overstops = overstops;
     return this;
   }
@@ -294,27 +298,26 @@ public class RouteOptimizationVehicleCosts {
     return this;
   }
 
-   /**
+  /**
    * A list of overstop costs that describe an increasing cost if the number of stops of a route exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra stops contribute to the total cost of the route.
    * @return overstops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERSTOPS)
+  @JsonProperty(value = JSON_PROPERTY_OVERSTOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOverstopCost> getOverstops() {
     return overstops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERSTOPS)
+  @JsonProperty(value = JSON_PROPERTY_OVERSTOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOverstops(List<RouteOptimizationOverstopCost> overstops) {
+  public void setOverstops(@jakarta.annotation.Nullable List<RouteOptimizationOverstopCost> overstops) {
     this.overstops = overstops;
   }
 
 
-  public RouteOptimizationVehicleCosts overloads(List<RouteOptimizationOverloadCost> overloads) {
+  public RouteOptimizationVehicleCosts overloads(@jakarta.annotation.Nullable List<RouteOptimizationOverloadCost> overloads) {
     this.overloads = overloads;
     return this;
   }
@@ -327,27 +330,26 @@ public class RouteOptimizationVehicleCosts {
     return this;
   }
 
-   /**
+  /**
    * A list of overload costs that describe an extra cost for loading orders onto a vehicle when the vehicle&#39;s load exceeds a threshold. For each dimension and threshold, the extra cost contribute to the total cost of the route.
    * @return overloads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERLOADS)
+  @JsonProperty(value = JSON_PROPERTY_OVERLOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOverloadCost> getOverloads() {
     return overloads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERLOADS)
+  @JsonProperty(value = JSON_PROPERTY_OVERLOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOverloads(List<RouteOptimizationOverloadCost> overloads) {
+  public void setOverloads(@jakarta.annotation.Nullable List<RouteOptimizationOverloadCost> overloads) {
     this.overloads = overloads;
   }
 
 
-  public RouteOptimizationVehicleCosts repositioningEfforts(List<RouteOptimizationRepositioningEffortCost> repositioningEfforts) {
+  public RouteOptimizationVehicleCosts repositioningEfforts(@jakarta.annotation.Nullable List<RouteOptimizationRepositioningEffortCost> repositioningEfforts) {
     this.repositioningEfforts = repositioningEfforts;
     return this;
   }
@@ -360,22 +362,21 @@ public class RouteOptimizationVehicleCosts {
     return this;
   }
 
-   /**
+  /**
    * Specifies a list of repositioning effort costs that describe an increasing cost if the route&#39;s repositioning effort exceeds a threshold.  When two orders are loaded into the same compartment and delivered in the same order, we refer to them as a non-last-in-first-out (non-LIFO) pair. Any non-LIFO pair of orders requires repositioning in the vehicle, as the last picked-up order obstructs the first order that needs to be delivered. The effort involved in this repositioning is the minimum effort required for the two orders. The total repositioning effort for the route is the sum of the repositioning efforts for all non-LIFO pairs of orders.
    * @return repositioningEfforts
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_REPOSITIONING_EFFORTS)
+  @JsonProperty(value = JSON_PROPERTY_REPOSITIONING_EFFORTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationRepositioningEffortCost> getRepositioningEfforts() {
     return repositioningEfforts;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_REPOSITIONING_EFFORTS)
+  @JsonProperty(value = JSON_PROPERTY_REPOSITIONING_EFFORTS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRepositioningEfforts(List<RouteOptimizationRepositioningEffortCost> repositioningEfforts) {
+  public void setRepositioningEfforts(@jakarta.annotation.Nullable List<RouteOptimizationRepositioningEffortCost> repositioningEfforts) {
     this.repositioningEfforts = repositioningEfforts;
   }
 
@@ -432,10 +433,7 @@ public class RouteOptimizationVehicleCosts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -472,35 +470,35 @@ public class RouteOptimizationVehicleCosts {
 
     // add `perHour` to the URL query string
     if (getPerHour() != null) {
-      joiner.add(String.format("%sperHour%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerHour()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperHour%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerHour()))));
     }
 
     // add `perKilometer` to the URL query string
     if (getPerKilometer() != null) {
-      joiner.add(String.format("%sperKilometer%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerKilometer()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperKilometer%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerKilometer()))));
     }
 
     // add `perStop` to the URL query string
     if (getPerStop() != null) {
-      joiner.add(String.format("%sperStop%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerStop()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperStop%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerStop()))));
     }
 
     // add `fixed` to the URL query string
     if (getFixed() != null) {
-      joiner.add(String.format("%sfixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFixed()))));
     }
 
     // add `unused` to the URL query string
     if (getUnused() != null) {
-      joiner.add(String.format("%sunused%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getUnused()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sunused%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getUnused()))));
     }
 
     // add `overtimes` to the URL query string
     if (getOvertimes() != null) {
       for (int i = 0; i < getOvertimes().size(); i++) {
         if (getOvertimes().get(i) != null) {
-          joiner.add(getOvertimes().get(i).toUrlQueryString(String.format("%sovertimes%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOvertimes().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sovertimes%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -509,8 +507,8 @@ public class RouteOptimizationVehicleCosts {
     if (getOverdistances() != null) {
       for (int i = 0; i < getOverdistances().size(); i++) {
         if (getOverdistances().get(i) != null) {
-          joiner.add(getOverdistances().get(i).toUrlQueryString(String.format("%soverdistances%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOverdistances().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soverdistances%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -519,8 +517,8 @@ public class RouteOptimizationVehicleCosts {
     if (getOverstops() != null) {
       for (int i = 0; i < getOverstops().size(); i++) {
         if (getOverstops().get(i) != null) {
-          joiner.add(getOverstops().get(i).toUrlQueryString(String.format("%soverstops%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOverstops().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soverstops%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -529,8 +527,8 @@ public class RouteOptimizationVehicleCosts {
     if (getOverloads() != null) {
       for (int i = 0; i < getOverloads().size(); i++) {
         if (getOverloads().get(i) != null) {
-          joiner.add(getOverloads().get(i).toUrlQueryString(String.format("%soverloads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOverloads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soverloads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -539,8 +537,8 @@ public class RouteOptimizationVehicleCosts {
     if (getRepositioningEfforts() != null) {
       for (int i = 0; i < getRepositioningEfforts().size(); i++) {
         if (getRepositioningEfforts().get(i) != null) {
-          joiner.add(getRepositioningEfforts().get(i).toUrlQueryString(String.format("%srepositioningEfforts%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getRepositioningEfforts().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srepositioningEfforts%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

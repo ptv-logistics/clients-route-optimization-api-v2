@@ -29,6 +29,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A constraint on the combination of orders and compartments belonging to a certain category.
  */
@@ -37,91 +38,91 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOrderCompartmentCombinationConstraint.JSON_PROPERTY_ORDER_CATEGORY,
   RouteOptimizationOrderCompartmentCombinationConstraint.JSON_PROPERTY_COMPARTMENT_CATEGORY
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOrderCompartmentCombinationConstraint {
   public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
   private RouteOptimizationOrderCompartmentCombinationConstraintType type;
 
   public static final String JSON_PROPERTY_ORDER_CATEGORY = "orderCategory";
+  @jakarta.annotation.Nonnull
   private String orderCategory;
 
   public static final String JSON_PROPERTY_COMPARTMENT_CATEGORY = "compartmentCategory";
+  @jakarta.annotation.Nonnull
   private String compartmentCategory;
 
   public RouteOptimizationOrderCompartmentCombinationConstraint() { 
   }
 
-  public RouteOptimizationOrderCompartmentCombinationConstraint type(RouteOptimizationOrderCompartmentCombinationConstraintType type) {
+  public RouteOptimizationOrderCompartmentCombinationConstraint type(@jakarta.annotation.Nonnull RouteOptimizationOrderCompartmentCombinationConstraintType type) {
     this.type = type;
     return this;
   }
 
-   /**
+  /**
    * Get type
    * @return type
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public RouteOptimizationOrderCompartmentCombinationConstraintType getType() {
     return type;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setType(RouteOptimizationOrderCompartmentCombinationConstraintType type) {
+  public void setType(@jakarta.annotation.Nonnull RouteOptimizationOrderCompartmentCombinationConstraintType type) {
     this.type = type;
   }
 
 
-  public RouteOptimizationOrderCompartmentCombinationConstraint orderCategory(String orderCategory) {
+  public RouteOptimizationOrderCompartmentCombinationConstraint orderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
    * @return orderCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getOrderCategory() {
     return orderCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ORDER_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_ORDER_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setOrderCategory(String orderCategory) {
+  public void setOrderCategory(@jakarta.annotation.Nonnull String orderCategory) {
     this.orderCategory = orderCategory;
   }
 
 
-  public RouteOptimizationOrderCompartmentCombinationConstraint compartmentCategory(String compartmentCategory) {
+  public RouteOptimizationOrderCompartmentCombinationConstraint compartmentCategory(@jakarta.annotation.Nonnull String compartmentCategory) {
     this.compartmentCategory = compartmentCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to compartments whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches compartments that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches compartments that **do not** have that category. If no compartment matches this condition, the constraint is ignored.
    * @return compartmentCategory
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getCompartmentCategory() {
     return compartmentCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_COMPARTMENT_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_COMPARTMENT_CATEGORY, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCompartmentCategory(String compartmentCategory) {
+  public void setCompartmentCategory(@jakarta.annotation.Nonnull String compartmentCategory) {
     this.compartmentCategory = compartmentCategory;
   }
 
@@ -164,10 +165,7 @@ public class RouteOptimizationOrderCompartmentCombinationConstraint {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -204,17 +202,17 @@ public class RouteOptimizationOrderCompartmentCombinationConstraint {
 
     // add `type` to the URL query string
     if (getType() != null) {
-      joiner.add(String.format("%stype%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getType()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `orderCategory` to the URL query string
     if (getOrderCategory() != null) {
-      joiner.add(String.format("%sorderCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getOrderCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sorderCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOrderCategory()))));
     }
 
     // add `compartmentCategory` to the URL query string
     if (getCompartmentCategory() != null) {
-      joiner.add(String.format("%scompartmentCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getCompartmentCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%scompartmentCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCompartmentCategory()))));
     }
 
     return joiner.toString();

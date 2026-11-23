@@ -32,6 +32,7 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * A sequence that must be respected when scheduling routes. Tasks with a category that occurs earlier in the sequence must be scheduled in the route before a task with a category later in the sequence.
  */
@@ -40,21 +41,24 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRespectedTaskSequence.JSON_PROPERTY_VEHICLE_CATEGORY,
   RouteOptimizationRespectedTaskSequence.JSON_PROPERTY_SCOPE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRespectedTaskSequence {
   public static final String JSON_PROPERTY_TASK_CATEGORIES = "taskCategories";
+  @jakarta.annotation.Nonnull
   private Set<String> taskCategories;
 
   public static final String JSON_PROPERTY_VEHICLE_CATEGORY = "vehicleCategory";
+  @jakarta.annotation.Nullable
   private String vehicleCategory;
 
   public static final String JSON_PROPERTY_SCOPE = "scope";
+  @jakarta.annotation.Nullable
   private RouteOptimizationRespectedTaskSequenceScope scope = RouteOptimizationRespectedTaskSequenceScope.ROUTE;
 
   public RouteOptimizationRespectedTaskSequence() { 
   }
 
-  public RouteOptimizationRespectedTaskSequence taskCategories(Set<String> taskCategories) {
+  public RouteOptimizationRespectedTaskSequence taskCategories(@jakarta.annotation.Nonnull Set<String> taskCategories) {
     this.taskCategories = taskCategories;
     return this;
   }
@@ -67,73 +71,70 @@ public class RouteOptimizationRespectedTaskSequence {
     return this;
   }
 
-   /**
+  /**
    * The sequence of task categories that needs to be respected within a route. The index of the category in the list determines the sequence. Categories that do not correspond to any task are ignored.
    * @return taskCategories
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Set<String> getTaskCategories() {
     return taskCategories;
   }
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(JSON_PROPERTY_TASK_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_TASK_CATEGORIES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTaskCategories(Set<String> taskCategories) {
+  public void setTaskCategories(@jakarta.annotation.Nonnull Set<String> taskCategories) {
     this.taskCategories = taskCategories;
   }
 
 
-  public RouteOptimizationRespectedTaskSequence vehicleCategory(String vehicleCategory) {
+  public RouteOptimizationRespectedTaskSequence vehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
     return this;
   }
 
-   /**
+  /**
    * The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
    * @return vehicleCategory
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getVehicleCategory() {
     return vehicleCategory;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_VEHICLE_CATEGORY)
+  @JsonProperty(value = JSON_PROPERTY_VEHICLE_CATEGORY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setVehicleCategory(String vehicleCategory) {
+  public void setVehicleCategory(@jakarta.annotation.Nullable String vehicleCategory) {
     this.vehicleCategory = vehicleCategory;
   }
 
 
-  public RouteOptimizationRespectedTaskSequence scope(RouteOptimizationRespectedTaskSequenceScope scope) {
+  public RouteOptimizationRespectedTaskSequence scope(@jakarta.annotation.Nullable RouteOptimizationRespectedTaskSequenceScope scope) {
     this.scope = scope;
     return this;
   }
 
-   /**
+  /**
    * Get scope
    * @return scope
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SCOPE)
+  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationRespectedTaskSequenceScope getScope() {
     return scope;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_SCOPE)
+  @JsonProperty(value = JSON_PROPERTY_SCOPE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setScope(RouteOptimizationRespectedTaskSequenceScope scope) {
+  public void setScope(@jakarta.annotation.Nullable RouteOptimizationRespectedTaskSequenceScope scope) {
     this.scope = scope;
   }
 
@@ -176,10 +177,7 @@ public class RouteOptimizationRespectedTaskSequence {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -218,21 +216,21 @@ public class RouteOptimizationRespectedTaskSequence {
     if (getTaskCategories() != null) {
       int i = 0;
       for (String _item : getTaskCategories()) {
-        joiner.add(String.format("%staskCategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(_item), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%staskCategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(_item))));
       }
       i++;
     }
 
     // add `vehicleCategory` to the URL query string
     if (getVehicleCategory() != null) {
-      joiner.add(String.format("%svehicleCategory%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getVehicleCategory()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%svehicleCategory%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVehicleCategory()))));
     }
 
     // add `scope` to the URL query string
     if (getScope() != null) {
-      joiner.add(String.format("%sscope%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getScope()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sscope%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getScope()))));
     }
 
     return joiner.toString();

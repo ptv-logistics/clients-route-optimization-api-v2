@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes the start of a route assigned to the vehicle.
  */
@@ -42,128 +43,129 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationVehicleStart.JSON_PROPERTY_DURATION,
   RouteOptimizationVehicleStart.JSON_PROPERTY_LOADED_ORDERS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationVehicleStart {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
+  @jakarta.annotation.Nullable
   private String locationId;
 
   public static final String JSON_PROPERTY_EARLIEST_START_TIME = "earliestStartTime";
+  @jakarta.annotation.Nonnull
   private OffsetDateTime earliestStartTime;
 
   public static final String JSON_PROPERTY_LATEST_START_TIME = "latestStartTime";
+  @jakarta.annotation.Nullable
   private OffsetDateTime latestStartTime;
 
   public static final String JSON_PROPERTY_DURATION = "duration";
+  @jakarta.annotation.Nullable
   private Integer duration = 0;
 
   public static final String JSON_PROPERTY_LOADED_ORDERS = "loadedOrders";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoadedOrder> loadedOrders;
 
   public RouteOptimizationVehicleStart() { 
   }
 
-  public RouteOptimizationVehicleStart locationId(String locationId) {
+  public RouteOptimizationVehicleStart locationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
     return this;
   }
 
-   /**
+  /**
    * The unique identifier of the location where a route assigned to the vehicle must start. When omitted, the route starts at the location of the first stop.
    * @return locationId
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getLocationId() {
     return locationId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOCATION_ID)
+  @JsonProperty(value = JSON_PROPERTY_LOCATION_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLocationId(String locationId) {
+  public void setLocationId(@jakarta.annotation.Nullable String locationId) {
     this.locationId = locationId;
   }
 
 
-  public RouteOptimizationVehicleStart earliestStartTime(OffsetDateTime earliestStartTime) {
+  public RouteOptimizationVehicleStart earliestStartTime(@jakarta.annotation.Nonnull OffsetDateTime earliestStartTime) {
     this.earliestStartTime = earliestStartTime;
     return this;
   }
 
-   /**
+  /**
    * The earliest point in time a route assigned to the vehicle may start. This must be not be later than the vehicle&#39;s latest end time. When used in conjunction with a latest start time, the earliest start time must not be later than the latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return earliestStartTime
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START_TIME)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START_TIME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public OffsetDateTime getEarliestStartTime() {
     return earliestStartTime;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EARLIEST_START_TIME)
+  @JsonProperty(value = JSON_PROPERTY_EARLIEST_START_TIME, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setEarliestStartTime(OffsetDateTime earliestStartTime) {
+  public void setEarliestStartTime(@jakarta.annotation.Nonnull OffsetDateTime earliestStartTime) {
     this.earliestStartTime = earliestStartTime;
   }
 
 
-  public RouteOptimizationVehicleStart latestStartTime(OffsetDateTime latestStartTime) {
+  public RouteOptimizationVehicleStart latestStartTime(@jakarta.annotation.Nullable OffsetDateTime latestStartTime) {
     this.latestStartTime = latestStartTime;
     return this;
   }
 
-   /**
+  /**
    * The latest point in time a route assigned to the vehicle may start. This must not be earlier than the vehicle&#39;s earliest start time nor later than the vehicle&#39;s earliest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
    * @return latestStartTime
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LATEST_START_TIME)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_START_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public OffsetDateTime getLatestStartTime() {
     return latestStartTime;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LATEST_START_TIME)
+  @JsonProperty(value = JSON_PROPERTY_LATEST_START_TIME, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLatestStartTime(OffsetDateTime latestStartTime) {
+  public void setLatestStartTime(@jakarta.annotation.Nullable OffsetDateTime latestStartTime) {
     this.latestStartTime = latestStartTime;
   }
 
 
-  public RouteOptimizationVehicleStart duration(Integer duration) {
+  public RouteOptimizationVehicleStart duration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
     return this;
   }
 
-   /**
+  /**
    * Describes how long [s] it takes for the vehicle to depart at its start location after the route starts.
    * minimum: 0
    * @return duration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getDuration() {
     return duration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDuration(Integer duration) {
+  public void setDuration(@jakarta.annotation.Nullable Integer duration) {
     this.duration = duration;
   }
 
 
-  public RouteOptimizationVehicleStart loadedOrders(List<RouteOptimizationLoadedOrder> loadedOrders) {
+  public RouteOptimizationVehicleStart loadedOrders(@jakarta.annotation.Nullable List<RouteOptimizationLoadedOrder> loadedOrders) {
     this.loadedOrders = loadedOrders;
     return this;
   }
@@ -176,22 +178,21 @@ public class RouteOptimizationVehicleStart {
     return this;
   }
 
-   /**
+  /**
    * Orders that are already present on the vehicle when the route starts, listed in loading order. Their pickup task must be omitted from the order definition as it is planned outside the scope of this optimization. As a result, features dependent on pickup tasks - such as task constraints or stop concurrency - will not apply. Constraints independent of pickup tasks will still be enforced (e.g., maximum loads, compartments, repositioning effort, or order sequences). If there are loaded orders, the location id of the start must be defined. Note that a loaded order may remain unscheduled if it cannot satisfy constraints or if it is better in terms of cost to exclude it. In this case, the unscheduled loaded order will also not be considered for any constraints. Check your individual price plan or contract to see whether or not the request may contain loaded orders.
    * @return loadedOrders
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADED_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_LOADED_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoadedOrder> getLoadedOrders() {
     return loadedOrders;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADED_ORDERS)
+  @JsonProperty(value = JSON_PROPERTY_LOADED_ORDERS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoadedOrders(List<RouteOptimizationLoadedOrder> loadedOrders) {
+  public void setLoadedOrders(@jakarta.annotation.Nullable List<RouteOptimizationLoadedOrder> loadedOrders) {
     this.loadedOrders = loadedOrders;
   }
 
@@ -238,10 +239,7 @@ public class RouteOptimizationVehicleStart {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -278,30 +276,30 @@ public class RouteOptimizationVehicleStart {
 
     // add `locationId` to the URL query string
     if (getLocationId() != null) {
-      joiner.add(String.format("%slocationId%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLocationId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slocationId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocationId()))));
     }
 
     // add `earliestStartTime` to the URL query string
     if (getEarliestStartTime() != null) {
-      joiner.add(String.format("%searliestStartTime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getEarliestStartTime()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%searliestStartTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEarliestStartTime()))));
     }
 
     // add `latestStartTime` to the URL query string
     if (getLatestStartTime() != null) {
-      joiner.add(String.format("%slatestStartTime%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLatestStartTime()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%slatestStartTime%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLatestStartTime()))));
     }
 
     // add `duration` to the URL query string
     if (getDuration() != null) {
-      joiner.add(String.format("%sduration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sduration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDuration()))));
     }
 
     // add `loadedOrders` to the URL query string
     if (getLoadedOrders() != null) {
       for (int i = 0; i < getLoadedOrders().size(); i++) {
         if (getLoadedOrders().get(i) != null) {
-          joiner.add(getLoadedOrders().get(i).toUrlQueryString(String.format("%sloadedOrders%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getLoadedOrders().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sloadedOrders%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

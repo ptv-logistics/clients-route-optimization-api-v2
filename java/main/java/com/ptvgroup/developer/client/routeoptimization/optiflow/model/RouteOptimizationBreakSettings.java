@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Specifies when the driver must take a break during the route.
  */
@@ -39,18 +40,20 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationBreakSettings.JSON_PROPERTY_WORKING,
   RouteOptimizationBreakSettings.JSON_PROPERTY_DRIVING
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationBreakSettings {
   public static final String JSON_PROPERTY_WORKING = "working";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationWorkingBreakSettings> working = new ArrayList<>();
 
   public static final String JSON_PROPERTY_DRIVING = "driving";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationDrivingBreakSettings> driving = new ArrayList<>();
 
   public RouteOptimizationBreakSettings() { 
   }
 
-  public RouteOptimizationBreakSettings working(List<RouteOptimizationWorkingBreakSettings> working) {
+  public RouteOptimizationBreakSettings working(@jakarta.annotation.Nullable List<RouteOptimizationWorkingBreakSettings> working) {
     this.working = working;
     return this;
   }
@@ -63,27 +66,26 @@ public class RouteOptimizationBreakSettings {
     return this;
   }
 
-   /**
+  /**
    * A list of restrictions that specify how long the driver may work without taking a break. All the time spent during a route is considered working time except for break time.
    * @return working
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_WORKING)
+  @JsonProperty(value = JSON_PROPERTY_WORKING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationWorkingBreakSettings> getWorking() {
     return working;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_WORKING)
+  @JsonProperty(value = JSON_PROPERTY_WORKING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setWorking(List<RouteOptimizationWorkingBreakSettings> working) {
+  public void setWorking(@jakarta.annotation.Nullable List<RouteOptimizationWorkingBreakSettings> working) {
     this.working = working;
   }
 
 
-  public RouteOptimizationBreakSettings driving(List<RouteOptimizationDrivingBreakSettings> driving) {
+  public RouteOptimizationBreakSettings driving(@jakarta.annotation.Nullable List<RouteOptimizationDrivingBreakSettings> driving) {
     this.driving = driving;
     return this;
   }
@@ -96,22 +98,21 @@ public class RouteOptimizationBreakSettings {
     return this;
   }
 
-   /**
+  /**
    * A list of restrictions that specify how long the driver may drive without taking a break of at least the specified duration.
    * @return driving
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DRIVING)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationDrivingBreakSettings> getDriving() {
     return driving;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DRIVING)
+  @JsonProperty(value = JSON_PROPERTY_DRIVING, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDriving(List<RouteOptimizationDrivingBreakSettings> driving) {
+  public void setDriving(@jakarta.annotation.Nullable List<RouteOptimizationDrivingBreakSettings> driving) {
     this.driving = driving;
   }
 
@@ -152,10 +153,7 @@ public class RouteOptimizationBreakSettings {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -194,8 +192,8 @@ public class RouteOptimizationBreakSettings {
     if (getWorking() != null) {
       for (int i = 0; i < getWorking().size(); i++) {
         if (getWorking().get(i) != null) {
-          joiner.add(getWorking().get(i).toUrlQueryString(String.format("%sworking%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getWorking().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sworking%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -204,8 +202,8 @@ public class RouteOptimizationBreakSettings {
     if (getDriving() != null) {
       for (int i = 0; i < getDriving().size(); i++) {
         if (getDriving().get(i) != null) {
-          joiner.add(getDriving().get(i).toUrlQueryString(String.format("%sdriving%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getDriving().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdriving%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

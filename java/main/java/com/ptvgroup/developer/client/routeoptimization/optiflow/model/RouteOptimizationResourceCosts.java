@@ -33,6 +33,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines the costs for assigning the resource to routes. These costs only depend on this resource: when several resources are assigned to the same route, each of them charges its own costs for that route.
  */
@@ -48,230 +49,233 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResourceCosts.JSON_PROPERTY_OVERROUTES,
   RouteOptimizationResourceCosts.JSON_PROPERTY_ROUTE
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResourceCosts {
   public static final String JSON_PROPERTY_FIXED = "fixed";
+  @jakarta.annotation.Nullable
   private Double fixed = 0d;
 
   public static final String JSON_PROPERTY_PER_HOUR = "perHour";
+  @jakarta.annotation.Nullable
   private Double perHour = 0d;
 
   public static final String JSON_PROPERTY_PER_KILOMETER = "perKilometer";
+  @jakarta.annotation.Nullable
   private Double perKilometer = 0d;
 
   public static final String JSON_PROPERTY_PER_VEHICLE = "perVehicle";
+  @jakarta.annotation.Nullable
   private Double perVehicle = 0d;
 
   public static final String JSON_PROPERTY_PER_ROUTE = "perRoute";
+  @jakarta.annotation.Nullable
   private Double perRoute = 0d;
 
   public static final String JSON_PROPERTY_UNUSED = "unused";
+  @jakarta.annotation.Nullable
   private Double unused = 0d;
 
   public static final String JSON_PROPERTY_PER_LAYOVER = "perLayover";
+  @jakarta.annotation.Nullable
   private Double perLayover = 0d;
 
   public static final String JSON_PROPERTY_OVERVEHICLES = "overvehicles";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOvervehicleCost> overvehicles = new ArrayList<>();
 
   public static final String JSON_PROPERTY_OVERROUTES = "overroutes";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationOverrouteCost> overroutes = new ArrayList<>();
 
   public static final String JSON_PROPERTY_ROUTE = "route";
+  @jakarta.annotation.Nullable
   private RouteOptimizationResourceRouteCosts route;
 
   public RouteOptimizationResourceCosts() { 
   }
 
-  public RouteOptimizationResourceCosts fixed(Double fixed) {
+  public RouteOptimizationResourceCosts fixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
     return this;
   }
 
-   /**
+  /**
    * A one-time fixed cost incurred when this resource is used, regardless of how many routes it is assigned to.
    * minimum: 0
    * @return fixed
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getFixed() {
     return fixed;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_FIXED)
+  @JsonProperty(value = JSON_PROPERTY_FIXED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFixed(Double fixed) {
+  public void setFixed(@jakarta.annotation.Nullable Double fixed) {
     this.fixed = fixed;
   }
 
 
-  public RouteOptimizationResourceCosts perHour(Double perHour) {
+  public RouteOptimizationResourceCosts perHour(@jakarta.annotation.Nullable Double perHour) {
     this.perHour = perHour;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;perHour&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every hour the resource is used.
    * minimum: 0
    * @return perHour
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_PER_HOUR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerHour() {
     return perHour;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_HOUR)
+  @JsonProperty(value = JSON_PROPERTY_PER_HOUR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerHour(Double perHour) {
+  public void setPerHour(@jakarta.annotation.Nullable Double perHour) {
     this.perHour = perHour;
   }
 
 
-  public RouteOptimizationResourceCosts perKilometer(Double perKilometer) {
+  public RouteOptimizationResourceCosts perKilometer(@jakarta.annotation.Nullable Double perKilometer) {
     this.perKilometer = perKilometer;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;perKilometer&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every kilometer driven with the resource.
    * minimum: 0
    * @return perKilometer
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_KILOMETER)
+  @JsonProperty(value = JSON_PROPERTY_PER_KILOMETER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerKilometer() {
     return perKilometer;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_KILOMETER)
+  @JsonProperty(value = JSON_PROPERTY_PER_KILOMETER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerKilometer(Double perKilometer) {
+  public void setPerKilometer(@jakarta.annotation.Nullable Double perKilometer) {
     this.perKilometer = perKilometer;
   }
 
 
-  public RouteOptimizationResourceCosts perVehicle(Double perVehicle) {
+  public RouteOptimizationResourceCosts perVehicle(@jakarta.annotation.Nullable Double perVehicle) {
     this.perVehicle = perVehicle;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;perRoute&#x60; instead.** The cost charged for every route this resource is assigned to.
    * minimum: 0
    * @return perVehicle
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_PER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerVehicle() {
     return perVehicle;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_VEHICLE)
+  @JsonProperty(value = JSON_PROPERTY_PER_VEHICLE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerVehicle(Double perVehicle) {
+  public void setPerVehicle(@jakarta.annotation.Nullable Double perVehicle) {
     this.perVehicle = perVehicle;
   }
 
 
-  public RouteOptimizationResourceCosts perRoute(Double perRoute) {
+  public RouteOptimizationResourceCosts perRoute(@jakarta.annotation.Nullable Double perRoute) {
     this.perRoute = perRoute;
     return this;
   }
 
-   /**
+  /**
    * The cost charged once for every route this resource is assigned to.
    * minimum: 0
    * @return perRoute
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_PER_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerRoute() {
     return perRoute;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_PER_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerRoute(Double perRoute) {
+  public void setPerRoute(@jakarta.annotation.Nullable Double perRoute) {
     this.perRoute = perRoute;
   }
 
 
-  public RouteOptimizationResourceCosts unused(Double unused) {
+  public RouteOptimizationResourceCosts unused(@jakarta.annotation.Nullable Double unused) {
     this.unused = unused;
     return this;
   }
 
-   /**
+  /**
    * Specifies the fixed cost when the resource remains unused. A resource is unused if the optimization does not assign it to any route.
    * minimum: 0
    * @return unused
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UNUSED)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getUnused() {
     return unused;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_UNUSED)
+  @JsonProperty(value = JSON_PROPERTY_UNUSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUnused(Double unused) {
+  public void setUnused(@jakarta.annotation.Nullable Double unused) {
     this.unused = unused;
   }
 
 
-  public RouteOptimizationResourceCosts perLayover(Double perLayover) {
+  public RouteOptimizationResourceCosts perLayover(@jakarta.annotation.Nullable Double perLayover) {
     this.perLayover = perLayover;
     return this;
   }
 
-   /**
+  /**
    * The cost charged when a layover occurs between two consecutive routes sharing this resource. This cost is weighed against the cost for these routes to end and start at their provided start and end locations.
    * minimum: 0
    * @return perLayover
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PER_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_PER_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Double getPerLayover() {
     return perLayover;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PER_LAYOVER)
+  @JsonProperty(value = JSON_PROPERTY_PER_LAYOVER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPerLayover(Double perLayover) {
+  public void setPerLayover(@jakarta.annotation.Nullable Double perLayover) {
     this.perLayover = perLayover;
   }
 
 
-  public RouteOptimizationResourceCosts overvehicles(List<RouteOptimizationOvervehicleCost> overvehicles) {
+  public RouteOptimizationResourceCosts overvehicles(@jakarta.annotation.Nullable List<RouteOptimizationOvervehicleCost> overvehicles) {
     this.overvehicles = overvehicles;
     return this;
   }
@@ -284,29 +288,28 @@ public class RouteOptimizationResourceCosts {
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;overroutes&#x60; instead.** A list of overvehicle costs that describe an increasing cost if the number of routes that is assigned to this resource exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra route contribute to the total cost.
    * @return overvehicles
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERVEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_OVERVEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOvervehicleCost> getOvervehicles() {
     return overvehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERVEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_OVERVEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOvervehicles(List<RouteOptimizationOvervehicleCost> overvehicles) {
+  public void setOvervehicles(@jakarta.annotation.Nullable List<RouteOptimizationOvervehicleCost> overvehicles) {
     this.overvehicles = overvehicles;
   }
 
 
-  public RouteOptimizationResourceCosts overroutes(List<RouteOptimizationOverrouteCost> overroutes) {
+  public RouteOptimizationResourceCosts overroutes(@jakarta.annotation.Nullable List<RouteOptimizationOverrouteCost> overroutes) {
     this.overroutes = overroutes;
     return this;
   }
@@ -319,47 +322,45 @@ public class RouteOptimizationResourceCosts {
     return this;
   }
 
-   /**
+  /**
    * A list of overroute costs that describe an increasing cost if the number of routes that is assigned to this resource exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra route contribute to the total cost.
    * @return overroutes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_OVERROUTES)
+  @JsonProperty(value = JSON_PROPERTY_OVERROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationOverrouteCost> getOverroutes() {
     return overroutes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_OVERROUTES)
+  @JsonProperty(value = JSON_PROPERTY_OVERROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setOverroutes(List<RouteOptimizationOverrouteCost> overroutes) {
+  public void setOverroutes(@jakarta.annotation.Nullable List<RouteOptimizationOverrouteCost> overroutes) {
     this.overroutes = overroutes;
   }
 
 
-  public RouteOptimizationResourceCosts route(RouteOptimizationResourceRouteCosts route) {
+  public RouteOptimizationResourceCosts route(@jakarta.annotation.Nullable RouteOptimizationResourceRouteCosts route) {
     this.route = route;
     return this;
   }
 
-   /**
+  /**
    * Get route
    * @return route
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationResourceRouteCosts getRoute() {
     return route;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoute(RouteOptimizationResourceRouteCosts route) {
+  public void setRoute(@jakarta.annotation.Nullable RouteOptimizationResourceRouteCosts route) {
     this.route = route;
   }
 
@@ -416,10 +417,7 @@ public class RouteOptimizationResourceCosts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -456,45 +454,45 @@ public class RouteOptimizationResourceCosts {
 
     // add `fixed` to the URL query string
     if (getFixed() != null) {
-      joiner.add(String.format("%sfixed%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getFixed()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sfixed%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFixed()))));
     }
 
     // add `perHour` to the URL query string
     if (getPerHour() != null) {
-      joiner.add(String.format("%sperHour%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerHour()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperHour%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerHour()))));
     }
 
     // add `perKilometer` to the URL query string
     if (getPerKilometer() != null) {
-      joiner.add(String.format("%sperKilometer%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerKilometer()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperKilometer%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerKilometer()))));
     }
 
     // add `perVehicle` to the URL query string
     if (getPerVehicle() != null) {
-      joiner.add(String.format("%sperVehicle%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerVehicle()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperVehicle%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerVehicle()))));
     }
 
     // add `perRoute` to the URL query string
     if (getPerRoute() != null) {
-      joiner.add(String.format("%sperRoute%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerRoute()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperRoute%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerRoute()))));
     }
 
     // add `unused` to the URL query string
     if (getUnused() != null) {
-      joiner.add(String.format("%sunused%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getUnused()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sunused%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getUnused()))));
     }
 
     // add `perLayover` to the URL query string
     if (getPerLayover() != null) {
-      joiner.add(String.format("%sperLayover%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getPerLayover()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sperLayover%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPerLayover()))));
     }
 
     // add `overvehicles` to the URL query string
     if (getOvervehicles() != null) {
       for (int i = 0; i < getOvervehicles().size(); i++) {
         if (getOvervehicles().get(i) != null) {
-          joiner.add(getOvervehicles().get(i).toUrlQueryString(String.format("%sovervehicles%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOvervehicles().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sovervehicles%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
@@ -503,8 +501,8 @@ public class RouteOptimizationResourceCosts {
     if (getOverroutes() != null) {
       for (int i = 0; i < getOverroutes().size(); i++) {
         if (getOverroutes().get(i) != null) {
-          joiner.add(getOverroutes().get(i).toUrlQueryString(String.format("%soverroutes%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getOverroutes().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%soverroutes%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

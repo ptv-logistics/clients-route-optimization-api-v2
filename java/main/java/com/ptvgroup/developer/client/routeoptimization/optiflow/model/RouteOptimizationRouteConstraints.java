@@ -31,6 +31,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Describes constraints on the route that may be assigned to the vehicle.
  */
@@ -41,131 +42,132 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationRouteConstraints.JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS,
   RouteOptimizationRouteConstraints.JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationRouteConstraints {
   public static final String JSON_PROPERTY_MAXIMUM_DURATION = "maximumDuration";
+  @jakarta.annotation.Nullable
   private Integer maximumDuration;
 
   public static final String JSON_PROPERTY_MAXIMUM_DRIVING_DURATION = "maximumDrivingDuration";
+  @jakarta.annotation.Nullable
   private Integer maximumDrivingDuration;
 
   public static final String JSON_PROPERTY_MAXIMUM_DISTANCE = "maximumDistance";
+  @jakarta.annotation.Nullable
   private Integer maximumDistance;
 
   public static final String JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS = "maximumNumberOfStops";
+  @jakarta.annotation.Nullable
   private Integer maximumNumberOfStops;
 
   public static final String JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS = "maximumTransportedLoads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoad> maximumTransportedLoads = new ArrayList<>();
 
   public RouteOptimizationRouteConstraints() { 
   }
 
-  public RouteOptimizationRouteConstraints maximumDuration(Integer maximumDuration) {
+  public RouteOptimizationRouteConstraints maximumDuration(@jakarta.annotation.Nullable Integer maximumDuration) {
     this.maximumDuration = maximumDuration;
     return this;
   }
 
-   /**
+  /**
    * Restricts the maximum duration [s] of the route assigned to the vehicle.
    * minimum: 0
    * @return maximumDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumDuration() {
     return maximumDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumDuration(Integer maximumDuration) {
+  public void setMaximumDuration(@jakarta.annotation.Nullable Integer maximumDuration) {
     this.maximumDuration = maximumDuration;
   }
 
 
-  public RouteOptimizationRouteConstraints maximumDrivingDuration(Integer maximumDrivingDuration) {
+  public RouteOptimizationRouteConstraints maximumDrivingDuration(@jakarta.annotation.Nullable Integer maximumDrivingDuration) {
     this.maximumDrivingDuration = maximumDrivingDuration;
     return this;
   }
 
-   /**
+  /**
    * Restricts the maximum driving duration [s] of the route assigned to the vehicle.
    * minimum: 0
    * @return maximumDrivingDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DRIVING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DRIVING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumDrivingDuration() {
     return maximumDrivingDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DRIVING_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DRIVING_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumDrivingDuration(Integer maximumDrivingDuration) {
+  public void setMaximumDrivingDuration(@jakarta.annotation.Nullable Integer maximumDrivingDuration) {
     this.maximumDrivingDuration = maximumDrivingDuration;
   }
 
 
-  public RouteOptimizationRouteConstraints maximumDistance(Integer maximumDistance) {
+  public RouteOptimizationRouteConstraints maximumDistance(@jakarta.annotation.Nullable Integer maximumDistance) {
     this.maximumDistance = maximumDistance;
     return this;
   }
 
-   /**
+  /**
    * Restricts the maximum distance [m] travelled on the route assigned to the vehicle.
    * minimum: 1
    * @return maximumDistance
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumDistance() {
     return maximumDistance;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_DISTANCE)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_DISTANCE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumDistance(Integer maximumDistance) {
+  public void setMaximumDistance(@jakarta.annotation.Nullable Integer maximumDistance) {
     this.maximumDistance = maximumDistance;
   }
 
 
-  public RouteOptimizationRouteConstraints maximumNumberOfStops(Integer maximumNumberOfStops) {
+  public RouteOptimizationRouteConstraints maximumNumberOfStops(@jakarta.annotation.Nullable Integer maximumNumberOfStops) {
     this.maximumNumberOfStops = maximumNumberOfStops;
     return this;
   }
 
-   /**
+  /**
    * Restricts the maximum number of stops on the route of the vehicle.
    * minimum: 1
    * @return maximumNumberOfStops
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumNumberOfStops() {
     return maximumNumberOfStops;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_NUMBER_OF_STOPS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumNumberOfStops(Integer maximumNumberOfStops) {
+  public void setMaximumNumberOfStops(@jakarta.annotation.Nullable Integer maximumNumberOfStops) {
     this.maximumNumberOfStops = maximumNumberOfStops;
   }
 
 
-  public RouteOptimizationRouteConstraints maximumTransportedLoads(List<RouteOptimizationLoad> maximumTransportedLoads) {
+  public RouteOptimizationRouteConstraints maximumTransportedLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumTransportedLoads) {
     this.maximumTransportedLoads = maximumTransportedLoads;
     return this;
   }
@@ -178,22 +180,21 @@ public class RouteOptimizationRouteConstraints {
     return this;
   }
 
-   /**
+  /**
    * A list of load dimensions that bound the total amount of load a driver handles over the entire route. For each dimension specified, the sum of the values of the orders loaded in the vehicle must be lower than or equal to the given value. For unspecified dimensions, the load of the vehicle is assumed to be unconstrained for this dimension.
    * @return maximumTransportedLoads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoad> getMaximumTransportedLoads() {
     return maximumTransportedLoads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_TRANSPORTED_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumTransportedLoads(List<RouteOptimizationLoad> maximumTransportedLoads) {
+  public void setMaximumTransportedLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumTransportedLoads) {
     this.maximumTransportedLoads = maximumTransportedLoads;
   }
 
@@ -240,10 +241,7 @@ public class RouteOptimizationRouteConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -280,30 +278,30 @@ public class RouteOptimizationRouteConstraints {
 
     // add `maximumDuration` to the URL query string
     if (getMaximumDuration() != null) {
-      joiner.add(String.format("%smaximumDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumDuration()))));
     }
 
     // add `maximumDrivingDuration` to the URL query string
     if (getMaximumDrivingDuration() != null) {
-      joiner.add(String.format("%smaximumDrivingDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumDrivingDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumDrivingDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumDrivingDuration()))));
     }
 
     // add `maximumDistance` to the URL query string
     if (getMaximumDistance() != null) {
-      joiner.add(String.format("%smaximumDistance%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumDistance()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumDistance%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumDistance()))));
     }
 
     // add `maximumNumberOfStops` to the URL query string
     if (getMaximumNumberOfStops() != null) {
-      joiner.add(String.format("%smaximumNumberOfStops%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumNumberOfStops()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumNumberOfStops%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumNumberOfStops()))));
     }
 
     // add `maximumTransportedLoads` to the URL query string
     if (getMaximumTransportedLoads() != null) {
       for (int i = 0; i < getMaximumTransportedLoads().size(); i++) {
         if (getMaximumTransportedLoads().get(i) != null) {
-          joiner.add(getMaximumTransportedLoads().get(i).toUrlQueryString(String.format("%smaximumTransportedLoads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumTransportedLoads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumTransportedLoads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }

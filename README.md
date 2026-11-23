@@ -5,11 +5,11 @@ Using client classes makes it easier and more convenient to integrate the API in
 
 Language depending information:
 * **DotNet:** Please add the following nuget packages to your client project
-  * Please use .NET 8.0
-  * JsonSubTypes (1.8.0)
-  * Polly (7.2.3)
-  * RestSharp (106.13.0)
-  * System.ComponentModel.Annotations (5.0.0)
+  * Please use .NET 8.0 or .NET 10.0
+  * JsonSubTypes (2.0.1)
+  * Newtonsoft.Json (13.0.3)
+  * Polly (8.1.0)
+  * RestSharp (112.0.0)
   
   To initialize your client with your APIKey you can use the following snippet:
     ```

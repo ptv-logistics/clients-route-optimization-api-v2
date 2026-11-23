@@ -30,6 +30,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines constraints on the routes the resource is assigned to. These constraints span all of those routes, so it does not matter whether the resource is used on a single route or on several. The constraints that are evaluated against each route individually are grouped in &#x60;route&#x60;. Those that govern two consecutive routes are grouped in &#x60;transition&#x60;.
  */
@@ -40,152 +41,152 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationResourceConstraints.JSON_PROPERTY_ROUTE,
   RouteOptimizationResourceConstraints.JSON_PROPERTY_TRANSITION
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationResourceConstraints {
   public static final String JSON_PROPERTY_MAXIMUM_VEHICLES = "maximumVehicles";
+  @jakarta.annotation.Nullable
   private Integer maximumVehicles;
 
   public static final String JSON_PROPERTY_MAXIMUM_ROUTES = "maximumRoutes";
+  @jakarta.annotation.Nullable
   private Integer maximumRoutes;
 
   public static final String JSON_PROPERTY_MAXIMUM_TOTAL_ROUTE_DURATION = "maximumTotalRouteDuration";
+  @jakarta.annotation.Nullable
   private Integer maximumTotalRouteDuration;
 
   public static final String JSON_PROPERTY_ROUTE = "route";
+  @jakarta.annotation.Nullable
   private RouteOptimizationResourceRouteConstraints route;
 
   public static final String JSON_PROPERTY_TRANSITION = "transition";
+  @jakarta.annotation.Nullable
   private RouteOptimizationResourceTransitionConstraints transition;
 
   public RouteOptimizationResourceConstraints() { 
   }
 
-  public RouteOptimizationResourceConstraints maximumVehicles(Integer maximumVehicles) {
+  public RouteOptimizationResourceConstraints maximumVehicles(@jakarta.annotation.Nullable Integer maximumVehicles) {
     this.maximumVehicles = maximumVehicles;
     return this;
   }
 
-   /**
+  /**
    * **Deprecated: use &#x60;maximumRoutes&#x60; instead.** Restricts the number of routes the resource can be assigned to.
    * minimum: 1
    * @return maximumVehicles
    * @deprecated
-  **/
+   */
   @Deprecated
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumVehicles() {
     return maximumVehicles;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_VEHICLES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_VEHICLES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumVehicles(Integer maximumVehicles) {
+  public void setMaximumVehicles(@jakarta.annotation.Nullable Integer maximumVehicles) {
     this.maximumVehicles = maximumVehicles;
   }
 
 
-  public RouteOptimizationResourceConstraints maximumRoutes(Integer maximumRoutes) {
+  public RouteOptimizationResourceConstraints maximumRoutes(@jakarta.annotation.Nullable Integer maximumRoutes) {
     this.maximumRoutes = maximumRoutes;
     return this;
   }
 
-   /**
+  /**
    * Restricts the number of routes the resource can be assigned to.
    * minimum: 1
    * @return maximumRoutes
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumRoutes() {
     return maximumRoutes;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_ROUTES)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_ROUTES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumRoutes(Integer maximumRoutes) {
+  public void setMaximumRoutes(@jakarta.annotation.Nullable Integer maximumRoutes) {
     this.maximumRoutes = maximumRoutes;
   }
 
 
-  public RouteOptimizationResourceConstraints maximumTotalRouteDuration(Integer maximumTotalRouteDuration) {
+  public RouteOptimizationResourceConstraints maximumTotalRouteDuration(@jakarta.annotation.Nullable Integer maximumTotalRouteDuration) {
     this.maximumTotalRouteDuration = maximumTotalRouteDuration;
     return this;
   }
 
-   /**
+  /**
    * Restricts the summed duration [s] of all the routes the resource is assigned to.
    * minimum: 1
    * @return maximumTotalRouteDuration
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_TOTAL_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_TOTAL_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public Integer getMaximumTotalRouteDuration() {
     return maximumTotalRouteDuration;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_TOTAL_ROUTE_DURATION)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_TOTAL_ROUTE_DURATION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumTotalRouteDuration(Integer maximumTotalRouteDuration) {
+  public void setMaximumTotalRouteDuration(@jakarta.annotation.Nullable Integer maximumTotalRouteDuration) {
     this.maximumTotalRouteDuration = maximumTotalRouteDuration;
   }
 
 
-  public RouteOptimizationResourceConstraints route(RouteOptimizationResourceRouteConstraints route) {
+  public RouteOptimizationResourceConstraints route(@jakarta.annotation.Nullable RouteOptimizationResourceRouteConstraints route) {
     this.route = route;
     return this;
   }
 
-   /**
+  /**
    * Get route
    * @return route
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationResourceRouteConstraints getRoute() {
     return route;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ROUTE)
+  @JsonProperty(value = JSON_PROPERTY_ROUTE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRoute(RouteOptimizationResourceRouteConstraints route) {
+  public void setRoute(@jakarta.annotation.Nullable RouteOptimizationResourceRouteConstraints route) {
     this.route = route;
   }
 
 
-  public RouteOptimizationResourceConstraints transition(RouteOptimizationResourceTransitionConstraints transition) {
+  public RouteOptimizationResourceConstraints transition(@jakarta.annotation.Nullable RouteOptimizationResourceTransitionConstraints transition) {
     this.transition = transition;
     return this;
   }
 
-   /**
+  /**
    * Get transition
    * @return transition
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_TRANSITION)
+  @JsonProperty(value = JSON_PROPERTY_TRANSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationResourceTransitionConstraints getTransition() {
     return transition;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TRANSITION)
+  @JsonProperty(value = JSON_PROPERTY_TRANSITION, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTransition(RouteOptimizationResourceTransitionConstraints transition) {
+  public void setTransition(@jakarta.annotation.Nullable RouteOptimizationResourceTransitionConstraints transition) {
     this.transition = transition;
   }
 
@@ -232,10 +233,7 @@ public class RouteOptimizationResourceConstraints {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -272,17 +270,17 @@ public class RouteOptimizationResourceConstraints {
 
     // add `maximumVehicles` to the URL query string
     if (getMaximumVehicles() != null) {
-      joiner.add(String.format("%smaximumVehicles%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumVehicles()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumVehicles%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumVehicles()))));
     }
 
     // add `maximumRoutes` to the URL query string
     if (getMaximumRoutes() != null) {
-      joiner.add(String.format("%smaximumRoutes%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumRoutes()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumRoutes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumRoutes()))));
     }
 
     // add `maximumTotalRouteDuration` to the URL query string
     if (getMaximumTotalRouteDuration() != null) {
-      joiner.add(String.format("%smaximumTotalRouteDuration%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getMaximumTotalRouteDuration()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%smaximumTotalRouteDuration%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaximumTotalRouteDuration()))));
     }
 
     // add `route` to the URL query string

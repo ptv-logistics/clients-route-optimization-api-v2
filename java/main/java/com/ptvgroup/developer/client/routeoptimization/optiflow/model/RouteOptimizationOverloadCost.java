@@ -28,6 +28,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines an extra cost that is applied whenever an order is loaded and the total load exceeds the specified threshold.
  */
@@ -36,94 +37,94 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationOverloadCost.JSON_PROPERTY_THRESHOLD,
   RouteOptimizationOverloadCost.JSON_PROPERTY_EXTRA_PER_UNIT
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationOverloadCost {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
+  @jakarta.annotation.Nonnull
   private String dimension;
 
   public static final String JSON_PROPERTY_THRESHOLD = "threshold";
+  @jakarta.annotation.Nonnull
   private Double threshold;
 
   public static final String JSON_PROPERTY_EXTRA_PER_UNIT = "extraPerUnit";
+  @jakarta.annotation.Nonnull
   private Double extraPerUnit;
 
   public RouteOptimizationOverloadCost() { 
   }
 
-  public RouteOptimizationOverloadCost dimension(String dimension) {
+  public RouteOptimizationOverloadCost dimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
     return this;
   }
 
-   /**
+  /**
    * Indicates the dimension of the load, to which the threshold applies.
    * @return dimension
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDimension() {
     return dimension;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DIMENSION)
+  @JsonProperty(value = JSON_PROPERTY_DIMENSION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDimension(String dimension) {
+  public void setDimension(@jakarta.annotation.Nonnull String dimension) {
     this.dimension = dimension;
   }
 
 
-  public RouteOptimizationOverloadCost threshold(Double threshold) {
+  public RouteOptimizationOverloadCost threshold(@jakarta.annotation.Nonnull Double threshold) {
     this.threshold = threshold;
     return this;
   }
 
-   /**
+  /**
    * The threshold for the specified load dimension. When an order is loaded, only the part of that order which contributes to exceeding the threshold is considered for the extra cost.
    * minimum: 0
    * maximum: 1000000
    * @return threshold
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getThreshold() {
     return threshold;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_THRESHOLD)
+  @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setThreshold(Double threshold) {
+  public void setThreshold(@jakarta.annotation.Nonnull Double threshold) {
     this.threshold = threshold;
   }
 
 
-  public RouteOptimizationOverloadCost extraPerUnit(Double extraPerUnit) {
+  public RouteOptimizationOverloadCost extraPerUnit(@jakarta.annotation.Nonnull Double extraPerUnit) {
     this.extraPerUnit = extraPerUnit;
     return this;
   }
 
-   /**
+  /**
    * Specifies the extra cost per unit when loading an order which exceeds the threshold.
    * minimum: 0
    * @return extraPerUnit
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_UNIT)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_UNIT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public Double getExtraPerUnit() {
     return extraPerUnit;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_EXTRA_PER_UNIT)
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PER_UNIT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setExtraPerUnit(Double extraPerUnit) {
+  public void setExtraPerUnit(@jakarta.annotation.Nonnull Double extraPerUnit) {
     this.extraPerUnit = extraPerUnit;
   }
 
@@ -166,10 +167,7 @@ public class RouteOptimizationOverloadCost {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -206,17 +204,17 @@ public class RouteOptimizationOverloadCost {
 
     // add `dimension` to the URL query string
     if (getDimension() != null) {
-      joiner.add(String.format("%sdimension%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDimension()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdimension%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDimension()))));
     }
 
     // add `threshold` to the URL query string
     if (getThreshold() != null) {
-      joiner.add(String.format("%sthreshold%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getThreshold()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sthreshold%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getThreshold()))));
     }
 
     // add `extraPerUnit` to the URL query string
     if (getExtraPerUnit() != null) {
-      joiner.add(String.format("%sextraPerUnit%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getExtraPerUnit()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sextraPerUnit%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExtraPerUnit()))));
     }
 
     return joiner.toString();

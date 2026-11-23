@@ -29,41 +29,42 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines the costs for loading and unloading orders at the depot.
  */
 @JsonPropertyOrder({
   RouteOptimizationDepotCosts.JSON_PROPERTY_LOADS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationDepotCosts {
   public static final String JSON_PROPERTY_LOADS = "loads";
+  @jakarta.annotation.Nullable
   private RouteOptimizationDepotLoadCosts loads;
 
   public RouteOptimizationDepotCosts() { 
   }
 
-  public RouteOptimizationDepotCosts loads(RouteOptimizationDepotLoadCosts loads) {
+  public RouteOptimizationDepotCosts loads(@jakarta.annotation.Nullable RouteOptimizationDepotLoadCosts loads) {
     this.loads = loads;
     return this;
   }
 
-   /**
+  /**
    * Get loads
    * @return loads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationDepotLoadCosts getLoads() {
     return loads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoads(RouteOptimizationDepotLoadCosts loads) {
+  public void setLoads(@jakarta.annotation.Nullable RouteOptimizationDepotLoadCosts loads) {
     this.loads = loads;
   }
 
@@ -102,10 +103,7 @@ public class RouteOptimizationDepotCosts {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**

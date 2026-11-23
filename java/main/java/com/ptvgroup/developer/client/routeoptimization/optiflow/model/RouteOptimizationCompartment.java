@@ -32,6 +32,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * Defines a vehicle compartment available for loading orders.
  */
@@ -41,49 +42,52 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationCompartment.JSON_PROPERTY_LOADING_STRATEGY,
   RouteOptimizationCompartment.JSON_PROPERTY_CATEGORIES
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationCompartment {
   public static final String JSON_PROPERTY_ID = "id";
+  @jakarta.annotation.Nonnull
   private String id;
 
   public static final String JSON_PROPERTY_MAXIMUM_LOADS = "maximumLoads";
+  @jakarta.annotation.Nullable
   private List<RouteOptimizationLoad> maximumLoads = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LOADING_STRATEGY = "loadingStrategy";
+  @jakarta.annotation.Nullable
   private RouteOptimizationCompartmentLoadingStrategy loadingStrategy = RouteOptimizationCompartmentLoadingStrategy.NONE;
 
   public static final String JSON_PROPERTY_CATEGORIES = "categories";
+  @jakarta.annotation.Nullable
   private List<String> categories = new ArrayList<>();
 
   public RouteOptimizationCompartment() { 
   }
 
-  public RouteOptimizationCompartment id(String id) {
+  public RouteOptimizationCompartment id(@jakarta.annotation.Nonnull String id) {
     this.id = id;
     return this;
   }
 
-   /**
+  /**
    * A unique identifier for the compartment, which must be distinct among all compartments within the same vehicle.
    * @return id
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getId() {
     return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(value = JSON_PROPERTY_ID, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(String id) {
+  public void setId(@jakarta.annotation.Nonnull String id) {
     this.id = id;
   }
 
 
-  public RouteOptimizationCompartment maximumLoads(List<RouteOptimizationLoad> maximumLoads) {
+  public RouteOptimizationCompartment maximumLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumLoads) {
     this.maximumLoads = maximumLoads;
     return this;
   }
@@ -96,52 +100,50 @@ public class RouteOptimizationCompartment {
     return this;
   }
 
-   /**
+  /**
    * A list of load dimensions that describe the capacity of the compartment. For each dimension specified in this list, the sum of the values of the orders loaded in the compartment must be lower than or equal to the value of the compartment. For unspecified dimensions, the load of the compartment is assumed to be unconstrained for this dimension.
    * @return maximumLoads
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<RouteOptimizationLoad> getMaximumLoads() {
     return maximumLoads;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_MAXIMUM_LOADS)
+  @JsonProperty(value = JSON_PROPERTY_MAXIMUM_LOADS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaximumLoads(List<RouteOptimizationLoad> maximumLoads) {
+  public void setMaximumLoads(@jakarta.annotation.Nullable List<RouteOptimizationLoad> maximumLoads) {
     this.maximumLoads = maximumLoads;
   }
 
 
-  public RouteOptimizationCompartment loadingStrategy(RouteOptimizationCompartmentLoadingStrategy loadingStrategy) {
+  public RouteOptimizationCompartment loadingStrategy(@jakarta.annotation.Nullable RouteOptimizationCompartmentLoadingStrategy loadingStrategy) {
     this.loadingStrategy = loadingStrategy;
     return this;
   }
 
-   /**
+  /**
    * Get loadingStrategy
    * @return loadingStrategy
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_LOADING_STRATEGY)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_STRATEGY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public RouteOptimizationCompartmentLoadingStrategy getLoadingStrategy() {
     return loadingStrategy;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_LOADING_STRATEGY)
+  @JsonProperty(value = JSON_PROPERTY_LOADING_STRATEGY, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLoadingStrategy(RouteOptimizationCompartmentLoadingStrategy loadingStrategy) {
+  public void setLoadingStrategy(@jakarta.annotation.Nullable RouteOptimizationCompartmentLoadingStrategy loadingStrategy) {
     this.loadingStrategy = loadingStrategy;
   }
 
 
-  public RouteOptimizationCompartment categories(List<String> categories) {
+  public RouteOptimizationCompartment categories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
     return this;
   }
@@ -154,22 +156,21 @@ public class RouteOptimizationCompartment {
     return this;
   }
 
-   /**
+  /**
    * A list of categories the compartment belongs to that can be used to describe constraints or rules.
    * @return categories
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public List<String> getCategories() {
     return categories;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_CATEGORIES)
+  @JsonProperty(value = JSON_PROPERTY_CATEGORIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCategories(List<String> categories) {
+  public void setCategories(@jakarta.annotation.Nullable List<String> categories) {
     this.categories = categories;
   }
 
@@ -214,10 +215,7 @@ public class RouteOptimizationCompartment {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -254,30 +252,30 @@ public class RouteOptimizationCompartment {
 
     // add `id` to the URL query string
     if (getId() != null) {
-      joiner.add(String.format("%sid%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getId()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
     }
 
     // add `maximumLoads` to the URL query string
     if (getMaximumLoads() != null) {
       for (int i = 0; i < getMaximumLoads().size(); i++) {
         if (getMaximumLoads().get(i) != null) {
-          joiner.add(getMaximumLoads().get(i).toUrlQueryString(String.format("%smaximumLoads%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix))));
+          joiner.add(getMaximumLoads().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%smaximumLoads%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
     }
 
     // add `loadingStrategy` to the URL query string
     if (getLoadingStrategy() != null) {
-      joiner.add(String.format("%sloadingStrategy%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getLoadingStrategy()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sloadingStrategy%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLoadingStrategy()))));
     }
 
     // add `categories` to the URL query string
     if (getCategories() != null) {
       for (int i = 0; i < getCategories().size(); i++) {
-        joiner.add(String.format("%scategories%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, i, containerSuffix),
-            URLEncoder.encode(String.valueOf(getCategories().get(i)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%scategories%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getCategories().get(i)))));
       }
     }
 

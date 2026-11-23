@@ -30,6 +30,7 @@ import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
+import com.ptvgroup.developer.client.routeoptimization.optiflow.ApiClient;
 /**
  * RouteOptimizationCausingError
  */
@@ -39,99 +40,100 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
   RouteOptimizationCausingError.JSON_PROPERTY_PARAMETER,
   RouteOptimizationCausingError.JSON_PROPERTY_DETAILS
 })
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T11:47:13.081236351Z[Etc/UTC]", comments = "Generator version: 7.5.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-23T08:21:20.281970255Z[Etc/UTC]", comments = "Generator version: 7.22.0")
 public class RouteOptimizationCausingError {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
+  @jakarta.annotation.Nonnull
   private String description;
 
   public static final String JSON_PROPERTY_ERROR_CODE = "errorCode";
+  @jakarta.annotation.Nonnull
   private String errorCode;
 
   public static final String JSON_PROPERTY_PARAMETER = "parameter";
+  @jakarta.annotation.Nullable
   private String parameter;
 
   public static final String JSON_PROPERTY_DETAILS = "details";
+  @jakarta.annotation.Nullable
   private Map<String, Object> details;
 
   public RouteOptimizationCausingError() { 
   }
 
-  public RouteOptimizationCausingError description(String description) {
+  public RouteOptimizationCausingError description(@jakarta.annotation.Nonnull String description) {
     this.description = description;
     return this;
   }
 
-   /**
+  /**
    * A human readable message that describes the error.
    * @return description
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getDescription() {
     return description;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDescription(String description) {
+  public void setDescription(@jakarta.annotation.Nonnull String description) {
     this.description = description;
   }
 
 
-  public RouteOptimizationCausingError errorCode(String errorCode) {
+  public RouteOptimizationCausingError errorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
     return this;
   }
 
-   /**
+  /**
    * A constant string that can be used to identify this error class programmatically.  If additional information is available for an errorCode, it will be provided as key-value pairs with the parameter **details**. The keys available for a specific errorCode are documented directly with the errorCode. Unless stated otherwise, the values are of type string.  As an example, the following errorCode provides one key-value pair in the **details**. The key is called **value**. * &#x60;GENERAL_INVALID_VALUE&#x60; - A parameter is set to an invalid value.   * &#x60;value&#x60; - The invalid value.  Note that additional errorCodes as well as the **details** of existing errorCodes may be added at any time. Furthermore, the **description** may change at any time.  **Error codes for** &#x60;GENERAL_VALIDATION_ERROR&#x60; * &#x60;GENERAL_UNRECOGNIZED_PARAMETER&#x60; - A parameter is unknown. * &#x60;GENERAL_MISSING_PARAMETER&#x60; - A required parameter is missing. * &#x60;GENERAL_TYPE_VIOLATED&#x60; - The value of a parameter has an invalid type.   * &#x60;type&#x60; - The type. * &#x60;GENERAL_FORMAT_VIOLATED&#x60; - The value of a parameter has an invalid format.   * &#x60;format&#x60; - The format. * &#x60;GENERAL_PATTERN_VIOLATED&#x60; - The value of a string parameter does not satisfy the required pattern.   * &#x60;pattern&#x60; - The pattern. * &#x60;GENERAL_MINIMUM_LENGTH_VIOLATED&#x60; - The minimum length of a string is violated.   * &#x60;minimumLength&#x60; - The minimum length (integer). * &#x60;GENERAL_MAXIMUM_LENGTH_VIOLATED&#x60; - The maximum length of a string is violated.   * &#x60;maximumLength&#x60; - The maximum length (integer). * &#x60;GENERAL_MINIMUM_ITEMS_VIOLATED&#x60; - The minimum number of items of an array is violated.   * &#x60;minimumItems&#x60; - The minimum number of items (integer). * &#x60;GENERAL_MAXIMUM_ITEMS_VIOLATED&#x60; - The maximum number of items of an array is violated.   * &#x60;maximumItems&#x60; - The maximum number of items (integer). * &#x60;GENERAL_UNIQUE_ITEMS_VIOLATED&#x60; - The items of an array are not unique.   * &#x60;indexes&#x60; - The list of indexes that have the same value. * &#x60;GENERAL_MINIMUM_VALUE_VIOLATED&#x60; - The minimum value of a parameter is violated.   * &#x60;minimumValue&#x60; - The minimum value (integer or double). * &#x60;GENERAL_MAXIMUM_VALUE_VIOLATED&#x60; - The maximum value of a parameter is violated.   * &#x60;maximumValue&#x60; - The maximum value (integer or double). * &#x60;GENERAL_MULTIPLE_OF_VIOLATED&#x60; - The value of a parameter is not a multiple of a specific value.   * &#x60;multipleOf&#x60; - The number the value should be a multiple of (integer or double). * &#x60;GENERAL_ENUM_VIOLATED&#x60; - The value of a parameter is not one of the specified enum values.   * &#x60;enum&#x60; - The allowed enum values. * &#x60;GENERAL_INVALID_VALUE&#x60; - A parameter is set to an invalid value.   * &#x60;value&#x60; - The invalid value.   * &#x60;message&#x60; - A message explaining the invalid value. * &#x60;GENERAL_CONFLICTING_PARAMETER&#x60; - The value of a parameter conflicts with the value of one or more other parameters.   * &#x60;conflictingParameters&#x60; - The parameters whose values cause the conflict.   * &#x60;message&#x60; - A message explaining the conflict. * &#x60;GENERAL_DUPLICATE_PARAMETER&#x60; - A parameter is duplicated.  **Error codes for** &#x60;ROUTE_OPTIMIZATION_RESTRICTION_EXCEEDED&#x60; * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_LOCATIONS&#x60; - The request contains too many locations.   * &#x60;locations&#x60; - The number of locations.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_ORDERS&#x60; - The request contains too many orders.   * &#x60;orders&#x60; - The number of orders.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_VEHICLES&#x60; - The request contains too many vehicles.   * &#x60;vehicles&#x60; - The number of vehicles.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_ORDERS_TIMES_VEHICLES&#x60; - The request contains too many orders times vehicles.   * &#x60;ordersTimesVehicles&#x60; - The number of orders times vehicles.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_RESOURCES&#x60; - The request contains too many resources.   * &#x60;resources&#x60; - The number of resources.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_TOO_LONG_DURATION&#x60; - The duration of the request is too long.   * &#x60;duration&#x60; - The duration of the request [s].   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_DAILY_OPTIMIZATION_DURATION_EXCEEDED&#x60; - The maximum allowed daily optimization duration, calculated from midnight UTC, has been exceeded. This includes actual durations of completed optimizations, the requested durations of queued or running optimizations and the current request duration.   * &#x60;limit&#x60; - The maximum allowed daily optimization duration for your license. * &#x60;ROUTE_OPTIMIZATION_TOO_MANY_PROFILES&#x60; - The request contains too many different combinations of profiles and traffic modes.   * &#x60;profiles&#x60; - The number of combinations of profiles and traffic modes.   * &#x60;limit&#x60; - The limit. * &#x60;ROUTE_OPTIMIZATION_ROUTES_FORBIDDEN&#x60; - The request is not allowed to contain routes. * &#x60;ROUTE_OPTIMIZATION_CONTINUATION_FORBIDDEN&#x60; - Your license does not allow continuing an optimization. * &#x60;ROUTE_OPTIMIZATION_STOP_CONCURRENCY_FORBIDDEN&#x60; - The request is not allowed to contain locations with stop concurrency. * &#x60;ROUTE_OPTIMIZATION_ELECTRIC_VEHICLES_FORBIDDEN&#x60; - The request is not allowed to contain vehicles with a battery. * &#x60;ROUTE_OPTIMIZATION_LOADED_ORDERS_FORBIDDEN&#x60; - The request is not allowed to contain vehicles with loaded orders.  **Error codes for** &#x60;GENERAL_RESOURCE_NOT_FOUND&#x60; * &#x60;GENERAL_INVALID_ID&#x60; - No resource exists for the provided ID.   * &#x60;value&#x60; - The ID for which no resource exists.  **Error codes for** &#x60;GENERAL_RESOURCE_STATE_CONFLICT&#x60; * &#x60;ROUTE_OPTIMIZATION_CONCURRENT_OPTIMIZATION_MODIFICATION&#x60; - The optimization was modified by another request. Retry the operation with the current state of the optimization. * &#x60;ROUTE_OPTIMIZATION_INVALID_OPTIMIZATION_STATE&#x60; - The optimization is not in a state that allows this operation. * &#x60;ROUTE_OPTIMIZATION_UNEXPECTED_CURRENT_REVISION&#x60; - The current revision of the optimization is not the one required by the precondition. Retry with the current revision.   * &#x60;currentRevisionId&#x60; - The identifier of the current revision of the optimization.  **Error codes for** &#x60;GENERAL_UNSUPPORTED_MEDIA_TYPE&#x60; * &#x60;GENERAL_INVALID_CONTENT_ENCODING&#x60; - The content encoding of the request is not supported.   * &#x60;contentEncodings&#x60; - A list of supported content encodings.
    * @return errorCode
-  **/
+   */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
   public String getErrorCode() {
     return errorCode;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+  @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@jakarta.annotation.Nonnull String errorCode) {
     this.errorCode = errorCode;
   }
 
 
-  public RouteOptimizationCausingError parameter(String parameter) {
+  public RouteOptimizationCausingError parameter(@jakarta.annotation.Nullable String parameter) {
     this.parameter = parameter;
     return this;
   }
 
-   /**
+  /**
    * The name of the affected query or path parameter or a JSONPath to the affected property of the request.
    * @return parameter
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PARAMETER)
+  @JsonProperty(value = JSON_PROPERTY_PARAMETER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
   public String getParameter() {
     return parameter;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_PARAMETER)
+  @JsonProperty(value = JSON_PROPERTY_PARAMETER, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setParameter(String parameter) {
+  public void setParameter(@jakarta.annotation.Nullable String parameter) {
     this.parameter = parameter;
   }
 
 
-  public RouteOptimizationCausingError details(Map<String, Object> details) {
+  public RouteOptimizationCausingError details(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
     return this;
   }
@@ -144,22 +146,21 @@ public class RouteOptimizationCausingError {
     return this;
   }
 
-   /**
+  /**
    * Additional properties specific to this error class.
    * @return details
-  **/
+   */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-
   public Map<String, Object> getDetails() {
     return details;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_DETAILS)
+  @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDetails(Map<String, Object> details) {
+  public void setDetails(@jakarta.annotation.Nullable Map<String, Object> details) {
     this.details = details;
   }
 
@@ -204,10 +205,7 @@ public class RouteOptimizationCausingError {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
   /**
@@ -244,25 +242,25 @@ public class RouteOptimizationCausingError {
 
     // add `description` to the URL query string
     if (getDescription() != null) {
-      joiner.add(String.format("%sdescription%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getDescription()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdescription%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDescription()))));
     }
 
     // add `errorCode` to the URL query string
     if (getErrorCode() != null) {
-      joiner.add(String.format("%serrorCode%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getErrorCode()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%serrorCode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorCode()))));
     }
 
     // add `parameter` to the URL query string
     if (getParameter() != null) {
-      joiner.add(String.format("%sparameter%s=%s", prefix, suffix, URLEncoder.encode(String.valueOf(getParameter()), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+      joiner.add(String.format(java.util.Locale.ROOT, "%sparameter%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getParameter()))));
     }
 
     // add `details` to the URL query string
     if (getDetails() != null) {
       for (String _key : getDetails().keySet()) {
-        joiner.add(String.format("%sdetails%s%s=%s", prefix, suffix,
-            "".equals(suffix) ? "" : String.format("%s%d%s", containerPrefix, _key, containerSuffix),
-            getDetails().get(_key), URLEncoder.encode(String.valueOf(getDetails().get(_key)), StandardCharsets.UTF_8).replaceAll("\\+", "%20")));
+        joiner.add(String.format(java.util.Locale.ROOT, "%sdetails%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
+            getDetails().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getDetails().get(_key)))));
       }
     }
 
