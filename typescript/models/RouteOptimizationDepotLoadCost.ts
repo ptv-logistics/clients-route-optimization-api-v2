@@ -48,10 +48,10 @@ export interface RouteOptimizationDepotLoadCost {
 /**
  * Check if a given object implements the RouteOptimizationDepotLoadCost interface.
  */
-export function instanceOfRouteOptimizationDepotLoadCost(value: object): boolean {
-    if (!('dimension' in value)) return false;
-    if (!('batchSize' in value)) return false;
-    if (!('costPerBatch' in value)) return false;
+export function instanceOfRouteOptimizationDepotLoadCost(value: object): value is RouteOptimizationDepotLoadCost {
+    if (!('dimension' in value) || value['dimension'] === undefined) return false;
+    if (!('batchSize' in value) || value['batchSize'] === undefined) return false;
+    if (!('costPerBatch' in value) || value['costPerBatch'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +72,15 @@ export function RouteOptimizationDepotLoadCostFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationDepotLoadCostToJSON(value?: RouteOptimizationDepotLoadCost | null): any {
+export function RouteOptimizationDepotLoadCostToJSON(json: any): RouteOptimizationDepotLoadCost {
+    return RouteOptimizationDepotLoadCostToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDepotLoadCostToJSONTyped(value?: RouteOptimizationDepotLoadCost | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'dimension': value['dimension'],

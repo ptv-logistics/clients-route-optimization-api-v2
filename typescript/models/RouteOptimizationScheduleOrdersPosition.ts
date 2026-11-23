@@ -18,6 +18,7 @@ import {
     RouteOptimizationTaskReferenceFromJSON,
     RouteOptimizationTaskReferenceFromJSONTyped,
     RouteOptimizationTaskReferenceToJSON,
+    RouteOptimizationTaskReferenceToJSONTyped,
 } from './RouteOptimizationTaskReference';
 
 /**
@@ -49,7 +50,7 @@ export interface RouteOptimizationScheduleOrdersPosition {
 /**
  * Check if a given object implements the RouteOptimizationScheduleOrdersPosition interface.
  */
-export function instanceOfRouteOptimizationScheduleOrdersPosition(value: object): boolean {
+export function instanceOfRouteOptimizationScheduleOrdersPosition(value: object): value is RouteOptimizationScheduleOrdersPosition {
     return true;
 }
 
@@ -69,10 +70,15 @@ export function RouteOptimizationScheduleOrdersPositionFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationScheduleOrdersPositionToJSON(value?: RouteOptimizationScheduleOrdersPosition | null): any {
+export function RouteOptimizationScheduleOrdersPositionToJSON(json: any): RouteOptimizationScheduleOrdersPosition {
+    return RouteOptimizationScheduleOrdersPositionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationScheduleOrdersPositionToJSONTyped(value?: RouteOptimizationScheduleOrdersPosition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vehicleId': value['vehicleId'],

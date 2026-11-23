@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationStopConcurrency } from './RouteOptimizationStopConcurrency';
-import {
-    RouteOptimizationStopConcurrencyFromJSON,
-    RouteOptimizationStopConcurrencyFromJSONTyped,
-    RouteOptimizationStopConcurrencyToJSON,
-} from './RouteOptimizationStopConcurrency';
 import type { RouteOptimizationStopTaskAggregation } from './RouteOptimizationStopTaskAggregation';
 import {
     RouteOptimizationStopTaskAggregationFromJSON,
     RouteOptimizationStopTaskAggregationFromJSONTyped,
     RouteOptimizationStopTaskAggregationToJSON,
+    RouteOptimizationStopTaskAggregationToJSONTyped,
 } from './RouteOptimizationStopTaskAggregation';
 import type { RouteOptimizationTimeSlot } from './RouteOptimizationTimeSlot';
 import {
     RouteOptimizationTimeSlotFromJSON,
     RouteOptimizationTimeSlotFromJSONTyped,
     RouteOptimizationTimeSlotToJSON,
+    RouteOptimizationTimeSlotToJSONTyped,
 } from './RouteOptimizationTimeSlot';
+import type { RouteOptimizationStopConcurrency } from './RouteOptimizationStopConcurrency';
+import {
+    RouteOptimizationStopConcurrencyFromJSON,
+    RouteOptimizationStopConcurrencyFromJSONTyped,
+    RouteOptimizationStopConcurrencyToJSON,
+    RouteOptimizationStopConcurrencyToJSONTyped,
+} from './RouteOptimizationStopConcurrency';
 
 /**
  * Specifies the necessary information needed to schedule a stop at this location. This information is not relevant when the location is the start or end location of a vehicle.
@@ -64,10 +67,12 @@ export interface RouteOptimizationStopProperties {
     concurrency?: RouteOptimizationStopConcurrency;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationStopProperties interface.
  */
-export function instanceOfRouteOptimizationStopProperties(value: object): boolean {
+export function instanceOfRouteOptimizationStopProperties(value: object): value is RouteOptimizationStopProperties {
     return true;
 }
 
@@ -88,10 +93,15 @@ export function RouteOptimizationStopPropertiesFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationStopPropertiesToJSON(value?: RouteOptimizationStopProperties | null): any {
+export function RouteOptimizationStopPropertiesToJSON(json: any): RouteOptimizationStopProperties {
+    return RouteOptimizationStopPropertiesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationStopPropertiesToJSONTyped(value?: RouteOptimizationStopProperties | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'preparationDuration': value['preparationDuration'],

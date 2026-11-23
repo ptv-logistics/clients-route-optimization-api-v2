@@ -18,19 +18,22 @@ import {
     RouteOptimizationMetricsFromJSON,
     RouteOptimizationMetricsFromJSONTyped,
     RouteOptimizationMetricsToJSON,
+    RouteOptimizationMetricsToJSONTyped,
 } from './RouteOptimizationMetrics';
-import type { RouteOptimizationRoute } from './RouteOptimizationRoute';
-import {
-    RouteOptimizationRouteFromJSON,
-    RouteOptimizationRouteFromJSONTyped,
-    RouteOptimizationRouteToJSON,
-} from './RouteOptimizationRoute';
 import type { RouteOptimizationViolation } from './RouteOptimizationViolation';
 import {
     RouteOptimizationViolationFromJSON,
     RouteOptimizationViolationFromJSONTyped,
     RouteOptimizationViolationToJSON,
+    RouteOptimizationViolationToJSONTyped,
 } from './RouteOptimizationViolation';
+import type { RouteOptimizationRoute } from './RouteOptimizationRoute';
+import {
+    RouteOptimizationRouteFromJSON,
+    RouteOptimizationRouteFromJSONTyped,
+    RouteOptimizationRouteToJSON,
+    RouteOptimizationRouteToJSONTyped,
+} from './RouteOptimizationRoute';
 
 /**
  * A single way of scheduling the requested orders into the routes of the optimization. Each option is stored as a separate revision of the optimization. Its `routes` only list the routes affected by the requested orders, while its `metrics` and `violations` describe the complete revision, so they may reflect routes not listed here.
@@ -75,8 +78,8 @@ export interface RouteOptimizationScheduleOrdersOption {
 /**
  * Check if a given object implements the RouteOptimizationScheduleOrdersOption interface.
  */
-export function instanceOfRouteOptimizationScheduleOrdersOption(value: object): boolean {
-    if (!('revisionId' in value)) return false;
+export function instanceOfRouteOptimizationScheduleOrdersOption(value: object): value is RouteOptimizationScheduleOrdersOption {
+    if (!('revisionId' in value) || value['revisionId'] === undefined) return false;
     return true;
 }
 
@@ -98,10 +101,15 @@ export function RouteOptimizationScheduleOrdersOptionFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationScheduleOrdersOptionToJSON(value?: RouteOptimizationScheduleOrdersOption | null): any {
+export function RouteOptimizationScheduleOrdersOptionToJSON(json: any): RouteOptimizationScheduleOrdersOption {
+    return RouteOptimizationScheduleOrdersOptionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationScheduleOrdersOptionToJSONTyped(value?: RouteOptimizationScheduleOrdersOption | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'revisionId': value['revisionId'],

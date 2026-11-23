@@ -54,7 +54,7 @@ export interface RouteOptimizationVehicleUtilization {
 /**
  * Check if a given object implements the RouteOptimizationVehicleUtilization interface.
  */
-export function instanceOfRouteOptimizationVehicleUtilization(value: object): boolean {
+export function instanceOfRouteOptimizationVehicleUtilization(value: object): value is RouteOptimizationVehicleUtilization {
     return true;
 }
 
@@ -76,10 +76,15 @@ export function RouteOptimizationVehicleUtilizationFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationVehicleUtilizationToJSON(value?: RouteOptimizationVehicleUtilization | null): any {
+export function RouteOptimizationVehicleUtilizationToJSON(json: any): RouteOptimizationVehicleUtilization {
+    return RouteOptimizationVehicleUtilizationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleUtilizationToJSONTyped(value?: RouteOptimizationVehicleUtilization | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'duration': value['duration'],

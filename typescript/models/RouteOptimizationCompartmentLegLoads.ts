@@ -18,6 +18,7 @@ import {
     RouteOptimizationLegLoadFromJSON,
     RouteOptimizationLegLoadFromJSONTyped,
     RouteOptimizationLegLoadToJSON,
+    RouteOptimizationLegLoadToJSONTyped,
 } from './RouteOptimizationLegLoad';
 
 /**
@@ -43,8 +44,8 @@ export interface RouteOptimizationCompartmentLegLoads {
 /**
  * Check if a given object implements the RouteOptimizationCompartmentLegLoads interface.
  */
-export function instanceOfRouteOptimizationCompartmentLegLoads(value: object): boolean {
-    if (!('compartmentId' in value)) return false;
+export function instanceOfRouteOptimizationCompartmentLegLoads(value: object): value is RouteOptimizationCompartmentLegLoads {
+    if (!('compartmentId' in value) || value['compartmentId'] === undefined) return false;
     return true;
 }
 
@@ -63,10 +64,15 @@ export function RouteOptimizationCompartmentLegLoadsFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationCompartmentLegLoadsToJSON(value?: RouteOptimizationCompartmentLegLoads | null): any {
+export function RouteOptimizationCompartmentLegLoadsToJSON(json: any): RouteOptimizationCompartmentLegLoads {
+    return RouteOptimizationCompartmentLegLoadsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationCompartmentLegLoadsToJSONTyped(value?: RouteOptimizationCompartmentLegLoads | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'compartmentId': value['compartmentId'],

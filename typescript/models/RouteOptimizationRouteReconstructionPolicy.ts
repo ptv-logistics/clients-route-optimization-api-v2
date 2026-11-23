@@ -18,6 +18,7 @@ import {
     RouteOptimizationRouteReconstructionViolationsPolicyFromJSON,
     RouteOptimizationRouteReconstructionViolationsPolicyFromJSONTyped,
     RouteOptimizationRouteReconstructionViolationsPolicyToJSON,
+    RouteOptimizationRouteReconstructionViolationsPolicyToJSONTyped,
 } from './RouteOptimizationRouteReconstructionViolationsPolicy';
 
 /**
@@ -34,10 +35,12 @@ export interface RouteOptimizationRouteReconstructionPolicy {
     violations?: RouteOptimizationRouteReconstructionViolationsPolicy;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationRouteReconstructionPolicy interface.
  */
-export function instanceOfRouteOptimizationRouteReconstructionPolicy(value: object): boolean {
+export function instanceOfRouteOptimizationRouteReconstructionPolicy(value: object): value is RouteOptimizationRouteReconstructionPolicy {
     return true;
 }
 
@@ -55,10 +58,15 @@ export function RouteOptimizationRouteReconstructionPolicyFromJSONTyped(json: an
     };
 }
 
-export function RouteOptimizationRouteReconstructionPolicyToJSON(value?: RouteOptimizationRouteReconstructionPolicy | null): any {
+export function RouteOptimizationRouteReconstructionPolicyToJSON(json: any): RouteOptimizationRouteReconstructionPolicy {
+    return RouteOptimizationRouteReconstructionPolicyToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteReconstructionPolicyToJSONTyped(value?: RouteOptimizationRouteReconstructionPolicy | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'violations': RouteOptimizationRouteReconstructionViolationsPolicyToJSON(value['violations']),

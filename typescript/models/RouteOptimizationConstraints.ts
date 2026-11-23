@@ -13,36 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationTaskConstraints } from './RouteOptimizationTaskConstraints';
+import {
+    RouteOptimizationTaskConstraintsFromJSON,
+    RouteOptimizationTaskConstraintsFromJSONTyped,
+    RouteOptimizationTaskConstraintsToJSON,
+    RouteOptimizationTaskConstraintsToJSONTyped,
+} from './RouteOptimizationTaskConstraints';
 import type { RouteOptimizationBreakConstraints } from './RouteOptimizationBreakConstraints';
 import {
     RouteOptimizationBreakConstraintsFromJSON,
     RouteOptimizationBreakConstraintsFromJSONTyped,
     RouteOptimizationBreakConstraintsToJSON,
+    RouteOptimizationBreakConstraintsToJSONTyped,
 } from './RouteOptimizationBreakConstraints';
-import type { RouteOptimizationCombinationConstraints } from './RouteOptimizationCombinationConstraints';
-import {
-    RouteOptimizationCombinationConstraintsFromJSON,
-    RouteOptimizationCombinationConstraintsFromJSONTyped,
-    RouteOptimizationCombinationConstraintsToJSON,
-} from './RouteOptimizationCombinationConstraints';
 import type { RouteOptimizationLocationConstraints } from './RouteOptimizationLocationConstraints';
 import {
     RouteOptimizationLocationConstraintsFromJSON,
     RouteOptimizationLocationConstraintsFromJSONTyped,
     RouteOptimizationLocationConstraintsToJSON,
+    RouteOptimizationLocationConstraintsToJSONTyped,
 } from './RouteOptimizationLocationConstraints';
 import type { RouteOptimizationOrderConstraints } from './RouteOptimizationOrderConstraints';
 import {
     RouteOptimizationOrderConstraintsFromJSON,
     RouteOptimizationOrderConstraintsFromJSONTyped,
     RouteOptimizationOrderConstraintsToJSON,
+    RouteOptimizationOrderConstraintsToJSONTyped,
 } from './RouteOptimizationOrderConstraints';
-import type { RouteOptimizationTaskConstraints } from './RouteOptimizationTaskConstraints';
+import type { RouteOptimizationCombinationConstraints } from './RouteOptimizationCombinationConstraints';
 import {
-    RouteOptimizationTaskConstraintsFromJSON,
-    RouteOptimizationTaskConstraintsFromJSONTyped,
-    RouteOptimizationTaskConstraintsToJSON,
-} from './RouteOptimizationTaskConstraints';
+    RouteOptimizationCombinationConstraintsFromJSON,
+    RouteOptimizationCombinationConstraintsFromJSONTyped,
+    RouteOptimizationCombinationConstraintsToJSON,
+    RouteOptimizationCombinationConstraintsToJSONTyped,
+} from './RouteOptimizationCombinationConstraints';
 
 /**
  * Constraints that should be taken into account by optimization.
@@ -85,7 +90,7 @@ export interface RouteOptimizationConstraints {
 /**
  * Check if a given object implements the RouteOptimizationConstraints interface.
  */
-export function instanceOfRouteOptimizationConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationConstraints(value: object): value is RouteOptimizationConstraints {
     return true;
 }
 
@@ -107,10 +112,15 @@ export function RouteOptimizationConstraintsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationConstraintsToJSON(value?: RouteOptimizationConstraints | null): any {
+export function RouteOptimizationConstraintsToJSON(json: any): RouteOptimizationConstraints {
+    return RouteOptimizationConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationConstraintsToJSONTyped(value?: RouteOptimizationConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'combinations': RouteOptimizationCombinationConstraintsToJSON(value['combinations']),

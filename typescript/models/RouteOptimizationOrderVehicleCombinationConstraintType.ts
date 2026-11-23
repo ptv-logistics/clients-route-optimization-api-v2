@@ -29,7 +29,14 @@ export type RouteOptimizationOrderVehicleCombinationConstraintType = typeof Rout
 
 
 export function instanceOfRouteOptimizationOrderVehicleCombinationConstraintType(value: any): boolean {
-    return Object.values(RouteOptimizationOrderVehicleCombinationConstraintType).includes(value);
+    for (const key in RouteOptimizationOrderVehicleCombinationConstraintType) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationOrderVehicleCombinationConstraintType, key)) {
+            if (RouteOptimizationOrderVehicleCombinationConstraintType[key as keyof typeof RouteOptimizationOrderVehicleCombinationConstraintType] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationOrderVehicleCombinationConstraintTypeFromJSON(json: any): RouteOptimizationOrderVehicleCombinationConstraintType {
@@ -42,5 +49,9 @@ export function RouteOptimizationOrderVehicleCombinationConstraintTypeFromJSONTy
 
 export function RouteOptimizationOrderVehicleCombinationConstraintTypeToJSON(value?: RouteOptimizationOrderVehicleCombinationConstraintType | null): any {
     return value as any;
+}
+
+export function RouteOptimizationOrderVehicleCombinationConstraintTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationOrderVehicleCombinationConstraintType {
+    return value as RouteOptimizationOrderVehicleCombinationConstraintType;
 }
 

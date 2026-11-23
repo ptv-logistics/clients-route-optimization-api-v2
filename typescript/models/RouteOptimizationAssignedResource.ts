@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAssignedResourceCosts } from './RouteOptimizationAssignedResourceCosts';
-import {
-    RouteOptimizationAssignedResourceCostsFromJSON,
-    RouteOptimizationAssignedResourceCostsFromJSONTyped,
-    RouteOptimizationAssignedResourceCostsToJSON,
-} from './RouteOptimizationAssignedResourceCosts';
 import type { RouteOptimizationResourceUtilization } from './RouteOptimizationResourceUtilization';
 import {
     RouteOptimizationResourceUtilizationFromJSON,
     RouteOptimizationResourceUtilizationFromJSONTyped,
     RouteOptimizationResourceUtilizationToJSON,
+    RouteOptimizationResourceUtilizationToJSONTyped,
 } from './RouteOptimizationResourceUtilization';
+import type { RouteOptimizationAssignedResourceCosts } from './RouteOptimizationAssignedResourceCosts';
+import {
+    RouteOptimizationAssignedResourceCostsFromJSON,
+    RouteOptimizationAssignedResourceCostsFromJSONTyped,
+    RouteOptimizationAssignedResourceCostsToJSON,
+    RouteOptimizationAssignedResourceCostsToJSONTyped,
+} from './RouteOptimizationAssignedResourceCosts';
 
 /**
  * A resource assigned to one or more routes.
@@ -73,7 +75,7 @@ export interface RouteOptimizationAssignedResource {
 /**
  * Check if a given object implements the RouteOptimizationAssignedResource interface.
  */
-export function instanceOfRouteOptimizationAssignedResource(value: object): boolean {
+export function instanceOfRouteOptimizationAssignedResource(value: object): value is RouteOptimizationAssignedResource {
     return true;
 }
 
@@ -96,10 +98,15 @@ export function RouteOptimizationAssignedResourceFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationAssignedResourceToJSON(value?: RouteOptimizationAssignedResource | null): any {
+export function RouteOptimizationAssignedResourceToJSON(json: any): RouteOptimizationAssignedResource {
+    return RouteOptimizationAssignedResourceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationAssignedResourceToJSONTyped(value?: RouteOptimizationAssignedResource | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

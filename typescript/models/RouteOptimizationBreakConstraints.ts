@@ -18,6 +18,7 @@ import {
     RouteOptimizationForbiddenBreakPositionFromJSON,
     RouteOptimizationForbiddenBreakPositionFromJSONTyped,
     RouteOptimizationForbiddenBreakPositionToJSON,
+    RouteOptimizationForbiddenBreakPositionToJSONTyped,
 } from './RouteOptimizationForbiddenBreakPosition';
 
 /**
@@ -39,7 +40,7 @@ export interface RouteOptimizationBreakConstraints {
 /**
  * Check if a given object implements the RouteOptimizationBreakConstraints interface.
  */
-export function instanceOfRouteOptimizationBreakConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationBreakConstraints(value: object): value is RouteOptimizationBreakConstraints {
     return true;
 }
 
@@ -57,10 +58,15 @@ export function RouteOptimizationBreakConstraintsFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationBreakConstraintsToJSON(value?: RouteOptimizationBreakConstraints | null): any {
+export function RouteOptimizationBreakConstraintsToJSON(json: any): RouteOptimizationBreakConstraints {
+    return RouteOptimizationBreakConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBreakConstraintsToJSONTyped(value?: RouteOptimizationBreakConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'forbiddenPositions': value['forbiddenPositions'] == null ? undefined : ((value['forbiddenPositions'] as Array<any>).map(RouteOptimizationForbiddenBreakPositionToJSON)),

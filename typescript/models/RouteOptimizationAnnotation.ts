@@ -36,9 +36,9 @@ export interface RouteOptimizationAnnotation {
 /**
  * Check if a given object implements the RouteOptimizationAnnotation interface.
  */
-export function instanceOfRouteOptimizationAnnotation(value: object): boolean {
-    if (!('key' in value)) return false;
-    if (!('value' in value)) return false;
+export function instanceOfRouteOptimizationAnnotation(value: object): value is RouteOptimizationAnnotation {
+    if (!('key' in value) || value['key'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +57,15 @@ export function RouteOptimizationAnnotationFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RouteOptimizationAnnotationToJSON(value?: RouteOptimizationAnnotation | null): any {
+export function RouteOptimizationAnnotationToJSON(json: any): RouteOptimizationAnnotation {
+    return RouteOptimizationAnnotationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationAnnotationToJSONTyped(value?: RouteOptimizationAnnotation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'key': value['key'],

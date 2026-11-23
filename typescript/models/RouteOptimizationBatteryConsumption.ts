@@ -18,6 +18,7 @@ import {
     RouteOptimizationLoadBatteryConsumptionFromJSON,
     RouteOptimizationLoadBatteryConsumptionFromJSONTyped,
     RouteOptimizationLoadBatteryConsumptionToJSON,
+    RouteOptimizationLoadBatteryConsumptionToJSONTyped,
 } from './RouteOptimizationLoadBatteryConsumption';
 
 /**
@@ -43,8 +44,8 @@ export interface RouteOptimizationBatteryConsumption {
 /**
  * Check if a given object implements the RouteOptimizationBatteryConsumption interface.
  */
-export function instanceOfRouteOptimizationBatteryConsumption(value: object): boolean {
-    if (!('perHundredKilometers' in value)) return false;
+export function instanceOfRouteOptimizationBatteryConsumption(value: object): value is RouteOptimizationBatteryConsumption {
+    if (!('perHundredKilometers' in value) || value['perHundredKilometers'] === undefined) return false;
     return true;
 }
 
@@ -63,10 +64,15 @@ export function RouteOptimizationBatteryConsumptionFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationBatteryConsumptionToJSON(value?: RouteOptimizationBatteryConsumption | null): any {
+export function RouteOptimizationBatteryConsumptionToJSON(json: any): RouteOptimizationBatteryConsumption {
+    return RouteOptimizationBatteryConsumptionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBatteryConsumptionToJSONTyped(value?: RouteOptimizationBatteryConsumption | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'perHundredKilometers': value['perHundredKilometers'],

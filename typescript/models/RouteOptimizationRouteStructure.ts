@@ -13,36 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAssignedResourceStructure } from './RouteOptimizationAssignedResourceStructure';
-import {
-    RouteOptimizationAssignedResourceStructureFromJSON,
-    RouteOptimizationAssignedResourceStructureFromJSONTyped,
-    RouteOptimizationAssignedResourceStructureToJSON,
-} from './RouteOptimizationAssignedResourceStructure';
-import type { RouteOptimizationBreakStructure } from './RouteOptimizationBreakStructure';
-import {
-    RouteOptimizationBreakStructureFromJSON,
-    RouteOptimizationBreakStructureFromJSONTyped,
-    RouteOptimizationBreakStructureToJSON,
-} from './RouteOptimizationBreakStructure';
 import type { RouteOptimizationChargingStructure } from './RouteOptimizationChargingStructure';
 import {
     RouteOptimizationChargingStructureFromJSON,
     RouteOptimizationChargingStructureFromJSONTyped,
     RouteOptimizationChargingStructureToJSON,
+    RouteOptimizationChargingStructureToJSONTyped,
 } from './RouteOptimizationChargingStructure';
-import type { RouteOptimizationRouteReconstructionPolicy } from './RouteOptimizationRouteReconstructionPolicy';
+import type { RouteOptimizationAssignedResourceStructure } from './RouteOptimizationAssignedResourceStructure';
 import {
-    RouteOptimizationRouteReconstructionPolicyFromJSON,
-    RouteOptimizationRouteReconstructionPolicyFromJSONTyped,
-    RouteOptimizationRouteReconstructionPolicyToJSON,
-} from './RouteOptimizationRouteReconstructionPolicy';
+    RouteOptimizationAssignedResourceStructureFromJSON,
+    RouteOptimizationAssignedResourceStructureFromJSONTyped,
+    RouteOptimizationAssignedResourceStructureToJSON,
+    RouteOptimizationAssignedResourceStructureToJSONTyped,
+} from './RouteOptimizationAssignedResourceStructure';
 import type { RouteOptimizationTaskStructure } from './RouteOptimizationTaskStructure';
 import {
     RouteOptimizationTaskStructureFromJSON,
     RouteOptimizationTaskStructureFromJSONTyped,
     RouteOptimizationTaskStructureToJSON,
+    RouteOptimizationTaskStructureToJSONTyped,
 } from './RouteOptimizationTaskStructure';
+import type { RouteOptimizationRouteReconstructionPolicy } from './RouteOptimizationRouteReconstructionPolicy';
+import {
+    RouteOptimizationRouteReconstructionPolicyFromJSON,
+    RouteOptimizationRouteReconstructionPolicyFromJSONTyped,
+    RouteOptimizationRouteReconstructionPolicyToJSON,
+    RouteOptimizationRouteReconstructionPolicyToJSONTyped,
+} from './RouteOptimizationRouteReconstructionPolicy';
+import type { RouteOptimizationBreakStructure } from './RouteOptimizationBreakStructure';
+import {
+    RouteOptimizationBreakStructureFromJSON,
+    RouteOptimizationBreakStructureFromJSONTyped,
+    RouteOptimizationBreakStructureToJSON,
+    RouteOptimizationBreakStructureToJSONTyped,
+} from './RouteOptimizationBreakStructure';
 
 /**
  * A description of the route structure that can be used to reconstruct the route.
@@ -120,9 +125,9 @@ export interface RouteOptimizationRouteStructure {
 /**
  * Check if a given object implements the RouteOptimizationRouteStructure interface.
  */
-export function instanceOfRouteOptimizationRouteStructure(value: object): boolean {
-    if (!('vehicleId' in value)) return false;
-    if (!('start' in value)) return false;
+export function instanceOfRouteOptimizationRouteStructure(value: object): value is RouteOptimizationRouteStructure {
+    if (!('vehicleId' in value) || value['vehicleId'] === undefined) return false;
+    if (!('start' in value) || value['start'] === undefined) return false;
     return true;
 }
 
@@ -138,7 +143,7 @@ export function RouteOptimizationRouteStructureFromJSONTyped(json: any, ignoreDi
         
         'vehicleId': json['vehicleId'],
         'resources': json['resources'] == null ? undefined : ((json['resources'] as Array<any>).map(RouteOptimizationAssignedResourceStructureFromJSON)),
-        'resourceIds': json['resourceIds'] == null ? undefined : json['resourceIds'],
+        'resourceIds': json['resourceIds'] == null ? undefined : new Set(json['resourceIds']),
         'start': (new Date(json['start'])),
         'startLocationId': json['startLocationId'] == null ? undefined : json['startLocationId'],
         'endLocationId': json['endLocationId'] == null ? undefined : json['endLocationId'],
@@ -149,16 +154,21 @@ export function RouteOptimizationRouteStructureFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationRouteStructureToJSON(value?: RouteOptimizationRouteStructure | null): any {
+export function RouteOptimizationRouteStructureToJSON(json: any): RouteOptimizationRouteStructure {
+    return RouteOptimizationRouteStructureToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteStructureToJSONTyped(value?: RouteOptimizationRouteStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vehicleId': value['vehicleId'],
         'resources': value['resources'] == null ? undefined : ((value['resources'] as Array<any>).map(RouteOptimizationAssignedResourceStructureToJSON)),
         'resourceIds': value['resourceIds'] == null ? undefined : Array.from(value['resourceIds'] as Set<any>),
-        'start': ((value['start']).toISOString()),
+        'start': value['start'].toISOString(),
         'startLocationId': value['startLocationId'],
         'endLocationId': value['endLocationId'],
         'tasks': value['tasks'] == null ? undefined : ((value['tasks'] as Array<any>).map(RouteOptimizationTaskStructureToJSON)),

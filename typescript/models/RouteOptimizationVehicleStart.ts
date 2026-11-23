@@ -18,6 +18,7 @@ import {
     RouteOptimizationLoadedOrderFromJSON,
     RouteOptimizationLoadedOrderFromJSONTyped,
     RouteOptimizationLoadedOrderToJSON,
+    RouteOptimizationLoadedOrderToJSONTyped,
 } from './RouteOptimizationLoadedOrder';
 
 /**
@@ -61,8 +62,8 @@ export interface RouteOptimizationVehicleStart {
 /**
  * Check if a given object implements the RouteOptimizationVehicleStart interface.
  */
-export function instanceOfRouteOptimizationVehicleStart(value: object): boolean {
-    if (!('earliestStartTime' in value)) return false;
+export function instanceOfRouteOptimizationVehicleStart(value: object): value is RouteOptimizationVehicleStart {
+    if (!('earliestStartTime' in value) || value['earliestStartTime'] === undefined) return false;
     return true;
 }
 
@@ -84,15 +85,20 @@ export function RouteOptimizationVehicleStartFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationVehicleStartToJSON(value?: RouteOptimizationVehicleStart | null): any {
+export function RouteOptimizationVehicleStartToJSON(json: any): RouteOptimizationVehicleStart {
+    return RouteOptimizationVehicleStartToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleStartToJSONTyped(value?: RouteOptimizationVehicleStart | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationId': value['locationId'],
-        'earliestStartTime': ((value['earliestStartTime']).toISOString()),
-        'latestStartTime': value['latestStartTime'] == null ? undefined : ((value['latestStartTime']).toISOString()),
+        'earliestStartTime': value['earliestStartTime'].toISOString(),
+        'latestStartTime': value['latestStartTime'] == null ? value['latestStartTime'] : value['latestStartTime'].toISOString(),
         'duration': value['duration'],
         'loadedOrders': value['loadedOrders'] == null ? undefined : ((value['loadedOrders'] as Array<any>).map(RouteOptimizationLoadedOrderToJSON)),
     };

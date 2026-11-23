@@ -18,6 +18,7 @@ import {
     RouteOptimizationLoadFromJSON,
     RouteOptimizationLoadFromJSONTyped,
     RouteOptimizationLoadToJSON,
+    RouteOptimizationLoadToJSONTyped,
 } from './RouteOptimizationLoad';
 
 /**
@@ -61,7 +62,7 @@ export interface RouteOptimizationResourceRouteConstraints {
 /**
  * Check if a given object implements the RouteOptimizationResourceRouteConstraints interface.
  */
-export function instanceOfRouteOptimizationResourceRouteConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationResourceRouteConstraints(value: object): value is RouteOptimizationResourceRouteConstraints {
     return true;
 }
 
@@ -83,10 +84,15 @@ export function RouteOptimizationResourceRouteConstraintsFromJSONTyped(json: any
     };
 }
 
-export function RouteOptimizationResourceRouteConstraintsToJSON(value?: RouteOptimizationResourceRouteConstraints | null): any {
+export function RouteOptimizationResourceRouteConstraintsToJSON(json: any): RouteOptimizationResourceRouteConstraints {
+    return RouteOptimizationResourceRouteConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceRouteConstraintsToJSONTyped(value?: RouteOptimizationResourceRouteConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'maximumDuration': value['maximumDuration'],

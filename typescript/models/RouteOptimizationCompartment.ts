@@ -18,12 +18,14 @@ import {
     RouteOptimizationCompartmentLoadingStrategyFromJSON,
     RouteOptimizationCompartmentLoadingStrategyFromJSONTyped,
     RouteOptimizationCompartmentLoadingStrategyToJSON,
+    RouteOptimizationCompartmentLoadingStrategyToJSONTyped,
 } from './RouteOptimizationCompartmentLoadingStrategy';
 import type { RouteOptimizationLoad } from './RouteOptimizationLoad';
 import {
     RouteOptimizationLoadFromJSON,
     RouteOptimizationLoadFromJSONTyped,
     RouteOptimizationLoadToJSON,
+    RouteOptimizationLoadToJSONTyped,
 } from './RouteOptimizationLoad';
 
 /**
@@ -58,11 +60,13 @@ export interface RouteOptimizationCompartment {
     categories?: Array<string>;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationCompartment interface.
  */
-export function instanceOfRouteOptimizationCompartment(value: object): boolean {
-    if (!('id' in value)) return false;
+export function instanceOfRouteOptimizationCompartment(value: object): value is RouteOptimizationCompartment {
+    if (!('id' in value) || value['id'] === undefined) return false;
     return true;
 }
 
@@ -83,10 +87,15 @@ export function RouteOptimizationCompartmentFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationCompartmentToJSON(value?: RouteOptimizationCompartment | null): any {
+export function RouteOptimizationCompartmentToJSON(json: any): RouteOptimizationCompartment {
+    return RouteOptimizationCompartmentToJSONTyped(json, false);
+}
+
+export function RouteOptimizationCompartmentToJSONTyped(value?: RouteOptimizationCompartment | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

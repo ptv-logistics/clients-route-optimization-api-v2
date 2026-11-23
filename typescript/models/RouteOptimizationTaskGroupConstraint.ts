@@ -27,7 +27,14 @@ export type RouteOptimizationTaskGroupConstraint = typeof RouteOptimizationTaskG
 
 
 export function instanceOfRouteOptimizationTaskGroupConstraint(value: any): boolean {
-    return Object.values(RouteOptimizationTaskGroupConstraint).includes(value);
+    for (const key in RouteOptimizationTaskGroupConstraint) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationTaskGroupConstraint, key)) {
+            if (RouteOptimizationTaskGroupConstraint[key as keyof typeof RouteOptimizationTaskGroupConstraint] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationTaskGroupConstraintFromJSON(json: any): RouteOptimizationTaskGroupConstraint {
@@ -40,5 +47,9 @@ export function RouteOptimizationTaskGroupConstraintFromJSONTyped(json: any, ign
 
 export function RouteOptimizationTaskGroupConstraintToJSON(value?: RouteOptimizationTaskGroupConstraint | null): any {
     return value as any;
+}
+
+export function RouteOptimizationTaskGroupConstraintToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationTaskGroupConstraint {
+    return value as RouteOptimizationTaskGroupConstraint;
 }
 

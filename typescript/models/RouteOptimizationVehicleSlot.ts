@@ -30,7 +30,7 @@ export interface RouteOptimizationVehicleSlot {
 /**
  * Check if a given object implements the RouteOptimizationVehicleSlot interface.
  */
-export function instanceOfRouteOptimizationVehicleSlot(value: object): boolean {
+export function instanceOfRouteOptimizationVehicleSlot(value: object): value is RouteOptimizationVehicleSlot {
     return true;
 }
 
@@ -48,10 +48,15 @@ export function RouteOptimizationVehicleSlotFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationVehicleSlotToJSON(value?: RouteOptimizationVehicleSlot | null): any {
+export function RouteOptimizationVehicleSlotToJSON(json: any): RouteOptimizationVehicleSlot {
+    return RouteOptimizationVehicleSlotToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleSlotToJSONTyped(value?: RouteOptimizationVehicleSlot | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'cost': value['cost'],

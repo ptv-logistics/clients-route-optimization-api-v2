@@ -42,8 +42,8 @@ export interface RouteOptimizationVehicleEnd {
 /**
  * Check if a given object implements the RouteOptimizationVehicleEnd interface.
  */
-export function instanceOfRouteOptimizationVehicleEnd(value: object): boolean {
-    if (!('latestEndTime' in value)) return false;
+export function instanceOfRouteOptimizationVehicleEnd(value: object): value is RouteOptimizationVehicleEnd {
+    if (!('latestEndTime' in value) || value['latestEndTime'] === undefined) return false;
     return true;
 }
 
@@ -63,14 +63,19 @@ export function RouteOptimizationVehicleEndFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RouteOptimizationVehicleEndToJSON(value?: RouteOptimizationVehicleEnd | null): any {
+export function RouteOptimizationVehicleEndToJSON(json: any): RouteOptimizationVehicleEnd {
+    return RouteOptimizationVehicleEndToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleEndToJSONTyped(value?: RouteOptimizationVehicleEnd | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationId': value['locationId'],
-        'latestEndTime': ((value['latestEndTime']).toISOString()),
+        'latestEndTime': value['latestEndTime'].toISOString(),
         'duration': value['duration'],
     };
 }

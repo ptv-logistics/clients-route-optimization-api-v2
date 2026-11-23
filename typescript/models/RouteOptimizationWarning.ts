@@ -69,9 +69,9 @@ export interface RouteOptimizationWarning {
 /**
  * Check if a given object implements the RouteOptimizationWarning interface.
  */
-export function instanceOfRouteOptimizationWarning(value: object): boolean {
-    if (!('description' in value)) return false;
-    if (!('warningCode' in value)) return false;
+export function instanceOfRouteOptimizationWarning(value: object): value is RouteOptimizationWarning {
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('warningCode' in value) || value['warningCode'] === undefined) return false;
     return true;
 }
 
@@ -91,10 +91,15 @@ export function RouteOptimizationWarningFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RouteOptimizationWarningToJSON(value?: RouteOptimizationWarning | null): any {
+export function RouteOptimizationWarningToJSON(json: any): RouteOptimizationWarning {
+    return RouteOptimizationWarningToJSONTyped(json, false);
+}
+
+export function RouteOptimizationWarningToJSONTyped(value?: RouteOptimizationWarning | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'description': value['description'],

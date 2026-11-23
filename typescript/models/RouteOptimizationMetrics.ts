@@ -18,6 +18,7 @@ import {
     RouteOptimizationResultCostsFromJSON,
     RouteOptimizationResultCostsFromJSONTyped,
     RouteOptimizationResultCostsToJSON,
+    RouteOptimizationResultCostsToJSONTyped,
 } from './RouteOptimizationResultCosts';
 
 /**
@@ -80,14 +81,14 @@ export interface RouteOptimizationMetrics {
 /**
  * Check if a given object implements the RouteOptimizationMetrics interface.
  */
-export function instanceOfRouteOptimizationMetrics(value: object): boolean {
-    if (!('numberOfScheduledOrders' in value)) return false;
-    if (!('numberOfUnscheduledOrders' in value)) return false;
-    if (!('numberOfRoutes' in value)) return false;
-    if (!('numberOfResources' in value)) return false;
-    if (!('costs' in value)) return false;
-    if (!('totalDistance' in value)) return false;
-    if (!('totalDuration' in value)) return false;
+export function instanceOfRouteOptimizationMetrics(value: object): value is RouteOptimizationMetrics {
+    if (!('numberOfScheduledOrders' in value) || value['numberOfScheduledOrders'] === undefined) return false;
+    if (!('numberOfUnscheduledOrders' in value) || value['numberOfUnscheduledOrders'] === undefined) return false;
+    if (!('numberOfRoutes' in value) || value['numberOfRoutes'] === undefined) return false;
+    if (!('numberOfResources' in value) || value['numberOfResources'] === undefined) return false;
+    if (!('costs' in value) || value['costs'] === undefined) return false;
+    if (!('totalDistance' in value) || value['totalDistance'] === undefined) return false;
+    if (!('totalDuration' in value) || value['totalDuration'] === undefined) return false;
     return true;
 }
 
@@ -112,10 +113,15 @@ export function RouteOptimizationMetricsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RouteOptimizationMetricsToJSON(value?: RouteOptimizationMetrics | null): any {
+export function RouteOptimizationMetricsToJSON(json: any): RouteOptimizationMetrics {
+    return RouteOptimizationMetricsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationMetricsToJSONTyped(value?: RouteOptimizationMetrics | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'numberOfScheduledOrders': value['numberOfScheduledOrders'],

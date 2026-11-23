@@ -42,7 +42,7 @@ export interface RouteOptimizationRouteResource {
 /**
  * Check if a given object implements the RouteOptimizationRouteResource interface.
  */
-export function instanceOfRouteOptimizationRouteResource(value: object): boolean {
+export function instanceOfRouteOptimizationRouteResource(value: object): value is RouteOptimizationRouteResource {
     return true;
 }
 
@@ -62,10 +62,15 @@ export function RouteOptimizationRouteResourceFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationRouteResourceToJSON(value?: RouteOptimizationRouteResource | null): any {
+export function RouteOptimizationRouteResourceToJSON(json: any): RouteOptimizationRouteResource {
+    return RouteOptimizationRouteResourceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteResourceToJSONTyped(value?: RouteOptimizationRouteResource | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationDurationModifier } from './RouteOptimizationDurationModifier';
-import {
-    RouteOptimizationDurationModifierFromJSON,
-    RouteOptimizationDurationModifierFromJSONTyped,
-    RouteOptimizationDurationModifierToJSON,
-} from './RouteOptimizationDurationModifier';
 import type { RouteOptimizationTimeSlotRuleCondition } from './RouteOptimizationTimeSlotRuleCondition';
 import {
     RouteOptimizationTimeSlotRuleConditionFromJSON,
     RouteOptimizationTimeSlotRuleConditionFromJSONTyped,
     RouteOptimizationTimeSlotRuleConditionToJSON,
+    RouteOptimizationTimeSlotRuleConditionToJSONTyped,
 } from './RouteOptimizationTimeSlotRuleCondition';
+import type { RouteOptimizationDurationModifier } from './RouteOptimizationDurationModifier';
+import {
+    RouteOptimizationDurationModifierFromJSON,
+    RouteOptimizationDurationModifierFromJSONTyped,
+    RouteOptimizationDurationModifierToJSON,
+    RouteOptimizationDurationModifierToJSONTyped,
+} from './RouteOptimizationDurationModifier';
 
 /**
  * A rule that conditionally modifies time slot properties.
@@ -49,9 +51,9 @@ export interface RouteOptimizationTimeSlotRule {
 /**
  * Check if a given object implements the RouteOptimizationTimeSlotRule interface.
  */
-export function instanceOfRouteOptimizationTimeSlotRule(value: object): boolean {
-    if (!('conditions' in value)) return false;
-    if (!('preparationDuration' in value)) return false;
+export function instanceOfRouteOptimizationTimeSlotRule(value: object): value is RouteOptimizationTimeSlotRule {
+    if (!('conditions' in value) || value['conditions'] === undefined) return false;
+    if (!('preparationDuration' in value) || value['preparationDuration'] === undefined) return false;
     return true;
 }
 
@@ -70,10 +72,15 @@ export function RouteOptimizationTimeSlotRuleFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationTimeSlotRuleToJSON(value?: RouteOptimizationTimeSlotRule | null): any {
+export function RouteOptimizationTimeSlotRuleToJSON(json: any): RouteOptimizationTimeSlotRule {
+    return RouteOptimizationTimeSlotRuleToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTimeSlotRuleToJSONTyped(value?: RouteOptimizationTimeSlotRule | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'conditions': ((value['conditions'] as Array<any>).map(RouteOptimizationTimeSlotRuleConditionToJSON)),

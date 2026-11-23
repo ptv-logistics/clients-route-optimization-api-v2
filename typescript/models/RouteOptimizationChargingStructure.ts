@@ -51,11 +51,11 @@ export interface RouteOptimizationChargingStructure {
 /**
  * Check if a given object implements the RouteOptimizationChargingStructure interface.
  */
-export function instanceOfRouteOptimizationChargingStructure(value: object): boolean {
-    if (!('start' in value)) return false;
-    if (!('duration' in value)) return false;
-    if (!('locationId' in value)) return false;
-    if (!('chargingStationId' in value)) return false;
+export function instanceOfRouteOptimizationChargingStructure(value: object): value is RouteOptimizationChargingStructure {
+    if (!('start' in value) || value['start'] === undefined) return false;
+    if (!('duration' in value) || value['duration'] === undefined) return false;
+    if (!('locationId' in value) || value['locationId'] === undefined) return false;
+    if (!('chargingStationId' in value) || value['chargingStationId'] === undefined) return false;
     return true;
 }
 
@@ -76,13 +76,18 @@ export function RouteOptimizationChargingStructureFromJSONTyped(json: any, ignor
     };
 }
 
-export function RouteOptimizationChargingStructureToJSON(value?: RouteOptimizationChargingStructure | null): any {
+export function RouteOptimizationChargingStructureToJSON(json: any): RouteOptimizationChargingStructure {
+    return RouteOptimizationChargingStructureToJSONTyped(json, false);
+}
+
+export function RouteOptimizationChargingStructureToJSONTyped(value?: RouteOptimizationChargingStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'start': ((value['start']).toISOString()),
+        'start': value['start'].toISOString(),
         'duration': value['duration'],
         'locationId': value['locationId'],
         'chargingStationId': value['chargingStationId'],

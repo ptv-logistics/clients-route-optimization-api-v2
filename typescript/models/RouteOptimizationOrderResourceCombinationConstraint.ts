@@ -18,6 +18,7 @@ import {
     RouteOptimizationOrderResourceCombinationConstraintTypeFromJSON,
     RouteOptimizationOrderResourceCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationOrderResourceCombinationConstraintTypeToJSON,
+    RouteOptimizationOrderResourceCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationOrderResourceCombinationConstraintType';
 
 /**
@@ -46,13 +47,15 @@ export interface RouteOptimizationOrderResourceCombinationConstraint {
     resourceCategory: string;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOrderResourceCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationOrderResourceCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('orderCategory' in value)) return false;
-    if (!('resourceCategory' in value)) return false;
+export function instanceOfRouteOptimizationOrderResourceCombinationConstraint(value: object): value is RouteOptimizationOrderResourceCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('orderCategory' in value) || value['orderCategory'] === undefined) return false;
+    if (!('resourceCategory' in value) || value['resourceCategory'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +75,15 @@ export function RouteOptimizationOrderResourceCombinationConstraintFromJSONTyped
     };
 }
 
-export function RouteOptimizationOrderResourceCombinationConstraintToJSON(value?: RouteOptimizationOrderResourceCombinationConstraint | null): any {
+export function RouteOptimizationOrderResourceCombinationConstraintToJSON(json: any): RouteOptimizationOrderResourceCombinationConstraint {
+    return RouteOptimizationOrderResourceCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderResourceCombinationConstraintToJSONTyped(value?: RouteOptimizationOrderResourceCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationOrderResourceCombinationConstraintTypeToJSON(value['type']),

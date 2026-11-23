@@ -18,6 +18,7 @@ import {
     RouteOptimizationTaskTypeFromJSON,
     RouteOptimizationTaskTypeFromJSONTyped,
     RouteOptimizationTaskTypeToJSON,
+    RouteOptimizationTaskTypeToJSONTyped,
 } from './RouteOptimizationTaskType';
 
 /**
@@ -40,12 +41,14 @@ export interface RouteOptimizationTaskReference {
     type: RouteOptimizationTaskType;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationTaskReference interface.
  */
-export function instanceOfRouteOptimizationTaskReference(value: object): boolean {
-    if (!('orderId' in value)) return false;
-    if (!('type' in value)) return false;
+export function instanceOfRouteOptimizationTaskReference(value: object): value is RouteOptimizationTaskReference {
+    if (!('orderId' in value) || value['orderId'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
     return true;
 }
 
@@ -64,10 +67,15 @@ export function RouteOptimizationTaskReferenceFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationTaskReferenceToJSON(value?: RouteOptimizationTaskReference | null): any {
+export function RouteOptimizationTaskReferenceToJSON(json: any): RouteOptimizationTaskReference {
+    return RouteOptimizationTaskReferenceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskReferenceToJSONTyped(value?: RouteOptimizationTaskReference | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderId': value['orderId'],

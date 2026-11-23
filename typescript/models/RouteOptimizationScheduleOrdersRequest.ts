@@ -13,30 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationScheduleOrdersGrouping } from './RouteOptimizationScheduleOrdersGrouping';
-import {
-    RouteOptimizationScheduleOrdersGroupingFromJSON,
-    RouteOptimizationScheduleOrdersGroupingFromJSONTyped,
-    RouteOptimizationScheduleOrdersGroupingToJSON,
-} from './RouteOptimizationScheduleOrdersGrouping';
-import type { RouteOptimizationScheduleOrdersPosition } from './RouteOptimizationScheduleOrdersPosition';
-import {
-    RouteOptimizationScheduleOrdersPositionFromJSON,
-    RouteOptimizationScheduleOrdersPositionFromJSONTyped,
-    RouteOptimizationScheduleOrdersPositionToJSON,
-} from './RouteOptimizationScheduleOrdersPosition';
 import type { RouteOptimizationScheduleOrdersSettings } from './RouteOptimizationScheduleOrdersSettings';
 import {
     RouteOptimizationScheduleOrdersSettingsFromJSON,
     RouteOptimizationScheduleOrdersSettingsFromJSONTyped,
     RouteOptimizationScheduleOrdersSettingsToJSON,
+    RouteOptimizationScheduleOrdersSettingsToJSONTyped,
 } from './RouteOptimizationScheduleOrdersSettings';
+import type { RouteOptimizationScheduleOrdersGrouping } from './RouteOptimizationScheduleOrdersGrouping';
+import {
+    RouteOptimizationScheduleOrdersGroupingFromJSON,
+    RouteOptimizationScheduleOrdersGroupingFromJSONTyped,
+    RouteOptimizationScheduleOrdersGroupingToJSON,
+    RouteOptimizationScheduleOrdersGroupingToJSONTyped,
+} from './RouteOptimizationScheduleOrdersGrouping';
 import type { RouteOptimizationScheduleOrdersTask } from './RouteOptimizationScheduleOrdersTask';
 import {
     RouteOptimizationScheduleOrdersTaskFromJSON,
     RouteOptimizationScheduleOrdersTaskFromJSONTyped,
     RouteOptimizationScheduleOrdersTaskToJSON,
+    RouteOptimizationScheduleOrdersTaskToJSONTyped,
 } from './RouteOptimizationScheduleOrdersTask';
+import type { RouteOptimizationScheduleOrdersPosition } from './RouteOptimizationScheduleOrdersPosition';
+import {
+    RouteOptimizationScheduleOrdersPositionFromJSON,
+    RouteOptimizationScheduleOrdersPositionFromJSONTyped,
+    RouteOptimizationScheduleOrdersPositionToJSON,
+    RouteOptimizationScheduleOrdersPositionToJSONTyped,
+} from './RouteOptimizationScheduleOrdersPosition';
 
 /**
  * A request to schedule a set of orders into the routes of the current result of an optimization.
@@ -81,8 +85,8 @@ export interface RouteOptimizationScheduleOrdersRequest {
 /**
  * Check if a given object implements the RouteOptimizationScheduleOrdersRequest interface.
  */
-export function instanceOfRouteOptimizationScheduleOrdersRequest(value: object): boolean {
-    if (!('tasks' in value)) return false;
+export function instanceOfRouteOptimizationScheduleOrdersRequest(value: object): value is RouteOptimizationScheduleOrdersRequest {
+    if (!('tasks' in value) || value['tasks'] === undefined) return false;
     return true;
 }
 
@@ -103,10 +107,15 @@ export function RouteOptimizationScheduleOrdersRequestFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationScheduleOrdersRequestToJSON(value?: RouteOptimizationScheduleOrdersRequest | null): any {
+export function RouteOptimizationScheduleOrdersRequestToJSON(json: any): RouteOptimizationScheduleOrdersRequest {
+    return RouteOptimizationScheduleOrdersRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationScheduleOrdersRequestToJSONTyped(value?: RouteOptimizationScheduleOrdersRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'settings': RouteOptimizationScheduleOrdersSettingsToJSON(value['settings']),

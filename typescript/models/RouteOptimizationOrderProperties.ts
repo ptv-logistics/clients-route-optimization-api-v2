@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
-import {
-    RouteOptimizationAnnotationFromJSON,
-    RouteOptimizationAnnotationFromJSONTyped,
-    RouteOptimizationAnnotationToJSON,
-} from './RouteOptimizationAnnotation';
 import type { RouteOptimizationLoad } from './RouteOptimizationLoad';
 import {
     RouteOptimizationLoadFromJSON,
     RouteOptimizationLoadFromJSONTyped,
     RouteOptimizationLoadToJSON,
+    RouteOptimizationLoadToJSONTyped,
 } from './RouteOptimizationLoad';
+import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
+import {
+    RouteOptimizationAnnotationFromJSON,
+    RouteOptimizationAnnotationFromJSONTyped,
+    RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
+} from './RouteOptimizationAnnotation';
 
 /**
  * Information about the order.
@@ -73,7 +75,7 @@ export interface RouteOptimizationOrderProperties {
 /**
  * Check if a given object implements the RouteOptimizationOrderProperties interface.
  */
-export function instanceOfRouteOptimizationOrderProperties(value: object): boolean {
+export function instanceOfRouteOptimizationOrderProperties(value: object): value is RouteOptimizationOrderProperties {
     return true;
 }
 
@@ -96,10 +98,15 @@ export function RouteOptimizationOrderPropertiesFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function RouteOptimizationOrderPropertiesToJSON(value?: RouteOptimizationOrderProperties | null): any {
+export function RouteOptimizationOrderPropertiesToJSON(json: any): RouteOptimizationOrderProperties {
+    return RouteOptimizationOrderPropertiesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderPropertiesToJSONTyped(value?: RouteOptimizationOrderProperties | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'loads': value['loads'] == null ? undefined : ((value['loads'] as Array<any>).map(RouteOptimizationLoadToJSON)),

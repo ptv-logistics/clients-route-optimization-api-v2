@@ -42,7 +42,7 @@ export interface RouteOptimizationLocationRuleCondition {
 /**
  * Check if a given object implements the RouteOptimizationLocationRuleCondition interface.
  */
-export function instanceOfRouteOptimizationLocationRuleCondition(value: object): boolean {
+export function instanceOfRouteOptimizationLocationRuleCondition(value: object): value is RouteOptimizationLocationRuleCondition {
     return true;
 }
 
@@ -62,10 +62,15 @@ export function RouteOptimizationLocationRuleConditionFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationLocationRuleConditionToJSON(value?: RouteOptimizationLocationRuleCondition | null): any {
+export function RouteOptimizationLocationRuleConditionToJSON(json: any): RouteOptimizationLocationRuleCondition {
+    return RouteOptimizationLocationRuleConditionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLocationRuleConditionToJSONTyped(value?: RouteOptimizationLocationRuleCondition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationCategory': value['locationCategory'],

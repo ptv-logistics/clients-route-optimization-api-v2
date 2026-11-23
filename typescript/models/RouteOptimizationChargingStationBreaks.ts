@@ -27,7 +27,14 @@ export type RouteOptimizationChargingStationBreaks = typeof RouteOptimizationCha
 
 
 export function instanceOfRouteOptimizationChargingStationBreaks(value: any): boolean {
-    return Object.values(RouteOptimizationChargingStationBreaks).includes(value);
+    for (const key in RouteOptimizationChargingStationBreaks) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationChargingStationBreaks, key)) {
+            if (RouteOptimizationChargingStationBreaks[key as keyof typeof RouteOptimizationChargingStationBreaks] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationChargingStationBreaksFromJSON(json: any): RouteOptimizationChargingStationBreaks {
@@ -40,5 +47,9 @@ export function RouteOptimizationChargingStationBreaksFromJSONTyped(json: any, i
 
 export function RouteOptimizationChargingStationBreaksToJSON(value?: RouteOptimizationChargingStationBreaks | null): any {
     return value as any;
+}
+
+export function RouteOptimizationChargingStationBreaksToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationChargingStationBreaks {
+    return value as RouteOptimizationChargingStationBreaks;
 }
 

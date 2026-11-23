@@ -18,6 +18,7 @@ import {
     RouteOptimizationOrderCompartmentCombinationConstraintTypeFromJSON,
     RouteOptimizationOrderCompartmentCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationOrderCompartmentCombinationConstraintTypeToJSON,
+    RouteOptimizationOrderCompartmentCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationOrderCompartmentCombinationConstraintType';
 
 /**
@@ -46,13 +47,15 @@ export interface RouteOptimizationOrderCompartmentCombinationConstraint {
     compartmentCategory: string;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOrderCompartmentCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationOrderCompartmentCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('orderCategory' in value)) return false;
-    if (!('compartmentCategory' in value)) return false;
+export function instanceOfRouteOptimizationOrderCompartmentCombinationConstraint(value: object): value is RouteOptimizationOrderCompartmentCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('orderCategory' in value) || value['orderCategory'] === undefined) return false;
+    if (!('compartmentCategory' in value) || value['compartmentCategory'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +75,15 @@ export function RouteOptimizationOrderCompartmentCombinationConstraintFromJSONTy
     };
 }
 
-export function RouteOptimizationOrderCompartmentCombinationConstraintToJSON(value?: RouteOptimizationOrderCompartmentCombinationConstraint | null): any {
+export function RouteOptimizationOrderCompartmentCombinationConstraintToJSON(json: any): RouteOptimizationOrderCompartmentCombinationConstraint {
+    return RouteOptimizationOrderCompartmentCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderCompartmentCombinationConstraintToJSONTyped(value?: RouteOptimizationOrderCompartmentCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationOrderCompartmentCombinationConstraintTypeToJSON(value['type']),

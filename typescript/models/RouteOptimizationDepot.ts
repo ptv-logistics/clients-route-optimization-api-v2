@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationDepotCosts } from './RouteOptimizationDepotCosts';
+import {
+    RouteOptimizationDepotCostsFromJSON,
+    RouteOptimizationDepotCostsFromJSONTyped,
+    RouteOptimizationDepotCostsToJSON,
+    RouteOptimizationDepotCostsToJSONTyped,
+} from './RouteOptimizationDepotCosts';
 import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
 import {
     RouteOptimizationAnnotationFromJSON,
     RouteOptimizationAnnotationFromJSONTyped,
     RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
 } from './RouteOptimizationAnnotation';
 import type { RouteOptimizationDepotConstraints } from './RouteOptimizationDepotConstraints';
 import {
     RouteOptimizationDepotConstraintsFromJSON,
     RouteOptimizationDepotConstraintsFromJSONTyped,
     RouteOptimizationDepotConstraintsToJSON,
+    RouteOptimizationDepotConstraintsToJSONTyped,
 } from './RouteOptimizationDepotConstraints';
-import type { RouteOptimizationDepotCosts } from './RouteOptimizationDepotCosts';
-import {
-    RouteOptimizationDepotCostsFromJSON,
-    RouteOptimizationDepotCostsFromJSONTyped,
-    RouteOptimizationDepotCostsToJSON,
-} from './RouteOptimizationDepotCosts';
 
 /**
  * A depot where pickup orders can be delivered to or delivery orders can be picked up from. When stopping at a depot, first pickup orders are unloaded. Afterwards delivery orders can be loaded in the vehicle.
@@ -86,9 +89,9 @@ export interface RouteOptimizationDepot {
 /**
  * Check if a given object implements the RouteOptimizationDepot interface.
  */
-export function instanceOfRouteOptimizationDepot(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('locationId' in value)) return false;
+export function instanceOfRouteOptimizationDepot(value: object): value is RouteOptimizationDepot {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('locationId' in value) || value['locationId'] === undefined) return false;
     return true;
 }
 
@@ -112,10 +115,15 @@ export function RouteOptimizationDepotFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RouteOptimizationDepotToJSON(value?: RouteOptimizationDepot | null): any {
+export function RouteOptimizationDepotToJSON(json: any): RouteOptimizationDepot {
+    return RouteOptimizationDepotToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDepotToJSONTyped(value?: RouteOptimizationDepot | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

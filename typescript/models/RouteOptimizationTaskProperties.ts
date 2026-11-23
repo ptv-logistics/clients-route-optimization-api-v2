@@ -48,8 +48,8 @@ export interface RouteOptimizationTaskProperties {
 /**
  * Check if a given object implements the RouteOptimizationTaskProperties interface.
  */
-export function instanceOfRouteOptimizationTaskProperties(value: object): boolean {
-    if (!('locationId' in value)) return false;
+export function instanceOfRouteOptimizationTaskProperties(value: object): value is RouteOptimizationTaskProperties {
+    if (!('locationId' in value) || value['locationId'] === undefined) return false;
     return true;
 }
 
@@ -70,10 +70,15 @@ export function RouteOptimizationTaskPropertiesFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationTaskPropertiesToJSON(value?: RouteOptimizationTaskProperties | null): any {
+export function RouteOptimizationTaskPropertiesToJSON(json: any): RouteOptimizationTaskProperties {
+    return RouteOptimizationTaskPropertiesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskPropertiesToJSONTyped(value?: RouteOptimizationTaskProperties | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationId': value['locationId'],

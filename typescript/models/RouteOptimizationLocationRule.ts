@@ -18,12 +18,14 @@ import {
     RouteOptimizationDurationModifierFromJSON,
     RouteOptimizationDurationModifierFromJSONTyped,
     RouteOptimizationDurationModifierToJSON,
+    RouteOptimizationDurationModifierToJSONTyped,
 } from './RouteOptimizationDurationModifier';
 import type { RouteOptimizationLocationRuleCondition } from './RouteOptimizationLocationRuleCondition';
 import {
     RouteOptimizationLocationRuleConditionFromJSON,
     RouteOptimizationLocationRuleConditionFromJSONTyped,
     RouteOptimizationLocationRuleConditionToJSON,
+    RouteOptimizationLocationRuleConditionToJSONTyped,
 } from './RouteOptimizationLocationRuleCondition';
 
 /**
@@ -49,9 +51,9 @@ export interface RouteOptimizationLocationRule {
 /**
  * Check if a given object implements the RouteOptimizationLocationRule interface.
  */
-export function instanceOfRouteOptimizationLocationRule(value: object): boolean {
-    if (!('conditions' in value)) return false;
-    if (!('preparationDuration' in value)) return false;
+export function instanceOfRouteOptimizationLocationRule(value: object): value is RouteOptimizationLocationRule {
+    if (!('conditions' in value) || value['conditions'] === undefined) return false;
+    if (!('preparationDuration' in value) || value['preparationDuration'] === undefined) return false;
     return true;
 }
 
@@ -70,10 +72,15 @@ export function RouteOptimizationLocationRuleFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationLocationRuleToJSON(value?: RouteOptimizationLocationRule | null): any {
+export function RouteOptimizationLocationRuleToJSON(json: any): RouteOptimizationLocationRule {
+    return RouteOptimizationLocationRuleToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLocationRuleToJSONTyped(value?: RouteOptimizationLocationRule | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'conditions': ((value['conditions'] as Array<any>).map(RouteOptimizationLocationRuleConditionToJSON)),

@@ -30,8 +30,8 @@ export interface RouteOptimizationUnscheduleOrdersRequest {
 /**
  * Check if a given object implements the RouteOptimizationUnscheduleOrdersRequest interface.
  */
-export function instanceOfRouteOptimizationUnscheduleOrdersRequest(value: object): boolean {
-    if (!('orderIds' in value)) return false;
+export function instanceOfRouteOptimizationUnscheduleOrdersRequest(value: object): value is RouteOptimizationUnscheduleOrdersRequest {
+    if (!('orderIds' in value) || value['orderIds'] === undefined) return false;
     return true;
 }
 
@@ -45,14 +45,19 @@ export function RouteOptimizationUnscheduleOrdersRequestFromJSONTyped(json: any,
     }
     return {
         
-        'orderIds': json['orderIds'],
+        'orderIds': new Set(json['orderIds']),
     };
 }
 
-export function RouteOptimizationUnscheduleOrdersRequestToJSON(value?: RouteOptimizationUnscheduleOrdersRequest | null): any {
+export function RouteOptimizationUnscheduleOrdersRequestToJSON(json: any): RouteOptimizationUnscheduleOrdersRequest {
+    return RouteOptimizationUnscheduleOrdersRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationUnscheduleOrdersRequestToJSONTyped(value?: RouteOptimizationUnscheduleOrdersRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderIds': Array.from(value['orderIds'] as Set<any>),

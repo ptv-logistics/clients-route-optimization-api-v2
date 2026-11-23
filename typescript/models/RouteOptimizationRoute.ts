@@ -13,36 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationRouteEnd } from './RouteOptimizationRouteEnd';
-import {
-    RouteOptimizationRouteEndFromJSON,
-    RouteOptimizationRouteEndFromJSONTyped,
-    RouteOptimizationRouteEndToJSON,
-} from './RouteOptimizationRouteEnd';
-import type { RouteOptimizationRouteMetrics } from './RouteOptimizationRouteMetrics';
-import {
-    RouteOptimizationRouteMetricsFromJSON,
-    RouteOptimizationRouteMetricsFromJSONTyped,
-    RouteOptimizationRouteMetricsToJSON,
-} from './RouteOptimizationRouteMetrics';
-import type { RouteOptimizationRouteResource } from './RouteOptimizationRouteResource';
-import {
-    RouteOptimizationRouteResourceFromJSON,
-    RouteOptimizationRouteResourceFromJSONTyped,
-    RouteOptimizationRouteResourceToJSON,
-} from './RouteOptimizationRouteResource';
 import type { RouteOptimizationRouteStart } from './RouteOptimizationRouteStart';
 import {
     RouteOptimizationRouteStartFromJSON,
     RouteOptimizationRouteStartFromJSONTyped,
     RouteOptimizationRouteStartToJSON,
+    RouteOptimizationRouteStartToJSONTyped,
 } from './RouteOptimizationRouteStart';
 import type { RouteOptimizationStop } from './RouteOptimizationStop';
 import {
     RouteOptimizationStopFromJSON,
     RouteOptimizationStopFromJSONTyped,
     RouteOptimizationStopToJSON,
+    RouteOptimizationStopToJSONTyped,
 } from './RouteOptimizationStop';
+import type { RouteOptimizationRouteEnd } from './RouteOptimizationRouteEnd';
+import {
+    RouteOptimizationRouteEndFromJSON,
+    RouteOptimizationRouteEndFromJSONTyped,
+    RouteOptimizationRouteEndToJSON,
+    RouteOptimizationRouteEndToJSONTyped,
+} from './RouteOptimizationRouteEnd';
+import type { RouteOptimizationRouteResource } from './RouteOptimizationRouteResource';
+import {
+    RouteOptimizationRouteResourceFromJSON,
+    RouteOptimizationRouteResourceFromJSONTyped,
+    RouteOptimizationRouteResourceToJSON,
+    RouteOptimizationRouteResourceToJSONTyped,
+} from './RouteOptimizationRouteResource';
+import type { RouteOptimizationRouteMetrics } from './RouteOptimizationRouteMetrics';
+import {
+    RouteOptimizationRouteMetricsFromJSON,
+    RouteOptimizationRouteMetricsFromJSONTyped,
+    RouteOptimizationRouteMetricsToJSON,
+    RouteOptimizationRouteMetricsToJSONTyped,
+} from './RouteOptimizationRouteMetrics';
 
 /**
  * A route is a sequence of tasks assigned to a vehicle.
@@ -99,7 +104,7 @@ export interface RouteOptimizationRoute {
 /**
  * Check if a given object implements the RouteOptimizationRoute interface.
  */
-export function instanceOfRouteOptimizationRoute(value: object): boolean {
+export function instanceOfRouteOptimizationRoute(value: object): value is RouteOptimizationRoute {
     return true;
 }
 
@@ -115,7 +120,7 @@ export function RouteOptimizationRouteFromJSONTyped(json: any, ignoreDiscriminat
         
         'vehicleId': json['vehicleId'] == null ? undefined : json['vehicleId'],
         'resources': json['resources'] == null ? undefined : ((json['resources'] as Array<any>).map(RouteOptimizationRouteResourceFromJSON)),
-        'resourceIds': json['resourceIds'] == null ? undefined : json['resourceIds'],
+        'resourceIds': json['resourceIds'] == null ? undefined : new Set(json['resourceIds']),
         'start': json['start'] == null ? undefined : RouteOptimizationRouteStartFromJSON(json['start']),
         'stops': json['stops'] == null ? undefined : ((json['stops'] as Array<any>).map(RouteOptimizationStopFromJSON)),
         'end': json['end'] == null ? undefined : RouteOptimizationRouteEndFromJSON(json['end']),
@@ -123,10 +128,15 @@ export function RouteOptimizationRouteFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RouteOptimizationRouteToJSON(value?: RouteOptimizationRoute | null): any {
+export function RouteOptimizationRouteToJSON(json: any): RouteOptimizationRoute {
+    return RouteOptimizationRouteToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteToJSONTyped(value?: RouteOptimizationRoute | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vehicleId': value['vehicleId'],

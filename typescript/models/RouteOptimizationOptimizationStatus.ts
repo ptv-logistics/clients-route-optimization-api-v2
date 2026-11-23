@@ -35,7 +35,14 @@ export type RouteOptimizationOptimizationStatus = typeof RouteOptimizationOptimi
 
 
 export function instanceOfRouteOptimizationOptimizationStatus(value: any): boolean {
-    return Object.values(RouteOptimizationOptimizationStatus).includes(value);
+    for (const key in RouteOptimizationOptimizationStatus) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationOptimizationStatus, key)) {
+            if (RouteOptimizationOptimizationStatus[key as keyof typeof RouteOptimizationOptimizationStatus] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationOptimizationStatusFromJSON(json: any): RouteOptimizationOptimizationStatus {
@@ -48,5 +55,9 @@ export function RouteOptimizationOptimizationStatusFromJSONTyped(json: any, igno
 
 export function RouteOptimizationOptimizationStatusToJSON(value?: RouteOptimizationOptimizationStatus | null): any {
     return value as any;
+}
+
+export function RouteOptimizationOptimizationStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationOptimizationStatus {
+    return value as RouteOptimizationOptimizationStatus;
 }
 

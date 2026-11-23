@@ -13,30 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationMaximumStopsLocationConstraint } from './RouteOptimizationMaximumStopsLocationConstraint';
+import {
+    RouteOptimizationMaximumStopsLocationConstraintFromJSON,
+    RouteOptimizationMaximumStopsLocationConstraintFromJSONTyped,
+    RouteOptimizationMaximumStopsLocationConstraintToJSON,
+    RouteOptimizationMaximumStopsLocationConstraintToJSONTyped,
+} from './RouteOptimizationMaximumStopsLocationConstraint';
+import type { RouteOptimizationMaximumDistanceLocationConstraint } from './RouteOptimizationMaximumDistanceLocationConstraint';
+import {
+    RouteOptimizationMaximumDistanceLocationConstraintFromJSON,
+    RouteOptimizationMaximumDistanceLocationConstraintFromJSONTyped,
+    RouteOptimizationMaximumDistanceLocationConstraintToJSON,
+    RouteOptimizationMaximumDistanceLocationConstraintToJSONTyped,
+} from './RouteOptimizationMaximumDistanceLocationConstraint';
 import type { RouteOptimizationForbiddenBreakPositionsLocationConstraint } from './RouteOptimizationForbiddenBreakPositionsLocationConstraint';
 import {
     RouteOptimizationForbiddenBreakPositionsLocationConstraintFromJSON,
     RouteOptimizationForbiddenBreakPositionsLocationConstraintFromJSONTyped,
     RouteOptimizationForbiddenBreakPositionsLocationConstraintToJSON,
+    RouteOptimizationForbiddenBreakPositionsLocationConstraintToJSONTyped,
 } from './RouteOptimizationForbiddenBreakPositionsLocationConstraint';
 import type { RouteOptimizationMaximumApproachDistanceLocationConstraint } from './RouteOptimizationMaximumApproachDistanceLocationConstraint';
 import {
     RouteOptimizationMaximumApproachDistanceLocationConstraintFromJSON,
     RouteOptimizationMaximumApproachDistanceLocationConstraintFromJSONTyped,
     RouteOptimizationMaximumApproachDistanceLocationConstraintToJSON,
+    RouteOptimizationMaximumApproachDistanceLocationConstraintToJSONTyped,
 } from './RouteOptimizationMaximumApproachDistanceLocationConstraint';
-import type { RouteOptimizationMaximumDistanceLocationConstraint } from './RouteOptimizationMaximumDistanceLocationConstraint';
-import {
-    RouteOptimizationMaximumDistanceLocationConstraintFromJSON,
-    RouteOptimizationMaximumDistanceLocationConstraintFromJSONTyped,
-    RouteOptimizationMaximumDistanceLocationConstraintToJSON,
-} from './RouteOptimizationMaximumDistanceLocationConstraint';
-import type { RouteOptimizationMaximumStopsLocationConstraint } from './RouteOptimizationMaximumStopsLocationConstraint';
-import {
-    RouteOptimizationMaximumStopsLocationConstraintFromJSON,
-    RouteOptimizationMaximumStopsLocationConstraintFromJSONTyped,
-    RouteOptimizationMaximumStopsLocationConstraintToJSON,
-} from './RouteOptimizationMaximumStopsLocationConstraint';
 
 /**
  * Describes constraints on the way locations can be visited on routes.
@@ -74,7 +78,7 @@ export interface RouteOptimizationLocationConstraints {
 /**
  * Check if a given object implements the RouteOptimizationLocationConstraints interface.
  */
-export function instanceOfRouteOptimizationLocationConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationLocationConstraints(value: object): value is RouteOptimizationLocationConstraints {
     return true;
 }
 
@@ -95,10 +99,15 @@ export function RouteOptimizationLocationConstraintsFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationLocationConstraintsToJSON(value?: RouteOptimizationLocationConstraints | null): any {
+export function RouteOptimizationLocationConstraintsToJSON(json: any): RouteOptimizationLocationConstraints {
+    return RouteOptimizationLocationConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLocationConstraintsToJSONTyped(value?: RouteOptimizationLocationConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'forbiddenBreakPositions': value['forbiddenBreakPositions'] == null ? undefined : ((value['forbiddenBreakPositions'] as Array<any>).map(RouteOptimizationForbiddenBreakPositionsLocationConstraintToJSON)),

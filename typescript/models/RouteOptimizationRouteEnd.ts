@@ -18,6 +18,7 @@ import {
     RouteOptimizationLegFromJSON,
     RouteOptimizationLegFromJSONTyped,
     RouteOptimizationLegToJSON,
+    RouteOptimizationLegToJSONTyped,
 } from './RouteOptimizationLeg';
 
 /**
@@ -61,7 +62,7 @@ export interface RouteOptimizationRouteEnd {
 /**
  * Check if a given object implements the RouteOptimizationRouteEnd interface.
  */
-export function instanceOfRouteOptimizationRouteEnd(value: object): boolean {
+export function instanceOfRouteOptimizationRouteEnd(value: object): value is RouteOptimizationRouteEnd {
     return true;
 }
 
@@ -83,17 +84,22 @@ export function RouteOptimizationRouteEndFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationRouteEndToJSON(value?: RouteOptimizationRouteEnd | null): any {
+export function RouteOptimizationRouteEndToJSON(json: any): RouteOptimizationRouteEnd {
+    return RouteOptimizationRouteEndToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteEndToJSONTyped(value?: RouteOptimizationRouteEnd | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationId': value['locationId'],
         'approach': RouteOptimizationLegToJSON(value['approach']),
-        'arrival': value['arrival'] == null ? undefined : ((value['arrival']).toISOString()),
+        'arrival': value['arrival'] == null ? value['arrival'] : value['arrival'].toISOString(),
         'duration': value['duration'],
-        'end': value['end'] == null ? undefined : ((value['end']).toISOString()),
+        'end': value['end'] == null ? value['end'] : value['end'].toISOString(),
     };
 }
 

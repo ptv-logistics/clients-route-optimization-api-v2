@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationResourceRouteCosts } from './RouteOptimizationResourceRouteCosts';
+import {
+    RouteOptimizationResourceRouteCostsFromJSON,
+    RouteOptimizationResourceRouteCostsFromJSONTyped,
+    RouteOptimizationResourceRouteCostsToJSON,
+    RouteOptimizationResourceRouteCostsToJSONTyped,
+} from './RouteOptimizationResourceRouteCosts';
 import type { RouteOptimizationOverrouteCost } from './RouteOptimizationOverrouteCost';
 import {
     RouteOptimizationOverrouteCostFromJSON,
     RouteOptimizationOverrouteCostFromJSONTyped,
     RouteOptimizationOverrouteCostToJSON,
+    RouteOptimizationOverrouteCostToJSONTyped,
 } from './RouteOptimizationOverrouteCost';
 import type { RouteOptimizationOvervehicleCost } from './RouteOptimizationOvervehicleCost';
 import {
     RouteOptimizationOvervehicleCostFromJSON,
     RouteOptimizationOvervehicleCostFromJSONTyped,
     RouteOptimizationOvervehicleCostToJSON,
+    RouteOptimizationOvervehicleCostToJSONTyped,
 } from './RouteOptimizationOvervehicleCost';
-import type { RouteOptimizationResourceRouteCosts } from './RouteOptimizationResourceRouteCosts';
-import {
-    RouteOptimizationResourceRouteCostsFromJSON,
-    RouteOptimizationResourceRouteCostsFromJSONTyped,
-    RouteOptimizationResourceRouteCostsToJSON,
-} from './RouteOptimizationResourceRouteCosts';
 
 /**
  * Defines the costs for assigning the resource to routes. These costs only depend on this resource: when several resources are assigned to the same route, each of them charges its own costs for that route.
@@ -111,7 +114,7 @@ export interface RouteOptimizationResourceCosts {
 /**
  * Check if a given object implements the RouteOptimizationResourceCosts interface.
  */
-export function instanceOfRouteOptimizationResourceCosts(value: object): boolean {
+export function instanceOfRouteOptimizationResourceCosts(value: object): value is RouteOptimizationResourceCosts {
     return true;
 }
 
@@ -138,10 +141,15 @@ export function RouteOptimizationResourceCostsFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationResourceCostsToJSON(value?: RouteOptimizationResourceCosts | null): any {
+export function RouteOptimizationResourceCostsToJSON(json: any): RouteOptimizationResourceCosts {
+    return RouteOptimizationResourceCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceCostsToJSONTyped(value?: RouteOptimizationResourceCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'fixed': value['fixed'],

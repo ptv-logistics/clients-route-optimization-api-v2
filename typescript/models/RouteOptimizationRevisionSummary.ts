@@ -18,25 +18,29 @@ import {
     RouteOptimizationMetricsFromJSON,
     RouteOptimizationMetricsFromJSONTyped,
     RouteOptimizationMetricsToJSON,
+    RouteOptimizationMetricsToJSONTyped,
 } from './RouteOptimizationMetrics';
 import type { RouteOptimizationOptimizationStatus } from './RouteOptimizationOptimizationStatus';
 import {
     RouteOptimizationOptimizationStatusFromJSON,
     RouteOptimizationOptimizationStatusFromJSONTyped,
     RouteOptimizationOptimizationStatusToJSON,
+    RouteOptimizationOptimizationStatusToJSONTyped,
 } from './RouteOptimizationOptimizationStatus';
-import type { RouteOptimizationRevisionOperation } from './RouteOptimizationRevisionOperation';
-import {
-    RouteOptimizationRevisionOperationFromJSON,
-    RouteOptimizationRevisionOperationFromJSONTyped,
-    RouteOptimizationRevisionOperationToJSON,
-} from './RouteOptimizationRevisionOperation';
 import type { RouteOptimizationRevisionResultMetadata } from './RouteOptimizationRevisionResultMetadata';
 import {
     RouteOptimizationRevisionResultMetadataFromJSON,
     RouteOptimizationRevisionResultMetadataFromJSONTyped,
     RouteOptimizationRevisionResultMetadataToJSON,
+    RouteOptimizationRevisionResultMetadataToJSONTyped,
 } from './RouteOptimizationRevisionResultMetadata';
+import type { RouteOptimizationRevisionOperation } from './RouteOptimizationRevisionOperation';
+import {
+    RouteOptimizationRevisionOperationFromJSON,
+    RouteOptimizationRevisionOperationFromJSONTyped,
+    RouteOptimizationRevisionOperationToJSON,
+    RouteOptimizationRevisionOperationToJSONTyped,
+} from './RouteOptimizationRevisionOperation';
 
 /**
  * A summary representation of a revision.
@@ -82,10 +86,12 @@ export interface RouteOptimizationRevisionSummary {
     operation?: RouteOptimizationRevisionOperation;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationRevisionSummary interface.
  */
-export function instanceOfRouteOptimizationRevisionSummary(value: object): boolean {
+export function instanceOfRouteOptimizationRevisionSummary(value: object): value is RouteOptimizationRevisionSummary {
     return true;
 }
 
@@ -108,10 +114,15 @@ export function RouteOptimizationRevisionSummaryFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function RouteOptimizationRevisionSummaryToJSON(value?: RouteOptimizationRevisionSummary | null): any {
+export function RouteOptimizationRevisionSummaryToJSON(json: any): RouteOptimizationRevisionSummary {
+    return RouteOptimizationRevisionSummaryToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRevisionSummaryToJSONTyped(value?: RouteOptimizationRevisionSummary | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

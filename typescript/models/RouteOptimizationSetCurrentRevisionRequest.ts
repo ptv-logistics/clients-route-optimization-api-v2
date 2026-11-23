@@ -30,8 +30,8 @@ export interface RouteOptimizationSetCurrentRevisionRequest {
 /**
  * Check if a given object implements the RouteOptimizationSetCurrentRevisionRequest interface.
  */
-export function instanceOfRouteOptimizationSetCurrentRevisionRequest(value: object): boolean {
-    if (!('revisionId' in value)) return false;
+export function instanceOfRouteOptimizationSetCurrentRevisionRequest(value: object): value is RouteOptimizationSetCurrentRevisionRequest {
+    if (!('revisionId' in value) || value['revisionId'] === undefined) return false;
     return true;
 }
 
@@ -49,10 +49,15 @@ export function RouteOptimizationSetCurrentRevisionRequestFromJSONTyped(json: an
     };
 }
 
-export function RouteOptimizationSetCurrentRevisionRequestToJSON(value?: RouteOptimizationSetCurrentRevisionRequest | null): any {
+export function RouteOptimizationSetCurrentRevisionRequestToJSON(json: any): RouteOptimizationSetCurrentRevisionRequest {
+    return RouteOptimizationSetCurrentRevisionRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationSetCurrentRevisionRequestToJSONTyped(value?: RouteOptimizationSetCurrentRevisionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'revisionId': value['revisionId'],

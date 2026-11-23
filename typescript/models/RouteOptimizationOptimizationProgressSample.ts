@@ -18,6 +18,7 @@ import {
     RouteOptimizationMetricsFromJSON,
     RouteOptimizationMetricsFromJSONTyped,
     RouteOptimizationMetricsToJSON,
+    RouteOptimizationMetricsToJSONTyped,
 } from './RouteOptimizationMetrics';
 
 /**
@@ -43,7 +44,7 @@ export interface RouteOptimizationOptimizationProgressSample {
 /**
  * Check if a given object implements the RouteOptimizationOptimizationProgressSample interface.
  */
-export function instanceOfRouteOptimizationOptimizationProgressSample(value: object): boolean {
+export function instanceOfRouteOptimizationOptimizationProgressSample(value: object): value is RouteOptimizationOptimizationProgressSample {
     return true;
 }
 
@@ -62,13 +63,18 @@ export function RouteOptimizationOptimizationProgressSampleFromJSONTyped(json: a
     };
 }
 
-export function RouteOptimizationOptimizationProgressSampleToJSON(value?: RouteOptimizationOptimizationProgressSample | null): any {
+export function RouteOptimizationOptimizationProgressSampleToJSON(json: any): RouteOptimizationOptimizationProgressSample {
+    return RouteOptimizationOptimizationProgressSampleToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationProgressSampleToJSONTyped(value?: RouteOptimizationOptimizationProgressSample | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'time': value['time'] == null ? undefined : ((value['time']).toISOString()),
+        'time': value['time'] == null ? value['time'] : value['time'].toISOString(),
         'metrics': RouteOptimizationMetricsToJSON(value['metrics']),
     };
 }

@@ -48,7 +48,7 @@ export interface RouteOptimizationBatteryStateOfCharge {
 /**
  * Check if a given object implements the RouteOptimizationBatteryStateOfCharge interface.
  */
-export function instanceOfRouteOptimizationBatteryStateOfCharge(value: object): boolean {
+export function instanceOfRouteOptimizationBatteryStateOfCharge(value: object): value is RouteOptimizationBatteryStateOfCharge {
     return true;
 }
 
@@ -69,10 +69,15 @@ export function RouteOptimizationBatteryStateOfChargeFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationBatteryStateOfChargeToJSON(value?: RouteOptimizationBatteryStateOfCharge | null): any {
+export function RouteOptimizationBatteryStateOfChargeToJSON(json: any): RouteOptimizationBatteryStateOfCharge {
+    return RouteOptimizationBatteryStateOfChargeToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBatteryStateOfChargeToJSONTyped(value?: RouteOptimizationBatteryStateOfCharge | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'initial': value['initial'],

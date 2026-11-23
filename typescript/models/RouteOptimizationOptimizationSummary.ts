@@ -18,25 +18,29 @@ import {
     RouteOptimizationMetricsFromJSON,
     RouteOptimizationMetricsFromJSONTyped,
     RouteOptimizationMetricsToJSON,
+    RouteOptimizationMetricsToJSONTyped,
 } from './RouteOptimizationMetrics';
-import type { RouteOptimizationOptimizationResultMetadata } from './RouteOptimizationOptimizationResultMetadata';
-import {
-    RouteOptimizationOptimizationResultMetadataFromJSON,
-    RouteOptimizationOptimizationResultMetadataFromJSONTyped,
-    RouteOptimizationOptimizationResultMetadataToJSON,
-} from './RouteOptimizationOptimizationResultMetadata';
-import type { RouteOptimizationOptimizationStatus } from './RouteOptimizationOptimizationStatus';
-import {
-    RouteOptimizationOptimizationStatusFromJSON,
-    RouteOptimizationOptimizationStatusFromJSONTyped,
-    RouteOptimizationOptimizationStatusToJSON,
-} from './RouteOptimizationOptimizationStatus';
 import type { RouteOptimizationRequestSummary } from './RouteOptimizationRequestSummary';
 import {
     RouteOptimizationRequestSummaryFromJSON,
     RouteOptimizationRequestSummaryFromJSONTyped,
     RouteOptimizationRequestSummaryToJSON,
+    RouteOptimizationRequestSummaryToJSONTyped,
 } from './RouteOptimizationRequestSummary';
+import type { RouteOptimizationOptimizationStatus } from './RouteOptimizationOptimizationStatus';
+import {
+    RouteOptimizationOptimizationStatusFromJSON,
+    RouteOptimizationOptimizationStatusFromJSONTyped,
+    RouteOptimizationOptimizationStatusToJSON,
+    RouteOptimizationOptimizationStatusToJSONTyped,
+} from './RouteOptimizationOptimizationStatus';
+import type { RouteOptimizationOptimizationResultMetadata } from './RouteOptimizationOptimizationResultMetadata';
+import {
+    RouteOptimizationOptimizationResultMetadataFromJSON,
+    RouteOptimizationOptimizationResultMetadataFromJSONTyped,
+    RouteOptimizationOptimizationResultMetadataToJSON,
+    RouteOptimizationOptimizationResultMetadataToJSONTyped,
+} from './RouteOptimizationOptimizationResultMetadata';
 
 /**
  * A summary representation of an optimization.
@@ -82,10 +86,12 @@ export interface RouteOptimizationOptimizationSummary {
     metadata?: RouteOptimizationOptimizationResultMetadata;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOptimizationSummary interface.
  */
-export function instanceOfRouteOptimizationOptimizationSummary(value: object): boolean {
+export function instanceOfRouteOptimizationOptimizationSummary(value: object): value is RouteOptimizationOptimizationSummary {
     return true;
 }
 
@@ -108,10 +114,15 @@ export function RouteOptimizationOptimizationSummaryFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationOptimizationSummaryToJSON(value?: RouteOptimizationOptimizationSummary | null): any {
+export function RouteOptimizationOptimizationSummaryToJSON(json: any): RouteOptimizationOptimizationSummary {
+    return RouteOptimizationOptimizationSummaryToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationSummaryToJSONTyped(value?: RouteOptimizationOptimizationSummary | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

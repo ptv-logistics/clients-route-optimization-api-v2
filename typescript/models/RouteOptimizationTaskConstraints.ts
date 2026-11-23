@@ -18,25 +18,29 @@ import {
     RouteOptimizationForbiddenTaskSequenceFromJSON,
     RouteOptimizationForbiddenTaskSequenceFromJSONTyped,
     RouteOptimizationForbiddenTaskSequenceToJSON,
+    RouteOptimizationForbiddenTaskSequenceToJSONTyped,
 } from './RouteOptimizationForbiddenTaskSequence';
 import type { RouteOptimizationRespectedTaskSequence } from './RouteOptimizationRespectedTaskSequence';
 import {
     RouteOptimizationRespectedTaskSequenceFromJSON,
     RouteOptimizationRespectedTaskSequenceFromJSONTyped,
     RouteOptimizationRespectedTaskSequenceToJSON,
+    RouteOptimizationRespectedTaskSequenceToJSONTyped,
 } from './RouteOptimizationRespectedTaskSequence';
-import type { RouteOptimizationTaskGroup } from './RouteOptimizationTaskGroup';
-import {
-    RouteOptimizationTaskGroupFromJSON,
-    RouteOptimizationTaskGroupFromJSONTyped,
-    RouteOptimizationTaskGroupToJSON,
-} from './RouteOptimizationTaskGroup';
 import type { RouteOptimizationTaskLoadingIncompatibilityConstraint } from './RouteOptimizationTaskLoadingIncompatibilityConstraint';
 import {
     RouteOptimizationTaskLoadingIncompatibilityConstraintFromJSON,
     RouteOptimizationTaskLoadingIncompatibilityConstraintFromJSONTyped,
     RouteOptimizationTaskLoadingIncompatibilityConstraintToJSON,
+    RouteOptimizationTaskLoadingIncompatibilityConstraintToJSONTyped,
 } from './RouteOptimizationTaskLoadingIncompatibilityConstraint';
+import type { RouteOptimizationTaskGroup } from './RouteOptimizationTaskGroup';
+import {
+    RouteOptimizationTaskGroupFromJSON,
+    RouteOptimizationTaskGroupFromJSONTyped,
+    RouteOptimizationTaskGroupToJSON,
+    RouteOptimizationTaskGroupToJSONTyped,
+} from './RouteOptimizationTaskGroup';
 
 /**
  * Constraints on the way tasks can be scheduled together on routes.
@@ -73,7 +77,7 @@ export interface RouteOptimizationTaskConstraints {
 /**
  * Check if a given object implements the RouteOptimizationTaskConstraints interface.
  */
-export function instanceOfRouteOptimizationTaskConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationTaskConstraints(value: object): value is RouteOptimizationTaskConstraints {
     return true;
 }
 
@@ -94,10 +98,15 @@ export function RouteOptimizationTaskConstraintsFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function RouteOptimizationTaskConstraintsToJSON(value?: RouteOptimizationTaskConstraints | null): any {
+export function RouteOptimizationTaskConstraintsToJSON(json: any): RouteOptimizationTaskConstraints {
+    return RouteOptimizationTaskConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskConstraintsToJSONTyped(value?: RouteOptimizationTaskConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'groups': value['groups'] == null ? undefined : ((value['groups'] as Array<any>).map(RouteOptimizationTaskGroupToJSON)),

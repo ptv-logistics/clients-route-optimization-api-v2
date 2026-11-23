@@ -18,6 +18,7 @@ import {
     RouteOptimizationOrderDepotCombinationConstraintTypeFromJSON,
     RouteOptimizationOrderDepotCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationOrderDepotCombinationConstraintTypeToJSON,
+    RouteOptimizationOrderDepotCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationOrderDepotCombinationConstraintType';
 
 /**
@@ -46,13 +47,15 @@ export interface RouteOptimizationOrderDepotCombinationConstraint {
     depotCategory: string;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOrderDepotCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationOrderDepotCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('orderCategory' in value)) return false;
-    if (!('depotCategory' in value)) return false;
+export function instanceOfRouteOptimizationOrderDepotCombinationConstraint(value: object): value is RouteOptimizationOrderDepotCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('orderCategory' in value) || value['orderCategory'] === undefined) return false;
+    if (!('depotCategory' in value) || value['depotCategory'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +75,15 @@ export function RouteOptimizationOrderDepotCombinationConstraintFromJSONTyped(js
     };
 }
 
-export function RouteOptimizationOrderDepotCombinationConstraintToJSON(value?: RouteOptimizationOrderDepotCombinationConstraint | null): any {
+export function RouteOptimizationOrderDepotCombinationConstraintToJSON(json: any): RouteOptimizationOrderDepotCombinationConstraint {
+    return RouteOptimizationOrderDepotCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderDepotCombinationConstraintToJSONTyped(value?: RouteOptimizationOrderDepotCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationOrderDepotCombinationConstraintTypeToJSON(value['type']),

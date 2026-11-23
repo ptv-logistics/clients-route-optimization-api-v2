@@ -85,7 +85,7 @@ export interface RouteOptimizationAssignedResourceCosts {
 /**
  * Check if a given object implements the RouteOptimizationAssignedResourceCosts interface.
  */
-export function instanceOfRouteOptimizationAssignedResourceCosts(value: object): boolean {
+export function instanceOfRouteOptimizationAssignedResourceCosts(value: object): value is RouteOptimizationAssignedResourceCosts {
     return true;
 }
 
@@ -112,10 +112,15 @@ export function RouteOptimizationAssignedResourceCostsFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationAssignedResourceCostsToJSON(value?: RouteOptimizationAssignedResourceCosts | null): any {
+export function RouteOptimizationAssignedResourceCostsToJSON(json: any): RouteOptimizationAssignedResourceCosts {
+    return RouteOptimizationAssignedResourceCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationAssignedResourceCostsToJSONTyped(value?: RouteOptimizationAssignedResourceCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'total': value['total'],

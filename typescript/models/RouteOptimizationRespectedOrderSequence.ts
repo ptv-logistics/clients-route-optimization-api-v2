@@ -36,8 +36,8 @@ export interface RouteOptimizationRespectedOrderSequence {
 /**
  * Check if a given object implements the RouteOptimizationRespectedOrderSequence interface.
  */
-export function instanceOfRouteOptimizationRespectedOrderSequence(value: object): boolean {
-    if (!('orderCategories' in value)) return false;
+export function instanceOfRouteOptimizationRespectedOrderSequence(value: object): value is RouteOptimizationRespectedOrderSequence {
+    if (!('orderCategories' in value) || value['orderCategories'] === undefined) return false;
     return true;
 }
 
@@ -51,15 +51,20 @@ export function RouteOptimizationRespectedOrderSequenceFromJSONTyped(json: any, 
     }
     return {
         
-        'orderCategories': json['orderCategories'],
+        'orderCategories': new Set(json['orderCategories']),
         'vehicleCategory': json['vehicleCategory'] == null ? undefined : json['vehicleCategory'],
     };
 }
 
-export function RouteOptimizationRespectedOrderSequenceToJSON(value?: RouteOptimizationRespectedOrderSequence | null): any {
+export function RouteOptimizationRespectedOrderSequenceToJSON(json: any): RouteOptimizationRespectedOrderSequence {
+    return RouteOptimizationRespectedOrderSequenceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRespectedOrderSequenceToJSONTyped(value?: RouteOptimizationRespectedOrderSequence | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderCategories': Array.from(value['orderCategories'] as Set<any>),

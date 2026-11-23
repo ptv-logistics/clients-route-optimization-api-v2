@@ -13,48 +13,55 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationDepotVehicleCombinationConstraint } from './RouteOptimizationDepotVehicleCombinationConstraint';
-import {
-    RouteOptimizationDepotVehicleCombinationConstraintFromJSON,
-    RouteOptimizationDepotVehicleCombinationConstraintFromJSONTyped,
-    RouteOptimizationDepotVehicleCombinationConstraintToJSON,
-} from './RouteOptimizationDepotVehicleCombinationConstraint';
 import type { RouteOptimizationOrderCompartmentCombinationConstraint } from './RouteOptimizationOrderCompartmentCombinationConstraint';
 import {
     RouteOptimizationOrderCompartmentCombinationConstraintFromJSON,
     RouteOptimizationOrderCompartmentCombinationConstraintFromJSONTyped,
     RouteOptimizationOrderCompartmentCombinationConstraintToJSON,
+    RouteOptimizationOrderCompartmentCombinationConstraintToJSONTyped,
 } from './RouteOptimizationOrderCompartmentCombinationConstraint';
-import type { RouteOptimizationOrderDepotCombinationConstraint } from './RouteOptimizationOrderDepotCombinationConstraint';
+import type { RouteOptimizationVehicleChargingStationCombinationConstraint } from './RouteOptimizationVehicleChargingStationCombinationConstraint';
 import {
-    RouteOptimizationOrderDepotCombinationConstraintFromJSON,
-    RouteOptimizationOrderDepotCombinationConstraintFromJSONTyped,
-    RouteOptimizationOrderDepotCombinationConstraintToJSON,
-} from './RouteOptimizationOrderDepotCombinationConstraint';
+    RouteOptimizationVehicleChargingStationCombinationConstraintFromJSON,
+    RouteOptimizationVehicleChargingStationCombinationConstraintFromJSONTyped,
+    RouteOptimizationVehicleChargingStationCombinationConstraintToJSON,
+    RouteOptimizationVehicleChargingStationCombinationConstraintToJSONTyped,
+} from './RouteOptimizationVehicleChargingStationCombinationConstraint';
 import type { RouteOptimizationOrderResourceCombinationConstraint } from './RouteOptimizationOrderResourceCombinationConstraint';
 import {
     RouteOptimizationOrderResourceCombinationConstraintFromJSON,
     RouteOptimizationOrderResourceCombinationConstraintFromJSONTyped,
     RouteOptimizationOrderResourceCombinationConstraintToJSON,
+    RouteOptimizationOrderResourceCombinationConstraintToJSONTyped,
 } from './RouteOptimizationOrderResourceCombinationConstraint';
 import type { RouteOptimizationOrderVehicleCombinationConstraint } from './RouteOptimizationOrderVehicleCombinationConstraint';
 import {
     RouteOptimizationOrderVehicleCombinationConstraintFromJSON,
     RouteOptimizationOrderVehicleCombinationConstraintFromJSONTyped,
     RouteOptimizationOrderVehicleCombinationConstraintToJSON,
+    RouteOptimizationOrderVehicleCombinationConstraintToJSONTyped,
 } from './RouteOptimizationOrderVehicleCombinationConstraint';
+import type { RouteOptimizationDepotVehicleCombinationConstraint } from './RouteOptimizationDepotVehicleCombinationConstraint';
+import {
+    RouteOptimizationDepotVehicleCombinationConstraintFromJSON,
+    RouteOptimizationDepotVehicleCombinationConstraintFromJSONTyped,
+    RouteOptimizationDepotVehicleCombinationConstraintToJSON,
+    RouteOptimizationDepotVehicleCombinationConstraintToJSONTyped,
+} from './RouteOptimizationDepotVehicleCombinationConstraint';
 import type { RouteOptimizationResourceVehicleCombinationConstraint } from './RouteOptimizationResourceVehicleCombinationConstraint';
 import {
     RouteOptimizationResourceVehicleCombinationConstraintFromJSON,
     RouteOptimizationResourceVehicleCombinationConstraintFromJSONTyped,
     RouteOptimizationResourceVehicleCombinationConstraintToJSON,
+    RouteOptimizationResourceVehicleCombinationConstraintToJSONTyped,
 } from './RouteOptimizationResourceVehicleCombinationConstraint';
-import type { RouteOptimizationVehicleChargingStationCombinationConstraint } from './RouteOptimizationVehicleChargingStationCombinationConstraint';
+import type { RouteOptimizationOrderDepotCombinationConstraint } from './RouteOptimizationOrderDepotCombinationConstraint';
 import {
-    RouteOptimizationVehicleChargingStationCombinationConstraintFromJSON,
-    RouteOptimizationVehicleChargingStationCombinationConstraintFromJSONTyped,
-    RouteOptimizationVehicleChargingStationCombinationConstraintToJSON,
-} from './RouteOptimizationVehicleChargingStationCombinationConstraint';
+    RouteOptimizationOrderDepotCombinationConstraintFromJSON,
+    RouteOptimizationOrderDepotCombinationConstraintFromJSONTyped,
+    RouteOptimizationOrderDepotCombinationConstraintToJSON,
+    RouteOptimizationOrderDepotCombinationConstraintToJSONTyped,
+} from './RouteOptimizationOrderDepotCombinationConstraint';
 
 /**
  * Describes constraints on combinations of entities (e.g. orders, vehicles or depots).
@@ -109,7 +116,7 @@ export interface RouteOptimizationCombinationConstraints {
 /**
  * Check if a given object implements the RouteOptimizationCombinationConstraints interface.
  */
-export function instanceOfRouteOptimizationCombinationConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationCombinationConstraints(value: object): value is RouteOptimizationCombinationConstraints {
     return true;
 }
 
@@ -133,10 +140,15 @@ export function RouteOptimizationCombinationConstraintsFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationCombinationConstraintsToJSON(value?: RouteOptimizationCombinationConstraints | null): any {
+export function RouteOptimizationCombinationConstraintsToJSON(json: any): RouteOptimizationCombinationConstraints {
+    return RouteOptimizationCombinationConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationCombinationConstraintsToJSONTyped(value?: RouteOptimizationCombinationConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderCompartment': value['orderCompartment'] == null ? undefined : ((value['orderCompartment'] as Array<any>).map(RouteOptimizationOrderCompartmentCombinationConstraintToJSON)),

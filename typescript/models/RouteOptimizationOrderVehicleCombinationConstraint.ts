@@ -18,6 +18,7 @@ import {
     RouteOptimizationOrderVehicleCombinationConstraintTypeFromJSON,
     RouteOptimizationOrderVehicleCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationOrderVehicleCombinationConstraintTypeToJSON,
+    RouteOptimizationOrderVehicleCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationOrderVehicleCombinationConstraintType';
 
 /**
@@ -52,13 +53,15 @@ export interface RouteOptimizationOrderVehicleCombinationConstraint {
     violationCost?: number;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOrderVehicleCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationOrderVehicleCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('orderCategory' in value)) return false;
-    if (!('vehicleCategory' in value)) return false;
+export function instanceOfRouteOptimizationOrderVehicleCombinationConstraint(value: object): value is RouteOptimizationOrderVehicleCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('orderCategory' in value) || value['orderCategory'] === undefined) return false;
+    if (!('vehicleCategory' in value) || value['vehicleCategory'] === undefined) return false;
     return true;
 }
 
@@ -79,10 +82,15 @@ export function RouteOptimizationOrderVehicleCombinationConstraintFromJSONTyped(
     };
 }
 
-export function RouteOptimizationOrderVehicleCombinationConstraintToJSON(value?: RouteOptimizationOrderVehicleCombinationConstraint | null): any {
+export function RouteOptimizationOrderVehicleCombinationConstraintToJSON(json: any): RouteOptimizationOrderVehicleCombinationConstraint {
+    return RouteOptimizationOrderVehicleCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderVehicleCombinationConstraintToJSONTyped(value?: RouteOptimizationOrderVehicleCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationOrderVehicleCombinationConstraintTypeToJSON(value['type']),

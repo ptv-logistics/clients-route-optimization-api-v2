@@ -18,12 +18,14 @@ import {
     RouteOptimizationOrderPropertiesFromJSON,
     RouteOptimizationOrderPropertiesFromJSONTyped,
     RouteOptimizationOrderPropertiesToJSON,
+    RouteOptimizationOrderPropertiesToJSONTyped,
 } from './RouteOptimizationOrderProperties';
 import type { RouteOptimizationTaskProperties } from './RouteOptimizationTaskProperties';
 import {
     RouteOptimizationTaskPropertiesFromJSON,
     RouteOptimizationTaskPropertiesFromJSONTyped,
     RouteOptimizationTaskPropertiesToJSON,
+    RouteOptimizationTaskPropertiesToJSONTyped,
 } from './RouteOptimizationTaskProperties';
 
 /**
@@ -61,9 +63,9 @@ export interface RouteOptimizationPickupDeliveryOrder {
 /**
  * Check if a given object implements the RouteOptimizationPickupDeliveryOrder interface.
  */
-export function instanceOfRouteOptimizationPickupDeliveryOrder(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('delivery' in value)) return false;
+export function instanceOfRouteOptimizationPickupDeliveryOrder(value: object): value is RouteOptimizationPickupDeliveryOrder {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('delivery' in value) || value['delivery'] === undefined) return false;
     return true;
 }
 
@@ -84,10 +86,15 @@ export function RouteOptimizationPickupDeliveryOrderFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationPickupDeliveryOrderToJSON(value?: RouteOptimizationPickupDeliveryOrder | null): any {
+export function RouteOptimizationPickupDeliveryOrderToJSON(json: any): RouteOptimizationPickupDeliveryOrder {
+    return RouteOptimizationPickupDeliveryOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationPickupDeliveryOrderToJSONTyped(value?: RouteOptimizationPickupDeliveryOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

@@ -42,8 +42,8 @@ export interface RouteOptimizationOverdistanceCost {
 /**
  * Check if a given object implements the RouteOptimizationOverdistanceCost interface.
  */
-export function instanceOfRouteOptimizationOverdistanceCost(value: object): boolean {
-    if (!('threshold' in value)) return false;
+export function instanceOfRouteOptimizationOverdistanceCost(value: object): value is RouteOptimizationOverdistanceCost {
+    if (!('threshold' in value) || value['threshold'] === undefined) return false;
     return true;
 }
 
@@ -63,10 +63,15 @@ export function RouteOptimizationOverdistanceCostFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationOverdistanceCostToJSON(value?: RouteOptimizationOverdistanceCost | null): any {
+export function RouteOptimizationOverdistanceCostToJSON(json: any): RouteOptimizationOverdistanceCost {
+    return RouteOptimizationOverdistanceCostToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOverdistanceCostToJSONTyped(value?: RouteOptimizationOverdistanceCost | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'threshold': value['threshold'],

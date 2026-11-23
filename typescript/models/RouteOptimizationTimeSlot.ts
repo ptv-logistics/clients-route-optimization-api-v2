@@ -72,8 +72,8 @@ export interface RouteOptimizationTimeSlot {
 /**
  * Check if a given object implements the RouteOptimizationTimeSlot interface.
  */
-export function instanceOfRouteOptimizationTimeSlot(value: object): boolean {
-    if (!('id' in value)) return false;
+export function instanceOfRouteOptimizationTimeSlot(value: object): value is RouteOptimizationTimeSlot {
+    if (!('id' in value) || value['id'] === undefined) return false;
     return true;
 }
 
@@ -98,16 +98,21 @@ export function RouteOptimizationTimeSlotFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationTimeSlotToJSON(value?: RouteOptimizationTimeSlot | null): any {
+export function RouteOptimizationTimeSlotToJSON(json: any): RouteOptimizationTimeSlot {
+    return RouteOptimizationTimeSlotToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTimeSlotToJSONTyped(value?: RouteOptimizationTimeSlot | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
-        'earliestStart': value['earliestStart'] == null ? undefined : ((value['earliestStart']).toISOString()),
-        'latestStart': value['latestStart'] == null ? undefined : ((value['latestStart']).toISOString()),
-        'latestEnd': value['latestEnd'] == null ? undefined : ((value['latestEnd']).toISOString()),
+        'earliestStart': value['earliestStart'] == null ? value['earliestStart'] : value['earliestStart'].toISOString(),
+        'latestStart': value['latestStart'] == null ? value['latestStart'] : value['latestStart'].toISOString(),
+        'latestEnd': value['latestEnd'] == null ? value['latestEnd'] : value['latestEnd'].toISOString(),
         'maximumAppointments': value['maximumAppointments'],
         'costPerAppointment': value['costPerAppointment'],
         'preparationDuration': value['preparationDuration'],

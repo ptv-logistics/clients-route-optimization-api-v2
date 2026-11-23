@@ -13,65 +13,75 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
-import {
-    RouteOptimizationAnnotationFromJSON,
-    RouteOptimizationAnnotationFromJSONTyped,
-    RouteOptimizationAnnotationToJSON,
-} from './RouteOptimizationAnnotation';
 import type { RouteOptimizationBreakSettings } from './RouteOptimizationBreakSettings';
 import {
     RouteOptimizationBreakSettingsFromJSON,
     RouteOptimizationBreakSettingsFromJSONTyped,
     RouteOptimizationBreakSettingsToJSON,
+    RouteOptimizationBreakSettingsToJSONTyped,
 } from './RouteOptimizationBreakSettings';
-import type { RouteOptimizationCompartment } from './RouteOptimizationCompartment';
+import type { RouteOptimizationVehicleEnd } from './RouteOptimizationVehicleEnd';
 import {
-    RouteOptimizationCompartmentFromJSON,
-    RouteOptimizationCompartmentFromJSONTyped,
-    RouteOptimizationCompartmentToJSON,
-} from './RouteOptimizationCompartment';
+    RouteOptimizationVehicleEndFromJSON,
+    RouteOptimizationVehicleEndFromJSONTyped,
+    RouteOptimizationVehicleEndToJSON,
+    RouteOptimizationVehicleEndToJSONTyped,
+} from './RouteOptimizationVehicleEnd';
+import type { RouteOptimizationVehicleRouting } from './RouteOptimizationVehicleRouting';
+import {
+    RouteOptimizationVehicleRoutingFromJSON,
+    RouteOptimizationVehicleRoutingFromJSONTyped,
+    RouteOptimizationVehicleRoutingToJSON,
+    RouteOptimizationVehicleRoutingToJSONTyped,
+} from './RouteOptimizationVehicleRouting';
+import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
+import {
+    RouteOptimizationAnnotationFromJSON,
+    RouteOptimizationAnnotationFromJSONTyped,
+    RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
+} from './RouteOptimizationAnnotation';
 import type { RouteOptimizationVehicleBattery } from './RouteOptimizationVehicleBattery';
 import {
     RouteOptimizationVehicleBatteryFromJSON,
     RouteOptimizationVehicleBatteryFromJSONTyped,
     RouteOptimizationVehicleBatteryToJSON,
+    RouteOptimizationVehicleBatteryToJSONTyped,
 } from './RouteOptimizationVehicleBattery';
+import type { RouteOptimizationVehiclePreferences } from './RouteOptimizationVehiclePreferences';
+import {
+    RouteOptimizationVehiclePreferencesFromJSON,
+    RouteOptimizationVehiclePreferencesFromJSONTyped,
+    RouteOptimizationVehiclePreferencesToJSON,
+    RouteOptimizationVehiclePreferencesToJSONTyped,
+} from './RouteOptimizationVehiclePreferences';
+import type { RouteOptimizationCompartment } from './RouteOptimizationCompartment';
+import {
+    RouteOptimizationCompartmentFromJSON,
+    RouteOptimizationCompartmentFromJSONTyped,
+    RouteOptimizationCompartmentToJSON,
+    RouteOptimizationCompartmentToJSONTyped,
+} from './RouteOptimizationCompartment';
 import type { RouteOptimizationVehicleConstraints } from './RouteOptimizationVehicleConstraints';
 import {
     RouteOptimizationVehicleConstraintsFromJSON,
     RouteOptimizationVehicleConstraintsFromJSONTyped,
     RouteOptimizationVehicleConstraintsToJSON,
+    RouteOptimizationVehicleConstraintsToJSONTyped,
 } from './RouteOptimizationVehicleConstraints';
 import type { RouteOptimizationVehicleCosts } from './RouteOptimizationVehicleCosts';
 import {
     RouteOptimizationVehicleCostsFromJSON,
     RouteOptimizationVehicleCostsFromJSONTyped,
     RouteOptimizationVehicleCostsToJSON,
+    RouteOptimizationVehicleCostsToJSONTyped,
 } from './RouteOptimizationVehicleCosts';
-import type { RouteOptimizationVehicleEnd } from './RouteOptimizationVehicleEnd';
-import {
-    RouteOptimizationVehicleEndFromJSON,
-    RouteOptimizationVehicleEndFromJSONTyped,
-    RouteOptimizationVehicleEndToJSON,
-} from './RouteOptimizationVehicleEnd';
-import type { RouteOptimizationVehiclePreferences } from './RouteOptimizationVehiclePreferences';
-import {
-    RouteOptimizationVehiclePreferencesFromJSON,
-    RouteOptimizationVehiclePreferencesFromJSONTyped,
-    RouteOptimizationVehiclePreferencesToJSON,
-} from './RouteOptimizationVehiclePreferences';
-import type { RouteOptimizationVehicleRouting } from './RouteOptimizationVehicleRouting';
-import {
-    RouteOptimizationVehicleRoutingFromJSON,
-    RouteOptimizationVehicleRoutingFromJSONTyped,
-    RouteOptimizationVehicleRoutingToJSON,
-} from './RouteOptimizationVehicleRouting';
 import type { RouteOptimizationVehicleStart } from './RouteOptimizationVehicleStart';
 import {
     RouteOptimizationVehicleStartFromJSON,
     RouteOptimizationVehicleStartFromJSONTyped,
     RouteOptimizationVehicleStartToJSON,
+    RouteOptimizationVehicleStartToJSONTyped,
 } from './RouteOptimizationVehicleStart';
 
 /**
@@ -163,12 +173,12 @@ export interface RouteOptimizationVehicle {
 /**
  * Check if a given object implements the RouteOptimizationVehicle interface.
  */
-export function instanceOfRouteOptimizationVehicle(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('start' in value)) return false;
-    if (!('end' in value)) return false;
-    if (!('routing' in value)) return false;
-    if (!('costs' in value)) return false;
+export function instanceOfRouteOptimizationVehicle(value: object): value is RouteOptimizationVehicle {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('start' in value) || value['start'] === undefined) return false;
+    if (!('end' in value) || value['end'] === undefined) return false;
+    if (!('routing' in value) || value['routing'] === undefined) return false;
+    if (!('costs' in value) || value['costs'] === undefined) return false;
     return true;
 }
 
@@ -198,10 +208,15 @@ export function RouteOptimizationVehicleFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RouteOptimizationVehicleToJSON(value?: RouteOptimizationVehicle | null): any {
+export function RouteOptimizationVehicleToJSON(json: any): RouteOptimizationVehicle {
+    return RouteOptimizationVehicleToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleToJSONTyped(value?: RouteOptimizationVehicle | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

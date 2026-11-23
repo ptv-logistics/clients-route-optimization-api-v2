@@ -18,12 +18,14 @@ import {
     RouteOptimizationServiceOrderPropertiesFromJSON,
     RouteOptimizationServiceOrderPropertiesFromJSONTyped,
     RouteOptimizationServiceOrderPropertiesToJSON,
+    RouteOptimizationServiceOrderPropertiesToJSONTyped,
 } from './RouteOptimizationServiceOrderProperties';
 import type { RouteOptimizationTaskProperties } from './RouteOptimizationTaskProperties';
 import {
     RouteOptimizationTaskPropertiesFromJSON,
     RouteOptimizationTaskPropertiesFromJSONTyped,
     RouteOptimizationTaskPropertiesToJSON,
+    RouteOptimizationTaskPropertiesToJSONTyped,
 } from './RouteOptimizationTaskProperties';
 
 /**
@@ -55,9 +57,9 @@ export interface RouteOptimizationServiceOrder {
 /**
  * Check if a given object implements the RouteOptimizationServiceOrder interface.
  */
-export function instanceOfRouteOptimizationServiceOrder(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('task' in value)) return false;
+export function instanceOfRouteOptimizationServiceOrder(value: object): value is RouteOptimizationServiceOrder {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('task' in value) || value['task'] === undefined) return false;
     return true;
 }
 
@@ -77,10 +79,15 @@ export function RouteOptimizationServiceOrderFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationServiceOrderToJSON(value?: RouteOptimizationServiceOrder | null): any {
+export function RouteOptimizationServiceOrderToJSON(json: any): RouteOptimizationServiceOrder {
+    return RouteOptimizationServiceOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationServiceOrderToJSONTyped(value?: RouteOptimizationServiceOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

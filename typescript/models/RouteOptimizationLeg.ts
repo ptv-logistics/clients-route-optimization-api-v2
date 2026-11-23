@@ -13,30 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationLegStateOfCharge } from './RouteOptimizationLegStateOfCharge';
+import {
+    RouteOptimizationLegStateOfChargeFromJSON,
+    RouteOptimizationLegStateOfChargeFromJSONTyped,
+    RouteOptimizationLegStateOfChargeToJSON,
+    RouteOptimizationLegStateOfChargeToJSONTyped,
+} from './RouteOptimizationLegStateOfCharge';
 import type { RouteOptimizationBreak } from './RouteOptimizationBreak';
 import {
     RouteOptimizationBreakFromJSON,
     RouteOptimizationBreakFromJSONTyped,
     RouteOptimizationBreakToJSON,
+    RouteOptimizationBreakToJSONTyped,
 } from './RouteOptimizationBreak';
 import type { RouteOptimizationCompartmentLegLoads } from './RouteOptimizationCompartmentLegLoads';
 import {
     RouteOptimizationCompartmentLegLoadsFromJSON,
     RouteOptimizationCompartmentLegLoadsFromJSONTyped,
     RouteOptimizationCompartmentLegLoadsToJSON,
+    RouteOptimizationCompartmentLegLoadsToJSONTyped,
 } from './RouteOptimizationCompartmentLegLoads';
 import type { RouteOptimizationLegLoad } from './RouteOptimizationLegLoad';
 import {
     RouteOptimizationLegLoadFromJSON,
     RouteOptimizationLegLoadFromJSONTyped,
     RouteOptimizationLegLoadToJSON,
+    RouteOptimizationLegLoadToJSONTyped,
 } from './RouteOptimizationLegLoad';
-import type { RouteOptimizationLegStateOfCharge } from './RouteOptimizationLegStateOfCharge';
-import {
-    RouteOptimizationLegStateOfChargeFromJSON,
-    RouteOptimizationLegStateOfChargeFromJSONTyped,
-    RouteOptimizationLegStateOfChargeToJSON,
-} from './RouteOptimizationLegStateOfCharge';
 
 /**
  * A section of a route where a vehicle travels from one location to another.
@@ -109,7 +113,7 @@ export interface RouteOptimizationLeg {
 /**
  * Check if a given object implements the RouteOptimizationLeg interface.
  */
-export function instanceOfRouteOptimizationLeg(value: object): boolean {
+export function instanceOfRouteOptimizationLeg(value: object): value is RouteOptimizationLeg {
     return true;
 }
 
@@ -136,16 +140,21 @@ export function RouteOptimizationLegFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function RouteOptimizationLegToJSON(value?: RouteOptimizationLeg | null): any {
+export function RouteOptimizationLegToJSON(json: any): RouteOptimizationLeg {
+    return RouteOptimizationLegToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLegToJSONTyped(value?: RouteOptimizationLeg | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'startLocationId': value['startLocationId'],
-        'departure': value['departure'] == null ? undefined : ((value['departure']).toISOString()),
+        'departure': value['departure'] == null ? value['departure'] : value['departure'].toISOString(),
         'endLocationId': value['endLocationId'],
-        'arrival': value['arrival'] == null ? undefined : ((value['arrival']).toISOString()),
+        'arrival': value['arrival'] == null ? value['arrival'] : value['arrival'].toISOString(),
         'breaks': value['breaks'] == null ? undefined : ((value['breaks'] as Array<any>).map(RouteOptimizationBreakToJSON)),
         'distance': value['distance'],
         'drivingDuration': value['drivingDuration'],

@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationScheduleOrdersOption } from './RouteOptimizationScheduleOrdersOption';
-import {
-    RouteOptimizationScheduleOrdersOptionFromJSON,
-    RouteOptimizationScheduleOrdersOptionFromJSONTyped,
-    RouteOptimizationScheduleOrdersOptionToJSON,
-} from './RouteOptimizationScheduleOrdersOption';
 import type { RouteOptimizationScheduleOrdersStatus } from './RouteOptimizationScheduleOrdersStatus';
 import {
     RouteOptimizationScheduleOrdersStatusFromJSON,
     RouteOptimizationScheduleOrdersStatusFromJSONTyped,
     RouteOptimizationScheduleOrdersStatusToJSON,
+    RouteOptimizationScheduleOrdersStatusToJSONTyped,
 } from './RouteOptimizationScheduleOrdersStatus';
+import type { RouteOptimizationScheduleOrdersOption } from './RouteOptimizationScheduleOrdersOption';
+import {
+    RouteOptimizationScheduleOrdersOptionFromJSON,
+    RouteOptimizationScheduleOrdersOptionFromJSONTyped,
+    RouteOptimizationScheduleOrdersOptionToJSON,
+    RouteOptimizationScheduleOrdersOptionToJSONTyped,
+} from './RouteOptimizationScheduleOrdersOption';
 
 /**
  * The result of a schedule-orders request.
@@ -58,12 +60,14 @@ export interface RouteOptimizationScheduleOrdersResult {
     error?: Error;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationScheduleOrdersResult interface.
  */
-export function instanceOfRouteOptimizationScheduleOrdersResult(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('status' in value)) return false;
+export function instanceOfRouteOptimizationScheduleOrdersResult(value: object): value is RouteOptimizationScheduleOrdersResult {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('status' in value) || value['status'] === undefined) return false;
     return true;
 }
 
@@ -84,10 +88,15 @@ export function RouteOptimizationScheduleOrdersResultFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationScheduleOrdersResultToJSON(value?: RouteOptimizationScheduleOrdersResult | null): any {
+export function RouteOptimizationScheduleOrdersResultToJSON(json: any): RouteOptimizationScheduleOrdersResult {
+    return RouteOptimizationScheduleOrdersResultToJSONTyped(json, false);
+}
+
+export function RouteOptimizationScheduleOrdersResultToJSONTyped(value?: RouteOptimizationScheduleOrdersResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

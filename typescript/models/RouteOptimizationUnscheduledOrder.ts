@@ -13,23 +13,26 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationOrderSchedulability } from './RouteOptimizationOrderSchedulability';
-import {
-    RouteOptimizationOrderSchedulabilityFromJSON,
-    RouteOptimizationOrderSchedulabilityFromJSONTyped,
-    RouteOptimizationOrderSchedulabilityToJSON,
-} from './RouteOptimizationOrderSchedulability';
 import type { RouteOptimizationUnscheduledOrderDetail } from './RouteOptimizationUnscheduledOrderDetail';
 import {
     RouteOptimizationUnscheduledOrderDetailFromJSON,
     RouteOptimizationUnscheduledOrderDetailFromJSONTyped,
     RouteOptimizationUnscheduledOrderDetailToJSON,
+    RouteOptimizationUnscheduledOrderDetailToJSONTyped,
 } from './RouteOptimizationUnscheduledOrderDetail';
+import type { RouteOptimizationOrderSchedulability } from './RouteOptimizationOrderSchedulability';
+import {
+    RouteOptimizationOrderSchedulabilityFromJSON,
+    RouteOptimizationOrderSchedulabilityFromJSONTyped,
+    RouteOptimizationOrderSchedulabilityToJSON,
+    RouteOptimizationOrderSchedulabilityToJSONTyped,
+} from './RouteOptimizationOrderSchedulability';
 import type { RouteOptimizationUnscheduledOrderImpossibleCombination } from './RouteOptimizationUnscheduledOrderImpossibleCombination';
 import {
     RouteOptimizationUnscheduledOrderImpossibleCombinationFromJSON,
     RouteOptimizationUnscheduledOrderImpossibleCombinationFromJSONTyped,
     RouteOptimizationUnscheduledOrderImpossibleCombinationToJSON,
+    RouteOptimizationUnscheduledOrderImpossibleCombinationToJSONTyped,
 } from './RouteOptimizationUnscheduledOrderImpossibleCombination';
 
 /**
@@ -64,10 +67,12 @@ export interface RouteOptimizationUnscheduledOrder {
     details?: Array<RouteOptimizationUnscheduledOrderDetail>;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationUnscheduledOrder interface.
  */
-export function instanceOfRouteOptimizationUnscheduledOrder(value: object): boolean {
+export function instanceOfRouteOptimizationUnscheduledOrder(value: object): value is RouteOptimizationUnscheduledOrder {
     return true;
 }
 
@@ -88,10 +93,15 @@ export function RouteOptimizationUnscheduledOrderFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationUnscheduledOrderToJSON(value?: RouteOptimizationUnscheduledOrder | null): any {
+export function RouteOptimizationUnscheduledOrderToJSON(json: any): RouteOptimizationUnscheduledOrder {
+    return RouteOptimizationUnscheduledOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationUnscheduledOrderToJSONTyped(value?: RouteOptimizationUnscheduledOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

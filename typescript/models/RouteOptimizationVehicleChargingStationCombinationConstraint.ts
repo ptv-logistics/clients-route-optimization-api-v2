@@ -18,6 +18,7 @@ import {
     RouteOptimizationVehicleChargingStationCombinationConstraintTypeFromJSON,
     RouteOptimizationVehicleChargingStationCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationVehicleChargingStationCombinationConstraintTypeToJSON,
+    RouteOptimizationVehicleChargingStationCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationVehicleChargingStationCombinationConstraintType';
 
 /**
@@ -46,13 +47,15 @@ export interface RouteOptimizationVehicleChargingStationCombinationConstraint {
     chargingStationCategory: string;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationVehicleChargingStationCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationVehicleChargingStationCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('vehicleCategory' in value)) return false;
-    if (!('chargingStationCategory' in value)) return false;
+export function instanceOfRouteOptimizationVehicleChargingStationCombinationConstraint(value: object): value is RouteOptimizationVehicleChargingStationCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('vehicleCategory' in value) || value['vehicleCategory'] === undefined) return false;
+    if (!('chargingStationCategory' in value) || value['chargingStationCategory'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +75,15 @@ export function RouteOptimizationVehicleChargingStationCombinationConstraintFrom
     };
 }
 
-export function RouteOptimizationVehicleChargingStationCombinationConstraintToJSON(value?: RouteOptimizationVehicleChargingStationCombinationConstraint | null): any {
+export function RouteOptimizationVehicleChargingStationCombinationConstraintToJSON(json: any): RouteOptimizationVehicleChargingStationCombinationConstraint {
+    return RouteOptimizationVehicleChargingStationCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleChargingStationCombinationConstraintToJSONTyped(value?: RouteOptimizationVehicleChargingStationCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationVehicleChargingStationCombinationConstraintTypeToJSON(value['type']),

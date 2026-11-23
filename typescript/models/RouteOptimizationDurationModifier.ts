@@ -36,7 +36,7 @@ export interface RouteOptimizationDurationModifier {
 /**
  * Check if a given object implements the RouteOptimizationDurationModifier interface.
  */
-export function instanceOfRouteOptimizationDurationModifier(value: object): boolean {
+export function instanceOfRouteOptimizationDurationModifier(value: object): value is RouteOptimizationDurationModifier {
     return true;
 }
 
@@ -55,10 +55,15 @@ export function RouteOptimizationDurationModifierFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationDurationModifierToJSON(value?: RouteOptimizationDurationModifier | null): any {
+export function RouteOptimizationDurationModifierToJSON(json: any): RouteOptimizationDurationModifier {
+    return RouteOptimizationDurationModifierToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDurationModifierToJSONTyped(value?: RouteOptimizationDurationModifier | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'factor': value['factor'],

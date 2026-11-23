@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationResourceRouteConstraints } from './RouteOptimizationResourceRouteConstraints';
-import {
-    RouteOptimizationResourceRouteConstraintsFromJSON,
-    RouteOptimizationResourceRouteConstraintsFromJSONTyped,
-    RouteOptimizationResourceRouteConstraintsToJSON,
-} from './RouteOptimizationResourceRouteConstraints';
 import type { RouteOptimizationResourceTransitionConstraints } from './RouteOptimizationResourceTransitionConstraints';
 import {
     RouteOptimizationResourceTransitionConstraintsFromJSON,
     RouteOptimizationResourceTransitionConstraintsFromJSONTyped,
     RouteOptimizationResourceTransitionConstraintsToJSON,
+    RouteOptimizationResourceTransitionConstraintsToJSONTyped,
 } from './RouteOptimizationResourceTransitionConstraints';
+import type { RouteOptimizationResourceRouteConstraints } from './RouteOptimizationResourceRouteConstraints';
+import {
+    RouteOptimizationResourceRouteConstraintsFromJSON,
+    RouteOptimizationResourceRouteConstraintsFromJSONTyped,
+    RouteOptimizationResourceRouteConstraintsToJSON,
+    RouteOptimizationResourceRouteConstraintsToJSONTyped,
+} from './RouteOptimizationResourceRouteConstraints';
 
 /**
  * Defines constraints on the routes the resource is assigned to. These constraints span all of those routes, so it does not matter whether the resource is used on a single route or on several. The constraints that are evaluated against each route individually are grouped in `route`. Those that govern two consecutive routes are grouped in `transition`.
@@ -69,7 +71,7 @@ export interface RouteOptimizationResourceConstraints {
 /**
  * Check if a given object implements the RouteOptimizationResourceConstraints interface.
  */
-export function instanceOfRouteOptimizationResourceConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationResourceConstraints(value: object): value is RouteOptimizationResourceConstraints {
     return true;
 }
 
@@ -91,10 +93,15 @@ export function RouteOptimizationResourceConstraintsFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationResourceConstraintsToJSON(value?: RouteOptimizationResourceConstraints | null): any {
+export function RouteOptimizationResourceConstraintsToJSON(json: any): RouteOptimizationResourceConstraints {
+    return RouteOptimizationResourceConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceConstraintsToJSONTyped(value?: RouteOptimizationResourceConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'maximumVehicles': value['maximumVehicles'],

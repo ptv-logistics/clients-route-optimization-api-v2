@@ -18,6 +18,7 @@ import {
     RouteOptimizationUnscheduledOrderImpossibleCombinationFromJSON,
     RouteOptimizationUnscheduledOrderImpossibleCombinationFromJSONTyped,
     RouteOptimizationUnscheduledOrderImpossibleCombinationToJSON,
+    RouteOptimizationUnscheduledOrderImpossibleCombinationToJSONTyped,
 } from './RouteOptimizationUnscheduledOrderImpossibleCombination';
 
 /**
@@ -43,7 +44,7 @@ export interface RouteOptimizationUnscheduledOrderDetail {
 /**
  * Check if a given object implements the RouteOptimizationUnscheduledOrderDetail interface.
  */
-export function instanceOfRouteOptimizationUnscheduledOrderDetail(value: object): boolean {
+export function instanceOfRouteOptimizationUnscheduledOrderDetail(value: object): value is RouteOptimizationUnscheduledOrderDetail {
     return true;
 }
 
@@ -62,10 +63,15 @@ export function RouteOptimizationUnscheduledOrderDetailFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationUnscheduledOrderDetailToJSON(value?: RouteOptimizationUnscheduledOrderDetail | null): any {
+export function RouteOptimizationUnscheduledOrderDetailToJSON(json: any): RouteOptimizationUnscheduledOrderDetail {
+    return RouteOptimizationUnscheduledOrderDetailToJSONTyped(json, false);
+}
+
+export function RouteOptimizationUnscheduledOrderDetailToJSONTyped(value?: RouteOptimizationUnscheduledOrderDetail | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'reason': value['reason'],

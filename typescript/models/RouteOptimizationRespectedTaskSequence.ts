@@ -18,6 +18,7 @@ import {
     RouteOptimizationRespectedTaskSequenceScopeFromJSON,
     RouteOptimizationRespectedTaskSequenceScopeFromJSONTyped,
     RouteOptimizationRespectedTaskSequenceScopeToJSON,
+    RouteOptimizationRespectedTaskSequenceScopeToJSONTyped,
 } from './RouteOptimizationRespectedTaskSequenceScope';
 
 /**
@@ -46,11 +47,13 @@ export interface RouteOptimizationRespectedTaskSequence {
     scope?: RouteOptimizationRespectedTaskSequenceScope;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationRespectedTaskSequence interface.
  */
-export function instanceOfRouteOptimizationRespectedTaskSequence(value: object): boolean {
-    if (!('taskCategories' in value)) return false;
+export function instanceOfRouteOptimizationRespectedTaskSequence(value: object): value is RouteOptimizationRespectedTaskSequence {
+    if (!('taskCategories' in value) || value['taskCategories'] === undefined) return false;
     return true;
 }
 
@@ -64,16 +67,21 @@ export function RouteOptimizationRespectedTaskSequenceFromJSONTyped(json: any, i
     }
     return {
         
-        'taskCategories': json['taskCategories'],
+        'taskCategories': new Set(json['taskCategories']),
         'vehicleCategory': json['vehicleCategory'] == null ? undefined : json['vehicleCategory'],
         'scope': json['scope'] == null ? undefined : RouteOptimizationRespectedTaskSequenceScopeFromJSON(json['scope']),
     };
 }
 
-export function RouteOptimizationRespectedTaskSequenceToJSON(value?: RouteOptimizationRespectedTaskSequence | null): any {
+export function RouteOptimizationRespectedTaskSequenceToJSON(json: any): RouteOptimizationRespectedTaskSequence {
+    return RouteOptimizationRespectedTaskSequenceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRespectedTaskSequenceToJSONTyped(value?: RouteOptimizationRespectedTaskSequence | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'taskCategories': Array.from(value['taskCategories'] as Set<any>),

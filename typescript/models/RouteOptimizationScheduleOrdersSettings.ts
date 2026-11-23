@@ -36,7 +36,7 @@ export interface RouteOptimizationScheduleOrdersSettings {
 /**
  * Check if a given object implements the RouteOptimizationScheduleOrdersSettings interface.
  */
-export function instanceOfRouteOptimizationScheduleOrdersSettings(value: object): boolean {
+export function instanceOfRouteOptimizationScheduleOrdersSettings(value: object): value is RouteOptimizationScheduleOrdersSettings {
     return true;
 }
 
@@ -55,10 +55,15 @@ export function RouteOptimizationScheduleOrdersSettingsFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationScheduleOrdersSettingsToJSON(value?: RouteOptimizationScheduleOrdersSettings | null): any {
+export function RouteOptimizationScheduleOrdersSettingsToJSON(json: any): RouteOptimizationScheduleOrdersSettings {
+    return RouteOptimizationScheduleOrdersSettingsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationScheduleOrdersSettingsToJSONTyped(value?: RouteOptimizationScheduleOrdersSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'duration': value['duration'],

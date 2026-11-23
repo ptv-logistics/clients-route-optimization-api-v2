@@ -39,9 +39,9 @@ export interface RouteOptimizationBreakStructure {
 /**
  * Check if a given object implements the RouteOptimizationBreakStructure interface.
  */
-export function instanceOfRouteOptimizationBreakStructure(value: object): boolean {
-    if (!('start' in value)) return false;
-    if (!('duration' in value)) return false;
+export function instanceOfRouteOptimizationBreakStructure(value: object): value is RouteOptimizationBreakStructure {
+    if (!('start' in value) || value['start'] === undefined) return false;
+    if (!('duration' in value) || value['duration'] === undefined) return false;
     return true;
 }
 
@@ -60,13 +60,18 @@ export function RouteOptimizationBreakStructureFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationBreakStructureToJSON(value?: RouteOptimizationBreakStructure | null): any {
+export function RouteOptimizationBreakStructureToJSON(json: any): RouteOptimizationBreakStructure {
+    return RouteOptimizationBreakStructureToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBreakStructureToJSONTyped(value?: RouteOptimizationBreakStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'start': ((value['start']).toISOString()),
+        'start': value['start'].toISOString(),
         'duration': value['duration'],
     };
 }

@@ -18,6 +18,7 @@ import {
     RouteOptimizationRouteDurationPreferenceFromJSON,
     RouteOptimizationRouteDurationPreferenceFromJSONTyped,
     RouteOptimizationRouteDurationPreferenceToJSON,
+    RouteOptimizationRouteDurationPreferenceToJSONTyped,
 } from './RouteOptimizationRouteDurationPreference';
 
 /**
@@ -50,7 +51,7 @@ export interface RouteOptimizationVehiclePreferences {
 /**
  * Check if a given object implements the RouteOptimizationVehiclePreferences interface.
  */
-export function instanceOfRouteOptimizationVehiclePreferences(value: object): boolean {
+export function instanceOfRouteOptimizationVehiclePreferences(value: object): value is RouteOptimizationVehiclePreferences {
     return true;
 }
 
@@ -70,10 +71,15 @@ export function RouteOptimizationVehiclePreferencesFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationVehiclePreferencesToJSON(value?: RouteOptimizationVehiclePreferences | null): any {
+export function RouteOptimizationVehiclePreferencesToJSON(json: any): RouteOptimizationVehiclePreferences {
+    return RouteOptimizationVehiclePreferencesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehiclePreferencesToJSONTyped(value?: RouteOptimizationVehiclePreferences | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'compactness': value['compactness'],

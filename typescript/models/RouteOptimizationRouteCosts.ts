@@ -96,16 +96,16 @@ export interface RouteOptimizationRouteCosts {
 /**
  * Check if a given object implements the RouteOptimizationRouteCosts interface.
  */
-export function instanceOfRouteOptimizationRouteCosts(value: object): boolean {
-    if (!('total' in value)) return false;
-    if (!('fixed' in value)) return false;
-    if (!('time' in value)) return false;
-    if (!('distance' in value)) return false;
-    if (!('stop' in value)) return false;
-    if (!('appointment' in value)) return false;
-    if (!('load' in value)) return false;
-    if (!('repositioning' in value)) return false;
-    if (!('orderVehicle' in value)) return false;
+export function instanceOfRouteOptimizationRouteCosts(value: object): value is RouteOptimizationRouteCosts {
+    if (!('total' in value) || value['total'] === undefined) return false;
+    if (!('fixed' in value) || value['fixed'] === undefined) return false;
+    if (!('time' in value) || value['time'] === undefined) return false;
+    if (!('distance' in value) || value['distance'] === undefined) return false;
+    if (!('stop' in value) || value['stop'] === undefined) return false;
+    if (!('appointment' in value) || value['appointment'] === undefined) return false;
+    if (!('load' in value) || value['load'] === undefined) return false;
+    if (!('repositioning' in value) || value['repositioning'] === undefined) return false;
+    if (!('orderVehicle' in value) || value['orderVehicle'] === undefined) return false;
     return true;
 }
 
@@ -134,10 +134,15 @@ export function RouteOptimizationRouteCostsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RouteOptimizationRouteCostsToJSON(value?: RouteOptimizationRouteCosts | null): any {
+export function RouteOptimizationRouteCostsToJSON(json: any): RouteOptimizationRouteCosts {
+    return RouteOptimizationRouteCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteCostsToJSONTyped(value?: RouteOptimizationRouteCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'total': value['total'],

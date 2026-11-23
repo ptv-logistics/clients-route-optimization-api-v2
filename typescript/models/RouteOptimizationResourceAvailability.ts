@@ -42,8 +42,8 @@ export interface RouteOptimizationResourceAvailability {
 /**
  * Check if a given object implements the RouteOptimizationResourceAvailability interface.
  */
-export function instanceOfRouteOptimizationResourceAvailability(value: object): boolean {
-    if (!('id' in value)) return false;
+export function instanceOfRouteOptimizationResourceAvailability(value: object): value is RouteOptimizationResourceAvailability {
+    if (!('id' in value) || value['id'] === undefined) return false;
     return true;
 }
 
@@ -63,15 +63,20 @@ export function RouteOptimizationResourceAvailabilityFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationResourceAvailabilityToJSON(value?: RouteOptimizationResourceAvailability | null): any {
+export function RouteOptimizationResourceAvailabilityToJSON(json: any): RouteOptimizationResourceAvailability {
+    return RouteOptimizationResourceAvailabilityToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceAvailabilityToJSONTyped(value?: RouteOptimizationResourceAvailability | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],
-        'earliestStart': value['earliestStart'] == null ? undefined : ((value['earliestStart']).toISOString()),
-        'latestEnd': value['latestEnd'] == null ? undefined : ((value['latestEnd']).toISOString()),
+        'earliestStart': value['earliestStart'] == null ? value['earliestStart'] : value['earliestStart'].toISOString(),
+        'latestEnd': value['latestEnd'] == null ? value['latestEnd'] : value['latestEnd'].toISOString(),
     };
 }
 

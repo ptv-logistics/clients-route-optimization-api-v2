@@ -135,9 +135,9 @@ export interface RouteOptimizationCausingError {
 /**
  * Check if a given object implements the RouteOptimizationCausingError interface.
  */
-export function instanceOfRouteOptimizationCausingError(value: object): boolean {
-    if (!('description' in value)) return false;
-    if (!('errorCode' in value)) return false;
+export function instanceOfRouteOptimizationCausingError(value: object): value is RouteOptimizationCausingError {
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('errorCode' in value) || value['errorCode'] === undefined) return false;
     return true;
 }
 
@@ -158,10 +158,15 @@ export function RouteOptimizationCausingErrorFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationCausingErrorToJSON(value?: RouteOptimizationCausingError | null): any {
+export function RouteOptimizationCausingErrorToJSON(json: any): RouteOptimizationCausingError {
+    return RouteOptimizationCausingErrorToJSONTyped(json, false);
+}
+
+export function RouteOptimizationCausingErrorToJSONTyped(value?: RouteOptimizationCausingError | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'description': value['description'],

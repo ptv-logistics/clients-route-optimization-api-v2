@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationDepotTaskProperties } from './RouteOptimizationDepotTaskProperties';
-import {
-    RouteOptimizationDepotTaskPropertiesFromJSON,
-    RouteOptimizationDepotTaskPropertiesFromJSONTyped,
-    RouteOptimizationDepotTaskPropertiesToJSON,
-} from './RouteOptimizationDepotTaskProperties';
 import type { RouteOptimizationOrderProperties } from './RouteOptimizationOrderProperties';
 import {
     RouteOptimizationOrderPropertiesFromJSON,
     RouteOptimizationOrderPropertiesFromJSONTyped,
     RouteOptimizationOrderPropertiesToJSON,
+    RouteOptimizationOrderPropertiesToJSONTyped,
 } from './RouteOptimizationOrderProperties';
 import type { RouteOptimizationTaskProperties } from './RouteOptimizationTaskProperties';
 import {
     RouteOptimizationTaskPropertiesFromJSON,
     RouteOptimizationTaskPropertiesFromJSONTyped,
     RouteOptimizationTaskPropertiesToJSON,
+    RouteOptimizationTaskPropertiesToJSONTyped,
 } from './RouteOptimizationTaskProperties';
+import type { RouteOptimizationDepotTaskProperties } from './RouteOptimizationDepotTaskProperties';
+import {
+    RouteOptimizationDepotTaskPropertiesFromJSON,
+    RouteOptimizationDepotTaskPropertiesFromJSONTyped,
+    RouteOptimizationDepotTaskPropertiesToJSON,
+    RouteOptimizationDepotTaskPropertiesToJSONTyped,
+} from './RouteOptimizationDepotTaskProperties';
 
 /**
  * An order to deliver goods, which are picked up from a depot. A pickup must not be provided if the order is already loaded.
@@ -67,9 +70,9 @@ export interface RouteOptimizationDeliveryOrder {
 /**
  * Check if a given object implements the RouteOptimizationDeliveryOrder interface.
  */
-export function instanceOfRouteOptimizationDeliveryOrder(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('delivery' in value)) return false;
+export function instanceOfRouteOptimizationDeliveryOrder(value: object): value is RouteOptimizationDeliveryOrder {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('delivery' in value) || value['delivery'] === undefined) return false;
     return true;
 }
 
@@ -90,10 +93,15 @@ export function RouteOptimizationDeliveryOrderFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationDeliveryOrderToJSON(value?: RouteOptimizationDeliveryOrder | null): any {
+export function RouteOptimizationDeliveryOrderToJSON(json: any): RouteOptimizationDeliveryOrder {
+    return RouteOptimizationDeliveryOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDeliveryOrderToJSONTyped(value?: RouteOptimizationDeliveryOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

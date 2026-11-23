@@ -18,18 +18,21 @@ import {
     RouteOptimizationOrderLoadingIncompatibilityConstraintFromJSON,
     RouteOptimizationOrderLoadingIncompatibilityConstraintFromJSONTyped,
     RouteOptimizationOrderLoadingIncompatibilityConstraintToJSON,
+    RouteOptimizationOrderLoadingIncompatibilityConstraintToJSONTyped,
 } from './RouteOptimizationOrderLoadingIncompatibilityConstraint';
 import type { RouteOptimizationOrderSchedulingIncompatibilityConstraint } from './RouteOptimizationOrderSchedulingIncompatibilityConstraint';
 import {
     RouteOptimizationOrderSchedulingIncompatibilityConstraintFromJSON,
     RouteOptimizationOrderSchedulingIncompatibilityConstraintFromJSONTyped,
     RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSON,
+    RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSONTyped,
 } from './RouteOptimizationOrderSchedulingIncompatibilityConstraint';
 import type { RouteOptimizationRespectedOrderSequence } from './RouteOptimizationRespectedOrderSequence';
 import {
     RouteOptimizationRespectedOrderSequenceFromJSON,
     RouteOptimizationRespectedOrderSequenceFromJSONTyped,
     RouteOptimizationRespectedOrderSequenceToJSON,
+    RouteOptimizationRespectedOrderSequenceToJSONTyped,
 } from './RouteOptimizationRespectedOrderSequence';
 
 /**
@@ -61,7 +64,7 @@ export interface RouteOptimizationOrderConstraints {
 /**
  * Check if a given object implements the RouteOptimizationOrderConstraints interface.
  */
-export function instanceOfRouteOptimizationOrderConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationOrderConstraints(value: object): value is RouteOptimizationOrderConstraints {
     return true;
 }
 
@@ -81,10 +84,15 @@ export function RouteOptimizationOrderConstraintsFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationOrderConstraintsToJSON(value?: RouteOptimizationOrderConstraints | null): any {
+export function RouteOptimizationOrderConstraintsToJSON(json: any): RouteOptimizationOrderConstraints {
+    return RouteOptimizationOrderConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderConstraintsToJSONTyped(value?: RouteOptimizationOrderConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'respectedSequences': value['respectedSequences'] == null ? undefined : ((value['respectedSequences'] as Array<any>).map(RouteOptimizationRespectedOrderSequenceToJSON)),

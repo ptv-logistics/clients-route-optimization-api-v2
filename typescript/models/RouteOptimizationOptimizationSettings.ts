@@ -39,8 +39,8 @@ export interface RouteOptimizationOptimizationSettings {
 /**
  * Check if a given object implements the RouteOptimizationOptimizationSettings interface.
  */
-export function instanceOfRouteOptimizationOptimizationSettings(value: object): boolean {
-    if (!('duration' in value)) return false;
+export function instanceOfRouteOptimizationOptimizationSettings(value: object): value is RouteOptimizationOptimizationSettings {
+    if (!('duration' in value) || value['duration'] === undefined) return false;
     return true;
 }
 
@@ -59,10 +59,15 @@ export function RouteOptimizationOptimizationSettingsFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationOptimizationSettingsToJSON(value?: RouteOptimizationOptimizationSettings | null): any {
+export function RouteOptimizationOptimizationSettingsToJSON(json: any): RouteOptimizationOptimizationSettings {
+    return RouteOptimizationOptimizationSettingsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationSettingsToJSONTyped(value?: RouteOptimizationOptimizationSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'duration': value['duration'],

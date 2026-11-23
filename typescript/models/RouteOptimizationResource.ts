@@ -13,30 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
-import {
-    RouteOptimizationAnnotationFromJSON,
-    RouteOptimizationAnnotationFromJSONTyped,
-    RouteOptimizationAnnotationToJSON,
-} from './RouteOptimizationAnnotation';
 import type { RouteOptimizationResourceAvailability } from './RouteOptimizationResourceAvailability';
 import {
     RouteOptimizationResourceAvailabilityFromJSON,
     RouteOptimizationResourceAvailabilityFromJSONTyped,
     RouteOptimizationResourceAvailabilityToJSON,
+    RouteOptimizationResourceAvailabilityToJSONTyped,
 } from './RouteOptimizationResourceAvailability';
-import type { RouteOptimizationResourceConstraints } from './RouteOptimizationResourceConstraints';
+import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
 import {
-    RouteOptimizationResourceConstraintsFromJSON,
-    RouteOptimizationResourceConstraintsFromJSONTyped,
-    RouteOptimizationResourceConstraintsToJSON,
-} from './RouteOptimizationResourceConstraints';
+    RouteOptimizationAnnotationFromJSON,
+    RouteOptimizationAnnotationFromJSONTyped,
+    RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
+} from './RouteOptimizationAnnotation';
 import type { RouteOptimizationResourceCosts } from './RouteOptimizationResourceCosts';
 import {
     RouteOptimizationResourceCostsFromJSON,
     RouteOptimizationResourceCostsFromJSONTyped,
     RouteOptimizationResourceCostsToJSON,
+    RouteOptimizationResourceCostsToJSONTyped,
 } from './RouteOptimizationResourceCosts';
+import type { RouteOptimizationResourceConstraints } from './RouteOptimizationResourceConstraints';
+import {
+    RouteOptimizationResourceConstraintsFromJSON,
+    RouteOptimizationResourceConstraintsFromJSONTyped,
+    RouteOptimizationResourceConstraintsToJSON,
+    RouteOptimizationResourceConstraintsToJSONTyped,
+} from './RouteOptimizationResourceConstraints';
 
 /**
  * A resource that can be assigned to routes. Resources are shared assets that cannot be used simultaneously on multiple routes. When the optimization schedules two routes that share a resource, they will be separated in time.
@@ -94,9 +98,9 @@ export interface RouteOptimizationResource {
 /**
  * Check if a given object implements the RouteOptimizationResource interface.
  */
-export function instanceOfRouteOptimizationResource(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('categories' in value)) return false;
+export function instanceOfRouteOptimizationResource(value: object): value is RouteOptimizationResource {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('categories' in value) || value['categories'] === undefined) return false;
     return true;
 }
 
@@ -120,10 +124,15 @@ export function RouteOptimizationResourceFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationResourceToJSON(value?: RouteOptimizationResource | null): any {
+export function RouteOptimizationResourceToJSON(json: any): RouteOptimizationResource {
+    return RouteOptimizationResourceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceToJSONTyped(value?: RouteOptimizationResource | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

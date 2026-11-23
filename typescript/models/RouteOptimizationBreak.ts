@@ -42,7 +42,7 @@ export interface RouteOptimizationBreak {
 /**
  * Check if a given object implements the RouteOptimizationBreak interface.
  */
-export function instanceOfRouteOptimizationBreak(value: object): boolean {
+export function instanceOfRouteOptimizationBreak(value: object): value is RouteOptimizationBreak {
     return true;
 }
 
@@ -62,15 +62,20 @@ export function RouteOptimizationBreakFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RouteOptimizationBreakToJSON(value?: RouteOptimizationBreak | null): any {
+export function RouteOptimizationBreakToJSON(json: any): RouteOptimizationBreak {
+    return RouteOptimizationBreakToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBreakToJSONTyped(value?: RouteOptimizationBreak | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'start': value['start'] == null ? undefined : ((value['start']).toISOString()),
+        'start': value['start'] == null ? value['start'] : value['start'].toISOString(),
         'duration': value['duration'],
-        'end': value['end'] == null ? undefined : ((value['end']).toISOString()),
+        'end': value['end'] == null ? value['end'] : value['end'].toISOString(),
     };
 }
 

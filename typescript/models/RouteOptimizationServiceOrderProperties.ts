@@ -18,6 +18,7 @@ import {
     RouteOptimizationAnnotationFromJSON,
     RouteOptimizationAnnotationFromJSONTyped,
     RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
 } from './RouteOptimizationAnnotation';
 
 /**
@@ -55,7 +56,7 @@ export interface RouteOptimizationServiceOrderProperties {
 /**
  * Check if a given object implements the RouteOptimizationServiceOrderProperties interface.
  */
-export function instanceOfRouteOptimizationServiceOrderProperties(value: object): boolean {
+export function instanceOfRouteOptimizationServiceOrderProperties(value: object): value is RouteOptimizationServiceOrderProperties {
     return true;
 }
 
@@ -76,10 +77,15 @@ export function RouteOptimizationServiceOrderPropertiesFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationServiceOrderPropertiesToJSON(value?: RouteOptimizationServiceOrderProperties | null): any {
+export function RouteOptimizationServiceOrderPropertiesToJSON(json: any): RouteOptimizationServiceOrderProperties {
+    return RouteOptimizationServiceOrderPropertiesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationServiceOrderPropertiesToJSONTyped(value?: RouteOptimizationServiceOrderProperties | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'outsourcingCost': value['outsourcingCost'],

@@ -18,6 +18,7 @@ import {
     RouteOptimizationAnnotationFromJSON,
     RouteOptimizationAnnotationFromJSONTyped,
     RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
 } from './RouteOptimizationAnnotation';
 
 /**
@@ -61,7 +62,7 @@ export interface RouteOptimizationUpdateMetadataRequest {
 /**
  * Check if a given object implements the RouteOptimizationUpdateMetadataRequest interface.
  */
-export function instanceOfRouteOptimizationUpdateMetadataRequest(value: object): boolean {
+export function instanceOfRouteOptimizationUpdateMetadataRequest(value: object): value is RouteOptimizationUpdateMetadataRequest {
     return true;
 }
 
@@ -83,16 +84,21 @@ export function RouteOptimizationUpdateMetadataRequestFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationUpdateMetadataRequestToJSON(value?: RouteOptimizationUpdateMetadataRequest | null): any {
+export function RouteOptimizationUpdateMetadataRequestToJSON(json: any): RouteOptimizationUpdateMetadataRequest {
+    return RouteOptimizationUpdateMetadataRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationUpdateMetadataRequestToJSONTyped(value?: RouteOptimizationUpdateMetadataRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'name': value['name'],
         'tags': value['tags'],
         'priority': value['priority'],
-        'deletion': value['deletion'] == null ? undefined : ((value['deletion']).toISOString()),
+        'deletion': value['deletion'] == null ? value['deletion'] : value['deletion'].toISOString(),
         'annotations': value['annotations'] == null ? undefined : ((value['annotations'] as Array<any>).map(RouteOptimizationAnnotationToJSON)),
     };
 }

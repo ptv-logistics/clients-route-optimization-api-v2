@@ -13,30 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationStopProperties } from './RouteOptimizationStopProperties';
+import {
+    RouteOptimizationStopPropertiesFromJSON,
+    RouteOptimizationStopPropertiesFromJSONTyped,
+    RouteOptimizationStopPropertiesToJSON,
+    RouteOptimizationStopPropertiesToJSONTyped,
+} from './RouteOptimizationStopProperties';
 import type { RouteOptimizationAnnotation } from './RouteOptimizationAnnotation';
 import {
     RouteOptimizationAnnotationFromJSON,
     RouteOptimizationAnnotationFromJSONTyped,
     RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
 } from './RouteOptimizationAnnotation';
 import type { RouteOptimizationChargingStation } from './RouteOptimizationChargingStation';
 import {
     RouteOptimizationChargingStationFromJSON,
     RouteOptimizationChargingStationFromJSONTyped,
     RouteOptimizationChargingStationToJSON,
+    RouteOptimizationChargingStationToJSONTyped,
 } from './RouteOptimizationChargingStation';
 import type { RouteOptimizationLayoverCondition } from './RouteOptimizationLayoverCondition';
 import {
     RouteOptimizationLayoverConditionFromJSON,
     RouteOptimizationLayoverConditionFromJSONTyped,
     RouteOptimizationLayoverConditionToJSON,
+    RouteOptimizationLayoverConditionToJSONTyped,
 } from './RouteOptimizationLayoverCondition';
-import type { RouteOptimizationStopProperties } from './RouteOptimizationStopProperties';
-import {
-    RouteOptimizationStopPropertiesFromJSON,
-    RouteOptimizationStopPropertiesFromJSONTyped,
-    RouteOptimizationStopPropertiesToJSON,
-} from './RouteOptimizationStopProperties';
 
 /**
  * A specific location where goods have to be picked up or delivered, layovers can be scheduled, or vehicles are located.
@@ -100,13 +104,15 @@ export interface RouteOptimizationLocation {
     annotations?: Array<RouteOptimizationAnnotation>;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationLocation interface.
  */
-export function instanceOfRouteOptimizationLocation(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('latitude' in value)) return false;
-    if (!('longitude' in value)) return false;
+export function instanceOfRouteOptimizationLocation(value: object): value is RouteOptimizationLocation {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('latitude' in value) || value['latitude'] === undefined) return false;
+    if (!('longitude' in value) || value['longitude'] === undefined) return false;
     return true;
 }
 
@@ -132,10 +138,15 @@ export function RouteOptimizationLocationFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationLocationToJSON(value?: RouteOptimizationLocation | null): any {
+export function RouteOptimizationLocationToJSON(json: any): RouteOptimizationLocation {
+    return RouteOptimizationLocationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLocationToJSONTyped(value?: RouteOptimizationLocation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

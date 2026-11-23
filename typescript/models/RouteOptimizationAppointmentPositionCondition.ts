@@ -26,7 +26,14 @@ export type RouteOptimizationAppointmentPositionCondition = typeof RouteOptimiza
 
 
 export function instanceOfRouteOptimizationAppointmentPositionCondition(value: any): boolean {
-    return Object.values(RouteOptimizationAppointmentPositionCondition).includes(value);
+    for (const key in RouteOptimizationAppointmentPositionCondition) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationAppointmentPositionCondition, key)) {
+            if (RouteOptimizationAppointmentPositionCondition[key as keyof typeof RouteOptimizationAppointmentPositionCondition] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationAppointmentPositionConditionFromJSON(json: any): RouteOptimizationAppointmentPositionCondition {
@@ -39,5 +46,9 @@ export function RouteOptimizationAppointmentPositionConditionFromJSONTyped(json:
 
 export function RouteOptimizationAppointmentPositionConditionToJSON(value?: RouteOptimizationAppointmentPositionCondition | null): any {
     return value as any;
+}
+
+export function RouteOptimizationAppointmentPositionConditionToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationAppointmentPositionCondition {
+    return value as RouteOptimizationAppointmentPositionCondition;
 }
 

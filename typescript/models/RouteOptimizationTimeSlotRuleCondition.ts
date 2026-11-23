@@ -18,6 +18,7 @@ import {
     RouteOptimizationAppointmentPositionConditionFromJSON,
     RouteOptimizationAppointmentPositionConditionFromJSONTyped,
     RouteOptimizationAppointmentPositionConditionToJSON,
+    RouteOptimizationAppointmentPositionConditionToJSONTyped,
 } from './RouteOptimizationAppointmentPositionCondition';
 
 /**
@@ -46,10 +47,12 @@ export interface RouteOptimizationTimeSlotRuleCondition {
     appointmentPosition?: RouteOptimizationAppointmentPositionCondition;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationTimeSlotRuleCondition interface.
  */
-export function instanceOfRouteOptimizationTimeSlotRuleCondition(value: object): boolean {
+export function instanceOfRouteOptimizationTimeSlotRuleCondition(value: object): value is RouteOptimizationTimeSlotRuleCondition {
     return true;
 }
 
@@ -69,10 +72,15 @@ export function RouteOptimizationTimeSlotRuleConditionFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationTimeSlotRuleConditionToJSON(value?: RouteOptimizationTimeSlotRuleCondition | null): any {
+export function RouteOptimizationTimeSlotRuleConditionToJSON(json: any): RouteOptimizationTimeSlotRuleCondition {
+    return RouteOptimizationTimeSlotRuleConditionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTimeSlotRuleConditionToJSONTyped(value?: RouteOptimizationTimeSlotRuleCondition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'timeSlotCategory': value['timeSlotCategory'],

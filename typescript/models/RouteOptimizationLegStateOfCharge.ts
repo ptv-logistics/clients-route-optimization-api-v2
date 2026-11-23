@@ -36,7 +36,7 @@ export interface RouteOptimizationLegStateOfCharge {
 /**
  * Check if a given object implements the RouteOptimizationLegStateOfCharge interface.
  */
-export function instanceOfRouteOptimizationLegStateOfCharge(value: object): boolean {
+export function instanceOfRouteOptimizationLegStateOfCharge(value: object): value is RouteOptimizationLegStateOfCharge {
     return true;
 }
 
@@ -55,10 +55,15 @@ export function RouteOptimizationLegStateOfChargeFromJSONTyped(json: any, ignore
     };
 }
 
-export function RouteOptimizationLegStateOfChargeToJSON(value?: RouteOptimizationLegStateOfCharge | null): any {
+export function RouteOptimizationLegStateOfChargeToJSON(json: any): RouteOptimizationLegStateOfCharge {
+    return RouteOptimizationLegStateOfChargeToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLegStateOfChargeToJSONTyped(value?: RouteOptimizationLegStateOfCharge | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'departure': value['departure'],

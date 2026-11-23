@@ -13,36 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationOverstopCost } from './RouteOptimizationOverstopCost';
+import {
+    RouteOptimizationOverstopCostFromJSON,
+    RouteOptimizationOverstopCostFromJSONTyped,
+    RouteOptimizationOverstopCostToJSON,
+    RouteOptimizationOverstopCostToJSONTyped,
+} from './RouteOptimizationOverstopCost';
+import type { RouteOptimizationRepositioningEffortCost } from './RouteOptimizationRepositioningEffortCost';
+import {
+    RouteOptimizationRepositioningEffortCostFromJSON,
+    RouteOptimizationRepositioningEffortCostFromJSONTyped,
+    RouteOptimizationRepositioningEffortCostToJSON,
+    RouteOptimizationRepositioningEffortCostToJSONTyped,
+} from './RouteOptimizationRepositioningEffortCost';
+import type { RouteOptimizationOvertimeCost } from './RouteOptimizationOvertimeCost';
+import {
+    RouteOptimizationOvertimeCostFromJSON,
+    RouteOptimizationOvertimeCostFromJSONTyped,
+    RouteOptimizationOvertimeCostToJSON,
+    RouteOptimizationOvertimeCostToJSONTyped,
+} from './RouteOptimizationOvertimeCost';
 import type { RouteOptimizationOverdistanceCost } from './RouteOptimizationOverdistanceCost';
 import {
     RouteOptimizationOverdistanceCostFromJSON,
     RouteOptimizationOverdistanceCostFromJSONTyped,
     RouteOptimizationOverdistanceCostToJSON,
+    RouteOptimizationOverdistanceCostToJSONTyped,
 } from './RouteOptimizationOverdistanceCost';
 import type { RouteOptimizationOverloadCost } from './RouteOptimizationOverloadCost';
 import {
     RouteOptimizationOverloadCostFromJSON,
     RouteOptimizationOverloadCostFromJSONTyped,
     RouteOptimizationOverloadCostToJSON,
+    RouteOptimizationOverloadCostToJSONTyped,
 } from './RouteOptimizationOverloadCost';
-import type { RouteOptimizationOverstopCost } from './RouteOptimizationOverstopCost';
-import {
-    RouteOptimizationOverstopCostFromJSON,
-    RouteOptimizationOverstopCostFromJSONTyped,
-    RouteOptimizationOverstopCostToJSON,
-} from './RouteOptimizationOverstopCost';
-import type { RouteOptimizationOvertimeCost } from './RouteOptimizationOvertimeCost';
-import {
-    RouteOptimizationOvertimeCostFromJSON,
-    RouteOptimizationOvertimeCostFromJSONTyped,
-    RouteOptimizationOvertimeCostToJSON,
-} from './RouteOptimizationOvertimeCost';
-import type { RouteOptimizationRepositioningEffortCost } from './RouteOptimizationRepositioningEffortCost';
-import {
-    RouteOptimizationRepositioningEffortCostFromJSON,
-    RouteOptimizationRepositioningEffortCostFromJSONTyped,
-    RouteOptimizationRepositioningEffortCostToJSON,
-} from './RouteOptimizationRepositioningEffortCost';
 
 /**
  * Defines the costs charged for every route the resource is assigned to, and the costs that depend on how far an individual route exceeds a threshold. The costs of each resource are evaluated separately for every route it is assigned to: when several resources are assigned to the same route, each of them charges its own costs, which are added to those of the vehicle in the costs of the route.
@@ -104,7 +109,7 @@ export interface RouteOptimizationResourceRouteCosts {
 /**
  * Check if a given object implements the RouteOptimizationResourceRouteCosts interface.
  */
-export function instanceOfRouteOptimizationResourceRouteCosts(value: object): boolean {
+export function instanceOfRouteOptimizationResourceRouteCosts(value: object): value is RouteOptimizationResourceRouteCosts {
     return true;
 }
 
@@ -129,10 +134,15 @@ export function RouteOptimizationResourceRouteCostsFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationResourceRouteCostsToJSON(value?: RouteOptimizationResourceRouteCosts | null): any {
+export function RouteOptimizationResourceRouteCostsToJSON(json: any): RouteOptimizationResourceRouteCosts {
+    return RouteOptimizationResourceRouteCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceRouteCostsToJSONTyped(value?: RouteOptimizationResourceRouteCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'perHour': value['perHour'],

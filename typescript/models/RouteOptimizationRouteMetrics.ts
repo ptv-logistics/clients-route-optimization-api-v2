@@ -13,23 +13,26 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationRouteCosts } from './RouteOptimizationRouteCosts';
-import {
-    RouteOptimizationRouteCostsFromJSON,
-    RouteOptimizationRouteCostsFromJSONTyped,
-    RouteOptimizationRouteCostsToJSON,
-} from './RouteOptimizationRouteCosts';
 import type { RouteOptimizationRouteDurations } from './RouteOptimizationRouteDurations';
 import {
     RouteOptimizationRouteDurationsFromJSON,
     RouteOptimizationRouteDurationsFromJSONTyped,
     RouteOptimizationRouteDurationsToJSON,
+    RouteOptimizationRouteDurationsToJSONTyped,
 } from './RouteOptimizationRouteDurations';
+import type { RouteOptimizationRouteCosts } from './RouteOptimizationRouteCosts';
+import {
+    RouteOptimizationRouteCostsFromJSON,
+    RouteOptimizationRouteCostsFromJSONTyped,
+    RouteOptimizationRouteCostsToJSON,
+    RouteOptimizationRouteCostsToJSONTyped,
+} from './RouteOptimizationRouteCosts';
 import type { RouteOptimizationVehicleUtilization } from './RouteOptimizationVehicleUtilization';
 import {
     RouteOptimizationVehicleUtilizationFromJSON,
     RouteOptimizationVehicleUtilizationFromJSONTyped,
     RouteOptimizationVehicleUtilizationToJSON,
+    RouteOptimizationVehicleUtilizationToJSONTyped,
 } from './RouteOptimizationVehicleUtilization';
 
 /**
@@ -93,7 +96,7 @@ export interface RouteOptimizationRouteMetrics {
 /**
  * Check if a given object implements the RouteOptimizationRouteMetrics interface.
  */
-export function instanceOfRouteOptimizationRouteMetrics(value: object): boolean {
+export function instanceOfRouteOptimizationRouteMetrics(value: object): value is RouteOptimizationRouteMetrics {
     return true;
 }
 
@@ -118,10 +121,15 @@ export function RouteOptimizationRouteMetricsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationRouteMetricsToJSON(value?: RouteOptimizationRouteMetrics | null): any {
+export function RouteOptimizationRouteMetricsToJSON(json: any): RouteOptimizationRouteMetrics {
+    return RouteOptimizationRouteMetricsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteMetricsToJSONTyped(value?: RouteOptimizationRouteMetrics | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'numberOfStops': value['numberOfStops'],

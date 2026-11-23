@@ -36,9 +36,9 @@ export interface RouteOptimizationLoad {
 /**
  * Check if a given object implements the RouteOptimizationLoad interface.
  */
-export function instanceOfRouteOptimizationLoad(value: object): boolean {
-    if (!('dimension' in value)) return false;
-    if (!('value' in value)) return false;
+export function instanceOfRouteOptimizationLoad(value: object): value is RouteOptimizationLoad {
+    if (!('dimension' in value) || value['dimension'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +57,15 @@ export function RouteOptimizationLoadFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function RouteOptimizationLoadToJSON(value?: RouteOptimizationLoad | null): any {
+export function RouteOptimizationLoadToJSON(json: any): RouteOptimizationLoad {
+    return RouteOptimizationLoadToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLoadToJSONTyped(value?: RouteOptimizationLoad | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'dimension': value['dimension'],

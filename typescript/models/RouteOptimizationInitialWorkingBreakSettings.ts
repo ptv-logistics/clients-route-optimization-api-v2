@@ -36,9 +36,9 @@ export interface RouteOptimizationInitialWorkingBreakSettings {
 /**
  * Check if a given object implements the RouteOptimizationInitialWorkingBreakSettings interface.
  */
-export function instanceOfRouteOptimizationInitialWorkingBreakSettings(value: object): boolean {
-    if (!('maximumWorkingDuration' in value)) return false;
-    if (!('minimumBreakDurations' in value)) return false;
+export function instanceOfRouteOptimizationInitialWorkingBreakSettings(value: object): value is RouteOptimizationInitialWorkingBreakSettings {
+    if (!('maximumWorkingDuration' in value) || value['maximumWorkingDuration'] === undefined) return false;
+    if (!('minimumBreakDurations' in value) || value['minimumBreakDurations'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +57,15 @@ export function RouteOptimizationInitialWorkingBreakSettingsFromJSONTyped(json: 
     };
 }
 
-export function RouteOptimizationInitialWorkingBreakSettingsToJSON(value?: RouteOptimizationInitialWorkingBreakSettings | null): any {
+export function RouteOptimizationInitialWorkingBreakSettingsToJSON(json: any): RouteOptimizationInitialWorkingBreakSettings {
+    return RouteOptimizationInitialWorkingBreakSettingsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationInitialWorkingBreakSettingsToJSONTyped(value?: RouteOptimizationInitialWorkingBreakSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'maximumWorkingDuration': value['maximumWorkingDuration'],

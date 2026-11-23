@@ -18,6 +18,7 @@ import {
     RouteOptimizationTaskGroupConstraintFromJSON,
     RouteOptimizationTaskGroupConstraintFromJSONTyped,
     RouteOptimizationTaskGroupConstraintToJSON,
+    RouteOptimizationTaskGroupConstraintToJSONTyped,
 } from './RouteOptimizationTaskGroupConstraint';
 
 /**
@@ -40,12 +41,14 @@ export interface RouteOptimizationTaskGroup {
     constraint: RouteOptimizationTaskGroupConstraint;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationTaskGroup interface.
  */
-export function instanceOfRouteOptimizationTaskGroup(value: object): boolean {
-    if (!('taskCategory' in value)) return false;
-    if (!('constraint' in value)) return false;
+export function instanceOfRouteOptimizationTaskGroup(value: object): value is RouteOptimizationTaskGroup {
+    if (!('taskCategory' in value) || value['taskCategory'] === undefined) return false;
+    if (!('constraint' in value) || value['constraint'] === undefined) return false;
     return true;
 }
 
@@ -64,10 +67,15 @@ export function RouteOptimizationTaskGroupFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function RouteOptimizationTaskGroupToJSON(value?: RouteOptimizationTaskGroup | null): any {
+export function RouteOptimizationTaskGroupToJSON(json: any): RouteOptimizationTaskGroup {
+    return RouteOptimizationTaskGroupToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskGroupToJSONTyped(value?: RouteOptimizationTaskGroup | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'taskCategory': value['taskCategory'],

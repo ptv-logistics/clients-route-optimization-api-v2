@@ -36,9 +36,9 @@ export interface RouteOptimizationLoadBatteryConsumption {
 /**
  * Check if a given object implements the RouteOptimizationLoadBatteryConsumption interface.
  */
-export function instanceOfRouteOptimizationLoadBatteryConsumption(value: object): boolean {
-    if (!('dimension' in value)) return false;
-    if (!('perUnitPerHundredKilometers' in value)) return false;
+export function instanceOfRouteOptimizationLoadBatteryConsumption(value: object): value is RouteOptimizationLoadBatteryConsumption {
+    if (!('dimension' in value) || value['dimension'] === undefined) return false;
+    if (!('perUnitPerHundredKilometers' in value) || value['perUnitPerHundredKilometers'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +57,15 @@ export function RouteOptimizationLoadBatteryConsumptionFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationLoadBatteryConsumptionToJSON(value?: RouteOptimizationLoadBatteryConsumption | null): any {
+export function RouteOptimizationLoadBatteryConsumptionToJSON(json: any): RouteOptimizationLoadBatteryConsumption {
+    return RouteOptimizationLoadBatteryConsumptionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLoadBatteryConsumptionToJSONTyped(value?: RouteOptimizationLoadBatteryConsumption | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'dimension': value['dimension'],

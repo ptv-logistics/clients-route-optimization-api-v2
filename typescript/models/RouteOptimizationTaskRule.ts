@@ -18,12 +18,14 @@ import {
     RouteOptimizationDurationModifierFromJSON,
     RouteOptimizationDurationModifierFromJSONTyped,
     RouteOptimizationDurationModifierToJSON,
+    RouteOptimizationDurationModifierToJSONTyped,
 } from './RouteOptimizationDurationModifier';
 import type { RouteOptimizationTaskRuleCondition } from './RouteOptimizationTaskRuleCondition';
 import {
     RouteOptimizationTaskRuleConditionFromJSON,
     RouteOptimizationTaskRuleConditionFromJSONTyped,
     RouteOptimizationTaskRuleConditionToJSON,
+    RouteOptimizationTaskRuleConditionToJSONTyped,
 } from './RouteOptimizationTaskRuleCondition';
 
 /**
@@ -49,9 +51,9 @@ export interface RouteOptimizationTaskRule {
 /**
  * Check if a given object implements the RouteOptimizationTaskRule interface.
  */
-export function instanceOfRouteOptimizationTaskRule(value: object): boolean {
-    if (!('conditions' in value)) return false;
-    if (!('duration' in value)) return false;
+export function instanceOfRouteOptimizationTaskRule(value: object): value is RouteOptimizationTaskRule {
+    if (!('conditions' in value) || value['conditions'] === undefined) return false;
+    if (!('duration' in value) || value['duration'] === undefined) return false;
     return true;
 }
 
@@ -70,10 +72,15 @@ export function RouteOptimizationTaskRuleFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationTaskRuleToJSON(value?: RouteOptimizationTaskRule | null): any {
+export function RouteOptimizationTaskRuleToJSON(json: any): RouteOptimizationTaskRule {
+    return RouteOptimizationTaskRuleToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskRuleToJSONTyped(value?: RouteOptimizationTaskRule | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'conditions': ((value['conditions'] as Array<any>).map(RouteOptimizationTaskRuleConditionToJSON)),

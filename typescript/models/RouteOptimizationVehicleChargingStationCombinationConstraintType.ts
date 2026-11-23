@@ -29,7 +29,14 @@ export type RouteOptimizationVehicleChargingStationCombinationConstraintType = t
 
 
 export function instanceOfRouteOptimizationVehicleChargingStationCombinationConstraintType(value: any): boolean {
-    return Object.values(RouteOptimizationVehicleChargingStationCombinationConstraintType).includes(value);
+    for (const key in RouteOptimizationVehicleChargingStationCombinationConstraintType) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationVehicleChargingStationCombinationConstraintType, key)) {
+            if (RouteOptimizationVehicleChargingStationCombinationConstraintType[key as keyof typeof RouteOptimizationVehicleChargingStationCombinationConstraintType] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationVehicleChargingStationCombinationConstraintTypeFromJSON(json: any): RouteOptimizationVehicleChargingStationCombinationConstraintType {
@@ -42,5 +49,9 @@ export function RouteOptimizationVehicleChargingStationCombinationConstraintType
 
 export function RouteOptimizationVehicleChargingStationCombinationConstraintTypeToJSON(value?: RouteOptimizationVehicleChargingStationCombinationConstraintType | null): any {
     return value as any;
+}
+
+export function RouteOptimizationVehicleChargingStationCombinationConstraintTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationVehicleChargingStationCombinationConstraintType {
+    return value as RouteOptimizationVehicleChargingStationCombinationConstraintType;
 }
 

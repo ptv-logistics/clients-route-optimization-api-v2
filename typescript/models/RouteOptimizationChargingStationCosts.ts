@@ -30,7 +30,7 @@ export interface RouteOptimizationChargingStationCosts {
 /**
  * Check if a given object implements the RouteOptimizationChargingStationCosts interface.
  */
-export function instanceOfRouteOptimizationChargingStationCosts(value: object): boolean {
+export function instanceOfRouteOptimizationChargingStationCosts(value: object): value is RouteOptimizationChargingStationCosts {
     return true;
 }
 
@@ -48,10 +48,15 @@ export function RouteOptimizationChargingStationCostsFromJSONTyped(json: any, ig
     };
 }
 
-export function RouteOptimizationChargingStationCostsToJSON(value?: RouteOptimizationChargingStationCosts | null): any {
+export function RouteOptimizationChargingStationCostsToJSON(json: any): RouteOptimizationChargingStationCosts {
+    return RouteOptimizationChargingStationCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationChargingStationCostsToJSONTyped(value?: RouteOptimizationChargingStationCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'perKilowattHour': value['perKilowattHour'],

@@ -42,10 +42,10 @@ export interface RouteOptimizationLegLoad {
 /**
  * Check if a given object implements the RouteOptimizationLegLoad interface.
  */
-export function instanceOfRouteOptimizationLegLoad(value: object): boolean {
-    if (!('dimension' in value)) return false;
-    if (!('absolute' in value)) return false;
-    if (!('relative' in value)) return false;
+export function instanceOfRouteOptimizationLegLoad(value: object): value is RouteOptimizationLegLoad {
+    if (!('dimension' in value) || value['dimension'] === undefined) return false;
+    if (!('absolute' in value) || value['absolute'] === undefined) return false;
+    if (!('relative' in value) || value['relative'] === undefined) return false;
     return true;
 }
 
@@ -65,10 +65,15 @@ export function RouteOptimizationLegLoadFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RouteOptimizationLegLoadToJSON(value?: RouteOptimizationLegLoad | null): any {
+export function RouteOptimizationLegLoadToJSON(json: any): RouteOptimizationLegLoad {
+    return RouteOptimizationLegLoadToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLegLoadToJSONTyped(value?: RouteOptimizationLegLoad | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'dimension': value['dimension'],

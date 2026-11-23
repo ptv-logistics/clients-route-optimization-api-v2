@@ -18,6 +18,7 @@ import {
     RouteOptimizationRevisionSummaryFromJSON,
     RouteOptimizationRevisionSummaryFromJSONTyped,
     RouteOptimizationRevisionSummaryToJSON,
+    RouteOptimizationRevisionSummaryToJSONTyped,
 } from './RouteOptimizationRevisionSummary';
 
 /**
@@ -49,7 +50,7 @@ export interface RouteOptimizationRevisionSummaries {
 /**
  * Check if a given object implements the RouteOptimizationRevisionSummaries interface.
  */
-export function instanceOfRouteOptimizationRevisionSummaries(value: object): boolean {
+export function instanceOfRouteOptimizationRevisionSummaries(value: object): value is RouteOptimizationRevisionSummaries {
     return true;
 }
 
@@ -69,10 +70,15 @@ export function RouteOptimizationRevisionSummariesFromJSONTyped(json: any, ignor
     };
 }
 
-export function RouteOptimizationRevisionSummariesToJSON(value?: RouteOptimizationRevisionSummaries | null): any {
+export function RouteOptimizationRevisionSummariesToJSON(json: any): RouteOptimizationRevisionSummaries {
+    return RouteOptimizationRevisionSummariesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRevisionSummariesToJSONTyped(value?: RouteOptimizationRevisionSummaries | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'currentRevision': RouteOptimizationRevisionSummaryToJSON(value['currentRevision']),

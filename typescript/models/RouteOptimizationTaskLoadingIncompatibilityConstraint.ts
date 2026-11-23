@@ -42,9 +42,9 @@ export interface RouteOptimizationTaskLoadingIncompatibilityConstraint {
 /**
  * Check if a given object implements the RouteOptimizationTaskLoadingIncompatibilityConstraint interface.
  */
-export function instanceOfRouteOptimizationTaskLoadingIncompatibilityConstraint(value: object): boolean {
-    if (!('loadedOrderCategory' in value)) return false;
-    if (!('forbiddenTaskCategory' in value)) return false;
+export function instanceOfRouteOptimizationTaskLoadingIncompatibilityConstraint(value: object): value is RouteOptimizationTaskLoadingIncompatibilityConstraint {
+    if (!('loadedOrderCategory' in value) || value['loadedOrderCategory'] === undefined) return false;
+    if (!('forbiddenTaskCategory' in value) || value['forbiddenTaskCategory'] === undefined) return false;
     return true;
 }
 
@@ -64,10 +64,15 @@ export function RouteOptimizationTaskLoadingIncompatibilityConstraintFromJSONTyp
     };
 }
 
-export function RouteOptimizationTaskLoadingIncompatibilityConstraintToJSON(value?: RouteOptimizationTaskLoadingIncompatibilityConstraint | null): any {
+export function RouteOptimizationTaskLoadingIncompatibilityConstraintToJSON(json: any): RouteOptimizationTaskLoadingIncompatibilityConstraint {
+    return RouteOptimizationTaskLoadingIncompatibilityConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskLoadingIncompatibilityConstraintToJSONTyped(value?: RouteOptimizationTaskLoadingIncompatibilityConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'loadedOrderCategory': value['loadedOrderCategory'],

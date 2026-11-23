@@ -18,6 +18,7 @@ import {
     RouteOptimizationRouteReconstructionPolicyFromJSON,
     RouteOptimizationRouteReconstructionPolicyFromJSONTyped,
     RouteOptimizationRouteReconstructionPolicyToJSON,
+    RouteOptimizationRouteReconstructionPolicyToJSONTyped,
 } from './RouteOptimizationRouteReconstructionPolicy';
 
 /**
@@ -43,9 +44,9 @@ export interface RouteOptimizationRouteReconstructionStructure {
 /**
  * Check if a given object implements the RouteOptimizationRouteReconstructionStructure interface.
  */
-export function instanceOfRouteOptimizationRouteReconstructionStructure(value: object): boolean {
-    if (!('vehicleId' in value)) return false;
-    if (!('reconstructionPolicy' in value)) return false;
+export function instanceOfRouteOptimizationRouteReconstructionStructure(value: object): value is RouteOptimizationRouteReconstructionStructure {
+    if (!('vehicleId' in value) || value['vehicleId'] === undefined) return false;
+    if (!('reconstructionPolicy' in value) || value['reconstructionPolicy'] === undefined) return false;
     return true;
 }
 
@@ -64,10 +65,15 @@ export function RouteOptimizationRouteReconstructionStructureFromJSONTyped(json:
     };
 }
 
-export function RouteOptimizationRouteReconstructionStructureToJSON(value?: RouteOptimizationRouteReconstructionStructure | null): any {
+export function RouteOptimizationRouteReconstructionStructureToJSON(json: any): RouteOptimizationRouteReconstructionStructure {
+    return RouteOptimizationRouteReconstructionStructureToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteReconstructionStructureToJSONTyped(value?: RouteOptimizationRouteReconstructionStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vehicleId': value['vehicleId'],

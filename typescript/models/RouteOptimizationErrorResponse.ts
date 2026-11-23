@@ -18,6 +18,7 @@ import {
     RouteOptimizationCausingErrorFromJSON,
     RouteOptimizationCausingErrorFromJSONTyped,
     RouteOptimizationCausingErrorToJSON,
+    RouteOptimizationCausingErrorToJSONTyped,
 } from './RouteOptimizationCausingError';
 
 /**
@@ -119,10 +120,10 @@ export interface RouteOptimizationErrorResponse {
 /**
  * Check if a given object implements the RouteOptimizationErrorResponse interface.
  */
-export function instanceOfRouteOptimizationErrorResponse(value: object): boolean {
-    if (!('traceId' in value)) return false;
-    if (!('description' in value)) return false;
-    if (!('errorCode' in value)) return false;
+export function instanceOfRouteOptimizationErrorResponse(value: object): value is RouteOptimizationErrorResponse {
+    if (!('traceId' in value) || value['traceId'] === undefined) return false;
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('errorCode' in value) || value['errorCode'] === undefined) return false;
     return true;
 }
 
@@ -145,10 +146,15 @@ export function RouteOptimizationErrorResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationErrorResponseToJSON(value?: RouteOptimizationErrorResponse | null): any {
+export function RouteOptimizationErrorResponseToJSON(json: any): RouteOptimizationErrorResponse {
+    return RouteOptimizationErrorResponseToJSONTyped(json, false);
+}
+
+export function RouteOptimizationErrorResponseToJSONTyped(value?: RouteOptimizationErrorResponse | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'traceId': value['traceId'],

@@ -36,8 +36,8 @@ export interface RouteOptimizationOrderSchedulingIncompatibilityOption {
 /**
  * Check if a given object implements the RouteOptimizationOrderSchedulingIncompatibilityOption interface.
  */
-export function instanceOfRouteOptimizationOrderSchedulingIncompatibilityOption(value: object): boolean {
-    if (!('orderCategory' in value)) return false;
+export function instanceOfRouteOptimizationOrderSchedulingIncompatibilityOption(value: object): value is RouteOptimizationOrderSchedulingIncompatibilityOption {
+    if (!('orderCategory' in value) || value['orderCategory'] === undefined) return false;
     return true;
 }
 
@@ -56,10 +56,15 @@ export function RouteOptimizationOrderSchedulingIncompatibilityOptionFromJSONTyp
     };
 }
 
-export function RouteOptimizationOrderSchedulingIncompatibilityOptionToJSON(value?: RouteOptimizationOrderSchedulingIncompatibilityOption | null): any {
+export function RouteOptimizationOrderSchedulingIncompatibilityOptionToJSON(json: any): RouteOptimizationOrderSchedulingIncompatibilityOption {
+    return RouteOptimizationOrderSchedulingIncompatibilityOptionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderSchedulingIncompatibilityOptionToJSONTyped(value?: RouteOptimizationOrderSchedulingIncompatibilityOption | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderCategory': value['orderCategory'],

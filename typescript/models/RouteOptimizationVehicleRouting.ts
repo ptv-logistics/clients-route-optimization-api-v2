@@ -18,12 +18,14 @@ import {
     RouteOptimizationRoutingViolationStrategyFromJSON,
     RouteOptimizationRoutingViolationStrategyFromJSONTyped,
     RouteOptimizationRoutingViolationStrategyToJSON,
+    RouteOptimizationRoutingViolationStrategyToJSONTyped,
 } from './RouteOptimizationRoutingViolationStrategy';
 import type { RouteOptimizationTrafficMode } from './RouteOptimizationTrafficMode';
 import {
     RouteOptimizationTrafficModeFromJSON,
     RouteOptimizationTrafficModeFromJSONTyped,
     RouteOptimizationTrafficModeToJSON,
+    RouteOptimizationTrafficModeToJSONTyped,
 } from './RouteOptimizationTrafficMode';
 
 /**
@@ -59,11 +61,13 @@ export interface RouteOptimizationVehicleRouting {
     trafficMode?: RouteOptimizationTrafficMode;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationVehicleRouting interface.
  */
-export function instanceOfRouteOptimizationVehicleRouting(value: object): boolean {
-    if (!('profile' in value)) return false;
+export function instanceOfRouteOptimizationVehicleRouting(value: object): value is RouteOptimizationVehicleRouting {
+    if (!('profile' in value) || value['profile'] === undefined) return false;
     return true;
 }
 
@@ -84,10 +88,15 @@ export function RouteOptimizationVehicleRoutingFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationVehicleRoutingToJSON(value?: RouteOptimizationVehicleRouting | null): any {
+export function RouteOptimizationVehicleRoutingToJSON(json: any): RouteOptimizationVehicleRouting {
+    return RouteOptimizationVehicleRoutingToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleRoutingToJSONTyped(value?: RouteOptimizationVehicleRouting | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'profile': value['profile'],

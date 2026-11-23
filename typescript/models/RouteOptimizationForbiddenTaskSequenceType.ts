@@ -27,7 +27,14 @@ export type RouteOptimizationForbiddenTaskSequenceType = typeof RouteOptimizatio
 
 
 export function instanceOfRouteOptimizationForbiddenTaskSequenceType(value: any): boolean {
-    return Object.values(RouteOptimizationForbiddenTaskSequenceType).includes(value);
+    for (const key in RouteOptimizationForbiddenTaskSequenceType) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationForbiddenTaskSequenceType, key)) {
+            if (RouteOptimizationForbiddenTaskSequenceType[key as keyof typeof RouteOptimizationForbiddenTaskSequenceType] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationForbiddenTaskSequenceTypeFromJSON(json: any): RouteOptimizationForbiddenTaskSequenceType {
@@ -40,5 +47,9 @@ export function RouteOptimizationForbiddenTaskSequenceTypeFromJSONTyped(json: an
 
 export function RouteOptimizationForbiddenTaskSequenceTypeToJSON(value?: RouteOptimizationForbiddenTaskSequenceType | null): any {
     return value as any;
+}
+
+export function RouteOptimizationForbiddenTaskSequenceTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationForbiddenTaskSequenceType {
+    return value as RouteOptimizationForbiddenTaskSequenceType;
 }
 

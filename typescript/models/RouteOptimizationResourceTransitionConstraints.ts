@@ -30,7 +30,7 @@ export interface RouteOptimizationResourceTransitionConstraints {
 /**
  * Check if a given object implements the RouteOptimizationResourceTransitionConstraints interface.
  */
-export function instanceOfRouteOptimizationResourceTransitionConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationResourceTransitionConstraints(value: object): value is RouteOptimizationResourceTransitionConstraints {
     return true;
 }
 
@@ -48,10 +48,15 @@ export function RouteOptimizationResourceTransitionConstraintsFromJSONTyped(json
     };
 }
 
-export function RouteOptimizationResourceTransitionConstraintsToJSON(value?: RouteOptimizationResourceTransitionConstraints | null): any {
+export function RouteOptimizationResourceTransitionConstraintsToJSON(json: any): RouteOptimizationResourceTransitionConstraints {
+    return RouteOptimizationResourceTransitionConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceTransitionConstraintsToJSONTyped(value?: RouteOptimizationResourceTransitionConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'minimumDuration': value['minimumDuration'],

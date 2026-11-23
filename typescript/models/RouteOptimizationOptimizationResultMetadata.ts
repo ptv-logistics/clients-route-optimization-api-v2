@@ -18,6 +18,7 @@ import {
     RouteOptimizationAnnotationFromJSON,
     RouteOptimizationAnnotationFromJSONTyped,
     RouteOptimizationAnnotationToJSON,
+    RouteOptimizationAnnotationToJSONTyped,
 } from './RouteOptimizationAnnotation';
 
 /**
@@ -79,7 +80,7 @@ export interface RouteOptimizationOptimizationResultMetadata {
 /**
  * Check if a given object implements the RouteOptimizationOptimizationResultMetadata interface.
  */
-export function instanceOfRouteOptimizationOptimizationResultMetadata(value: object): boolean {
+export function instanceOfRouteOptimizationOptimizationResultMetadata(value: object): value is RouteOptimizationOptimizationResultMetadata {
     return true;
 }
 
@@ -104,19 +105,24 @@ export function RouteOptimizationOptimizationResultMetadataFromJSONTyped(json: a
     };
 }
 
-export function RouteOptimizationOptimizationResultMetadataToJSON(value?: RouteOptimizationOptimizationResultMetadata | null): any {
+export function RouteOptimizationOptimizationResultMetadataToJSON(json: any): RouteOptimizationOptimizationResultMetadata {
+    return RouteOptimizationOptimizationResultMetadataToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationResultMetadataToJSONTyped(value?: RouteOptimizationOptimizationResultMetadata | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'name': value['name'],
         'tags': value['tags'],
         'priority': value['priority'],
-        'created': value['created'] == null ? undefined : ((value['created']).toISOString()),
-        'started': value['started'] == null ? undefined : ((value['started']).toISOString()),
-        'finished': value['finished'] == null ? undefined : ((value['finished']).toISOString()),
-        'deletion': value['deletion'] == null ? undefined : ((value['deletion']).toISOString()),
+        'created': value['created'] == null ? value['created'] : value['created'].toISOString(),
+        'started': value['started'] == null ? value['started'] : value['started'].toISOString(),
+        'finished': value['finished'] == null ? value['finished'] : value['finished'].toISOString(),
+        'deletion': value['deletion'] == null ? value['deletion'] : value['deletion'].toISOString(),
         'annotations': value['annotations'] == null ? undefined : ((value['annotations'] as Array<any>).map(RouteOptimizationAnnotationToJSON)),
     };
 }

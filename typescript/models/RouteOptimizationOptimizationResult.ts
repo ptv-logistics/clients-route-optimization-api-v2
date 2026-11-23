@@ -13,54 +13,62 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationAssignedResource } from './RouteOptimizationAssignedResource';
-import {
-    RouteOptimizationAssignedResourceFromJSON,
-    RouteOptimizationAssignedResourceFromJSONTyped,
-    RouteOptimizationAssignedResourceToJSON,
-} from './RouteOptimizationAssignedResource';
 import type { RouteOptimizationMetrics } from './RouteOptimizationMetrics';
 import {
     RouteOptimizationMetricsFromJSON,
     RouteOptimizationMetricsFromJSONTyped,
     RouteOptimizationMetricsToJSON,
+    RouteOptimizationMetricsToJSONTyped,
 } from './RouteOptimizationMetrics';
-import type { RouteOptimizationOptimizationResultMetadata } from './RouteOptimizationOptimizationResultMetadata';
-import {
-    RouteOptimizationOptimizationResultMetadataFromJSON,
-    RouteOptimizationOptimizationResultMetadataFromJSONTyped,
-    RouteOptimizationOptimizationResultMetadataToJSON,
-} from './RouteOptimizationOptimizationResultMetadata';
 import type { RouteOptimizationOptimizationStatus } from './RouteOptimizationOptimizationStatus';
 import {
     RouteOptimizationOptimizationStatusFromJSON,
     RouteOptimizationOptimizationStatusFromJSONTyped,
     RouteOptimizationOptimizationStatusToJSON,
+    RouteOptimizationOptimizationStatusToJSONTyped,
 } from './RouteOptimizationOptimizationStatus';
+import type { RouteOptimizationViolation } from './RouteOptimizationViolation';
+import {
+    RouteOptimizationViolationFromJSON,
+    RouteOptimizationViolationFromJSONTyped,
+    RouteOptimizationViolationToJSON,
+    RouteOptimizationViolationToJSONTyped,
+} from './RouteOptimizationViolation';
+import type { RouteOptimizationAssignedResource } from './RouteOptimizationAssignedResource';
+import {
+    RouteOptimizationAssignedResourceFromJSON,
+    RouteOptimizationAssignedResourceFromJSONTyped,
+    RouteOptimizationAssignedResourceToJSON,
+    RouteOptimizationAssignedResourceToJSONTyped,
+} from './RouteOptimizationAssignedResource';
+import type { RouteOptimizationWarning } from './RouteOptimizationWarning';
+import {
+    RouteOptimizationWarningFromJSON,
+    RouteOptimizationWarningFromJSONTyped,
+    RouteOptimizationWarningToJSON,
+    RouteOptimizationWarningToJSONTyped,
+} from './RouteOptimizationWarning';
 import type { RouteOptimizationRoute } from './RouteOptimizationRoute';
 import {
     RouteOptimizationRouteFromJSON,
     RouteOptimizationRouteFromJSONTyped,
     RouteOptimizationRouteToJSON,
+    RouteOptimizationRouteToJSONTyped,
 } from './RouteOptimizationRoute';
 import type { RouteOptimizationUnscheduledOrder } from './RouteOptimizationUnscheduledOrder';
 import {
     RouteOptimizationUnscheduledOrderFromJSON,
     RouteOptimizationUnscheduledOrderFromJSONTyped,
     RouteOptimizationUnscheduledOrderToJSON,
+    RouteOptimizationUnscheduledOrderToJSONTyped,
 } from './RouteOptimizationUnscheduledOrder';
-import type { RouteOptimizationViolation } from './RouteOptimizationViolation';
+import type { RouteOptimizationOptimizationResultMetadata } from './RouteOptimizationOptimizationResultMetadata';
 import {
-    RouteOptimizationViolationFromJSON,
-    RouteOptimizationViolationFromJSONTyped,
-    RouteOptimizationViolationToJSON,
-} from './RouteOptimizationViolation';
-import type { RouteOptimizationWarning } from './RouteOptimizationWarning';
-import {
-    RouteOptimizationWarningFromJSON,
-    RouteOptimizationWarningFromJSONTyped,
-    RouteOptimizationWarningToJSON,
-} from './RouteOptimizationWarning';
+    RouteOptimizationOptimizationResultMetadataFromJSON,
+    RouteOptimizationOptimizationResultMetadataFromJSONTyped,
+    RouteOptimizationOptimizationResultMetadataToJSON,
+    RouteOptimizationOptimizationResultMetadataToJSONTyped,
+} from './RouteOptimizationOptimizationResultMetadata';
 
 /**
  * The current result of the optimization.
@@ -142,12 +150,14 @@ export interface RouteOptimizationOptimizationResult {
     warnings?: Array<RouteOptimizationWarning>;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationOptimizationResult interface.
  */
-export function instanceOfRouteOptimizationOptimizationResult(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('status' in value)) return false;
+export function instanceOfRouteOptimizationOptimizationResult(value: object): value is RouteOptimizationOptimizationResult {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('status' in value) || value['status'] === undefined) return false;
     return true;
 }
 
@@ -176,10 +186,15 @@ export function RouteOptimizationOptimizationResultFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationOptimizationResultToJSON(value?: RouteOptimizationOptimizationResult | null): any {
+export function RouteOptimizationOptimizationResultToJSON(json: any): RouteOptimizationOptimizationResult {
+    return RouteOptimizationOptimizationResultToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationResultToJSONTyped(value?: RouteOptimizationOptimizationResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

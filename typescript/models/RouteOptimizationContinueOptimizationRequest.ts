@@ -18,12 +18,14 @@ import {
     RouteOptimizationOptimizationSettingsFromJSON,
     RouteOptimizationOptimizationSettingsFromJSONTyped,
     RouteOptimizationOptimizationSettingsToJSON,
+    RouteOptimizationOptimizationSettingsToJSONTyped,
 } from './RouteOptimizationOptimizationSettings';
 import type { RouteOptimizationRouteReconstructionStructure } from './RouteOptimizationRouteReconstructionStructure';
 import {
     RouteOptimizationRouteReconstructionStructureFromJSON,
     RouteOptimizationRouteReconstructionStructureFromJSONTyped,
     RouteOptimizationRouteReconstructionStructureToJSON,
+    RouteOptimizationRouteReconstructionStructureToJSONTyped,
 } from './RouteOptimizationRouteReconstructionStructure';
 
 /**
@@ -49,8 +51,8 @@ export interface RouteOptimizationContinueOptimizationRequest {
 /**
  * Check if a given object implements the RouteOptimizationContinueOptimizationRequest interface.
  */
-export function instanceOfRouteOptimizationContinueOptimizationRequest(value: object): boolean {
-    if (!('settings' in value)) return false;
+export function instanceOfRouteOptimizationContinueOptimizationRequest(value: object): value is RouteOptimizationContinueOptimizationRequest {
+    if (!('settings' in value) || value['settings'] === undefined) return false;
     return true;
 }
 
@@ -69,10 +71,15 @@ export function RouteOptimizationContinueOptimizationRequestFromJSONTyped(json: 
     };
 }
 
-export function RouteOptimizationContinueOptimizationRequestToJSON(value?: RouteOptimizationContinueOptimizationRequest | null): any {
+export function RouteOptimizationContinueOptimizationRequestToJSON(json: any): RouteOptimizationContinueOptimizationRequest {
+    return RouteOptimizationContinueOptimizationRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationContinueOptimizationRequestToJSONTyped(value?: RouteOptimizationContinueOptimizationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'settings': RouteOptimizationOptimizationSettingsToJSON(value['settings']),

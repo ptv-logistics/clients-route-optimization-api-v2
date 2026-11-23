@@ -28,7 +28,14 @@ export type RouteOptimizationLayoverCondition = typeof RouteOptimizationLayoverC
 
 
 export function instanceOfRouteOptimizationLayoverCondition(value: any): boolean {
-    return Object.values(RouteOptimizationLayoverCondition).includes(value);
+    for (const key in RouteOptimizationLayoverCondition) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationLayoverCondition, key)) {
+            if (RouteOptimizationLayoverCondition[key as keyof typeof RouteOptimizationLayoverCondition] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationLayoverConditionFromJSON(json: any): RouteOptimizationLayoverCondition {
@@ -41,5 +48,9 @@ export function RouteOptimizationLayoverConditionFromJSONTyped(json: any, ignore
 
 export function RouteOptimizationLayoverConditionToJSON(value?: RouteOptimizationLayoverCondition | null): any {
     return value as any;
+}
+
+export function RouteOptimizationLayoverConditionToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationLayoverCondition {
+    return value as RouteOptimizationLayoverCondition;
 }
 

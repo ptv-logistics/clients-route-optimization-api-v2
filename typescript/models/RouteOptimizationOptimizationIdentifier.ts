@@ -30,7 +30,7 @@ export interface RouteOptimizationOptimizationIdentifier {
 /**
  * Check if a given object implements the RouteOptimizationOptimizationIdentifier interface.
  */
-export function instanceOfRouteOptimizationOptimizationIdentifier(value: object): boolean {
+export function instanceOfRouteOptimizationOptimizationIdentifier(value: object): value is RouteOptimizationOptimizationIdentifier {
     return true;
 }
 
@@ -48,10 +48,15 @@ export function RouteOptimizationOptimizationIdentifierFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationOptimizationIdentifierToJSON(value?: RouteOptimizationOptimizationIdentifier | null): any {
+export function RouteOptimizationOptimizationIdentifierToJSON(json: any): RouteOptimizationOptimizationIdentifier {
+    return RouteOptimizationOptimizationIdentifierToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationIdentifierToJSONTyped(value?: RouteOptimizationOptimizationIdentifier | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

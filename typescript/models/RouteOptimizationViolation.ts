@@ -18,6 +18,7 @@ import {
     RouteOptimizationViolationCodeFromJSON,
     RouteOptimizationViolationCodeFromJSONTyped,
     RouteOptimizationViolationCodeToJSON,
+    RouteOptimizationViolationCodeToJSONTyped,
 } from './RouteOptimizationViolationCode';
 
 /**
@@ -46,10 +47,12 @@ export interface RouteOptimizationViolation {
     paths?: Array<string>;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationViolation interface.
  */
-export function instanceOfRouteOptimizationViolation(value: object): boolean {
+export function instanceOfRouteOptimizationViolation(value: object): value is RouteOptimizationViolation {
     return true;
 }
 
@@ -69,10 +72,15 @@ export function RouteOptimizationViolationFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function RouteOptimizationViolationToJSON(value?: RouteOptimizationViolation | null): any {
+export function RouteOptimizationViolationToJSON(json: any): RouteOptimizationViolation {
+    return RouteOptimizationViolationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationViolationToJSONTyped(value?: RouteOptimizationViolation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'code': RouteOptimizationViolationCodeToJSON(value['code']),

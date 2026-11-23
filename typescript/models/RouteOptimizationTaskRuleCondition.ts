@@ -18,6 +18,7 @@ import {
     RouteOptimizationAppointmentPositionConditionFromJSON,
     RouteOptimizationAppointmentPositionConditionFromJSONTyped,
     RouteOptimizationAppointmentPositionConditionToJSON,
+    RouteOptimizationAppointmentPositionConditionToJSONTyped,
 } from './RouteOptimizationAppointmentPositionCondition';
 
 /**
@@ -46,10 +47,12 @@ export interface RouteOptimizationTaskRuleCondition {
     appointmentPosition?: RouteOptimizationAppointmentPositionCondition;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationTaskRuleCondition interface.
  */
-export function instanceOfRouteOptimizationTaskRuleCondition(value: object): boolean {
+export function instanceOfRouteOptimizationTaskRuleCondition(value: object): value is RouteOptimizationTaskRuleCondition {
     return true;
 }
 
@@ -69,10 +72,15 @@ export function RouteOptimizationTaskRuleConditionFromJSONTyped(json: any, ignor
     };
 }
 
-export function RouteOptimizationTaskRuleConditionToJSON(value?: RouteOptimizationTaskRuleCondition | null): any {
+export function RouteOptimizationTaskRuleConditionToJSON(json: any): RouteOptimizationTaskRuleCondition {
+    return RouteOptimizationTaskRuleConditionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationTaskRuleConditionToJSONTyped(value?: RouteOptimizationTaskRuleCondition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'taskCategory': value['taskCategory'],

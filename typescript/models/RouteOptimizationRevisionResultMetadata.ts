@@ -42,7 +42,7 @@ export interface RouteOptimizationRevisionResultMetadata {
 /**
  * Check if a given object implements the RouteOptimizationRevisionResultMetadata interface.
  */
-export function instanceOfRouteOptimizationRevisionResultMetadata(value: object): boolean {
+export function instanceOfRouteOptimizationRevisionResultMetadata(value: object): value is RouteOptimizationRevisionResultMetadata {
     return true;
 }
 
@@ -62,15 +62,20 @@ export function RouteOptimizationRevisionResultMetadataFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationRevisionResultMetadataToJSON(value?: RouteOptimizationRevisionResultMetadata | null): any {
+export function RouteOptimizationRevisionResultMetadataToJSON(json: any): RouteOptimizationRevisionResultMetadata {
+    return RouteOptimizationRevisionResultMetadataToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRevisionResultMetadataToJSONTyped(value?: RouteOptimizationRevisionResultMetadata | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'created': value['created'] == null ? undefined : ((value['created']).toISOString()),
-        'started': value['started'] == null ? undefined : ((value['started']).toISOString()),
-        'finished': value['finished'] == null ? undefined : ((value['finished']).toISOString()),
+        'created': value['created'] == null ? value['created'] : value['created'].toISOString(),
+        'started': value['started'] == null ? value['started'] : value['started'].toISOString(),
+        'finished': value['finished'] == null ? value['finished'] : value['finished'].toISOString(),
     };
 }
 

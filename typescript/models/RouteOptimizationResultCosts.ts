@@ -90,7 +90,7 @@ export interface RouteOptimizationResultCosts {
 /**
  * Check if a given object implements the RouteOptimizationResultCosts interface.
  */
-export function instanceOfRouteOptimizationResultCosts(value: object): boolean {
+export function instanceOfRouteOptimizationResultCosts(value: object): value is RouteOptimizationResultCosts {
     return true;
 }
 
@@ -118,10 +118,15 @@ export function RouteOptimizationResultCostsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationResultCostsToJSON(value?: RouteOptimizationResultCosts | null): any {
+export function RouteOptimizationResultCostsToJSON(json: any): RouteOptimizationResultCosts {
+    return RouteOptimizationResultCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResultCostsToJSONTyped(value?: RouteOptimizationResultCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'grossTotal': value['grossTotal'],

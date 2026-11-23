@@ -29,7 +29,14 @@ export type RouteOptimizationTaskType = typeof RouteOptimizationTaskType[keyof t
 
 
 export function instanceOfRouteOptimizationTaskType(value: any): boolean {
-    return Object.values(RouteOptimizationTaskType).includes(value);
+    for (const key in RouteOptimizationTaskType) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationTaskType, key)) {
+            if (RouteOptimizationTaskType[key as keyof typeof RouteOptimizationTaskType] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationTaskTypeFromJSON(json: any): RouteOptimizationTaskType {
@@ -42,5 +49,9 @@ export function RouteOptimizationTaskTypeFromJSONTyped(json: any, ignoreDiscrimi
 
 export function RouteOptimizationTaskTypeToJSON(value?: RouteOptimizationTaskType | null): any {
     return value as any;
+}
+
+export function RouteOptimizationTaskTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationTaskType {
+    return value as RouteOptimizationTaskType;
 }
 

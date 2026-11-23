@@ -42,8 +42,8 @@ export interface RouteOptimizationAssignedResourceStructure {
 /**
  * Check if a given object implements the RouteOptimizationAssignedResourceStructure interface.
  */
-export function instanceOfRouteOptimizationAssignedResourceStructure(value: object): boolean {
-    if (!('id' in value)) return false;
+export function instanceOfRouteOptimizationAssignedResourceStructure(value: object): value is RouteOptimizationAssignedResourceStructure {
+    if (!('id' in value) || value['id'] === undefined) return false;
     return true;
 }
 
@@ -63,10 +63,15 @@ export function RouteOptimizationAssignedResourceStructureFromJSONTyped(json: an
     };
 }
 
-export function RouteOptimizationAssignedResourceStructureToJSON(value?: RouteOptimizationAssignedResourceStructure | null): any {
+export function RouteOptimizationAssignedResourceStructureToJSON(json: any): RouteOptimizationAssignedResourceStructure {
+    return RouteOptimizationAssignedResourceStructureToJSONTyped(json, false);
+}
+
+export function RouteOptimizationAssignedResourceStructureToJSONTyped(value?: RouteOptimizationAssignedResourceStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

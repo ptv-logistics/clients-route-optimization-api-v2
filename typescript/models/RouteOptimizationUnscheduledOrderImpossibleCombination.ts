@@ -42,7 +42,7 @@ export interface RouteOptimizationUnscheduledOrderImpossibleCombination {
 /**
  * Check if a given object implements the RouteOptimizationUnscheduledOrderImpossibleCombination interface.
  */
-export function instanceOfRouteOptimizationUnscheduledOrderImpossibleCombination(value: object): boolean {
+export function instanceOfRouteOptimizationUnscheduledOrderImpossibleCombination(value: object): value is RouteOptimizationUnscheduledOrderImpossibleCombination {
     return true;
 }
 
@@ -62,10 +62,15 @@ export function RouteOptimizationUnscheduledOrderImpossibleCombinationFromJSONTy
     };
 }
 
-export function RouteOptimizationUnscheduledOrderImpossibleCombinationToJSON(value?: RouteOptimizationUnscheduledOrderImpossibleCombination | null): any {
+export function RouteOptimizationUnscheduledOrderImpossibleCombinationToJSON(json: any): RouteOptimizationUnscheduledOrderImpossibleCombination {
+    return RouteOptimizationUnscheduledOrderImpossibleCombinationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationUnscheduledOrderImpossibleCombinationToJSONTyped(value?: RouteOptimizationUnscheduledOrderImpossibleCombination | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'entity': value['entity'],

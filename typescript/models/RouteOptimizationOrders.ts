@@ -18,25 +18,29 @@ import {
     RouteOptimizationDeliveryOrderFromJSON,
     RouteOptimizationDeliveryOrderFromJSONTyped,
     RouteOptimizationDeliveryOrderToJSON,
+    RouteOptimizationDeliveryOrderToJSONTyped,
 } from './RouteOptimizationDeliveryOrder';
 import type { RouteOptimizationPickupDeliveryOrder } from './RouteOptimizationPickupDeliveryOrder';
 import {
     RouteOptimizationPickupDeliveryOrderFromJSON,
     RouteOptimizationPickupDeliveryOrderFromJSONTyped,
     RouteOptimizationPickupDeliveryOrderToJSON,
+    RouteOptimizationPickupDeliveryOrderToJSONTyped,
 } from './RouteOptimizationPickupDeliveryOrder';
-import type { RouteOptimizationPickupOrder } from './RouteOptimizationPickupOrder';
-import {
-    RouteOptimizationPickupOrderFromJSON,
-    RouteOptimizationPickupOrderFromJSONTyped,
-    RouteOptimizationPickupOrderToJSON,
-} from './RouteOptimizationPickupOrder';
 import type { RouteOptimizationServiceOrder } from './RouteOptimizationServiceOrder';
 import {
     RouteOptimizationServiceOrderFromJSON,
     RouteOptimizationServiceOrderFromJSONTyped,
     RouteOptimizationServiceOrderToJSON,
+    RouteOptimizationServiceOrderToJSONTyped,
 } from './RouteOptimizationServiceOrder';
+import type { RouteOptimizationPickupOrder } from './RouteOptimizationPickupOrder';
+import {
+    RouteOptimizationPickupOrderFromJSON,
+    RouteOptimizationPickupOrderFromJSONTyped,
+    RouteOptimizationPickupOrderToJSON,
+    RouteOptimizationPickupOrderToJSONTyped,
+} from './RouteOptimizationPickupOrder';
 
 /**
  * A list of orders that should be scheduled by the optimization on the routes. If pickup orders or delivery orders are provided, at least one depot must be provided where the pickup orders can be delivered to or the delivery orders can be picked up from. The unique identifiers of the orders must by unique across the three types.
@@ -77,7 +81,7 @@ export interface RouteOptimizationOrders {
 /**
  * Check if a given object implements the RouteOptimizationOrders interface.
  */
-export function instanceOfRouteOptimizationOrders(value: object): boolean {
+export function instanceOfRouteOptimizationOrders(value: object): value is RouteOptimizationOrders {
     return true;
 }
 
@@ -98,10 +102,15 @@ export function RouteOptimizationOrdersFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function RouteOptimizationOrdersToJSON(value?: RouteOptimizationOrders | null): any {
+export function RouteOptimizationOrdersToJSON(json: any): RouteOptimizationOrders {
+    return RouteOptimizationOrdersToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrdersToJSONTyped(value?: RouteOptimizationOrders | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'pickups': value['pickups'] == null ? undefined : ((value['pickups'] as Array<any>).map(RouteOptimizationPickupOrderToJSON)),

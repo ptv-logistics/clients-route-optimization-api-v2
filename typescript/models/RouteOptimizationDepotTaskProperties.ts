@@ -36,7 +36,7 @@ export interface RouteOptimizationDepotTaskProperties {
 /**
  * Check if a given object implements the RouteOptimizationDepotTaskProperties interface.
  */
-export function instanceOfRouteOptimizationDepotTaskProperties(value: object): boolean {
+export function instanceOfRouteOptimizationDepotTaskProperties(value: object): value is RouteOptimizationDepotTaskProperties {
     return true;
 }
 
@@ -55,10 +55,15 @@ export function RouteOptimizationDepotTaskPropertiesFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationDepotTaskPropertiesToJSON(value?: RouteOptimizationDepotTaskProperties | null): any {
+export function RouteOptimizationDepotTaskPropertiesToJSON(json: any): RouteOptimizationDepotTaskProperties {
+    return RouteOptimizationDepotTaskPropertiesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDepotTaskPropertiesToJSONTyped(value?: RouteOptimizationDepotTaskProperties | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'duration': value['duration'],

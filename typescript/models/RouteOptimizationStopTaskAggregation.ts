@@ -29,7 +29,14 @@ export type RouteOptimizationStopTaskAggregation = typeof RouteOptimizationStopT
 
 
 export function instanceOfRouteOptimizationStopTaskAggregation(value: any): boolean {
-    return Object.values(RouteOptimizationStopTaskAggregation).includes(value);
+    for (const key in RouteOptimizationStopTaskAggregation) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationStopTaskAggregation, key)) {
+            if (RouteOptimizationStopTaskAggregation[key as keyof typeof RouteOptimizationStopTaskAggregation] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationStopTaskAggregationFromJSON(json: any): RouteOptimizationStopTaskAggregation {
@@ -42,5 +49,9 @@ export function RouteOptimizationStopTaskAggregationFromJSONTyped(json: any, ign
 
 export function RouteOptimizationStopTaskAggregationToJSON(value?: RouteOptimizationStopTaskAggregation | null): any {
     return value as any;
+}
+
+export function RouteOptimizationStopTaskAggregationToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationStopTaskAggregation {
+    return value as RouteOptimizationStopTaskAggregation;
 }
 

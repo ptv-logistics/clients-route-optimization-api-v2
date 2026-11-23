@@ -18,6 +18,7 @@ import {
     RouteOptimizationChargingStateOfChargeFromJSON,
     RouteOptimizationChargingStateOfChargeFromJSONTyped,
     RouteOptimizationChargingStateOfChargeToJSON,
+    RouteOptimizationChargingStateOfChargeToJSONTyped,
 } from './RouteOptimizationChargingStateOfCharge';
 
 /**
@@ -61,7 +62,7 @@ export interface RouteOptimizationCharging {
 /**
  * Check if a given object implements the RouteOptimizationCharging interface.
  */
-export function instanceOfRouteOptimizationCharging(value: object): boolean {
+export function instanceOfRouteOptimizationCharging(value: object): value is RouteOptimizationCharging {
     return true;
 }
 
@@ -83,17 +84,22 @@ export function RouteOptimizationChargingFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RouteOptimizationChargingToJSON(value?: RouteOptimizationCharging | null): any {
+export function RouteOptimizationChargingToJSON(json: any): RouteOptimizationCharging {
+    return RouteOptimizationChargingToJSONTyped(json, false);
+}
+
+export function RouteOptimizationChargingToJSONTyped(value?: RouteOptimizationCharging | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
-        'start': value['start'] == null ? undefined : ((value['start']).toISOString()),
+        'start': value['start'] == null ? value['start'] : value['start'].toISOString(),
         'duration': value['duration'],
         'stateOfCharge': RouteOptimizationChargingStateOfChargeToJSON(value['stateOfCharge']),
         'chargingStationId': value['chargingStationId'],
-        'end': value['end'] == null ? undefined : ((value['end']).toISOString()),
+        'end': value['end'] == null ? value['end'] : value['end'].toISOString(),
     };
 }
 

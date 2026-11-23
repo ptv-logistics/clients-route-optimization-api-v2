@@ -61,13 +61,13 @@ export interface RouteOptimizationRequestSummary {
 /**
  * Check if a given object implements the RouteOptimizationRequestSummary interface.
  */
-export function instanceOfRouteOptimizationRequestSummary(value: object): boolean {
-    if (!('duration' in value)) return false;
-    if (!('numberOfLocations' in value)) return false;
-    if (!('numberOfOrders' in value)) return false;
-    if (!('numberOfVehicles' in value)) return false;
-    if (!('numberOfResources' in value)) return false;
-    if (!('numberOfDepots' in value)) return false;
+export function instanceOfRouteOptimizationRequestSummary(value: object): value is RouteOptimizationRequestSummary {
+    if (!('duration' in value) || value['duration'] === undefined) return false;
+    if (!('numberOfLocations' in value) || value['numberOfLocations'] === undefined) return false;
+    if (!('numberOfOrders' in value) || value['numberOfOrders'] === undefined) return false;
+    if (!('numberOfVehicles' in value) || value['numberOfVehicles'] === undefined) return false;
+    if (!('numberOfResources' in value) || value['numberOfResources'] === undefined) return false;
+    if (!('numberOfDepots' in value) || value['numberOfDepots'] === undefined) return false;
     return true;
 }
 
@@ -90,10 +90,15 @@ export function RouteOptimizationRequestSummaryFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationRequestSummaryToJSON(value?: RouteOptimizationRequestSummary | null): any {
+export function RouteOptimizationRequestSummaryToJSON(json: any): RouteOptimizationRequestSummary {
+    return RouteOptimizationRequestSummaryToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRequestSummaryToJSONTyped(value?: RouteOptimizationRequestSummary | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'duration': value['duration'],

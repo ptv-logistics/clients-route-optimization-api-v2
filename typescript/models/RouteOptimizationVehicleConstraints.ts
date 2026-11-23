@@ -18,12 +18,14 @@ import {
     RouteOptimizationLoadFromJSON,
     RouteOptimizationLoadFromJSONTyped,
     RouteOptimizationLoadToJSON,
+    RouteOptimizationLoadToJSONTyped,
 } from './RouteOptimizationLoad';
 import type { RouteOptimizationRouteConstraints } from './RouteOptimizationRouteConstraints';
 import {
     RouteOptimizationRouteConstraintsFromJSON,
     RouteOptimizationRouteConstraintsFromJSONTyped,
     RouteOptimizationRouteConstraintsToJSON,
+    RouteOptimizationRouteConstraintsToJSONTyped,
 } from './RouteOptimizationRouteConstraints';
 
 /**
@@ -49,7 +51,7 @@ export interface RouteOptimizationVehicleConstraints {
 /**
  * Check if a given object implements the RouteOptimizationVehicleConstraints interface.
  */
-export function instanceOfRouteOptimizationVehicleConstraints(value: object): boolean {
+export function instanceOfRouteOptimizationVehicleConstraints(value: object): value is RouteOptimizationVehicleConstraints {
     return true;
 }
 
@@ -68,10 +70,15 @@ export function RouteOptimizationVehicleConstraintsFromJSONTyped(json: any, igno
     };
 }
 
-export function RouteOptimizationVehicleConstraintsToJSON(value?: RouteOptimizationVehicleConstraints | null): any {
+export function RouteOptimizationVehicleConstraintsToJSON(json: any): RouteOptimizationVehicleConstraints {
+    return RouteOptimizationVehicleConstraintsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleConstraintsToJSONTyped(value?: RouteOptimizationVehicleConstraints | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'maximumLoads': value['maximumLoads'] == null ? undefined : ((value['maximumLoads'] as Array<any>).map(RouteOptimizationLoadToJSON)),

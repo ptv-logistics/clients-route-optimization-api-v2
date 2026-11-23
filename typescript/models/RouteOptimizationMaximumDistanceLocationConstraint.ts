@@ -42,9 +42,9 @@ export interface RouteOptimizationMaximumDistanceLocationConstraint {
 /**
  * Check if a given object implements the RouteOptimizationMaximumDistanceLocationConstraint interface.
  */
-export function instanceOfRouteOptimizationMaximumDistanceLocationConstraint(value: object): boolean {
-    if (!('locationCategory' in value)) return false;
-    if (!('value' in value)) return false;
+export function instanceOfRouteOptimizationMaximumDistanceLocationConstraint(value: object): value is RouteOptimizationMaximumDistanceLocationConstraint {
+    if (!('locationCategory' in value) || value['locationCategory'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     return true;
 }
 
@@ -64,10 +64,15 @@ export function RouteOptimizationMaximumDistanceLocationConstraintFromJSONTyped(
     };
 }
 
-export function RouteOptimizationMaximumDistanceLocationConstraintToJSON(value?: RouteOptimizationMaximumDistanceLocationConstraint | null): any {
+export function RouteOptimizationMaximumDistanceLocationConstraintToJSON(json: any): RouteOptimizationMaximumDistanceLocationConstraint {
+    return RouteOptimizationMaximumDistanceLocationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationMaximumDistanceLocationConstraintToJSONTyped(value?: RouteOptimizationMaximumDistanceLocationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationCategory': value['locationCategory'],

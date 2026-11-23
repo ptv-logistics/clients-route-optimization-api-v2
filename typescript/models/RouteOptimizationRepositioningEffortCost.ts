@@ -37,9 +37,9 @@ export interface RouteOptimizationRepositioningEffortCost {
 /**
  * Check if a given object implements the RouteOptimizationRepositioningEffortCost interface.
  */
-export function instanceOfRouteOptimizationRepositioningEffortCost(value: object): boolean {
-    if (!('threshold' in value)) return false;
-    if (!('extraPerEffort' in value)) return false;
+export function instanceOfRouteOptimizationRepositioningEffortCost(value: object): value is RouteOptimizationRepositioningEffortCost {
+    if (!('threshold' in value) || value['threshold'] === undefined) return false;
+    if (!('extraPerEffort' in value) || value['extraPerEffort'] === undefined) return false;
     return true;
 }
 
@@ -58,10 +58,15 @@ export function RouteOptimizationRepositioningEffortCostFromJSONTyped(json: any,
     };
 }
 
-export function RouteOptimizationRepositioningEffortCostToJSON(value?: RouteOptimizationRepositioningEffortCost | null): any {
+export function RouteOptimizationRepositioningEffortCostToJSON(json: any): RouteOptimizationRepositioningEffortCost {
+    return RouteOptimizationRepositioningEffortCostToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRepositioningEffortCostToJSONTyped(value?: RouteOptimizationRepositioningEffortCost | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'threshold': value['threshold'],

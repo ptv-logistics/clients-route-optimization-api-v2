@@ -12,57 +12,82 @@
  * Do not edit the class manually.
  */
 
-
 import * as runtime from '../runtime';
-import type {
-  RouteOptimizationChangedOptimizationRequest,
-  RouteOptimizationContinueOptimizationRequest,
-  RouteOptimizationErrorResponse,
-  RouteOptimizationOptimizationIdentifier,
-  RouteOptimizationOptimizationProgress,
-  RouteOptimizationOptimizationRequest,
-  RouteOptimizationOptimizationResult,
-  RouteOptimizationOptimizationStatus,
-  RouteOptimizationOptimizationSummaries,
-  RouteOptimizationRevisionSummaries,
-  RouteOptimizationScheduleOrdersRequest,
-  RouteOptimizationScheduleOrdersResult,
-  RouteOptimizationSetCurrentRevisionRequest,
-  RouteOptimizationUnscheduleOrdersRequest,
-  RouteOptimizationUpdateMetadataRequest,
-} from '../models/index';
 import {
+    type RouteOptimizationChangedOptimizationRequest,
     RouteOptimizationChangedOptimizationRequestFromJSON,
     RouteOptimizationChangedOptimizationRequestToJSON,
+} from '../models/RouteOptimizationChangedOptimizationRequest';
+import {
+    type RouteOptimizationContinueOptimizationRequest,
     RouteOptimizationContinueOptimizationRequestFromJSON,
     RouteOptimizationContinueOptimizationRequestToJSON,
+} from '../models/RouteOptimizationContinueOptimizationRequest';
+import {
+    type RouteOptimizationErrorResponse,
     RouteOptimizationErrorResponseFromJSON,
     RouteOptimizationErrorResponseToJSON,
+} from '../models/RouteOptimizationErrorResponse';
+import {
+    type RouteOptimizationOptimizationIdentifier,
     RouteOptimizationOptimizationIdentifierFromJSON,
     RouteOptimizationOptimizationIdentifierToJSON,
+} from '../models/RouteOptimizationOptimizationIdentifier';
+import {
+    type RouteOptimizationOptimizationProgress,
     RouteOptimizationOptimizationProgressFromJSON,
     RouteOptimizationOptimizationProgressToJSON,
+} from '../models/RouteOptimizationOptimizationProgress';
+import {
+    type RouteOptimizationOptimizationRequest,
     RouteOptimizationOptimizationRequestFromJSON,
     RouteOptimizationOptimizationRequestToJSON,
+} from '../models/RouteOptimizationOptimizationRequest';
+import {
+    type RouteOptimizationOptimizationResult,
     RouteOptimizationOptimizationResultFromJSON,
     RouteOptimizationOptimizationResultToJSON,
+} from '../models/RouteOptimizationOptimizationResult';
+import {
+    type RouteOptimizationOptimizationStatus,
     RouteOptimizationOptimizationStatusFromJSON,
     RouteOptimizationOptimizationStatusToJSON,
+} from '../models/RouteOptimizationOptimizationStatus';
+import {
+    type RouteOptimizationOptimizationSummaries,
     RouteOptimizationOptimizationSummariesFromJSON,
     RouteOptimizationOptimizationSummariesToJSON,
+} from '../models/RouteOptimizationOptimizationSummaries';
+import {
+    type RouteOptimizationRevisionSummaries,
     RouteOptimizationRevisionSummariesFromJSON,
     RouteOptimizationRevisionSummariesToJSON,
+} from '../models/RouteOptimizationRevisionSummaries';
+import {
+    type RouteOptimizationScheduleOrdersRequest,
     RouteOptimizationScheduleOrdersRequestFromJSON,
     RouteOptimizationScheduleOrdersRequestToJSON,
+} from '../models/RouteOptimizationScheduleOrdersRequest';
+import {
+    type RouteOptimizationScheduleOrdersResult,
     RouteOptimizationScheduleOrdersResultFromJSON,
     RouteOptimizationScheduleOrdersResultToJSON,
+} from '../models/RouteOptimizationScheduleOrdersResult';
+import {
+    type RouteOptimizationSetCurrentRevisionRequest,
     RouteOptimizationSetCurrentRevisionRequestFromJSON,
     RouteOptimizationSetCurrentRevisionRequestToJSON,
+} from '../models/RouteOptimizationSetCurrentRevisionRequest';
+import {
+    type RouteOptimizationUnscheduleOrdersRequest,
     RouteOptimizationUnscheduleOrdersRequestFromJSON,
     RouteOptimizationUnscheduleOrdersRequestToJSON,
+} from '../models/RouteOptimizationUnscheduleOrdersRequest';
+import {
+    type RouteOptimizationUpdateMetadataRequest,
     RouteOptimizationUpdateMetadataRequestFromJSON,
     RouteOptimizationUpdateMetadataRequestToJSON,
-} from '../models/index';
+} from '../models/RouteOptimizationUpdateMetadataRequest';
 
 export interface ChangeOptimizationRequestRequest {
     id: string;
@@ -176,9 +201,9 @@ export interface UpdateOptimizationMetadataRequest {
 export class OptimizationApi extends runtime.BaseAPI {
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Changes the request of the optimization and creates a new revision of it in which the routes of the current result are preserved as far as the changed request allows. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to react to a change in your planning, such as a cancelled order, an unavailable vehicle or a shifted time window, without throwing away the routes that were already planned.  The changed request replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The settings of the optimization are not part of it and remain unchanged, and neither is its metadata; use the *updateOptimizationMetadata* endpoint to change the metadata.  The new revision starts from the routes of the current result and cleans them up against the changed request. The routes are not optimized any further, so the new revision describes the existing plan under the changed request and nothing else.  The cleanup removes whatever the changed request can no longer express, such as: - the tasks of orders that are no longer part of the request. If only one task of a pickup-delivery order no longer fits, both of its tasks are removed. - the routes of vehicles that are no longer part of the request. - the orders whose time slot, depot or compartment was removed or is no longer allowed, or whose type or loaded state changed. - the routes of vehicles whose resources no longer match what the vehicle requires.  Orders that were added and orders that were already unscheduled are left unscheduled. Everything else stays on its route, even if it now violates a constraint: those violations are reported in the result, so no order is unscheduled without being asked for. Use the *unscheduleOrders* endpoint to remove specific orders, or the *continueOptimization* endpoint with a reconstruction policy that cleans up violations and a `duration` of 0 to remove all orders causing violations without optimizing any further.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of changing the request of a result the request was not based on.  Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+     * Creates request options for changeOptimizationRequest without sending the request
      */
-    async changeOptimizationRequestRaw(requestParameters: ChangeOptimizationRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async changeOptimizationRequestRequestOpts(requestParameters: ChangeOptimizationRequestRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -211,13 +236,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/change-request`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/change-request`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationChangedOptimizationRequestToJSON(requestParameters['routeOptimizationChangedOptimizationRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Changes the request of the optimization and creates a new revision of it in which the routes of the current result are preserved as far as the changed request allows. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to react to a change in your planning, such as a cancelled order, an unavailable vehicle or a shifted time window, without throwing away the routes that were already planned.  The changed request replaces the planning data of the optimization completely, so everything that should remain unchanged has to be provided again. The settings of the optimization are not part of it and remain unchanged, and neither is its metadata; use the *updateOptimizationMetadata* endpoint to change the metadata.  The new revision starts from the routes of the current result and cleans them up against the changed request. The routes are not optimized any further, so the new revision describes the existing plan under the changed request and nothing else.  The cleanup removes whatever the changed request can no longer express, such as: - the tasks of orders that are no longer part of the request. If only one task of a pickup-delivery order no longer fits, both of its tasks are removed. - the routes of vehicles that are no longer part of the request. - the orders whose time slot, depot or compartment was removed or is no longer allowed, or whose type or loaded state changed. - the routes of vehicles whose resources no longer match what the vehicle requires.  Orders that were added and orders that were already unscheduled are left unscheduled. Everything else stays on its route, even if it now violates a constraint: those violations are reported in the result, so no order is unscheduled without being asked for. Use the *unscheduleOrders* endpoint to remove specific orders, or the *continueOptimization* endpoint with a reconstruction policy that cleans up violations and a `duration` of 0 to remove all orders causing violations without optimizing any further.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of changing the request of a result the request was not based on.  Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+     */
+    async changeOptimizationRequestRaw(requestParameters: ChangeOptimizationRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.changeOptimizationRequestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
@@ -231,9 +268,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Continues the optimization and creates a new revision of it that starts from the routes of the current result. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to spend more optimization time on a result you already have, for example after an optimization was stopped early. The request of the optimization is not changed, only the settings it is optimized with; use the *changeOptimizationRequest* endpoint to continue with changed data instead. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  Before the optimization continues, the routes of the current result are reconstructed. Orders that cause a constraint violation are kept on their route and the violations are reported in the result, so no order is unscheduled without being asked for. Provide a reconstruction policy for a vehicle to have the orders causing violations on its route removed instead, so that the optimization can improve that route again.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint. Check your individual price plan or contract to see whether or not you may continue optimizations.
+     * Creates request options for continueOptimization without sending the request
      */
-    async continueOptimizationRaw(requestParameters: ContinueOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async continueOptimizationRequestOpts(requestParameters: ContinueOptimizationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -266,13 +303,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/continue`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/continue`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationContinueOptimizationRequestToJSON(requestParameters['routeOptimizationContinueOptimizationRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Continues the optimization and creates a new revision of it that starts from the routes of the current result. The current revision of the optimization must have succeeded. The new revision automatically becomes the current one. Use this endpoint to spend more optimization time on a result you already have, for example after an optimization was stopped early. The request of the optimization is not changed, only the settings it is optimized with; use the *changeOptimizationRequest* endpoint to continue with changed data instead. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  Before the optimization continues, the routes of the current result are reconstructed. Orders that cause a constraint violation are kept on their route and the violations are reported in the result, so no order is unscheduled without being asked for. Provide a reconstruction policy for a vehicle to have the orders causing violations on its route removed instead, so that the optimization can improve that route again.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint. Check your individual price plan or contract to see whether or not you may continue optimizations.
+     */
+    async continueOptimizationRaw(requestParameters: ContinueOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.continueOptimizationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
@@ -286,9 +335,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes the optimization. Also stops the optimization if it is currently running. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for deleteOptimization without sending the request
      */
-    async deleteOptimizationRaw(requestParameters: DeleteOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async deleteOptimizationRequestOpts(requestParameters: DeleteOptimizationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -304,12 +353,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'DELETE',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Deletes the optimization. Also stops the optimization if it is currently running. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async deleteOptimizationRaw(requestParameters: DeleteOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteOptimizationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.VoidApiResponse(response);
     }
@@ -322,9 +383,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves the optimization progress. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for getOptimizationProgress without sending the request
      */
-    async getOptimizationProgressRaw(requestParameters: GetOptimizationProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationProgress>> {
+    async getOptimizationProgressRequestOpts(requestParameters: GetOptimizationProgressRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -340,12 +401,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/progress`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/progress`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Retrieves the optimization progress. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async getOptimizationProgressRaw(requestParameters: GetOptimizationProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationProgress>> {
+        const requestOptions = await this.getOptimizationProgressRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationProgressFromJSON(jsonValue));
     }
@@ -359,9 +432,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves the request for the optimization, optionally with routes from the result included to easily start an optimization from the current state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for getOptimizationRequest without sending the request
      */
-    async getOptimizationRequestRaw(requestParameters: GetOptimizationRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationRequest>> {
+    async getOptimizationRequestRequestOpts(requestParameters: GetOptimizationRequestRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -381,12 +454,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/request`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/request`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Retrieves the request for the optimization, optionally with routes from the result included to easily start an optimization from the current state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async getOptimizationRequestRaw(requestParameters: GetOptimizationRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationRequest>> {
+        const requestOptions = await this.getOptimizationRequestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationRequestFromJSON(jsonValue));
     }
@@ -400,9 +485,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves the current result of the optimization. While the optimization is running, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. While a newly created revision of the optimization is still being calculated, the result of the previous revision is returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for getOptimizationResult without sending the request
      */
-    async getOptimizationResultRaw(requestParameters: GetOptimizationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async getOptimizationResultRequestOpts(requestParameters: GetOptimizationResultRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -422,12 +507,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Retrieves the current result of the optimization. While the optimization is running, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. While a newly created revision of the optimization is still being calculated, the result of the previous revision is returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async getOptimizationResultRaw(requestParameters: GetOptimizationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.getOptimizationResultRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
@@ -441,9 +538,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for getRevisionRequest without sending the request
      */
-    async getRevisionRequestRaw(requestParameters: GetRevisionRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationRequest>> {
+    async getRevisionRequestRequestOpts(requestParameters: GetRevisionRequestRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -470,18 +567,31 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/revisions/{revisionId}/request`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"revisionId"}}`, encodeURIComponent(String(requestParameters['revisionId']))),
+
+        let urlPath = `/optimizations/{id}/revisions/{revisionId}/request`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{revisionId}', encodeURIComponent(String(requestParameters['revisionId'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async getRevisionRequestRaw(requestParameters: GetRevisionRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationRequest>> {
+        const requestOptions = await this.getRevisionRequestRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationRequestFromJSON(jsonValue));
     }
 
     /**
-     * Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
      */
     async getRevisionRequest(requestParameters: GetRevisionRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RouteOptimizationOptimizationRequest> {
         const response = await this.getRevisionRequestRaw(requestParameters, initOverrides);
@@ -489,9 +599,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for getRevisionResult without sending the request
      */
-    async getRevisionResultRaw(requestParameters: GetRevisionResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async getRevisionResultRequestOpts(requestParameters: GetRevisionResultRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -518,18 +628,31 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/revisions/{revisionId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"revisionId"}}`, encodeURIComponent(String(requestParameters['revisionId']))),
+
+        let urlPath = `/optimizations/{id}/revisions/{revisionId}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{revisionId}', encodeURIComponent(String(requestParameters['revisionId'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async getRevisionResultRaw(requestParameters: GetRevisionResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.getRevisionResultRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
 
     /**
-     * Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
      */
     async getRevisionResult(requestParameters: GetRevisionResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RouteOptimizationOptimizationResult> {
         const response = await this.getRevisionResultRaw(requestParameters, initOverrides);
@@ -537,9 +660,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Retrieves the result of a schedule-orders request. While the search is running, the list of options is empty. Once succeeded, each option describes a distinct way to schedule the requested orders, including the routes containing those orders, the resulting violations and metrics, and the identifier of the revision it is stored as. Zstd or Gzip-encoded content is returned in the response if accepted by the client.  Use `longPollingDuration` to wait for the search to complete within this same call. If it has not completed by then, the current state of the search is returned with status `RUNNING`.
+     * Creates request options for getScheduleOrdersResult without sending the request
      */
-    async getScheduleOrdersResultRaw(requestParameters: GetScheduleOrdersResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationScheduleOrdersResult>> {
+    async getScheduleOrdersResultRequestOpts(requestParameters: GetScheduleOrdersResultRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -566,12 +689,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/schedule-orders/{scheduleOrdersId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"scheduleOrdersId"}}`, encodeURIComponent(String(requestParameters['scheduleOrdersId']))),
+
+        let urlPath = `/optimizations/{id}/schedule-orders/{scheduleOrdersId}`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{scheduleOrdersId}', encodeURIComponent(String(requestParameters['scheduleOrdersId'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the result of a schedule-orders request. While the search is running, the list of options is empty. Once succeeded, each option describes a distinct way to schedule the requested orders, including the routes containing those orders, the resulting violations and metrics, and the identifier of the revision it is stored as. Zstd or Gzip-encoded content is returned in the response if accepted by the client.  Use `longPollingDuration` to wait for the search to complete within this same call. If it has not completed by then, the current state of the search is returned with status `RUNNING`.
+     */
+    async getScheduleOrdersResultRaw(requestParameters: GetScheduleOrdersResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationScheduleOrdersResult>> {
+        const requestOptions = await this.getScheduleOrdersResultRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationScheduleOrdersResultFromJSON(jsonValue));
     }
@@ -585,9 +721,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieves a list of optimization summaries that match the specified search criteria. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for listOptimizations without sending the request
      */
-    async listOptimizationsRaw(requestParameters: ListOptimizationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationSummaries>> {
+    async listOptimizationsRequestOpts(requestParameters: ListOptimizationsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         if (requestParameters['cursor'] != null) {
@@ -636,12 +772,23 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations`,
+
+        let urlPath = `/optimizations`;
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Retrieves a list of optimization summaries that match the specified search criteria. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async listOptimizationsRaw(requestParameters: ListOptimizationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationSummaries>> {
+        const requestOptions = await this.listOptimizationsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationSummariesFromJSON(jsonValue));
     }
@@ -655,9 +802,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Retrieves the revisions of an optimization that match the specified search criteria, along with the current revision of the optimization. Only revisions that have been the current revision of the optimization at some point are listed, so a revision produced by the *scheduleOrders* endpoint appears once it has been applied. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for listRevisions without sending the request
      */
-    async listRevisionsRaw(requestParameters: ListRevisionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationRevisionSummaries>> {
+    async listRevisionsRequestOpts(requestParameters: ListRevisionsRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -693,12 +840,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/revisions`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/revisions`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Retrieves the revisions of an optimization that match the specified search criteria, along with the current revision of the optimization. Only revisions that have been the current revision of the optimization at some point are listed, so a revision produced by the *scheduleOrders* endpoint appears once it has been applied. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async listRevisionsRaw(requestParameters: ListRevisionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationRevisionSummaries>> {
+        const requestOptions = await this.listRevisionsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationRevisionSummariesFromJSON(jsonValue));
     }
@@ -712,9 +871,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Explores ways to schedule a set of orders into the routes of the current result of an optimization without re-optimizing all of those routes. The current revision of the optimization must have succeeded. Orders that are currently unscheduled are added to a route, while orders that are already scheduled are moved. In contrast to an optimization, this search also considers options that violate constraints. Each option is stored as a revision of the optimization, which becomes the current result once that option is applied. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The search runs asynchronously, but the response already carries its result: use `longPollingDuration` to wait for the search to complete within this same call. If it has not completed by then, the result is returned with status `RUNNING` and the remaining options can be retrieved from the *getScheduleOrdersResult* endpoint using the returned `id`.  A limited number of schedule-orders searches may run in parallel for the same optimization; a request beyond that limit is rejected with a conflict. A schedule-orders search is also rejected with a conflict while a mutating edit that changes the optimization\'s revision (such as *unscheduleOrders*) is still in progress.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of exploring options from a result the request was not based on.
+     * Creates request options for scheduleOrders without sending the request
      */
-    async scheduleOrdersRaw(requestParameters: ScheduleOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationScheduleOrdersResult>> {
+    async scheduleOrdersRequestOpts(requestParameters: ScheduleOrdersRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -747,13 +906,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/schedule-orders`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/schedule-orders`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationScheduleOrdersRequestToJSON(requestParameters['routeOptimizationScheduleOrdersRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Explores ways to schedule a set of orders into the routes of the current result of an optimization without re-optimizing all of those routes. The current revision of the optimization must have succeeded. Orders that are currently unscheduled are added to a route, while orders that are already scheduled are moved. In contrast to an optimization, this search also considers options that violate constraints. Each option is stored as a revision of the optimization, which becomes the current result once that option is applied. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The search runs asynchronously, but the response already carries its result: use `longPollingDuration` to wait for the search to complete within this same call. If it has not completed by then, the result is returned with status `RUNNING` and the remaining options can be retrieved from the *getScheduleOrdersResult* endpoint using the returned `id`.  A limited number of schedule-orders searches may run in parallel for the same optimization; a request beyond that limit is rejected with a conflict. A schedule-orders search is also rejected with a conflict while a mutating edit that changes the optimization\'s revision (such as *unscheduleOrders*) is still in progress.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of exploring options from a result the request was not based on.
+     */
+    async scheduleOrdersRaw(requestParameters: ScheduleOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationScheduleOrdersResult>> {
+        const requestOptions = await this.scheduleOrdersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationScheduleOrdersResultFromJSON(jsonValue));
     }
@@ -767,9 +938,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Sets the current revision of the optimization to an existing revision. The referenced revision becomes the current one and its result is returned. The revision must belong to the given optimization. The current revision of the optimization must have succeeded or failed when making this call, otherwise a conflict is returned. A conflict is also returned while an edit that changes the optimization\'s revision (such as *unscheduleOrders*) is still in progress. The revision that is set may still be running. Use this endpoint to apply an option found by the *scheduleOrders* endpoint. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  When the revision that is set is still running, use `longPollingDuration` to wait for it to complete within this same call. If it has not completed by then, the current state of that revision is returned.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of discarding a revision that another request made current in the meantime.
+     * Creates request options for setCurrentRevision without sending the request
      */
-    async setCurrentRevisionRaw(requestParameters: SetCurrentRevisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async setCurrentRevisionRequestOpts(requestParameters: SetCurrentRevisionRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -802,13 +973,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/revisions/current`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/revisions/current`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationSetCurrentRevisionRequestToJSON(requestParameters['routeOptimizationSetCurrentRevisionRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Sets the current revision of the optimization to an existing revision. The referenced revision becomes the current one and its result is returned. The revision must belong to the given optimization. The current revision of the optimization must have succeeded or failed when making this call, otherwise a conflict is returned. A conflict is also returned while an edit that changes the optimization\'s revision (such as *unscheduleOrders*) is still in progress. The revision that is set may still be running. Use this endpoint to apply an option found by the *scheduleOrders* endpoint. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  When the revision that is set is still running, use `longPollingDuration` to wait for it to complete within this same call. If it has not completed by then, the current state of that revision is returned.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of discarding a revision that another request made current in the meantime.
+     */
+    async setCurrentRevisionRaw(requestParameters: SetCurrentRevisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.setCurrentRevisionRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
@@ -822,9 +1005,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Initiates a cost-minimizing optimization that efficiently schedules orders onto routes. The routes are assigned to the provided vehicles and satisfy the given constraints. Once the optimization is accepted, the optimization starts for the requested duration after which the resulting routes can be retrieved. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+     * Creates request options for startOptimization without sending the request
      */
-    async startOptimizationRaw(requestParameters: StartOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationIdentifier>> {
+    async startOptimizationRequestOpts(requestParameters: StartOptimizationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['routeOptimizationOptimizationRequest'] == null) {
             throw new runtime.RequiredError(
                 'routeOptimizationOptimizationRequest',
@@ -842,13 +1025,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations`,
+
+        let urlPath = `/optimizations`;
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationOptimizationRequestToJSON(requestParameters['routeOptimizationOptimizationRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Initiates a cost-minimizing optimization that efficiently schedules orders onto routes. The routes are assigned to the provided vehicles and satisfy the given constraints. Once the optimization is accepted, the optimization starts for the requested duration after which the resulting routes can be retrieved. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.
+     */
+    async startOptimizationRaw(requestParameters: StartOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationIdentifier>> {
+        const requestOptions = await this.startOptimizationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationIdentifierFromJSON(jsonValue));
     }
@@ -862,9 +1056,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Stops an optimization. Once accepted, the optimization will stop as soon as possible and the final state of the routes can be retrieved. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     * Creates request options for stopOptimization without sending the request
      */
-    async stopOptimizationRaw(requestParameters: StopOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async stopOptimizationRequestOpts(requestParameters: StopOptimizationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -880,12 +1074,24 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/stop`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/stop`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Stops an optimization. Once accepted, the optimization will stop as soon as possible and the final state of the routes can be retrieved. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+     */
+    async stopOptimizationRaw(requestParameters: StopOptimizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.stopOptimizationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.VoidApiResponse(response);
     }
@@ -898,9 +1104,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * **This operation is in an experimental state and may change at any time.**  Unschedules the specified orders from the current result of an optimization. The current revision of the optimization must have succeeded. This creates a new revision of the optimization in which the given orders are no longer scheduled, while the remaining routes are preserved. The new revision automatically becomes the current one. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  This edit requires exclusive access to the optimization: it is rejected with a conflict while any other edit of the same optimization is still in progress, and while it is in progress any other edit of that optimization (such as *scheduleOrders*) is likewise rejected with a conflict.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of unscheduling the orders from a result the request was not based on.
+     * Creates request options for unscheduleOrders without sending the request
      */
-    async unscheduleOrdersRaw(requestParameters: UnscheduleOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+    async unscheduleOrdersRequestOpts(requestParameters: UnscheduleOrdersRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -933,13 +1139,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/unschedule-orders`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/unschedule-orders`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationUnscheduleOrdersRequestToJSON(requestParameters['routeOptimizationUnscheduleOrdersRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * **This operation is in an experimental state and may change at any time.**  Unschedules the specified orders from the current result of an optimization. The current revision of the optimization must have succeeded. This creates a new revision of the optimization in which the given orders are no longer scheduled, while the remaining routes are preserved. The new revision automatically becomes the current one. Zstd or Gzip-encoded content is supported in the request body and returned in the response if accepted by the client.  The new revision is calculated asynchronously, but the response already carries the result of the optimization: use `longPollingDuration` to wait for that revision to complete within this same call. The same result can be retrieved again at any time from the *getOptimizationResult* endpoint.  This edit requires exclusive access to the optimization: it is rejected with a conflict while any other edit of the same optimization is still in progress, and while it is in progress any other edit of that optimization (such as *scheduleOrders*) is likewise rejected with a conflict.  Use `expectedCurrentRevisionId` to make this call conditional on the current revision of the optimization, so it fails with a conflict instead of unscheduling the orders from a result the request was not based on.
+     */
+    async unscheduleOrdersRaw(requestParameters: UnscheduleOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RouteOptimizationOptimizationResult>> {
+        const requestOptions = await this.unscheduleOrdersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => RouteOptimizationOptimizationResultFromJSON(jsonValue));
     }
@@ -953,9 +1171,9 @@ export class OptimizationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Updates the metadata of an optimization.
+     * Creates request options for updateOptimizationMetadata without sending the request
      */
-    async updateOptimizationMetadataRaw(requestParameters: UpdateOptimizationMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async updateOptimizationMetadataRequestOpts(requestParameters: UpdateOptimizationMetadataRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -980,13 +1198,25 @@ export class OptimizationApi extends runtime.BaseAPI {
             headerParameters["apiKey"] = await this.configuration.apiKey("apiKey"); // apiKeyAuth authentication
         }
 
-        const response = await this.request({
-            path: `/optimizations/{id}/metadata`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+
+        let urlPath = `/optimizations/{id}/metadata`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
             body: RouteOptimizationUpdateMetadataRequestToJSON(requestParameters['routeOptimizationUpdateMetadataRequest']),
-        }, initOverrides);
+        };
+    }
+
+    /**
+     * Updates the metadata of an optimization.
+     */
+    async updateOptimizationMetadataRaw(requestParameters: UpdateOptimizationMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.updateOptimizationMetadataRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.VoidApiResponse(response);
     }

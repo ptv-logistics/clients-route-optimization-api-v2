@@ -27,7 +27,14 @@ export type RouteOptimizationCompartmentLoadingStrategy = typeof RouteOptimizati
 
 
 export function instanceOfRouteOptimizationCompartmentLoadingStrategy(value: any): boolean {
-    return Object.values(RouteOptimizationCompartmentLoadingStrategy).includes(value);
+    for (const key in RouteOptimizationCompartmentLoadingStrategy) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationCompartmentLoadingStrategy, key)) {
+            if (RouteOptimizationCompartmentLoadingStrategy[key as keyof typeof RouteOptimizationCompartmentLoadingStrategy] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationCompartmentLoadingStrategyFromJSON(json: any): RouteOptimizationCompartmentLoadingStrategy {
@@ -40,5 +47,9 @@ export function RouteOptimizationCompartmentLoadingStrategyFromJSONTyped(json: a
 
 export function RouteOptimizationCompartmentLoadingStrategyToJSON(value?: RouteOptimizationCompartmentLoadingStrategy | null): any {
     return value as any;
+}
+
+export function RouteOptimizationCompartmentLoadingStrategyToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationCompartmentLoadingStrategy {
+    return value as RouteOptimizationCompartmentLoadingStrategy;
 }
 

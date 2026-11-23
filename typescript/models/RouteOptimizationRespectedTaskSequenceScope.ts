@@ -27,7 +27,14 @@ export type RouteOptimizationRespectedTaskSequenceScope = typeof RouteOptimizati
 
 
 export function instanceOfRouteOptimizationRespectedTaskSequenceScope(value: any): boolean {
-    return Object.values(RouteOptimizationRespectedTaskSequenceScope).includes(value);
+    for (const key in RouteOptimizationRespectedTaskSequenceScope) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationRespectedTaskSequenceScope, key)) {
+            if (RouteOptimizationRespectedTaskSequenceScope[key as keyof typeof RouteOptimizationRespectedTaskSequenceScope] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationRespectedTaskSequenceScopeFromJSON(json: any): RouteOptimizationRespectedTaskSequenceScope {
@@ -40,5 +47,9 @@ export function RouteOptimizationRespectedTaskSequenceScopeFromJSONTyped(json: a
 
 export function RouteOptimizationRespectedTaskSequenceScopeToJSON(value?: RouteOptimizationRespectedTaskSequenceScope | null): any {
     return value as any;
+}
+
+export function RouteOptimizationRespectedTaskSequenceScopeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationRespectedTaskSequenceScope {
+    return value as RouteOptimizationRespectedTaskSequenceScope;
 }
 

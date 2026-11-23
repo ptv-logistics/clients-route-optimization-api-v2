@@ -18,6 +18,7 @@ import {
     RouteOptimizationResourceVehicleCombinationConstraintTypeFromJSON,
     RouteOptimizationResourceVehicleCombinationConstraintTypeFromJSONTyped,
     RouteOptimizationResourceVehicleCombinationConstraintTypeToJSON,
+    RouteOptimizationResourceVehicleCombinationConstraintTypeToJSONTyped,
 } from './RouteOptimizationResourceVehicleCombinationConstraintType';
 
 /**
@@ -52,13 +53,15 @@ export interface RouteOptimizationResourceVehicleCombinationConstraint {
     violationCost?: number;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationResourceVehicleCombinationConstraint interface.
  */
-export function instanceOfRouteOptimizationResourceVehicleCombinationConstraint(value: object): boolean {
-    if (!('type' in value)) return false;
-    if (!('resourceCategory' in value)) return false;
-    if (!('vehicleCategory' in value)) return false;
+export function instanceOfRouteOptimizationResourceVehicleCombinationConstraint(value: object): value is RouteOptimizationResourceVehicleCombinationConstraint {
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('resourceCategory' in value) || value['resourceCategory'] === undefined) return false;
+    if (!('vehicleCategory' in value) || value['vehicleCategory'] === undefined) return false;
     return true;
 }
 
@@ -79,10 +82,15 @@ export function RouteOptimizationResourceVehicleCombinationConstraintFromJSONTyp
     };
 }
 
-export function RouteOptimizationResourceVehicleCombinationConstraintToJSON(value?: RouteOptimizationResourceVehicleCombinationConstraint | null): any {
+export function RouteOptimizationResourceVehicleCombinationConstraintToJSON(json: any): RouteOptimizationResourceVehicleCombinationConstraint {
+    return RouteOptimizationResourceVehicleCombinationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceVehicleCombinationConstraintToJSONTyped(value?: RouteOptimizationResourceVehicleCombinationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'type': RouteOptimizationResourceVehicleCombinationConstraintTypeToJSON(value['type']),

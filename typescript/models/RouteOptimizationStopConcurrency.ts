@@ -18,6 +18,7 @@ import {
     RouteOptimizationVehicleSlotFromJSON,
     RouteOptimizationVehicleSlotFromJSONTyped,
     RouteOptimizationVehicleSlotToJSON,
+    RouteOptimizationVehicleSlotToJSONTyped,
 } from './RouteOptimizationVehicleSlot';
 
 /**
@@ -49,8 +50,8 @@ export interface RouteOptimizationStopConcurrency {
 /**
  * Check if a given object implements the RouteOptimizationStopConcurrency interface.
  */
-export function instanceOfRouteOptimizationStopConcurrency(value: object): boolean {
-    if (!('violationCostPerExtraSlot' in value)) return false;
+export function instanceOfRouteOptimizationStopConcurrency(value: object): value is RouteOptimizationStopConcurrency {
+    if (!('violationCostPerExtraSlot' in value) || value['violationCostPerExtraSlot'] === undefined) return false;
     return true;
 }
 
@@ -70,10 +71,15 @@ export function RouteOptimizationStopConcurrencyFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function RouteOptimizationStopConcurrencyToJSON(value?: RouteOptimizationStopConcurrency | null): any {
+export function RouteOptimizationStopConcurrencyToJSON(json: any): RouteOptimizationStopConcurrency {
+    return RouteOptimizationStopConcurrencyToJSONTyped(json, false);
+}
+
+export function RouteOptimizationStopConcurrencyToJSONTyped(value?: RouteOptimizationStopConcurrency | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'vehicleSlots': value['vehicleSlots'] == null ? undefined : ((value['vehicleSlots'] as Array<any>).map(RouteOptimizationVehicleSlotToJSON)),

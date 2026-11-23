@@ -29,7 +29,14 @@ export type RouteOptimizationOrderSchedulability = typeof RouteOptimizationOrder
 
 
 export function instanceOfRouteOptimizationOrderSchedulability(value: any): boolean {
-    return Object.values(RouteOptimizationOrderSchedulability).includes(value);
+    for (const key in RouteOptimizationOrderSchedulability) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationOrderSchedulability, key)) {
+            if (RouteOptimizationOrderSchedulability[key as keyof typeof RouteOptimizationOrderSchedulability] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationOrderSchedulabilityFromJSON(json: any): RouteOptimizationOrderSchedulability {
@@ -42,5 +49,9 @@ export function RouteOptimizationOrderSchedulabilityFromJSONTyped(json: any, ign
 
 export function RouteOptimizationOrderSchedulabilityToJSON(value?: RouteOptimizationOrderSchedulability | null): any {
     return value as any;
+}
+
+export function RouteOptimizationOrderSchedulabilityToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationOrderSchedulability {
+    return value as RouteOptimizationOrderSchedulability;
 }
 

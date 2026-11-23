@@ -44,7 +44,7 @@ export interface RouteOptimizationResourceUtilization {
 /**
  * Check if a given object implements the RouteOptimizationResourceUtilization interface.
  */
-export function instanceOfRouteOptimizationResourceUtilization(value: object): boolean {
+export function instanceOfRouteOptimizationResourceUtilization(value: object): value is RouteOptimizationResourceUtilization {
     return true;
 }
 
@@ -64,10 +64,15 @@ export function RouteOptimizationResourceUtilizationFromJSONTyped(json: any, ign
     };
 }
 
-export function RouteOptimizationResourceUtilizationToJSON(value?: RouteOptimizationResourceUtilization | null): any {
+export function RouteOptimizationResourceUtilizationToJSON(json: any): RouteOptimizationResourceUtilization {
+    return RouteOptimizationResourceUtilizationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationResourceUtilizationToJSONTyped(value?: RouteOptimizationResourceUtilization | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'totalRouteDuration': value['totalRouteDuration'],

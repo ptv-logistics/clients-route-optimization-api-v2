@@ -18,6 +18,7 @@ import {
     RouteOptimizationLoadFromJSON,
     RouteOptimizationLoadFromJSONTyped,
     RouteOptimizationLoadToJSON,
+    RouteOptimizationLoadToJSONTyped,
 } from './RouteOptimizationLoad';
 
 /**
@@ -43,7 +44,7 @@ export interface RouteOptimizationDepotMaximumLoads {
 /**
  * Check if a given object implements the RouteOptimizationDepotMaximumLoads interface.
  */
-export function instanceOfRouteOptimizationDepotMaximumLoads(value: object): boolean {
+export function instanceOfRouteOptimizationDepotMaximumLoads(value: object): value is RouteOptimizationDepotMaximumLoads {
     return true;
 }
 
@@ -62,10 +63,15 @@ export function RouteOptimizationDepotMaximumLoadsFromJSONTyped(json: any, ignor
     };
 }
 
-export function RouteOptimizationDepotMaximumLoadsToJSON(value?: RouteOptimizationDepotMaximumLoads | null): any {
+export function RouteOptimizationDepotMaximumLoadsToJSON(json: any): RouteOptimizationDepotMaximumLoads {
+    return RouteOptimizationDepotMaximumLoadsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDepotMaximumLoadsToJSONTyped(value?: RouteOptimizationDepotMaximumLoads | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'inbound': value['inbound'] == null ? undefined : ((value['inbound'] as Array<any>).map(RouteOptimizationLoadToJSON)),

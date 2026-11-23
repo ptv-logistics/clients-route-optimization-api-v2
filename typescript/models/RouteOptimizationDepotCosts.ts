@@ -18,6 +18,7 @@ import {
     RouteOptimizationDepotLoadCostsFromJSON,
     RouteOptimizationDepotLoadCostsFromJSONTyped,
     RouteOptimizationDepotLoadCostsToJSON,
+    RouteOptimizationDepotLoadCostsToJSONTyped,
 } from './RouteOptimizationDepotLoadCosts';
 
 /**
@@ -37,7 +38,7 @@ export interface RouteOptimizationDepotCosts {
 /**
  * Check if a given object implements the RouteOptimizationDepotCosts interface.
  */
-export function instanceOfRouteOptimizationDepotCosts(value: object): boolean {
+export function instanceOfRouteOptimizationDepotCosts(value: object): value is RouteOptimizationDepotCosts {
     return true;
 }
 
@@ -55,10 +56,15 @@ export function RouteOptimizationDepotCostsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RouteOptimizationDepotCostsToJSON(value?: RouteOptimizationDepotCosts | null): any {
+export function RouteOptimizationDepotCostsToJSON(json: any): RouteOptimizationDepotCosts {
+    return RouteOptimizationDepotCostsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationDepotCostsToJSONTyped(value?: RouteOptimizationDepotCosts | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'loads': RouteOptimizationDepotLoadCostsToJSON(value['loads']),

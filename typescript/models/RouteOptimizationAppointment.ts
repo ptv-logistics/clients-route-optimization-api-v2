@@ -18,6 +18,7 @@ import {
     RouteOptimizationTaskFromJSON,
     RouteOptimizationTaskFromJSONTyped,
     RouteOptimizationTaskToJSON,
+    RouteOptimizationTaskToJSONTyped,
 } from './RouteOptimizationTask';
 
 /**
@@ -67,7 +68,7 @@ export interface RouteOptimizationAppointment {
 /**
  * Check if a given object implements the RouteOptimizationAppointment interface.
  */
-export function instanceOfRouteOptimizationAppointment(value: object): boolean {
+export function instanceOfRouteOptimizationAppointment(value: object): value is RouteOptimizationAppointment {
     return true;
 }
 
@@ -90,18 +91,23 @@ export function RouteOptimizationAppointmentFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationAppointmentToJSON(value?: RouteOptimizationAppointment | null): any {
+export function RouteOptimizationAppointmentToJSON(json: any): RouteOptimizationAppointment {
+    return RouteOptimizationAppointmentToJSONTyped(json, false);
+}
+
+export function RouteOptimizationAppointmentToJSONTyped(value?: RouteOptimizationAppointment | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'timeSlotId': value['timeSlotId'],
         'waitingDuration': value['waitingDuration'],
-        'start': value['start'] == null ? undefined : ((value['start']).toISOString()),
+        'start': value['start'] == null ? value['start'] : value['start'].toISOString(),
         'preparationDuration': value['preparationDuration'],
         'tasks': value['tasks'] == null ? undefined : ((value['tasks'] as Array<any>).map(RouteOptimizationTaskToJSON)),
-        'end': value['end'] == null ? undefined : ((value['end']).toISOString()),
+        'end': value['end'] == null ? value['end'] : value['end'].toISOString(),
     };
 }
 

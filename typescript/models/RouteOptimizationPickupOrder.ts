@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationDepotTaskProperties } from './RouteOptimizationDepotTaskProperties';
-import {
-    RouteOptimizationDepotTaskPropertiesFromJSON,
-    RouteOptimizationDepotTaskPropertiesFromJSONTyped,
-    RouteOptimizationDepotTaskPropertiesToJSON,
-} from './RouteOptimizationDepotTaskProperties';
 import type { RouteOptimizationOrderProperties } from './RouteOptimizationOrderProperties';
 import {
     RouteOptimizationOrderPropertiesFromJSON,
     RouteOptimizationOrderPropertiesFromJSONTyped,
     RouteOptimizationOrderPropertiesToJSON,
+    RouteOptimizationOrderPropertiesToJSONTyped,
 } from './RouteOptimizationOrderProperties';
 import type { RouteOptimizationTaskProperties } from './RouteOptimizationTaskProperties';
 import {
     RouteOptimizationTaskPropertiesFromJSON,
     RouteOptimizationTaskPropertiesFromJSONTyped,
     RouteOptimizationTaskPropertiesToJSON,
+    RouteOptimizationTaskPropertiesToJSONTyped,
 } from './RouteOptimizationTaskProperties';
+import type { RouteOptimizationDepotTaskProperties } from './RouteOptimizationDepotTaskProperties';
+import {
+    RouteOptimizationDepotTaskPropertiesFromJSON,
+    RouteOptimizationDepotTaskPropertiesFromJSONTyped,
+    RouteOptimizationDepotTaskPropertiesToJSON,
+    RouteOptimizationDepotTaskPropertiesToJSONTyped,
+} from './RouteOptimizationDepotTaskProperties';
 
 /**
  * A request to pickup an order and transport it to a depot. A pickup is required if the order is not already loaded, and must not be provided if it is.
@@ -67,8 +70,8 @@ export interface RouteOptimizationPickupOrder {
 /**
  * Check if a given object implements the RouteOptimizationPickupOrder interface.
  */
-export function instanceOfRouteOptimizationPickupOrder(value: object): boolean {
-    if (!('id' in value)) return false;
+export function instanceOfRouteOptimizationPickupOrder(value: object): value is RouteOptimizationPickupOrder {
+    if (!('id' in value) || value['id'] === undefined) return false;
     return true;
 }
 
@@ -89,10 +92,15 @@ export function RouteOptimizationPickupOrderFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationPickupOrderToJSON(value?: RouteOptimizationPickupOrder | null): any {
+export function RouteOptimizationPickupOrderToJSON(json: any): RouteOptimizationPickupOrder {
+    return RouteOptimizationPickupOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationPickupOrderToJSONTyped(value?: RouteOptimizationPickupOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

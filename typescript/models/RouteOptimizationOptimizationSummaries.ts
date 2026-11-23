@@ -18,6 +18,7 @@ import {
     RouteOptimizationOptimizationSummaryFromJSON,
     RouteOptimizationOptimizationSummaryFromJSONTyped,
     RouteOptimizationOptimizationSummaryToJSON,
+    RouteOptimizationOptimizationSummaryToJSONTyped,
 } from './RouteOptimizationOptimizationSummary';
 
 /**
@@ -43,7 +44,7 @@ export interface RouteOptimizationOptimizationSummaries {
 /**
  * Check if a given object implements the RouteOptimizationOptimizationSummaries interface.
  */
-export function instanceOfRouteOptimizationOptimizationSummaries(value: object): boolean {
+export function instanceOfRouteOptimizationOptimizationSummaries(value: object): value is RouteOptimizationOptimizationSummaries {
     return true;
 }
 
@@ -62,10 +63,15 @@ export function RouteOptimizationOptimizationSummariesFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationOptimizationSummariesToJSON(value?: RouteOptimizationOptimizationSummaries | null): any {
+export function RouteOptimizationOptimizationSummariesToJSON(json: any): RouteOptimizationOptimizationSummaries {
+    return RouteOptimizationOptimizationSummariesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOptimizationSummariesToJSONTyped(value?: RouteOptimizationOptimizationSummaries | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'optimizations': value['optimizations'] == null ? undefined : ((value['optimizations'] as Array<any>).map(RouteOptimizationOptimizationSummaryToJSON)),

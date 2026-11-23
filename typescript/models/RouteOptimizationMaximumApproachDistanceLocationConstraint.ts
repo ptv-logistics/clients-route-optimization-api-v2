@@ -48,10 +48,10 @@ export interface RouteOptimizationMaximumApproachDistanceLocationConstraint {
 /**
  * Check if a given object implements the RouteOptimizationMaximumApproachDistanceLocationConstraint interface.
  */
-export function instanceOfRouteOptimizationMaximumApproachDistanceLocationConstraint(value: object): boolean {
-    if (!('startLocationCategory' in value)) return false;
-    if (!('endLocationCategory' in value)) return false;
-    if (!('value' in value)) return false;
+export function instanceOfRouteOptimizationMaximumApproachDistanceLocationConstraint(value: object): value is RouteOptimizationMaximumApproachDistanceLocationConstraint {
+    if (!('startLocationCategory' in value) || value['startLocationCategory'] === undefined) return false;
+    if (!('endLocationCategory' in value) || value['endLocationCategory'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +72,15 @@ export function RouteOptimizationMaximumApproachDistanceLocationConstraintFromJS
     };
 }
 
-export function RouteOptimizationMaximumApproachDistanceLocationConstraintToJSON(value?: RouteOptimizationMaximumApproachDistanceLocationConstraint | null): any {
+export function RouteOptimizationMaximumApproachDistanceLocationConstraintToJSON(json: any): RouteOptimizationMaximumApproachDistanceLocationConstraint {
+    return RouteOptimizationMaximumApproachDistanceLocationConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationMaximumApproachDistanceLocationConstraintToJSONTyped(value?: RouteOptimizationMaximumApproachDistanceLocationConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'startLocationCategory': value['startLocationCategory'],

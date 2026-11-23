@@ -36,8 +36,8 @@ export interface RouteOptimizationLoadedOrder {
 /**
  * Check if a given object implements the RouteOptimizationLoadedOrder interface.
  */
-export function instanceOfRouteOptimizationLoadedOrder(value: object): boolean {
-    if (!('orderId' in value)) return false;
+export function instanceOfRouteOptimizationLoadedOrder(value: object): value is RouteOptimizationLoadedOrder {
+    if (!('orderId' in value) || value['orderId'] === undefined) return false;
     return true;
 }
 
@@ -56,10 +56,15 @@ export function RouteOptimizationLoadedOrderFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RouteOptimizationLoadedOrderToJSON(value?: RouteOptimizationLoadedOrder | null): any {
+export function RouteOptimizationLoadedOrderToJSON(json: any): RouteOptimizationLoadedOrder {
+    return RouteOptimizationLoadedOrderToJSONTyped(json, false);
+}
+
+export function RouteOptimizationLoadedOrderToJSONTyped(value?: RouteOptimizationLoadedOrder | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'orderId': value['orderId'],

@@ -84,17 +84,17 @@ export interface RouteOptimizationRouteDurations {
 /**
  * Check if a given object implements the RouteOptimizationRouteDurations interface.
  */
-export function instanceOfRouteOptimizationRouteDurations(value: object): boolean {
-    if (!('total' in value)) return false;
-    if (!('start' in value)) return false;
-    if (!('end' in value)) return false;
-    if (!('driving' in value)) return false;
-    if (!('waiting' in value)) return false;
-    if (!('breaks' in value)) return false;
-    if (!('charging' in value)) return false;
-    if (!('locationPreparation' in value)) return false;
-    if (!('appointmentPreparation' in value)) return false;
-    if (!('tasks' in value)) return false;
+export function instanceOfRouteOptimizationRouteDurations(value: object): value is RouteOptimizationRouteDurations {
+    if (!('total' in value) || value['total'] === undefined) return false;
+    if (!('start' in value) || value['start'] === undefined) return false;
+    if (!('end' in value) || value['end'] === undefined) return false;
+    if (!('driving' in value) || value['driving'] === undefined) return false;
+    if (!('waiting' in value) || value['waiting'] === undefined) return false;
+    if (!('breaks' in value) || value['breaks'] === undefined) return false;
+    if (!('charging' in value) || value['charging'] === undefined) return false;
+    if (!('locationPreparation' in value) || value['locationPreparation'] === undefined) return false;
+    if (!('appointmentPreparation' in value) || value['appointmentPreparation'] === undefined) return false;
+    if (!('tasks' in value) || value['tasks'] === undefined) return false;
     return true;
 }
 
@@ -121,10 +121,15 @@ export function RouteOptimizationRouteDurationsFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationRouteDurationsToJSON(value?: RouteOptimizationRouteDurations | null): any {
+export function RouteOptimizationRouteDurationsToJSON(json: any): RouteOptimizationRouteDurations {
+    return RouteOptimizationRouteDurationsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteDurationsToJSONTyped(value?: RouteOptimizationRouteDurations | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'total': value['total'],

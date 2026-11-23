@@ -51,9 +51,9 @@ export interface RouteOptimizationError {
 /**
  * Check if a given object implements the RouteOptimizationError interface.
  */
-export function instanceOfRouteOptimizationError(value: object): boolean {
-    if (!('description' in value)) return false;
-    if (!('errorCode' in value)) return false;
+export function instanceOfRouteOptimizationError(value: object): value is RouteOptimizationError {
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('errorCode' in value) || value['errorCode'] === undefined) return false;
     return true;
 }
 
@@ -73,10 +73,15 @@ export function RouteOptimizationErrorFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RouteOptimizationErrorToJSON(value?: RouteOptimizationError | null): any {
+export function RouteOptimizationErrorToJSON(json: any): RouteOptimizationError {
+    return RouteOptimizationErrorToJSONTyped(json, false);
+}
+
+export function RouteOptimizationErrorToJSONTyped(value?: RouteOptimizationError | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'description': value['description'],

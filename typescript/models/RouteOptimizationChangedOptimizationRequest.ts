@@ -13,47 +13,54 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationConstraints } from './RouteOptimizationConstraints';
-import {
-    RouteOptimizationConstraintsFromJSON,
-    RouteOptimizationConstraintsFromJSONTyped,
-    RouteOptimizationConstraintsToJSON,
-} from './RouteOptimizationConstraints';
 import type { RouteOptimizationDepot } from './RouteOptimizationDepot';
 import {
     RouteOptimizationDepotFromJSON,
     RouteOptimizationDepotFromJSONTyped,
     RouteOptimizationDepotToJSON,
+    RouteOptimizationDepotToJSONTyped,
 } from './RouteOptimizationDepot';
+import type { RouteOptimizationConstraints } from './RouteOptimizationConstraints';
+import {
+    RouteOptimizationConstraintsFromJSON,
+    RouteOptimizationConstraintsFromJSONTyped,
+    RouteOptimizationConstraintsToJSON,
+    RouteOptimizationConstraintsToJSONTyped,
+} from './RouteOptimizationConstraints';
 import type { RouteOptimizationLocation } from './RouteOptimizationLocation';
 import {
     RouteOptimizationLocationFromJSON,
     RouteOptimizationLocationFromJSONTyped,
     RouteOptimizationLocationToJSON,
+    RouteOptimizationLocationToJSONTyped,
 } from './RouteOptimizationLocation';
 import type { RouteOptimizationOrders } from './RouteOptimizationOrders';
 import {
     RouteOptimizationOrdersFromJSON,
     RouteOptimizationOrdersFromJSONTyped,
     RouteOptimizationOrdersToJSON,
+    RouteOptimizationOrdersToJSONTyped,
 } from './RouteOptimizationOrders';
-import type { RouteOptimizationResource } from './RouteOptimizationResource';
-import {
-    RouteOptimizationResourceFromJSON,
-    RouteOptimizationResourceFromJSONTyped,
-    RouteOptimizationResourceToJSON,
-} from './RouteOptimizationResource';
 import type { RouteOptimizationRules } from './RouteOptimizationRules';
 import {
     RouteOptimizationRulesFromJSON,
     RouteOptimizationRulesFromJSONTyped,
     RouteOptimizationRulesToJSON,
+    RouteOptimizationRulesToJSONTyped,
 } from './RouteOptimizationRules';
+import type { RouteOptimizationResource } from './RouteOptimizationResource';
+import {
+    RouteOptimizationResourceFromJSON,
+    RouteOptimizationResourceFromJSONTyped,
+    RouteOptimizationResourceToJSON,
+    RouteOptimizationResourceToJSONTyped,
+} from './RouteOptimizationResource';
 import type { RouteOptimizationVehicle } from './RouteOptimizationVehicle';
 import {
     RouteOptimizationVehicleFromJSON,
     RouteOptimizationVehicleFromJSONTyped,
     RouteOptimizationVehicleToJSON,
+    RouteOptimizationVehicleToJSONTyped,
 } from './RouteOptimizationVehicle';
 
 /**
@@ -115,10 +122,10 @@ export interface RouteOptimizationChangedOptimizationRequest {
 /**
  * Check if a given object implements the RouteOptimizationChangedOptimizationRequest interface.
  */
-export function instanceOfRouteOptimizationChangedOptimizationRequest(value: object): boolean {
-    if (!('locations' in value)) return false;
-    if (!('orders' in value)) return false;
-    if (!('vehicles' in value)) return false;
+export function instanceOfRouteOptimizationChangedOptimizationRequest(value: object): value is RouteOptimizationChangedOptimizationRequest {
+    if (!('locations' in value) || value['locations'] === undefined) return false;
+    if (!('orders' in value) || value['orders'] === undefined) return false;
+    if (!('vehicles' in value) || value['vehicles'] === undefined) return false;
     return true;
 }
 
@@ -142,10 +149,15 @@ export function RouteOptimizationChangedOptimizationRequestFromJSONTyped(json: a
     };
 }
 
-export function RouteOptimizationChangedOptimizationRequestToJSON(value?: RouteOptimizationChangedOptimizationRequest | null): any {
+export function RouteOptimizationChangedOptimizationRequestToJSON(json: any): RouteOptimizationChangedOptimizationRequest {
+    return RouteOptimizationChangedOptimizationRequestToJSONTyped(json, false);
+}
+
+export function RouteOptimizationChangedOptimizationRequestToJSONTyped(value?: RouteOptimizationChangedOptimizationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locations': ((value['locations'] as Array<any>).map(RouteOptimizationLocationToJSON)),

@@ -36,9 +36,9 @@ export interface RouteOptimizationInitialDrivingBreakSettings {
 /**
  * Check if a given object implements the RouteOptimizationInitialDrivingBreakSettings interface.
  */
-export function instanceOfRouteOptimizationInitialDrivingBreakSettings(value: object): boolean {
-    if (!('maximumDrivingDuration' in value)) return false;
-    if (!('minimumBreakDurations' in value)) return false;
+export function instanceOfRouteOptimizationInitialDrivingBreakSettings(value: object): value is RouteOptimizationInitialDrivingBreakSettings {
+    if (!('maximumDrivingDuration' in value) || value['maximumDrivingDuration'] === undefined) return false;
+    if (!('minimumBreakDurations' in value) || value['minimumBreakDurations'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +57,15 @@ export function RouteOptimizationInitialDrivingBreakSettingsFromJSONTyped(json: 
     };
 }
 
-export function RouteOptimizationInitialDrivingBreakSettingsToJSON(value?: RouteOptimizationInitialDrivingBreakSettings | null): any {
+export function RouteOptimizationInitialDrivingBreakSettingsToJSON(json: any): RouteOptimizationInitialDrivingBreakSettings {
+    return RouteOptimizationInitialDrivingBreakSettingsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationInitialDrivingBreakSettingsToJSONTyped(value?: RouteOptimizationInitialDrivingBreakSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'maximumDrivingDuration': value['maximumDrivingDuration'],

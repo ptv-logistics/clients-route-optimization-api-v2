@@ -105,7 +105,14 @@ export type RouteOptimizationViolationCode = typeof RouteOptimizationViolationCo
 
 
 export function instanceOfRouteOptimizationViolationCode(value: any): boolean {
-    return Object.values(RouteOptimizationViolationCode).includes(value);
+    for (const key in RouteOptimizationViolationCode) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationViolationCode, key)) {
+            if (RouteOptimizationViolationCode[key as keyof typeof RouteOptimizationViolationCode] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationViolationCodeFromJSON(json: any): RouteOptimizationViolationCode {
@@ -118,5 +125,9 @@ export function RouteOptimizationViolationCodeFromJSONTyped(json: any, ignoreDis
 
 export function RouteOptimizationViolationCodeToJSON(value?: RouteOptimizationViolationCode | null): any {
     return value as any;
+}
+
+export function RouteOptimizationViolationCodeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationViolationCode {
+    return value as RouteOptimizationViolationCode;
 }
 

@@ -27,7 +27,14 @@ export type RouteOptimizationTrafficMode = typeof RouteOptimizationTrafficMode[k
 
 
 export function instanceOfRouteOptimizationTrafficMode(value: any): boolean {
-    return Object.values(RouteOptimizationTrafficMode).includes(value);
+    for (const key in RouteOptimizationTrafficMode) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationTrafficMode, key)) {
+            if (RouteOptimizationTrafficMode[key as keyof typeof RouteOptimizationTrafficMode] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationTrafficModeFromJSON(json: any): RouteOptimizationTrafficMode {
@@ -40,5 +47,9 @@ export function RouteOptimizationTrafficModeFromJSONTyped(json: any, ignoreDiscr
 
 export function RouteOptimizationTrafficModeToJSON(value?: RouteOptimizationTrafficMode | null): any {
     return value as any;
+}
+
+export function RouteOptimizationTrafficModeToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationTrafficMode {
+    return value as RouteOptimizationTrafficMode;
 }
 

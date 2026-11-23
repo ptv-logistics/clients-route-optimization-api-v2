@@ -13,18 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RouteOptimizationDrivingBreakSettings } from './RouteOptimizationDrivingBreakSettings';
-import {
-    RouteOptimizationDrivingBreakSettingsFromJSON,
-    RouteOptimizationDrivingBreakSettingsFromJSONTyped,
-    RouteOptimizationDrivingBreakSettingsToJSON,
-} from './RouteOptimizationDrivingBreakSettings';
 import type { RouteOptimizationWorkingBreakSettings } from './RouteOptimizationWorkingBreakSettings';
 import {
     RouteOptimizationWorkingBreakSettingsFromJSON,
     RouteOptimizationWorkingBreakSettingsFromJSONTyped,
     RouteOptimizationWorkingBreakSettingsToJSON,
+    RouteOptimizationWorkingBreakSettingsToJSONTyped,
 } from './RouteOptimizationWorkingBreakSettings';
+import type { RouteOptimizationDrivingBreakSettings } from './RouteOptimizationDrivingBreakSettings';
+import {
+    RouteOptimizationDrivingBreakSettingsFromJSON,
+    RouteOptimizationDrivingBreakSettingsFromJSONTyped,
+    RouteOptimizationDrivingBreakSettingsToJSON,
+    RouteOptimizationDrivingBreakSettingsToJSONTyped,
+} from './RouteOptimizationDrivingBreakSettings';
 
 /**
  * Specifies when the driver must take a break during the route.
@@ -49,7 +51,7 @@ export interface RouteOptimizationBreakSettings {
 /**
  * Check if a given object implements the RouteOptimizationBreakSettings interface.
  */
-export function instanceOfRouteOptimizationBreakSettings(value: object): boolean {
+export function instanceOfRouteOptimizationBreakSettings(value: object): value is RouteOptimizationBreakSettings {
     return true;
 }
 
@@ -68,10 +70,15 @@ export function RouteOptimizationBreakSettingsFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function RouteOptimizationBreakSettingsToJSON(value?: RouteOptimizationBreakSettings | null): any {
+export function RouteOptimizationBreakSettingsToJSON(json: any): RouteOptimizationBreakSettings {
+    return RouteOptimizationBreakSettingsToJSONTyped(json, false);
+}
+
+export function RouteOptimizationBreakSettingsToJSONTyped(value?: RouteOptimizationBreakSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'working': value['working'] == null ? undefined : ((value['working'] as Array<any>).map(RouteOptimizationWorkingBreakSettingsToJSON)),

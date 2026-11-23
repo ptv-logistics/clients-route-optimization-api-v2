@@ -18,6 +18,7 @@ import {
     RouteOptimizationResultLoadedOrderFromJSON,
     RouteOptimizationResultLoadedOrderFromJSONTyped,
     RouteOptimizationResultLoadedOrderToJSON,
+    RouteOptimizationResultLoadedOrderToJSONTyped,
 } from './RouteOptimizationResultLoadedOrder';
 
 /**
@@ -61,7 +62,7 @@ export interface RouteOptimizationRouteStart {
 /**
  * Check if a given object implements the RouteOptimizationRouteStart interface.
  */
-export function instanceOfRouteOptimizationRouteStart(value: object): boolean {
+export function instanceOfRouteOptimizationRouteStart(value: object): value is RouteOptimizationRouteStart {
     return true;
 }
 
@@ -83,16 +84,21 @@ export function RouteOptimizationRouteStartFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RouteOptimizationRouteStartToJSON(value?: RouteOptimizationRouteStart | null): any {
+export function RouteOptimizationRouteStartToJSON(json: any): RouteOptimizationRouteStart {
+    return RouteOptimizationRouteStartToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRouteStartToJSONTyped(value?: RouteOptimizationRouteStart | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locationId': value['locationId'],
-        'start': value['start'] == null ? undefined : ((value['start']).toISOString()),
+        'start': value['start'] == null ? value['start'] : value['start'].toISOString(),
         'duration': value['duration'],
-        'departure': value['departure'] == null ? undefined : ((value['departure']).toISOString()),
+        'departure': value['departure'] == null ? value['departure'] : value['departure'].toISOString(),
         'loadedOrders': value['loadedOrders'] == null ? undefined : ((value['loadedOrders'] as Array<any>).map(RouteOptimizationResultLoadedOrderToJSON)),
     };
 }

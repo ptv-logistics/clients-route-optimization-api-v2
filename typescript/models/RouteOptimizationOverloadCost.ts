@@ -42,10 +42,10 @@ export interface RouteOptimizationOverloadCost {
 /**
  * Check if a given object implements the RouteOptimizationOverloadCost interface.
  */
-export function instanceOfRouteOptimizationOverloadCost(value: object): boolean {
-    if (!('dimension' in value)) return false;
-    if (!('threshold' in value)) return false;
-    if (!('extraPerUnit' in value)) return false;
+export function instanceOfRouteOptimizationOverloadCost(value: object): value is RouteOptimizationOverloadCost {
+    if (!('dimension' in value) || value['dimension'] === undefined) return false;
+    if (!('threshold' in value) || value['threshold'] === undefined) return false;
+    if (!('extraPerUnit' in value) || value['extraPerUnit'] === undefined) return false;
     return true;
 }
 
@@ -65,10 +65,15 @@ export function RouteOptimizationOverloadCostFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RouteOptimizationOverloadCostToJSON(value?: RouteOptimizationOverloadCost | null): any {
+export function RouteOptimizationOverloadCostToJSON(json: any): RouteOptimizationOverloadCost {
+    return RouteOptimizationOverloadCostToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOverloadCostToJSONTyped(value?: RouteOptimizationOverloadCost | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'dimension': value['dimension'],

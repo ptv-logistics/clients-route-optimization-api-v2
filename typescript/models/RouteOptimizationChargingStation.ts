@@ -18,12 +18,14 @@ import {
     RouteOptimizationChargingStationBreaksFromJSON,
     RouteOptimizationChargingStationBreaksFromJSONTyped,
     RouteOptimizationChargingStationBreaksToJSON,
+    RouteOptimizationChargingStationBreaksToJSONTyped,
 } from './RouteOptimizationChargingStationBreaks';
 import type { RouteOptimizationChargingStationCosts } from './RouteOptimizationChargingStationCosts';
 import {
     RouteOptimizationChargingStationCostsFromJSON,
     RouteOptimizationChargingStationCostsFromJSONTyped,
     RouteOptimizationChargingStationCostsToJSON,
+    RouteOptimizationChargingStationCostsToJSONTyped,
 } from './RouteOptimizationChargingStationCosts';
 
 /**
@@ -76,12 +78,14 @@ export interface RouteOptimizationChargingStation {
     breaks?: RouteOptimizationChargingStationBreaks;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationChargingStation interface.
  */
-export function instanceOfRouteOptimizationChargingStation(value: object): boolean {
-    if (!('id' in value)) return false;
-    if (!('maximumPower' in value)) return false;
+export function instanceOfRouteOptimizationChargingStation(value: object): value is RouteOptimizationChargingStation {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('maximumPower' in value) || value['maximumPower'] === undefined) return false;
     return true;
 }
 
@@ -105,10 +109,15 @@ export function RouteOptimizationChargingStationFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function RouteOptimizationChargingStationToJSON(value?: RouteOptimizationChargingStation | null): any {
+export function RouteOptimizationChargingStationToJSON(json: any): RouteOptimizationChargingStation {
+    return RouteOptimizationChargingStationToJSONTyped(json, false);
+}
+
+export function RouteOptimizationChargingStationToJSONTyped(value?: RouteOptimizationChargingStation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'id': value['id'],

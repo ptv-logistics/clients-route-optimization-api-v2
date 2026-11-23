@@ -1,0 +1,44 @@
+
+# RouteOptimizationErrorResponse
+
+
+## Properties
+
+Name | Type
+------------ | -------------
+`traceId` | string
+`errorId` | string
+`description` | string
+`errorCode` | string
+`causes` | [Array&lt;RouteOptimizationCausingError&gt;](RouteOptimizationCausingError.md)
+`details` | { [key: string]: any; }
+
+## Example
+
+```typescript
+import type { RouteOptimizationErrorResponse } from ''
+
+// TODO: Update the object below with actual values
+const example = {
+  "traceId": null,
+  "errorId": null,
+  "description": null,
+  "errorCode": null,
+  "causes": null,
+  "details": null,
+} satisfies RouteOptimizationErrorResponse
+
+console.log(example)
+
+// Convert the instance to a JSON string
+const exampleJSON: string = JSON.stringify(example)
+console.log(exampleJSON)
+
+// Parse the JSON string back to an object
+const exampleParsed = JSON.parse(exampleJSON) as RouteOptimizationErrorResponse
+console.log(exampleParsed)
+```
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+

@@ -13,24 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RouteOptimizationTimeSlotRule } from './RouteOptimizationTimeSlotRule';
+import {
+    RouteOptimizationTimeSlotRuleFromJSON,
+    RouteOptimizationTimeSlotRuleFromJSONTyped,
+    RouteOptimizationTimeSlotRuleToJSON,
+    RouteOptimizationTimeSlotRuleToJSONTyped,
+} from './RouteOptimizationTimeSlotRule';
 import type { RouteOptimizationLocationRule } from './RouteOptimizationLocationRule';
 import {
     RouteOptimizationLocationRuleFromJSON,
     RouteOptimizationLocationRuleFromJSONTyped,
     RouteOptimizationLocationRuleToJSON,
+    RouteOptimizationLocationRuleToJSONTyped,
 } from './RouteOptimizationLocationRule';
 import type { RouteOptimizationTaskRule } from './RouteOptimizationTaskRule';
 import {
     RouteOptimizationTaskRuleFromJSON,
     RouteOptimizationTaskRuleFromJSONTyped,
     RouteOptimizationTaskRuleToJSON,
+    RouteOptimizationTaskRuleToJSONTyped,
 } from './RouteOptimizationTaskRule';
-import type { RouteOptimizationTimeSlotRule } from './RouteOptimizationTimeSlotRule';
-import {
-    RouteOptimizationTimeSlotRuleFromJSON,
-    RouteOptimizationTimeSlotRuleFromJSONTyped,
-    RouteOptimizationTimeSlotRuleToJSON,
-} from './RouteOptimizationTimeSlotRule';
 
 /**
  * Rules that conditionally modify properties.
@@ -61,7 +64,7 @@ export interface RouteOptimizationRules {
 /**
  * Check if a given object implements the RouteOptimizationRules interface.
  */
-export function instanceOfRouteOptimizationRules(value: object): boolean {
+export function instanceOfRouteOptimizationRules(value: object): value is RouteOptimizationRules {
     return true;
 }
 
@@ -81,10 +84,15 @@ export function RouteOptimizationRulesFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RouteOptimizationRulesToJSON(value?: RouteOptimizationRules | null): any {
+export function RouteOptimizationRulesToJSON(json: any): RouteOptimizationRules {
+    return RouteOptimizationRulesToJSONTyped(json, false);
+}
+
+export function RouteOptimizationRulesToJSONTyped(value?: RouteOptimizationRules | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'locations': value['locations'] == null ? undefined : ((value['locations'] as Array<any>).map(RouteOptimizationLocationRuleToJSON)),

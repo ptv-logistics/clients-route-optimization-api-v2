@@ -42,7 +42,7 @@ export interface RouteOptimizationForbiddenBreakPosition {
 /**
  * Check if a given object implements the RouteOptimizationForbiddenBreakPosition interface.
  */
-export function instanceOfRouteOptimizationForbiddenBreakPosition(value: object): boolean {
+export function instanceOfRouteOptimizationForbiddenBreakPosition(value: object): value is RouteOptimizationForbiddenBreakPosition {
     return true;
 }
 
@@ -62,10 +62,15 @@ export function RouteOptimizationForbiddenBreakPositionFromJSONTyped(json: any, 
     };
 }
 
-export function RouteOptimizationForbiddenBreakPositionToJSON(value?: RouteOptimizationForbiddenBreakPosition | null): any {
+export function RouteOptimizationForbiddenBreakPositionToJSON(json: any): RouteOptimizationForbiddenBreakPosition {
+    return RouteOptimizationForbiddenBreakPositionToJSONTyped(json, false);
+}
+
+export function RouteOptimizationForbiddenBreakPositionToJSONTyped(value?: RouteOptimizationForbiddenBreakPosition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'previousLocationCategory': value['previousLocationCategory'],

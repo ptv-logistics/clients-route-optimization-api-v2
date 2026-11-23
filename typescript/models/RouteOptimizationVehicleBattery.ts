@@ -18,12 +18,14 @@ import {
     RouteOptimizationBatteryConsumptionFromJSON,
     RouteOptimizationBatteryConsumptionFromJSONTyped,
     RouteOptimizationBatteryConsumptionToJSON,
+    RouteOptimizationBatteryConsumptionToJSONTyped,
 } from './RouteOptimizationBatteryConsumption';
 import type { RouteOptimizationBatteryStateOfCharge } from './RouteOptimizationBatteryStateOfCharge';
 import {
     RouteOptimizationBatteryStateOfChargeFromJSON,
     RouteOptimizationBatteryStateOfChargeFromJSONTyped,
     RouteOptimizationBatteryStateOfChargeToJSON,
+    RouteOptimizationBatteryStateOfChargeToJSONTyped,
 } from './RouteOptimizationBatteryStateOfCharge';
 
 /**
@@ -55,9 +57,9 @@ export interface RouteOptimizationVehicleBattery {
 /**
  * Check if a given object implements the RouteOptimizationVehicleBattery interface.
  */
-export function instanceOfRouteOptimizationVehicleBattery(value: object): boolean {
-    if (!('capacity' in value)) return false;
-    if (!('consumption' in value)) return false;
+export function instanceOfRouteOptimizationVehicleBattery(value: object): value is RouteOptimizationVehicleBattery {
+    if (!('capacity' in value) || value['capacity'] === undefined) return false;
+    if (!('consumption' in value) || value['consumption'] === undefined) return false;
     return true;
 }
 
@@ -77,10 +79,15 @@ export function RouteOptimizationVehicleBatteryFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RouteOptimizationVehicleBatteryToJSON(value?: RouteOptimizationVehicleBattery | null): any {
+export function RouteOptimizationVehicleBatteryToJSON(json: any): RouteOptimizationVehicleBattery {
+    return RouteOptimizationVehicleBatteryToJSONTyped(json, false);
+}
+
+export function RouteOptimizationVehicleBatteryToJSONTyped(value?: RouteOptimizationVehicleBattery | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'capacity': value['capacity'],

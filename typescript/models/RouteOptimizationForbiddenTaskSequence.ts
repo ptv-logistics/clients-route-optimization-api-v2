@@ -18,6 +18,7 @@ import {
     RouteOptimizationForbiddenTaskSequenceTypeFromJSON,
     RouteOptimizationForbiddenTaskSequenceTypeFromJSONTyped,
     RouteOptimizationForbiddenTaskSequenceTypeToJSON,
+    RouteOptimizationForbiddenTaskSequenceTypeToJSONTyped,
 } from './RouteOptimizationForbiddenTaskSequenceType';
 
 /**
@@ -52,13 +53,15 @@ export interface RouteOptimizationForbiddenTaskSequence {
     vehicleCategory?: string;
 }
 
+
+
 /**
  * Check if a given object implements the RouteOptimizationForbiddenTaskSequence interface.
  */
-export function instanceOfRouteOptimizationForbiddenTaskSequence(value: object): boolean {
-    if (!('firstTaskCategory' in value)) return false;
-    if (!('type' in value)) return false;
-    if (!('secondTaskCategory' in value)) return false;
+export function instanceOfRouteOptimizationForbiddenTaskSequence(value: object): value is RouteOptimizationForbiddenTaskSequence {
+    if (!('firstTaskCategory' in value) || value['firstTaskCategory'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('secondTaskCategory' in value) || value['secondTaskCategory'] === undefined) return false;
     return true;
 }
 
@@ -79,10 +82,15 @@ export function RouteOptimizationForbiddenTaskSequenceFromJSONTyped(json: any, i
     };
 }
 
-export function RouteOptimizationForbiddenTaskSequenceToJSON(value?: RouteOptimizationForbiddenTaskSequence | null): any {
+export function RouteOptimizationForbiddenTaskSequenceToJSON(json: any): RouteOptimizationForbiddenTaskSequence {
+    return RouteOptimizationForbiddenTaskSequenceToJSONTyped(json, false);
+}
+
+export function RouteOptimizationForbiddenTaskSequenceToJSONTyped(value?: RouteOptimizationForbiddenTaskSequence | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'firstTaskCategory': value['firstTaskCategory'],

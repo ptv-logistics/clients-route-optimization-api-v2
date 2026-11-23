@@ -18,6 +18,7 @@ import {
     RouteOptimizationOrderSchedulingIncompatibilityOptionFromJSON,
     RouteOptimizationOrderSchedulingIncompatibilityOptionFromJSONTyped,
     RouteOptimizationOrderSchedulingIncompatibilityOptionToJSON,
+    RouteOptimizationOrderSchedulingIncompatibilityOptionToJSONTyped,
 } from './RouteOptimizationOrderSchedulingIncompatibilityOption';
 
 /**
@@ -43,8 +44,8 @@ export interface RouteOptimizationOrderSchedulingIncompatibilityConstraint {
 /**
  * Check if a given object implements the RouteOptimizationOrderSchedulingIncompatibilityConstraint interface.
  */
-export function instanceOfRouteOptimizationOrderSchedulingIncompatibilityConstraint(value: object): boolean {
-    if (!('options' in value)) return false;
+export function instanceOfRouteOptimizationOrderSchedulingIncompatibilityConstraint(value: object): value is RouteOptimizationOrderSchedulingIncompatibilityConstraint {
+    if (!('options' in value) || value['options'] === undefined) return false;
     return true;
 }
 
@@ -63,10 +64,15 @@ export function RouteOptimizationOrderSchedulingIncompatibilityConstraintFromJSO
     };
 }
 
-export function RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSON(value?: RouteOptimizationOrderSchedulingIncompatibilityConstraint | null): any {
+export function RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSON(json: any): RouteOptimizationOrderSchedulingIncompatibilityConstraint {
+    return RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSONTyped(json, false);
+}
+
+export function RouteOptimizationOrderSchedulingIncompatibilityConstraintToJSONTyped(value?: RouteOptimizationOrderSchedulingIncompatibilityConstraint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
+
     return {
         
         'options': ((value['options'] as Array<any>).map(RouteOptimizationOrderSchedulingIncompatibilityOptionToJSON)),

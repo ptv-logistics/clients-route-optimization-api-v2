@@ -27,7 +27,14 @@ export type RouteOptimizationRouteReconstructionViolationsPolicy = typeof RouteO
 
 
 export function instanceOfRouteOptimizationRouteReconstructionViolationsPolicy(value: any): boolean {
-    return Object.values(RouteOptimizationRouteReconstructionViolationsPolicy).includes(value);
+    for (const key in RouteOptimizationRouteReconstructionViolationsPolicy) {
+        if (Object.prototype.hasOwnProperty.call(RouteOptimizationRouteReconstructionViolationsPolicy, key)) {
+            if (RouteOptimizationRouteReconstructionViolationsPolicy[key as keyof typeof RouteOptimizationRouteReconstructionViolationsPolicy] === value) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 export function RouteOptimizationRouteReconstructionViolationsPolicyFromJSON(json: any): RouteOptimizationRouteReconstructionViolationsPolicy {
@@ -40,5 +47,9 @@ export function RouteOptimizationRouteReconstructionViolationsPolicyFromJSONType
 
 export function RouteOptimizationRouteReconstructionViolationsPolicyToJSON(value?: RouteOptimizationRouteReconstructionViolationsPolicy | null): any {
     return value as any;
+}
+
+export function RouteOptimizationRouteReconstructionViolationsPolicyToJSONTyped(value: any, ignoreDiscriminator: boolean): RouteOptimizationRouteReconstructionViolationsPolicy {
+    return value as RouteOptimizationRouteReconstructionViolationsPolicy;
 }
 
