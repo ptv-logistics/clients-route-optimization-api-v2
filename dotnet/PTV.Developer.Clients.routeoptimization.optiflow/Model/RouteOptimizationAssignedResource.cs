@@ -40,7 +40,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="totalRouteDuration">The summed duration [s] of all the routes this resource is assigned to..</param>
         /// <param name="costs">costs.</param>
         /// <param name="utilization">utilization.</param>
-        public RouteOptimizationAssignedResource(string id = default(string), List<string> vehicles = default(List<string>), long? totalRouteDistance = default(long?), long? totalRouteDuration = default(long?), RouteOptimizationAssignedResourceCosts costs = default(RouteOptimizationAssignedResourceCosts), RouteOptimizationResourceUtilization utilization = default(RouteOptimizationResourceUtilization))
+        public RouteOptimizationAssignedResource(string id = default, List<string> vehicles = default, long? totalRouteDistance = default, long? totalRouteDuration = default, RouteOptimizationAssignedResourceCosts costs = default, RouteOptimizationResourceUtilization utilization = default)
         {
             this.Id = id;
             this.Vehicles = vehicles;
@@ -68,7 +68,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The summed distance [m] of all the routes this resource is assigned to.
         /// </summary>
         /// <value>The summed distance [m] of all the routes this resource is assigned to.</value>
-        /// <example>45678901</example>
+        /*
+        <example>45678901</example>
+        */
         [DataMember(Name = "totalRouteDistance", EmitDefaultValue = true)]
         public long? TotalRouteDistance { get; set; }
 
@@ -76,7 +78,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The summed duration [s] of all the routes this resource is assigned to.
         /// </summary>
         /// <value>The summed duration [s] of all the routes this resource is assigned to.</value>
-        /// <example>45678901</example>
+        /*
+        <example>45678901</example>
+        */
         [DataMember(Name = "totalRouteDuration", EmitDefaultValue = true)]
         public long? TotalRouteDuration { get; set; }
 
@@ -124,18 +128,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TotalRouteDistance (long?) minimum
             if (this.TotalRouteDistance < (long?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalRouteDistance, must be a value greater than or equal to 0.", new [] { "TotalRouteDistance" });
+                yield return new ValidationResult("Invalid value for TotalRouteDistance, must be a value greater than or equal to 0.", new [] { "TotalRouteDistance" });
             }
 
             // TotalRouteDuration (long?) minimum
             if (this.TotalRouteDuration < (long?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalRouteDuration, must be a value greater than or equal to 0.", new [] { "TotalRouteDuration" });
+                yield return new ValidationResult("Invalid value for TotalRouteDuration, must be a value greater than or equal to 0.", new [] { "TotalRouteDuration" });
             }
 
             yield break;

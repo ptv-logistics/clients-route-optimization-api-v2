@@ -40,7 +40,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="insourcingRevenue">Defines the revenue for scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost..</param>
         /// <param name="categories">A list of categories the order belongs to that can be used to describe constraints or rules..</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationOrderProperties(List<RouteOptimizationLoad> loads = default(List<RouteOptimizationLoad>), int? repositioningEffort = 0, double? outsourcingCost = default(double?), double? insourcingRevenue = default(double?), List<string> categories = default(List<string>), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationOrderProperties(List<RouteOptimizationLoad> loads = default, int? repositioningEffort = 0, double? outsourcingCost = default, double? insourcingRevenue = default, List<string> categories = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             this.Loads = loads;
             // use default value if no "repositioningEffort" provided
@@ -62,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// When two orders are loaded into the same compartment and delivered in the same order, we refer to them as a non-last-in-first-out (non-LIFO) pair. Any non-LIFO pair of orders requires repositioning in the vehicle, as the last picked-up order obstructs the first order that needs to be delivered. The effort involved in this repositioning is the minimum effort required for the two orders. The total repositioning effort for the route is the sum of the repositioning efforts for all non-LIFO pairs of orders.
         /// </summary>
         /// <value>When two orders are loaded into the same compartment and delivered in the same order, we refer to them as a non-last-in-first-out (non-LIFO) pair. Any non-LIFO pair of orders requires repositioning in the vehicle, as the last picked-up order obstructs the first order that needs to be delivered. The effort involved in this repositioning is the minimum effort required for the two orders. The total repositioning effort for the route is the sum of the repositioning efforts for all non-LIFO pairs of orders.</value>
-        /// <example>100</example>
+        /*
+        <example>100</example>
+        */
         [DataMember(Name = "repositioningEffort", EmitDefaultValue = true)]
         public int? RepositioningEffort { get; set; }
 
@@ -70,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Defines the cost for not scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.
         /// </summary>
         /// <value>Defines the cost for not scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.</value>
-        /// <example>50</example>
+        /*
+        <example>50</example>
+        */
         [DataMember(Name = "outsourcingCost", EmitDefaultValue = true)]
         public double? OutsourcingCost { get; set; }
 
@@ -78,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Defines the revenue for scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.
         /// </summary>
         /// <value>Defines the revenue for scheduling the order on a route. The order will only be scheduled on a route when the sum of the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; is greater than the added route cost. When both the &#x60;outsourcingCost&#x60; and &#x60;insourcingRevenue&#x60; are omitted, the optimization will try to schedule the order regardless of the added cost.</value>
-        /// <example>50</example>
+        /*
+        <example>50</example>
+        */
         [DataMember(Name = "insourcingRevenue", EmitDefaultValue = true)]
         public double? InsourcingRevenue { get; set; }
 
@@ -86,7 +92,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the order belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the order belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;FRESH&quot;]</example>
+        /*
+        <example>[&quot;FRESH&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -94,7 +102,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -130,24 +140,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // RepositioningEffort (int?) minimum
             if (this.RepositioningEffort < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RepositioningEffort, must be a value greater than or equal to 0.", new [] { "RepositioningEffort" });
+                yield return new ValidationResult("Invalid value for RepositioningEffort, must be a value greater than or equal to 0.", new [] { "RepositioningEffort" });
             }
 
             // OutsourcingCost (double?) minimum
             if (this.OutsourcingCost < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OutsourcingCost, must be a value greater than or equal to 0.", new [] { "OutsourcingCost" });
+                yield return new ValidationResult("Invalid value for OutsourcingCost, must be a value greater than 0.", new [] { "OutsourcingCost" });
             }
 
             // InsourcingRevenue (double?) minimum
             if (this.InsourcingRevenue < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InsourcingRevenue, must be a value greater than or equal to 0.", new [] { "InsourcingRevenue" });
+                yield return new ValidationResult("Invalid value for InsourcingRevenue, must be a value greater than 0.", new [] { "InsourcingRevenue" });
             }
 
             yield break;

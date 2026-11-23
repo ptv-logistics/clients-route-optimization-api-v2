@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="entity">The conflicting entity type..</param>
         /// <param name="absolute">The number of entities conflicting with the order..</param>
         /// <param name="relative">The relative number of detected conflicts, with respect to the total number of entities..</param>
-        public RouteOptimizationUnscheduledOrderImpossibleCombination(string entity = default(string), int? absolute = default(int?), double? relative = default(double?))
+        public RouteOptimizationUnscheduledOrderImpossibleCombination(string entity = default, int? absolute = default, double? relative = default)
         {
             this.Entity = entity;
             this.Absolute = absolute;
@@ -94,24 +94,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Absolute (int?) minimum
             if (this.Absolute < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Absolute, must be a value greater than or equal to 0.", new [] { "Absolute" });
+                yield return new ValidationResult("Invalid value for Absolute, must be a value greater than or equal to 0.", new [] { "Absolute" });
             }
 
             // Relative (double?) maximum
             if (this.Relative > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Relative, must be a value less than or equal to 1.", new [] { "Relative" });
+                yield return new ValidationResult("Invalid value for Relative, must be a value less than or equal to 1.", new [] { "Relative" });
             }
 
             // Relative (double?) minimum
             if (this.Relative < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Relative, must be a value greater than or equal to 0.", new [] { "Relative" });
+                yield return new ValidationResult("Invalid value for Relative, must be a value greater than or equal to 0.", new [] { "Relative" });
             }
 
             yield break;

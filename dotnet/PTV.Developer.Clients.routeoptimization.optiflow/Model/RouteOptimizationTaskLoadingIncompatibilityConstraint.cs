@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="loadedOrderCategory">Orders belonging to this category must be loaded in the vehicle or in a compartment of the vehicle for this constraint to apply. The constraint will be ignored if no order belongs to this category. (required).</param>
         /// <param name="forbiddenTaskCategory">Tasks belonging to this category cannot be loaded or unloaded while the constraint applies. The constraint will be ignored if no task belongs to this category. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. If a vehicle has compartments, the constraint applies to each compartment individually within vehicles matching this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored..</param>
-        public RouteOptimizationTaskLoadingIncompatibilityConstraint(string loadedOrderCategory = default(string), string forbiddenTaskCategory = default(string), string vehicleCategory = default(string))
+        public RouteOptimizationTaskLoadingIncompatibilityConstraint(string loadedOrderCategory = default, string forbiddenTaskCategory = default, string vehicleCategory = default)
         {
             // to ensure "loadedOrderCategory" is required (not null)
             if (loadedOrderCategory == null)
@@ -63,7 +63,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Orders belonging to this category must be loaded in the vehicle or in a compartment of the vehicle for this constraint to apply. The constraint will be ignored if no order belongs to this category.
         /// </summary>
         /// <value>Orders belonging to this category must be loaded in the vehicle or in a compartment of the vehicle for this constraint to apply. The constraint will be ignored if no order belongs to this category.</value>
-        /// <example>SMALL_BOX</example>
+        /*
+        <example>SMALL_BOX</example>
+        */
         [DataMember(Name = "loadedOrderCategory", IsRequired = true, EmitDefaultValue = true)]
         public string LoadedOrderCategory { get; set; }
 
@@ -71,7 +73,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Tasks belonging to this category cannot be loaded or unloaded while the constraint applies. The constraint will be ignored if no task belongs to this category.
         /// </summary>
         /// <value>Tasks belonging to this category cannot be loaded or unloaded while the constraint applies. The constraint will be ignored if no task belongs to this category.</value>
-        /// <example>BIG_BOX</example>
+        /*
+        <example>BIG_BOX</example>
+        */
         [DataMember(Name = "forbiddenTaskCategory", IsRequired = true, EmitDefaultValue = true)]
         public string ForbiddenTaskCategory { get; set; }
 
@@ -79,7 +83,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. If a vehicle has compartments, the constraint applies to each compartment individually within vehicles matching this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. If a vehicle has compartments, the constraint applies to each compartment individually within vehicles matching this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>SINGLE_COMPARTMENT</example>
+        /*
+        <example>SINGLE_COMPARTMENT</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -112,18 +118,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LoadedOrderCategory (string) maxLength
             if (this.LoadedOrderCategory != null && this.LoadedOrderCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LoadedOrderCategory, length must be less than 200.", new [] { "LoadedOrderCategory" });
+                yield return new ValidationResult("Invalid value for LoadedOrderCategory, length must be less than 200.", new [] { "LoadedOrderCategory" });
             }
 
             // LoadedOrderCategory (string) minLength
             if (this.LoadedOrderCategory != null && this.LoadedOrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LoadedOrderCategory, length must be greater than 1.", new [] { "LoadedOrderCategory" });
+                yield return new ValidationResult("Invalid value for LoadedOrderCategory, length must be greater than 1.", new [] { "LoadedOrderCategory" });
             }
 
             if (this.LoadedOrderCategory != null) {
@@ -138,13 +144,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // ForbiddenTaskCategory (string) maxLength
             if (this.ForbiddenTaskCategory != null && this.ForbiddenTaskCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ForbiddenTaskCategory, length must be less than 200.", new [] { "ForbiddenTaskCategory" });
+                yield return new ValidationResult("Invalid value for ForbiddenTaskCategory, length must be less than 200.", new [] { "ForbiddenTaskCategory" });
             }
 
             // ForbiddenTaskCategory (string) minLength
             if (this.ForbiddenTaskCategory != null && this.ForbiddenTaskCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ForbiddenTaskCategory, length must be greater than 1.", new [] { "ForbiddenTaskCategory" });
+                yield return new ValidationResult("Invalid value for ForbiddenTaskCategory, length must be greater than 1.", new [] { "ForbiddenTaskCategory" });
             }
 
             if (this.ForbiddenTaskCategory != null) {
@@ -159,13 +165,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

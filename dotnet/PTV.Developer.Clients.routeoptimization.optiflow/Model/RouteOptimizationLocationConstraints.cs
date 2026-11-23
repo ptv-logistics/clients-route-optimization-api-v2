@@ -38,7 +38,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="maximumStops">A list of constraints that restrict the maximum number of stops a vehicle may make at locations matching a specified category..</param>
         /// <param name="maximumDistances">A list of constraints that restrict the maximum distance a vehicle may travel without visiting a location matching a specified category condition. Optionally filtered to vehicles matching a vehicle category condition..</param>
         /// <param name="maximumApproachDistances">A list of constraints that restrict the maximum distance a vehicle may travel on a single approach between locations matching specified categories. Optionally filtered to vehicles matching a vehicle category..</param>
-        public RouteOptimizationLocationConstraints(List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions = default(List<RouteOptimizationForbiddenBreakPositionsLocationConstraint>), List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops = default(List<RouteOptimizationMaximumStopsLocationConstraint>), List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances = default(List<RouteOptimizationMaximumDistanceLocationConstraint>), List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances = default(List<RouteOptimizationMaximumApproachDistanceLocationConstraint>))
+        public RouteOptimizationLocationConstraints(List<RouteOptimizationForbiddenBreakPositionsLocationConstraint> forbiddenBreakPositions = default, List<RouteOptimizationMaximumStopsLocationConstraint> maximumStops = default, List<RouteOptimizationMaximumDistanceLocationConstraint> maximumDistances = default, List<RouteOptimizationMaximumApproachDistanceLocationConstraint> maximumApproachDistances = default)
         {
             this.ForbiddenBreakPositions = forbiddenBreakPositions;
             this.MaximumStops = maximumStops;
@@ -104,7 +104,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

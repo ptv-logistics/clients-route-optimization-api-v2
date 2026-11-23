@@ -48,7 +48,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="type">type (required).</param>
         /// <param name="orderCategory">The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored. (required).</param>
         /// <param name="depotCategory">The constraint applies only to depots whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches depots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches depots that **do not** have that category. If no depot matches this condition, the constraint is ignored. (required).</param>
-        public RouteOptimizationOrderDepotCombinationConstraint(RouteOptimizationOrderDepotCombinationConstraintType type = default(RouteOptimizationOrderDepotCombinationConstraintType), string orderCategory = default(string), string depotCategory = default(string))
+        public RouteOptimizationOrderDepotCombinationConstraint(RouteOptimizationOrderDepotCombinationConstraintType type = default, string orderCategory = default, string depotCategory = default)
         {
             this.Type = type;
             // to ensure "orderCategory" is required (not null)
@@ -69,7 +69,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.</value>
-        /// <example>CHEESE</example>
+        /*
+        <example>CHEESE</example>
+        */
         [DataMember(Name = "orderCategory", IsRequired = true, EmitDefaultValue = true)]
         public string OrderCategory { get; set; }
 
@@ -77,7 +79,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to depots whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches depots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches depots that **do not** have that category. If no depot matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to depots whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches depots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches depots that **do not** have that category. If no depot matches this condition, the constraint is ignored.</value>
-        /// <example>CHEESE_FACTORY</example>
+        /*
+        <example>CHEESE_FACTORY</example>
+        */
         [DataMember(Name = "depotCategory", IsRequired = true, EmitDefaultValue = true)]
         public string DepotCategory { get; set; }
 
@@ -110,18 +114,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderCategory (string) maxLength
             if (this.OrderCategory != null && this.OrderCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
             }
 
             // OrderCategory (string) minLength
             if (this.OrderCategory != null && this.OrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
             }
 
             if (this.OrderCategory != null) {
@@ -136,13 +140,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // DepotCategory (string) maxLength
             if (this.DepotCategory != null && this.DepotCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DepotCategory, length must be less than 201.", new [] { "DepotCategory" });
+                yield return new ValidationResult("Invalid value for DepotCategory, length must be less than 201.", new [] { "DepotCategory" });
             }
 
             // DepotCategory (string) minLength
             if (this.DepotCategory != null && this.DepotCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DepotCategory, length must be greater than 1.", new [] { "DepotCategory" });
+                yield return new ValidationResult("Invalid value for DepotCategory, length must be greater than 1.", new [] { "DepotCategory" });
             }
 
             if (this.DepotCategory != null) {

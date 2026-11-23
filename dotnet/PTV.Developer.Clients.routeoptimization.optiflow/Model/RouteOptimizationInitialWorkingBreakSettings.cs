@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="maximumWorkingDuration">Describes how long [s] the driver may work without taking a break of at least the specified duration. Must not be greater than the &#x60;maximumWorkingDuration&#x60; of the general working break settings. (required).</param>
         /// <param name="minimumBreakDurations">Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum working duration. This must be a suffix of the &#x60;minimumBreakDurations&#x60; of the general working break settings. (required).</param>
-        public RouteOptimizationInitialWorkingBreakSettings(int? maximumWorkingDuration = default(int?), List<int?> minimumBreakDurations = default(List<int?>))
+        public RouteOptimizationInitialWorkingBreakSettings(int? maximumWorkingDuration = default, List<int?> minimumBreakDurations = default)
         {
             // to ensure "maximumWorkingDuration" is required (not null)
             if (maximumWorkingDuration == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes how long [s] the driver may work without taking a break of at least the specified duration. Must not be greater than the &#x60;maximumWorkingDuration&#x60; of the general working break settings.
         /// </summary>
         /// <value>Describes how long [s] the driver may work without taking a break of at least the specified duration. Must not be greater than the &#x60;maximumWorkingDuration&#x60; of the general working break settings.</value>
-        /// <example>10600</example>
+        /*
+        <example>10600</example>
+        */
         [DataMember(Name = "maximumWorkingDuration", IsRequired = true, EmitDefaultValue = true)]
         public int? MaximumWorkingDuration { get; set; }
 
@@ -69,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum working duration. This must be a suffix of the &#x60;minimumBreakDurations&#x60; of the general working break settings.
         /// </summary>
         /// <value>Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum working duration. This must be a suffix of the &#x60;minimumBreakDurations&#x60; of the general working break settings.</value>
-        /// <example>[1800]</example>
+        /*
+        <example>[1800]</example>
+        */
         [DataMember(Name = "minimumBreakDurations", IsRequired = true, EmitDefaultValue = true)]
         public List<int?> MinimumBreakDurations { get; set; }
 
@@ -101,12 +105,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MaximumWorkingDuration (int?) minimum
             if (this.MaximumWorkingDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumWorkingDuration, must be a value greater than or equal to 0.", new [] { "MaximumWorkingDuration" });
+                yield return new ValidationResult("Invalid value for MaximumWorkingDuration, must be a value greater than or equal to 0.", new [] { "MaximumWorkingDuration" });
             }
 
             yield break;

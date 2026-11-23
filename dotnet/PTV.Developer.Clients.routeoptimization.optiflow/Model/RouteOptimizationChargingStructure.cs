@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="duration">Charging duration [s]. (required).</param>
         /// <param name="locationId">The unique identifier of the location where charging is taking place. (required).</param>
         /// <param name="chargingStationId">The unique identifier of the charging station where charging is taking place. (required).</param>
-        public RouteOptimizationChargingStructure(DateTimeOffset? start = default(DateTimeOffset?), int? duration = default(int?), string locationId = default(string), string chargingStationId = default(string))
+        public RouteOptimizationChargingStructure(DateTimeOffset? start = default, int? duration = default, string locationId = default, string chargingStationId = default)
         {
             // to ensure "start" is required (not null)
             if (start == null)
@@ -75,7 +75,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when charging starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The point in time when charging starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T11:00Z</example>
+        /*
+        <example>2023-10-03T11:00Z</example>
+        */
         [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset? Start { get; set; }
 
@@ -83,7 +85,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Charging duration [s].
         /// </summary>
         /// <value>Charging duration [s].</value>
-        /// <example>1800</example>
+        /*
+        <example>1800</example>
+        */
         [DataMember(Name = "duration", IsRequired = true, EmitDefaultValue = true)]
         public int? Duration { get; set; }
 
@@ -91,7 +95,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where charging is taking place.
         /// </summary>
         /// <value>The unique identifier of the location where charging is taking place.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "locationId", IsRequired = true, EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -99,7 +105,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the charging station where charging is taking place.
         /// </summary>
         /// <value>The unique identifier of the charging station where charging is taking place.</value>
-        /// <example>CHARGING-STATION-100kW</example>
+        /*
+        <example>CHARGING-STATION-100kW</example>
+        */
         [DataMember(Name = "chargingStationId", IsRequired = true, EmitDefaultValue = true)]
         public string ChargingStationId { get; set; }
 
@@ -133,24 +141,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {
@@ -165,13 +173,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // ChargingStationId (string) maxLength
             if (this.ChargingStationId != null && this.ChargingStationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChargingStationId, length must be less than 200.", new [] { "ChargingStationId" });
+                yield return new ValidationResult("Invalid value for ChargingStationId, length must be less than 200.", new [] { "ChargingStationId" });
             }
 
             // ChargingStationId (string) minLength
             if (this.ChargingStationId != null && this.ChargingStationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChargingStationId, length must be greater than 1.", new [] { "ChargingStationId" });
+                yield return new ValidationResult("Invalid value for ChargingStationId, length must be greater than 1.", new [] { "ChargingStationId" });
             }
 
             if (this.ChargingStationId != null) {

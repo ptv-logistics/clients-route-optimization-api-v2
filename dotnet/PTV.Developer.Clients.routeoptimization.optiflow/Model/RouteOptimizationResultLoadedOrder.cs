@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="orderId">The unique identifier of the loaded order..</param>
         /// <param name="compartmentId">The compartment the order is loaded in..</param>
-        public RouteOptimizationResultLoadedOrder(string orderId = default(string), string compartmentId = default(string))
+        public RouteOptimizationResultLoadedOrder(string orderId = default, string compartmentId = default)
         {
             this.OrderId = orderId;
             this.CompartmentId = compartmentId;
@@ -84,7 +84,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

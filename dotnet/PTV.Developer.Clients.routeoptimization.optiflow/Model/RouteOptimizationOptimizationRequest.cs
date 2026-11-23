@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="constraints">constraints.</param>
         /// <param name="rules">rules.</param>
         /// <param name="metadata">metadata.</param>
-        public RouteOptimizationOptimizationRequest(RouteOptimizationOptimizationSettings settings = default(RouteOptimizationOptimizationSettings), List<RouteOptimizationLocation> locations = default(List<RouteOptimizationLocation>), RouteOptimizationOrders orders = default(RouteOptimizationOrders), List<RouteOptimizationVehicle> vehicles = default(List<RouteOptimizationVehicle>), List<RouteOptimizationResource> resources = default(List<RouteOptimizationResource>), List<RouteOptimizationDepot> depots = default(List<RouteOptimizationDepot>), List<RouteOptimizationRouteStructure> routes = default(List<RouteOptimizationRouteStructure>), RouteOptimizationConstraints constraints = default(RouteOptimizationConstraints), RouteOptimizationRules rules = default(RouteOptimizationRules), RouteOptimizationOptimizationRequestMetadata metadata = default(RouteOptimizationOptimizationRequestMetadata))
+        public RouteOptimizationOptimizationRequest(RouteOptimizationOptimizationSettings settings = default, List<RouteOptimizationLocation> locations = default, RouteOptimizationOrders orders = default, List<RouteOptimizationVehicle> vehicles = default, List<RouteOptimizationResource> resources = default, List<RouteOptimizationDepot> depots = default, List<RouteOptimizationRouteStructure> routes = default, RouteOptimizationConstraints constraints = default, RouteOptimizationRules rules = default, RouteOptimizationOptimizationRequestMetadata metadata = default)
         {
             // to ensure "settings" is required (not null)
             if (settings == null)
@@ -184,7 +184,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

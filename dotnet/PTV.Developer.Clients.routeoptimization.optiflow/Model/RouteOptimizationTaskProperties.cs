@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="timeSlotIds">A list of unique identifiers of the time slots of the location that can be used to execute this task. When empty all time slots can be used. If more than 50 time slots are specified for the location, the list must not be empty..</param>
         /// <param name="duration">The duration [s] it takes to execute this task. (default to 0).</param>
         /// <param name="categories">A list of categories the task belongs to that can be used to describe constraints or rules..</param>
-        public RouteOptimizationTaskProperties(string locationId = default(string), List<string> timeSlotIds = default(List<string>), int? duration = 0, List<string> categories = default(List<string>))
+        public RouteOptimizationTaskProperties(string locationId = default, List<string> timeSlotIds = default, int? duration = 0, List<string> categories = default)
         {
             // to ensure "locationId" is required (not null)
             if (locationId == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the task must be scheduled.
         /// </summary>
         /// <value>The unique identifier of the location where the task must be scheduled.</value>
-        /// <example>LOCATION-123</example>
+        /*
+        <example>LOCATION-123</example>
+        */
         [DataMember(Name = "locationId", IsRequired = true, EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -69,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of unique identifiers of the time slots of the location that can be used to execute this task. When empty all time slots can be used. If more than 50 time slots are specified for the location, the list must not be empty.
         /// </summary>
         /// <value>A list of unique identifiers of the time slots of the location that can be used to execute this task. When empty all time slots can be used. If more than 50 time slots are specified for the location, the list must not be empty.</value>
-        /// <example>[&quot;MORNING&quot;,&quot;NOON&quot;]</example>
+        /*
+        <example>[&quot;MORNING&quot;,&quot;NOON&quot;]</example>
+        */
         [DataMember(Name = "timeSlotIds", EmitDefaultValue = false)]
         public List<string> TimeSlotIds { get; set; }
 
@@ -77,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The duration [s] it takes to execute this task.
         /// </summary>
         /// <value>The duration [s] it takes to execute this task.</value>
-        /// <example>1800</example>
+        /*
+        <example>1800</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         public int? Duration { get; set; }
 
@@ -85,7 +91,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the task belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the task belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;GHENT&quot;,&quot;FORK_LIFT_NEEDED&quot;]</example>
+        /*
+        <example>[&quot;GHENT&quot;,&quot;FORK_LIFT_NEEDED&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -119,18 +127,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {
@@ -145,7 +153,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             yield break;

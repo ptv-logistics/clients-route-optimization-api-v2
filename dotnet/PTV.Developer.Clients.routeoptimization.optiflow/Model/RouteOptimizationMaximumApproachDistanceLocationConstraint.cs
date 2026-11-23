@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="endLocationCategory">The constraint applies only to approaches whose end location matches this category. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. The constraint will be ignored if no location belongs to this category. (required).</param>
         /// <param name="value">The maximum distance [m] a vehicle may travel on a matching approach. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles that match this category. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored..</param>
-        public RouteOptimizationMaximumApproachDistanceLocationConstraint(string startLocationCategory = default(string), string endLocationCategory = default(string), int? value = default(int?), string vehicleCategory = default(string))
+        public RouteOptimizationMaximumApproachDistanceLocationConstraint(string startLocationCategory = default, string endLocationCategory = default, int? value = default, string vehicleCategory = default)
         {
             // to ensure "startLocationCategory" is required (not null)
             if (startLocationCategory == null)
@@ -70,7 +70,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to approaches whose start location matches this category. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. The constraint will be ignored if no location belongs to this category.
         /// </summary>
         /// <value>The constraint applies only to approaches whose start location matches this category. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. The constraint will be ignored if no location belongs to this category.</value>
-        /// <example>CUSTOMER</example>
+        /*
+        <example>CUSTOMER</example>
+        */
         [DataMember(Name = "startLocationCategory", IsRequired = true, EmitDefaultValue = true)]
         public string StartLocationCategory { get; set; }
 
@@ -78,7 +80,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to approaches whose end location matches this category. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. The constraint will be ignored if no location belongs to this category.
         /// </summary>
         /// <value>The constraint applies only to approaches whose end location matches this category. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. The constraint will be ignored if no location belongs to this category.</value>
-        /// <example>CUSTOMER</example>
+        /*
+        <example>CUSTOMER</example>
+        */
         [DataMember(Name = "endLocationCategory", IsRequired = true, EmitDefaultValue = true)]
         public string EndLocationCategory { get; set; }
 
@@ -93,7 +97,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles that match this category. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles that match this category. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>SMALL_TRUCK</example>
+        /*
+        <example>SMALL_TRUCK</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -127,18 +133,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // StartLocationCategory (string) maxLength
             if (this.StartLocationCategory != null && this.StartLocationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationCategory, length must be less than 201.", new [] { "StartLocationCategory" });
+                yield return new ValidationResult("Invalid value for StartLocationCategory, length must be less than 201.", new [] { "StartLocationCategory" });
             }
 
             // StartLocationCategory (string) minLength
             if (this.StartLocationCategory != null && this.StartLocationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationCategory, length must be greater than 1.", new [] { "StartLocationCategory" });
+                yield return new ValidationResult("Invalid value for StartLocationCategory, length must be greater than 1.", new [] { "StartLocationCategory" });
             }
 
             if (this.StartLocationCategory != null) {
@@ -153,13 +159,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // EndLocationCategory (string) maxLength
             if (this.EndLocationCategory != null && this.EndLocationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationCategory, length must be less than 201.", new [] { "EndLocationCategory" });
+                yield return new ValidationResult("Invalid value for EndLocationCategory, length must be less than 201.", new [] { "EndLocationCategory" });
             }
 
             // EndLocationCategory (string) minLength
             if (this.EndLocationCategory != null && this.EndLocationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationCategory, length must be greater than 1.", new [] { "EndLocationCategory" });
+                yield return new ValidationResult("Invalid value for EndLocationCategory, length must be greater than 1.", new [] { "EndLocationCategory" });
             }
 
             if (this.EndLocationCategory != null) {
@@ -174,19 +180,19 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Value (int?) minimum
             if (this.Value < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, must be a value greater than or equal to 1.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, must be a value greater than or equal to 1.", new [] { "Value" });
             }
 
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

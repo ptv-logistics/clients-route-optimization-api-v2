@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="stops">The list of stops scheduled on the route. A stop describes the visit of a location on a route where one or more tasks are scheduled. Its approach describes how to reach the location from the previous location visited on the route. Consecutive tasks are grouped to an appointment if they are assigned to the same time slot. Consecutive appointments are grouped as a stop if they are scheduled at the same location..</param>
         /// <param name="end">end.</param>
         /// <param name="metrics">metrics.</param>
-        public RouteOptimizationRoute(string vehicleId = default(string), List<RouteOptimizationRouteResource> resources = default(List<RouteOptimizationRouteResource>), List<string> resourceIds = default(List<string>), RouteOptimizationRouteStart start = default(RouteOptimizationRouteStart), List<RouteOptimizationStop> stops = default(List<RouteOptimizationStop>), RouteOptimizationRouteEnd end = default(RouteOptimizationRouteEnd), RouteOptimizationRouteMetrics metrics = default(RouteOptimizationRouteMetrics))
+        public RouteOptimizationRoute(string vehicleId = default, List<RouteOptimizationRouteResource> resources = default, List<string> resourceIds = default, RouteOptimizationRouteStart start = default, List<RouteOptimizationStop> stops = default, RouteOptimizationRouteEnd end = default, RouteOptimizationRouteMetrics metrics = default)
         {
             this.VehicleId = vehicleId;
             this.Resources = resources;
@@ -56,7 +56,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the vehicle assigned to the route.
         /// </summary>
         /// <value>The unique identifier of the vehicle assigned to the route.</value>
-        /// <example>VEHICLE-123</example>
+        /*
+        <example>VEHICLE-123</example>
+        */
         [DataMember(Name = "vehicleId", EmitDefaultValue = true)]
         public string VehicleId { get; set; }
 
@@ -133,18 +135,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // VehicleId (string) maxLength
             if (this.VehicleId != null && this.VehicleId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
             }
 
             // VehicleId (string) minLength
             if (this.VehicleId != null && this.VehicleId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
             }
 
             if (this.VehicleId != null) {

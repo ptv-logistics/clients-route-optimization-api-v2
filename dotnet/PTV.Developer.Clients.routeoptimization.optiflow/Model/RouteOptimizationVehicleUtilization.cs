@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="distance">Indicates how much the vehicle&#39;s maximum distance constraint affects route optimization potential. This is defined as the ratio of the route&#39;s distance and the maximum distance of the vehicle. Omitted if no maximum distance constraint is defined on the vehicle..</param>
         /// <param name="stops">Indicates how much the vehicle&#39;s maximum number of stops constraint affects route optimization potential. This is defined as the ratio of the route&#39;s number of stops and the maximum number of stops of the vehicle. Omitted if no maximum number of stops constraint is defined on the vehicle..</param>
         /// <param name="load">Indicates how much the vehicle&#39;s maximum load constraints affect route optimization potential. This is defined as the maximum load utilization over all dimensions with a positive maximum load. The load utilization per dimension is defined as the ratio of the peak load and the vehicle&#39;s maximum load for that dimension. Omitted if no dimension is defined with a positive maximum load..</param>
-        public RouteOptimizationVehicleUtilization(double? duration = default(double?), double? drivingDuration = default(double?), double? distance = default(double?), double? stops = default(double?), double? load = default(double?))
+        public RouteOptimizationVehicleUtilization(double? duration = default, double? drivingDuration = default, double? distance = default, double? stops = default, double? load = default)
         {
             this.Duration = duration;
             this.DrivingDuration = drivingDuration;
@@ -114,36 +114,36 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Duration (double?) minimum
             if (this.Duration < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             // DrivingDuration (double?) minimum
             if (this.DrivingDuration < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DrivingDuration, must be a value greater than or equal to 0.", new [] { "DrivingDuration" });
+                yield return new ValidationResult("Invalid value for DrivingDuration, must be a value greater than or equal to 0.", new [] { "DrivingDuration" });
             }
 
             // Distance (double?) minimum
             if (this.Distance < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
+                yield return new ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
             }
 
             // Stops (double?) minimum
             if (this.Stops < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Stops, must be a value greater than or equal to 0.", new [] { "Stops" });
+                yield return new ValidationResult("Invalid value for Stops, must be a value greater than or equal to 0.", new [] { "Stops" });
             }
 
             // Load (double?) minimum
             if (this.Load < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Load, must be a value greater than or equal to 0.", new [] { "Load" });
+                yield return new ValidationResult("Invalid value for Load, must be a value greater than or equal to 0.", new [] { "Load" });
             }
 
             yield break;

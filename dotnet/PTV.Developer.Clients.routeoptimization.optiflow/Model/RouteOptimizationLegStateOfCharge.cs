@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="departure">The battery energy level at the moment the vehicle departs from the leg&#39;s start location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged)..</param>
         /// <param name="arrival">The battery energy level when the vehicle arrives at the leg&#39;s end location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged)..</param>
-        public RouteOptimizationLegStateOfCharge(double? departure = default(double?), double? arrival = default(double?))
+        public RouteOptimizationLegStateOfCharge(double? departure = default, double? arrival = default)
         {
             this.Departure = departure;
             this.Arrival = arrival;
@@ -46,7 +46,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The battery energy level at the moment the vehicle departs from the leg&#39;s start location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The battery energy level at the moment the vehicle departs from the leg&#39;s start location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "departure", EmitDefaultValue = true)]
         public double? Departure { get; set; }
 
@@ -54,7 +56,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The battery energy level when the vehicle arrives at the leg&#39;s end location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The battery energy level when the vehicle arrives at the leg&#39;s end location, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.3</example>
+        /*
+        <example>0.3</example>
+        */
         [DataMember(Name = "arrival", EmitDefaultValue = true)]
         public double? Arrival { get; set; }
 
@@ -86,18 +90,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Departure (double?) maximum
             if (this.Departure > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Departure, must be a value less than or equal to 1.", new [] { "Departure" });
+                yield return new ValidationResult("Invalid value for Departure, must be a value less than or equal to 1.", new [] { "Departure" });
             }
 
             // Arrival (double?) maximum
             if (this.Arrival > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Arrival, must be a value less than or equal to 1.", new [] { "Arrival" });
+                yield return new ValidationResult("Invalid value for Arrival, must be a value less than or equal to 1.", new [] { "Arrival" });
             }
 
             yield break;

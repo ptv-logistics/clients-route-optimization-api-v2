@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="capacity">The total battery capacity [kWh]. (required).</param>
         /// <param name="stateOfCharge">stateOfCharge.</param>
         /// <param name="consumption">consumption (required).</param>
-        public RouteOptimizationVehicleBattery(double? capacity = default(double?), RouteOptimizationBatteryStateOfCharge stateOfCharge = default(RouteOptimizationBatteryStateOfCharge), RouteOptimizationBatteryConsumption consumption = default(RouteOptimizationBatteryConsumption))
+        public RouteOptimizationVehicleBattery(double? capacity = default, RouteOptimizationBatteryStateOfCharge stateOfCharge = default, RouteOptimizationBatteryConsumption consumption = default)
         {
             // to ensure "capacity" is required (not null)
             if (capacity == null)
@@ -63,7 +63,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total battery capacity [kWh].
         /// </summary>
         /// <value>The total battery capacity [kWh].</value>
-        /// <example>67.2</example>
+        /*
+        <example>67.2</example>
+        */
         [DataMember(Name = "capacity", IsRequired = true, EmitDefaultValue = true)]
         public double? Capacity { get; set; }
 
@@ -108,18 +110,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Capacity (double?) maximum
             if (this.Capacity > (double?)10000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Capacity, must be a value less than or equal to 10000.", new [] { "Capacity" });
+                yield return new ValidationResult("Invalid value for Capacity, must be a value less than or equal to 10000.", new [] { "Capacity" });
             }
 
             // Capacity (double?) minimum
             if (this.Capacity < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Capacity, must be a value greater than or equal to 0.", new [] { "Capacity" });
+                yield return new ValidationResult("Invalid value for Capacity, must be a value greater than 0.", new [] { "Capacity" });
             }
 
             yield break;

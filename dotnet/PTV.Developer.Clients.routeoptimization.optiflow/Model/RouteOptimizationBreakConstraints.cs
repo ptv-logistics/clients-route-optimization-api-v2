@@ -35,7 +35,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationBreakConstraints" /> class.
         /// </summary>
         /// <param name="forbiddenPositions">**Deprecated, instead use &#x60;locations.forbiddenBreakPositions&#x60;.** A list of constraints that prevent breaks from being scheduled at certain positions on a route. Only one of &#x60;breaks.forbiddenPositions&#x60; and &#x60;locations.forbiddenBreakPositions&#x60; may be set. Setting both results in a validation error..</param>
-        public RouteOptimizationBreakConstraints(List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions = default(List<RouteOptimizationForbiddenBreakPosition>))
+        public RouteOptimizationBreakConstraints(List<RouteOptimizationForbiddenBreakPosition> forbiddenPositions = default)
         {
             this.ForbiddenPositions = forbiddenPositions;
         }
@@ -75,7 +75,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -40,7 +40,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationUnscheduleOrdersRequest" /> class.
         /// </summary>
         /// <param name="orderIds">The identifiers of the orders that should be unscheduled. (required).</param>
-        public RouteOptimizationUnscheduleOrdersRequest(List<string> orderIds = default(List<string>))
+        public RouteOptimizationUnscheduleOrdersRequest(List<string> orderIds = default)
         {
             // to ensure "orderIds" is required (not null)
             if (orderIds == null)
@@ -84,7 +84,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

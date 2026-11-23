@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="timeSlots">A list of time intervals that describe when tasks can be executed at this location. Consecutive tasks with the same time slot are grouped to an appointment. The timings of the appointment must satisfy the restrictions of the time slot. When omitted or empty, all tasks within a stop at this location will be grouped into one appointment and the timings of this appointment are unrestricted..</param>
         /// <param name="taskAggregation">taskAggregation.</param>
         /// <param name="concurrency">concurrency.</param>
-        public RouteOptimizationStopProperties(int? preparationDuration = 0, List<RouteOptimizationTimeSlot> timeSlots = default(List<RouteOptimizationTimeSlot>), RouteOptimizationStopTaskAggregation? taskAggregation = default(RouteOptimizationStopTaskAggregation?), RouteOptimizationStopConcurrency concurrency = default(RouteOptimizationStopConcurrency))
+        public RouteOptimizationStopProperties(int? preparationDuration = 0, List<RouteOptimizationTimeSlot> timeSlots = default, RouteOptimizationStopTaskAggregation? taskAggregation = default, RouteOptimizationStopConcurrency concurrency = default)
         {
             // use default value if no "preparationDuration" provided
             this.PreparationDuration = preparationDuration ?? 0;
@@ -57,7 +57,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Defines a duration [s] that is needed before an appointment (one or more tasks) can start at this location. This duration is needed once per stop whenever tasks are executed.
         /// </summary>
         /// <value>Defines a duration [s] that is needed before an appointment (one or more tasks) can start at this location. This duration is needed once per stop whenever tasks are executed.</value>
-        /// <example>900</example>
+        /*
+        <example>900</example>
+        */
         [DataMember(Name = "preparationDuration", EmitDefaultValue = true)]
         public int? PreparationDuration { get; set; }
 
@@ -104,12 +106,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PreparationDuration (int?) minimum
             if (this.PreparationDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
+                yield return new ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
             }
 
             yield break;

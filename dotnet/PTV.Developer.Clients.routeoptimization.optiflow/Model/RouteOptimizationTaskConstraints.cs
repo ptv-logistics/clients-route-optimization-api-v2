@@ -38,7 +38,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="respectedSequences">A list of sequences that must be respected when scheduling routes. Tasks belonging to a category that occurs earlier in the sequence must be scheduled on the route before a task belonging to a category later in the sequence..</param>
         /// <param name="forbiddenSequences">A list of sequences that are forbidden to be scheduled on a route. Tasks belonging to certain categories must not be scheduled before, or immediately before, tasks belonging to another specific category..</param>
         /// <param name="loadingIncompatibilities">A list of constraints that prevent tasks to be loaded or unloaded depending on which other orders are loaded in the vehicle or in a compartment of a vehicle..</param>
-        public RouteOptimizationTaskConstraints(List<RouteOptimizationTaskGroup> groups = default(List<RouteOptimizationTaskGroup>), List<RouteOptimizationRespectedTaskSequence> respectedSequences = default(List<RouteOptimizationRespectedTaskSequence>), List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences = default(List<RouteOptimizationForbiddenTaskSequence>), List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities = default(List<RouteOptimizationTaskLoadingIncompatibilityConstraint>))
+        public RouteOptimizationTaskConstraints(List<RouteOptimizationTaskGroup> groups = default, List<RouteOptimizationRespectedTaskSequence> respectedSequences = default, List<RouteOptimizationForbiddenTaskSequence> forbiddenSequences = default, List<RouteOptimizationTaskLoadingIncompatibilityConstraint> loadingIncompatibilities = default)
         {
             this.Groups = groups;
             this.RespectedSequences = respectedSequences;
@@ -104,7 +104,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

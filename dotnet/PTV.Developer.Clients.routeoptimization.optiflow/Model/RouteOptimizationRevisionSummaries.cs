@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="currentRevision">currentRevision.</param>
         /// <param name="revisions">A list of revision summaries..</param>
         /// <param name="nextCursor">Pagination cursor for the next page of results. Present when additional results exist beyond the current page. Pass this value as the &#x60;cursor&#x60; parameter in the next request to continue pagination. Null indicates the final page..</param>
-        public RouteOptimizationRevisionSummaries(RouteOptimizationRevisionSummary currentRevision = default(RouteOptimizationRevisionSummary), List<RouteOptimizationRevisionSummary> revisions = default(List<RouteOptimizationRevisionSummary>), string nextCursor = default(string))
+        public RouteOptimizationRevisionSummaries(RouteOptimizationRevisionSummary currentRevision = default, List<RouteOptimizationRevisionSummary> revisions = default, string nextCursor = default)
         {
             this.CurrentRevision = currentRevision;
             this.Revisions = revisions;
@@ -93,7 +93,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

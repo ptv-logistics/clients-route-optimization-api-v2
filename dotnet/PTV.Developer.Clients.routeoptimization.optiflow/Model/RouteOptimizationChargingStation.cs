@@ -52,7 +52,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="preparationDuration">A period of time [s] required before charging can begin after the vehicle arrives at the charging station. This duration accounts for activities such as positioning the vehicle and connecting the charger..</param>
         /// <param name="completionDuration">A period of time [s] required after charging is completed before the vehicle can depart. This duration accounts for activities such as disconnecting the charger and preparing the vehicle for departure..</param>
         /// <param name="breaks">breaks.</param>
-        public RouteOptimizationChargingStation(string id = default(string), List<string> categories = default(List<string>), double? maximumPower = default(double?), RouteOptimizationChargingStationCosts costs = default(RouteOptimizationChargingStationCosts), int? preparationDuration = default(int?), int? completionDuration = default(int?), RouteOptimizationChargingStationBreaks? breaks = default(RouteOptimizationChargingStationBreaks?))
+        public RouteOptimizationChargingStation(string id = default, List<string> categories = default, double? maximumPower = default, RouteOptimizationChargingStationCosts costs = default, int? preparationDuration = default, int? completionDuration = default, RouteOptimizationChargingStationBreaks? breaks = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -77,7 +77,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the charging station. This must be unique across all charging stations of one location.
         /// </summary>
         /// <value>A unique identifier of the charging station. This must be unique across all charging stations of one location.</value>
-        /// <example>CHARGING-STATION-100kW</example>
+        /*
+        <example>CHARGING-STATION-100kW</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -85,7 +87,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the charging station belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the charging station belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;CHADEMO&quot;,&quot;CCS_TYPE_1&quot;]</example>
+        /*
+        <example>[&quot;CHADEMO&quot;,&quot;CCS_TYPE_1&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -93,7 +97,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The maximum power output [kW] of the charging station.
         /// </summary>
         /// <value>The maximum power output [kW] of the charging station.</value>
-        /// <example>100</example>
+        /*
+        <example>100</example>
+        */
         [DataMember(Name = "maximumPower", IsRequired = true, EmitDefaultValue = true)]
         public double? MaximumPower { get; set; }
 
@@ -107,7 +113,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A period of time [s] required before charging can begin after the vehicle arrives at the charging station. This duration accounts for activities such as positioning the vehicle and connecting the charger.
         /// </summary>
         /// <value>A period of time [s] required before charging can begin after the vehicle arrives at the charging station. This duration accounts for activities such as positioning the vehicle and connecting the charger.</value>
-        /// <example>300</example>
+        /*
+        <example>300</example>
+        */
         [DataMember(Name = "preparationDuration", EmitDefaultValue = true)]
         public int? PreparationDuration { get; set; }
 
@@ -115,7 +123,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A period of time [s] required after charging is completed before the vehicle can depart. This duration accounts for activities such as disconnecting the charger and preparing the vehicle for departure.
         /// </summary>
         /// <value>A period of time [s] required after charging is completed before the vehicle can depart. This duration accounts for activities such as disconnecting the charger and preparing the vehicle for departure.</value>
-        /// <example>180</example>
+        /*
+        <example>180</example>
+        */
         [DataMember(Name = "completionDuration", EmitDefaultValue = true)]
         public int? CompletionDuration { get; set; }
 
@@ -152,18 +162,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -178,25 +188,25 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // MaximumPower (double?) maximum
             if (this.MaximumPower > (double?)10000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumPower, must be a value less than or equal to 10000.", new [] { "MaximumPower" });
+                yield return new ValidationResult("Invalid value for MaximumPower, must be a value less than or equal to 10000.", new [] { "MaximumPower" });
             }
 
             // MaximumPower (double?) minimum
             if (this.MaximumPower < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumPower, must be a value greater than or equal to 0.", new [] { "MaximumPower" });
+                yield return new ValidationResult("Invalid value for MaximumPower, must be a value greater than 0.", new [] { "MaximumPower" });
             }
 
             // PreparationDuration (int?) minimum
             if (this.PreparationDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
+                yield return new ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
             }
 
             // CompletionDuration (int?) minimum
             if (this.CompletionDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CompletionDuration, must be a value greater than or equal to 0.", new [] { "CompletionDuration" });
+                yield return new ValidationResult("Invalid value for CompletionDuration, must be a value greater than or equal to 0.", new [] { "CompletionDuration" });
             }
 
             yield break;

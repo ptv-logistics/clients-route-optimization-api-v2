@@ -54,7 +54,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The initial battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The initial battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.8</example>
+        /*
+        <example>0.8</example>
+        */
         [DataMember(Name = "initial", EmitDefaultValue = true)]
         public double? Initial { get; set; }
 
@@ -62,7 +64,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The minimum allowed battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The minimum allowed battery energy level as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.2</example>
+        /*
+        <example>0.2</example>
+        */
         [DataMember(Name = "minimum", EmitDefaultValue = true)]
         public double? Minimum { get; set; }
 
@@ -70,7 +74,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The minimum allowed battery energy level after charging as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The minimum allowed battery energy level after charging as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.2</example>
+        /*
+        <example>0.2</example>
+        */
         [DataMember(Name = "minimumAfterCharging", EmitDefaultValue = true)]
         public double? MinimumAfterCharging { get; set; }
 
@@ -78,7 +84,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The minimum allowed battery energy level at the end of the route as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The minimum allowed battery energy level at the end of the route as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.2</example>
+        /*
+        <example>0.2</example>
+        */
         [DataMember(Name = "minimumAtEnd", EmitDefaultValue = true)]
         public double? MinimumAtEnd { get; set; }
 
@@ -112,54 +120,54 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Initial (double?) maximum
             if (this.Initial > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Initial, must be a value less than or equal to 1.", new [] { "Initial" });
+                yield return new ValidationResult("Invalid value for Initial, must be a value less than or equal to 1.", new [] { "Initial" });
             }
 
             // Initial (double?) minimum
             if (this.Initial < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Initial, must be a value greater than or equal to 0.", new [] { "Initial" });
+                yield return new ValidationResult("Invalid value for Initial, must be a value greater than or equal to 0.", new [] { "Initial" });
             }
 
             // Minimum (double?) maximum
             if (this.Minimum > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Minimum, must be a value less than or equal to 1.", new [] { "Minimum" });
+                yield return new ValidationResult("Invalid value for Minimum, must be a value less than or equal to 1.", new [] { "Minimum" });
             }
 
             // Minimum (double?) minimum
             if (this.Minimum < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Minimum, must be a value greater than or equal to 0.", new [] { "Minimum" });
+                yield return new ValidationResult("Invalid value for Minimum, must be a value greater than or equal to 0.", new [] { "Minimum" });
             }
 
             // MinimumAfterCharging (double?) maximum
             if (this.MinimumAfterCharging > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumAfterCharging, must be a value less than or equal to 1.", new [] { "MinimumAfterCharging" });
+                yield return new ValidationResult("Invalid value for MinimumAfterCharging, must be a value less than or equal to 1.", new [] { "MinimumAfterCharging" });
             }
 
             // MinimumAfterCharging (double?) minimum
             if (this.MinimumAfterCharging < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumAfterCharging, must be a value greater than or equal to 0.", new [] { "MinimumAfterCharging" });
+                yield return new ValidationResult("Invalid value for MinimumAfterCharging, must be a value greater than or equal to 0.", new [] { "MinimumAfterCharging" });
             }
 
             // MinimumAtEnd (double?) maximum
             if (this.MinimumAtEnd > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumAtEnd, must be a value less than or equal to 1.", new [] { "MinimumAtEnd" });
+                yield return new ValidationResult("Invalid value for MinimumAtEnd, must be a value less than or equal to 1.", new [] { "MinimumAtEnd" });
             }
 
             // MinimumAtEnd (double?) minimum
             if (this.MinimumAtEnd < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumAtEnd, must be a value greater than or equal to 0.", new [] { "MinimumAtEnd" });
+                yield return new ValidationResult("Invalid value for MinimumAtEnd, must be a value greater than or equal to 0.", new [] { "MinimumAtEnd" });
             }
 
             yield break;

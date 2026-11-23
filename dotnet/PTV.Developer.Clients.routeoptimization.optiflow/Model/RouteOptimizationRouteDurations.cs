@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="locationPreparation">The total location preparation duration of a route. (required).</param>
         /// <param name="appointmentPreparation">The total appointment preparation duration of a route. (required).</param>
         /// <param name="tasks">The total task duration of a route. (required).</param>
-        public RouteOptimizationRouteDurations(int? total = default(int?), int? start = default(int?), int? end = default(int?), int? driving = default(int?), int? waiting = default(int?), int? breaks = default(int?), int? charging = default(int?), int? locationPreparation = default(int?), int? appointmentPreparation = default(int?), int? tasks = default(int?))
+        public RouteOptimizationRouteDurations(int? total = default, int? start = default, int? end = default, int? driving = default, int? waiting = default, int? breaks = default, int? charging = default, int? locationPreparation = default, int? appointmentPreparation = default, int? tasks = default)
         {
             // to ensure "total" is required (not null)
             if (total == null)
@@ -117,7 +117,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total duration of a route.
         /// </summary>
         /// <value>The total duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "total", IsRequired = true, EmitDefaultValue = true)]
         public int? Total { get; set; }
 
@@ -125,7 +127,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The start duration of the route.
         /// </summary>
         /// <value>The start duration of the route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
         public int? Start { get; set; }
 
@@ -133,7 +137,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The end duration of the route.
         /// </summary>
         /// <value>The end duration of the route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "end", IsRequired = true, EmitDefaultValue = true)]
         public int? End { get; set; }
 
@@ -141,7 +147,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total driving duration of a route.
         /// </summary>
         /// <value>The total driving duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "driving", IsRequired = true, EmitDefaultValue = true)]
         public int? Driving { get; set; }
 
@@ -149,7 +157,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total waiting duration of a route.
         /// </summary>
         /// <value>The total waiting duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "waiting", IsRequired = true, EmitDefaultValue = true)]
         public int? Waiting { get; set; }
 
@@ -157,7 +167,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total breaks duration of a route.
         /// </summary>
         /// <value>The total breaks duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "breaks", IsRequired = true, EmitDefaultValue = true)]
         public int? Breaks { get; set; }
 
@@ -165,7 +177,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total charging duration of a route.
         /// </summary>
         /// <value>The total charging duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "charging", IsRequired = true, EmitDefaultValue = true)]
         public int? Charging { get; set; }
 
@@ -173,7 +187,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total location preparation duration of a route.
         /// </summary>
         /// <value>The total location preparation duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "locationPreparation", IsRequired = true, EmitDefaultValue = true)]
         public int? LocationPreparation { get; set; }
 
@@ -181,7 +197,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total appointment preparation duration of a route.
         /// </summary>
         /// <value>The total appointment preparation duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "appointmentPreparation", IsRequired = true, EmitDefaultValue = true)]
         public int? AppointmentPreparation { get; set; }
 
@@ -189,7 +207,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total task duration of a route.
         /// </summary>
         /// <value>The total task duration of a route.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "tasks", IsRequired = true, EmitDefaultValue = true)]
         public int? Tasks { get; set; }
 
@@ -229,66 +249,66 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Total (int?) minimum
             if (this.Total < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Total, must be a value greater than or equal to 0.", new [] { "Total" });
+                yield return new ValidationResult("Invalid value for Total, must be a value greater than or equal to 0.", new [] { "Total" });
             }
 
             // Start (int?) minimum
             if (this.Start < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Start, must be a value greater than or equal to 0.", new [] { "Start" });
+                yield return new ValidationResult("Invalid value for Start, must be a value greater than or equal to 0.", new [] { "Start" });
             }
 
             // End (int?) minimum
             if (this.End < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for End, must be a value greater than or equal to 0.", new [] { "End" });
+                yield return new ValidationResult("Invalid value for End, must be a value greater than or equal to 0.", new [] { "End" });
             }
 
             // Driving (int?) minimum
             if (this.Driving < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Driving, must be a value greater than or equal to 0.", new [] { "Driving" });
+                yield return new ValidationResult("Invalid value for Driving, must be a value greater than or equal to 0.", new [] { "Driving" });
             }
 
             // Waiting (int?) minimum
             if (this.Waiting < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Waiting, must be a value greater than or equal to 0.", new [] { "Waiting" });
+                yield return new ValidationResult("Invalid value for Waiting, must be a value greater than or equal to 0.", new [] { "Waiting" });
             }
 
             // Breaks (int?) minimum
             if (this.Breaks < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Breaks, must be a value greater than or equal to 0.", new [] { "Breaks" });
+                yield return new ValidationResult("Invalid value for Breaks, must be a value greater than or equal to 0.", new [] { "Breaks" });
             }
 
             // Charging (int?) minimum
             if (this.Charging < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Charging, must be a value greater than or equal to 0.", new [] { "Charging" });
+                yield return new ValidationResult("Invalid value for Charging, must be a value greater than or equal to 0.", new [] { "Charging" });
             }
 
             // LocationPreparation (int?) minimum
             if (this.LocationPreparation < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationPreparation, must be a value greater than or equal to 0.", new [] { "LocationPreparation" });
+                yield return new ValidationResult("Invalid value for LocationPreparation, must be a value greater than or equal to 0.", new [] { "LocationPreparation" });
             }
 
             // AppointmentPreparation (int?) minimum
             if (this.AppointmentPreparation < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AppointmentPreparation, must be a value greater than or equal to 0.", new [] { "AppointmentPreparation" });
+                yield return new ValidationResult("Invalid value for AppointmentPreparation, must be a value greater than or equal to 0.", new [] { "AppointmentPreparation" });
             }
 
             // Tasks (int?) minimum
             if (this.Tasks < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Tasks, must be a value greater than or equal to 0.", new [] { "Tasks" });
+                yield return new ValidationResult("Invalid value for Tasks, must be a value greater than or equal to 0.", new [] { "Tasks" });
             }
 
             yield break;

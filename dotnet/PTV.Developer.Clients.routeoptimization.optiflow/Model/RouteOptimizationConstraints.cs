@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="tasks">tasks.</param>
         /// <param name="breaks">breaks.</param>
         /// <param name="locations">locations.</param>
-        public RouteOptimizationConstraints(RouteOptimizationCombinationConstraints combinations = default(RouteOptimizationCombinationConstraints), RouteOptimizationOrderConstraints orders = default(RouteOptimizationOrderConstraints), RouteOptimizationTaskConstraints tasks = default(RouteOptimizationTaskConstraints), RouteOptimizationBreakConstraints breaks = default(RouteOptimizationBreakConstraints), RouteOptimizationLocationConstraints locations = default(RouteOptimizationLocationConstraints))
+        public RouteOptimizationConstraints(RouteOptimizationCombinationConstraints combinations = default, RouteOptimizationOrderConstraints orders = default, RouteOptimizationTaskConstraints tasks = default, RouteOptimizationBreakConstraints breaks = default, RouteOptimizationLocationConstraints locations = default)
         {
             this.Combinations = combinations;
             this.Orders = orders;
@@ -109,7 +109,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

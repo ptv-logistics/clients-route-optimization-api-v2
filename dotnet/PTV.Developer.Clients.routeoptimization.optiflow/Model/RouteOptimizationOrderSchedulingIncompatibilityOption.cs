@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="orderCategory">The category that identifies which orders belong to this option. Orders that have this category are part of the option. If no order matches this condition, the option is ignored. (required).</param>
         /// <param name="cost">The cost incurred when this option is selected by the optimization. This can be used to express a preference between options, where lower-cost options are preferred. (default to 0D).</param>
-        public RouteOptimizationOrderSchedulingIncompatibilityOption(string orderCategory = default(string), double? cost = 0D)
+        public RouteOptimizationOrderSchedulingIncompatibilityOption(string orderCategory = default, double? cost = 0D)
         {
             // to ensure "orderCategory" is required (not null)
             if (orderCategory == null)
@@ -57,7 +57,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The category that identifies which orders belong to this option. Orders that have this category are part of the option. If no order matches this condition, the option is ignored.
         /// </summary>
         /// <value>The category that identifies which orders belong to this option. Orders that have this category are part of the option. If no order matches this condition, the option is ignored.</value>
-        /// <example>CHEESE</example>
+        /*
+        <example>CHEESE</example>
+        */
         [DataMember(Name = "orderCategory", IsRequired = true, EmitDefaultValue = true)]
         public string OrderCategory { get; set; }
 
@@ -96,18 +98,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderCategory (string) maxLength
             if (this.OrderCategory != null && this.OrderCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be less than 200.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be less than 200.", new [] { "OrderCategory" });
             }
 
             // OrderCategory (string) minLength
             if (this.OrderCategory != null && this.OrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
             }
 
             if (this.OrderCategory != null) {
@@ -122,7 +124,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Cost (double?) minimum
             if (this.Cost < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Cost, must be a value greater than or equal to 0.", new [] { "Cost" });
+                yield return new ValidationResult("Invalid value for Cost, must be a value greater than or equal to 0.", new [] { "Cost" });
             }
 
             yield break;

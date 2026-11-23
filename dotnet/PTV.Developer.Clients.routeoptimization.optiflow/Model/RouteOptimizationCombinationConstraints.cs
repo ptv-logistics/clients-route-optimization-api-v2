@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="depotVehicle">A list of constraints on combinations of depots and vehicles..</param>
         /// <param name="resourceVehicle">A list of constraints on combinations of resources and vehicles..</param>
         /// <param name="vehicleChargingStation">A list of constraints on combinations of vehicles and charging stations..</param>
-        public RouteOptimizationCombinationConstraints(List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment = default(List<RouteOptimizationOrderCompartmentCombinationConstraint>), List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle = default(List<RouteOptimizationOrderVehicleCombinationConstraint>), List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot = default(List<RouteOptimizationOrderDepotCombinationConstraint>), List<RouteOptimizationOrderResourceCombinationConstraint> orderResource = default(List<RouteOptimizationOrderResourceCombinationConstraint>), List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle = default(List<RouteOptimizationDepotVehicleCombinationConstraint>), List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle = default(List<RouteOptimizationResourceVehicleCombinationConstraint>), List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation = default(List<RouteOptimizationVehicleChargingStationCombinationConstraint>))
+        public RouteOptimizationCombinationConstraints(List<RouteOptimizationOrderCompartmentCombinationConstraint> orderCompartment = default, List<RouteOptimizationOrderVehicleCombinationConstraint> orderVehicle = default, List<RouteOptimizationOrderDepotCombinationConstraint> orderDepot = default, List<RouteOptimizationOrderResourceCombinationConstraint> orderResource = default, List<RouteOptimizationDepotVehicleCombinationConstraint> depotVehicle = default, List<RouteOptimizationResourceVehicleCombinationConstraint> resourceVehicle = default, List<RouteOptimizationVehicleChargingStationCombinationConstraint> vehicleChargingStation = default)
         {
             this.OrderCompartment = orderCompartment;
             this.OrderVehicle = orderVehicle;
@@ -134,7 +134,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

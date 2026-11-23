@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="previousLocationCategory">The constraint applies only if the categories of the location preceding the break match this condition. When omitted, the constraint applies independently of the preceding location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored..</param>
         /// <param name="nextLocationCategory">The constraint applies only if the categories of the location following the break match this condition. When omitted, the constraint applies independently of the following location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored..</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored..</param>
-        public RouteOptimizationForbiddenBreakPositionsLocationConstraint(string previousLocationCategory = default(string), string nextLocationCategory = default(string), string vehicleCategory = default(string))
+        public RouteOptimizationForbiddenBreakPositionsLocationConstraint(string previousLocationCategory = default, string nextLocationCategory = default, string vehicleCategory = default)
         {
             this.PreviousLocationCategory = previousLocationCategory;
             this.NextLocationCategory = nextLocationCategory;
@@ -48,7 +48,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only if the categories of the location preceding the break match this condition. When omitted, the constraint applies independently of the preceding location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only if the categories of the location preceding the break match this condition. When omitted, the constraint applies independently of the preceding location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.</value>
-        /// <example>CUSTOMER</example>
+        /*
+        <example>CUSTOMER</example>
+        */
         [DataMember(Name = "previousLocationCategory", EmitDefaultValue = true)]
         public string PreviousLocationCategory { get; set; }
 
@@ -56,7 +58,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only if the categories of the location following the break match this condition. When omitted, the constraint applies independently of the following location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only if the categories of the location following the break match this condition. When omitted, the constraint applies independently of the following location. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. If no location matches this condition, the constraint is ignored.</value>
-        /// <example>CUSTOMER</example>
+        /*
+        <example>CUSTOMER</example>
+        */
         [DataMember(Name = "nextLocationCategory", EmitDefaultValue = true)]
         public string NextLocationCategory { get; set; }
 
@@ -64,7 +68,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>SMALL_TRUCK</example>
+        /*
+        <example>SMALL_TRUCK</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -97,18 +103,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PreviousLocationCategory (string) maxLength
             if (this.PreviousLocationCategory != null && this.PreviousLocationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreviousLocationCategory, length must be less than 201.", new [] { "PreviousLocationCategory" });
+                yield return new ValidationResult("Invalid value for PreviousLocationCategory, length must be less than 201.", new [] { "PreviousLocationCategory" });
             }
 
             // PreviousLocationCategory (string) minLength
             if (this.PreviousLocationCategory != null && this.PreviousLocationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreviousLocationCategory, length must be greater than 1.", new [] { "PreviousLocationCategory" });
+                yield return new ValidationResult("Invalid value for PreviousLocationCategory, length must be greater than 1.", new [] { "PreviousLocationCategory" });
             }
 
             if (this.PreviousLocationCategory != null) {
@@ -123,13 +129,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // NextLocationCategory (string) maxLength
             if (this.NextLocationCategory != null && this.NextLocationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NextLocationCategory, length must be less than 201.", new [] { "NextLocationCategory" });
+                yield return new ValidationResult("Invalid value for NextLocationCategory, length must be less than 201.", new [] { "NextLocationCategory" });
             }
 
             // NextLocationCategory (string) minLength
             if (this.NextLocationCategory != null && this.NextLocationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NextLocationCategory, length must be greater than 1.", new [] { "NextLocationCategory" });
+                yield return new ValidationResult("Invalid value for NextLocationCategory, length must be greater than 1.", new [] { "NextLocationCategory" });
             }
 
             if (this.NextLocationCategory != null) {
@@ -144,13 +150,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

@@ -40,7 +40,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationSetCurrentRevisionRequest" /> class.
         /// </summary>
         /// <param name="revisionId">The identifier of the revision that should become the current one. (required).</param>
-        public RouteOptimizationSetCurrentRevisionRequest(Guid? revisionId = default(Guid?))
+        public RouteOptimizationSetCurrentRevisionRequest(Guid? revisionId = default)
         {
             // to ensure "revisionId" is required (not null)
             if (revisionId == null)
@@ -54,7 +54,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The identifier of the revision that should become the current one.
         /// </summary>
         /// <value>The identifier of the revision that should become the current one.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "revisionId", IsRequired = true, EmitDefaultValue = true)]
         public Guid? RevisionId { get; set; }
 
@@ -85,7 +87,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

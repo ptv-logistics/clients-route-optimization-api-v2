@@ -47,7 +47,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="costs">costs (required).</param>
         /// <param name="totalDistance">The sum of the distances [m] of the scheduled routes. (required).</param>
         /// <param name="totalDuration">The sum of the durations [s] of the scheduled routes. (required).</param>
-        public RouteOptimizationMetrics(int? numberOfScheduledOrders = default(int?), int? numberOfUnscheduledOrders = default(int?), int? numberOfRoutes = default(int?), int? numberOfResources = default(int?), double? totalCost = default(double?), RouteOptimizationResultCosts costs = default(RouteOptimizationResultCosts), long? totalDistance = default(long?), long? totalDuration = default(long?))
+        public RouteOptimizationMetrics(int? numberOfScheduledOrders = default, int? numberOfUnscheduledOrders = default, int? numberOfRoutes = default, int? numberOfResources = default, double? totalCost = default, RouteOptimizationResultCosts costs = default, long? totalDistance = default, long? totalDuration = default)
         {
             // to ensure "numberOfScheduledOrders" is required (not null)
             if (numberOfScheduledOrders == null)
@@ -98,7 +98,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of orders that are scheduled by the optimization.
         /// </summary>
         /// <value>The number of orders that are scheduled by the optimization.</value>
-        /// <example>0</example>
+        /*
+        <example>0</example>
+        */
         [DataMember(Name = "numberOfScheduledOrders", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfScheduledOrders { get; set; }
 
@@ -106,7 +108,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of orders that are not scheduled by the optimization.
         /// </summary>
         /// <value>The number of orders that are not scheduled by the optimization.</value>
-        /// <example>0</example>
+        /*
+        <example>0</example>
+        */
         [DataMember(Name = "numberOfUnscheduledOrders", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfUnscheduledOrders { get; set; }
 
@@ -114,7 +118,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of routes that where scheduled by the optimization.
         /// </summary>
         /// <value>The number of routes that where scheduled by the optimization.</value>
-        /// <example>97</example>
+        /*
+        <example>97</example>
+        */
         [DataMember(Name = "numberOfRoutes", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfRoutes { get; set; }
 
@@ -122,7 +128,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of resources that where assigned by the optimization.
         /// </summary>
         /// <value>The number of resources that where assigned by the optimization.</value>
-        /// <example>97</example>
+        /*
+        <example>97</example>
+        */
         [DataMember(Name = "numberOfResources", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfResources { get; set; }
 
@@ -130,7 +138,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total cost of the scheduled routes. This includes the cost of the routes and the outsourcing cost of the  unscheduled orders.
         /// </summary>
         /// <value>The total cost of the scheduled routes. This includes the cost of the routes and the outsourcing cost of the  unscheduled orders.</value>
-        /// <example>12345</example>
+        /*
+        <example>12345</example>
+        */
         [DataMember(Name = "totalCost", EmitDefaultValue = true)]
         [Obsolete]
         public double? TotalCost { get; set; }
@@ -145,7 +155,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The sum of the distances [m] of the scheduled routes.
         /// </summary>
         /// <value>The sum of the distances [m] of the scheduled routes.</value>
-        /// <example>45678901</example>
+        /*
+        <example>45678901</example>
+        */
         [DataMember(Name = "totalDistance", IsRequired = true, EmitDefaultValue = true)]
         public long? TotalDistance { get; set; }
 
@@ -153,7 +165,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The sum of the durations [s] of the scheduled routes.
         /// </summary>
         /// <value>The sum of the durations [s] of the scheduled routes.</value>
-        /// <example>2179392</example>
+        /*
+        <example>2179392</example>
+        */
         [DataMember(Name = "totalDuration", IsRequired = true, EmitDefaultValue = true)]
         public long? TotalDuration { get; set; }
 
@@ -191,42 +205,42 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // NumberOfScheduledOrders (int?) minimum
             if (this.NumberOfScheduledOrders < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfScheduledOrders, must be a value greater than or equal to 0.", new [] { "NumberOfScheduledOrders" });
+                yield return new ValidationResult("Invalid value for NumberOfScheduledOrders, must be a value greater than or equal to 0.", new [] { "NumberOfScheduledOrders" });
             }
 
             // NumberOfUnscheduledOrders (int?) minimum
             if (this.NumberOfUnscheduledOrders < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfUnscheduledOrders, must be a value greater than or equal to 0.", new [] { "NumberOfUnscheduledOrders" });
+                yield return new ValidationResult("Invalid value for NumberOfUnscheduledOrders, must be a value greater than or equal to 0.", new [] { "NumberOfUnscheduledOrders" });
             }
 
             // NumberOfRoutes (int?) minimum
             if (this.NumberOfRoutes < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfRoutes, must be a value greater than or equal to 0.", new [] { "NumberOfRoutes" });
+                yield return new ValidationResult("Invalid value for NumberOfRoutes, must be a value greater than or equal to 0.", new [] { "NumberOfRoutes" });
             }
 
             // NumberOfResources (int?) minimum
             if (this.NumberOfResources < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfResources, must be a value greater than or equal to 0.", new [] { "NumberOfResources" });
+                yield return new ValidationResult("Invalid value for NumberOfResources, must be a value greater than or equal to 0.", new [] { "NumberOfResources" });
             }
 
             // TotalDistance (long?) minimum
             if (this.TotalDistance < (long?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalDistance, must be a value greater than or equal to 0.", new [] { "TotalDistance" });
+                yield return new ValidationResult("Invalid value for TotalDistance, must be a value greater than or equal to 0.", new [] { "TotalDistance" });
             }
 
             // TotalDuration (long?) minimum
             if (this.TotalDuration < (long?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalDuration, must be a value greater than or equal to 0.", new [] { "TotalDuration" });
+                yield return new ValidationResult("Invalid value for TotalDuration, must be a value greater than or equal to 0.", new [] { "TotalDuration" });
             }
 
             yield break;

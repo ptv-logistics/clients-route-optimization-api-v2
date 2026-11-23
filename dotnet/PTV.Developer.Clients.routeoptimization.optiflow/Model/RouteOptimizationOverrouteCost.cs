@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="threshold">The threshold for the number of routes assigned to the asset above which the extra costs apply. (required).</param>
         /// <param name="extraFixed">Specifies the extra fixed cost when exceeding the threshold. (default to 0D).</param>
         /// <param name="extraPerRoute">Specifies the extra cost for every assigned route above the threshold. (default to 0D).</param>
-        public RouteOptimizationOverrouteCost(int? threshold = default(int?), double? extraFixed = 0D, double? extraPerRoute = 0D)
+        public RouteOptimizationOverrouteCost(int? threshold = default, double? extraFixed = 0D, double? extraPerRoute = 0D)
         {
             // to ensure "threshold" is required (not null)
             if (threshold == null)
@@ -106,24 +106,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Threshold (int?) minimum
             if (this.Threshold < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
+                yield return new ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
             }
 
             // ExtraFixed (double?) minimum
             if (this.ExtraFixed < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraFixed, must be a value greater than or equal to 0.", new [] { "ExtraFixed" });
+                yield return new ValidationResult("Invalid value for ExtraFixed, must be a value greater than or equal to 0.", new [] { "ExtraFixed" });
             }
 
             // ExtraPerRoute (double?) minimum
             if (this.ExtraPerRoute < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraPerRoute, must be a value greater than or equal to 0.", new [] { "ExtraPerRoute" });
+                yield return new ValidationResult("Invalid value for ExtraPerRoute, must be a value greater than or equal to 0.", new [] { "ExtraPerRoute" });
             }
 
             yield break;

@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="dimension">Indicates the specific dimension of the load, such as its volume, weight, or size. (required).</param>
         /// <param name="perUnitPerHundredKilometers">Describes the kWh consumed by transporting a single unit of the specified dimension for 100km. (required).</param>
-        public RouteOptimizationLoadBatteryConsumption(string dimension = default(string), double? perUnitPerHundredKilometers = default(double?))
+        public RouteOptimizationLoadBatteryConsumption(string dimension = default, double? perUnitPerHundredKilometers = default)
         {
             // to ensure "dimension" is required (not null)
             if (dimension == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Indicates the specific dimension of the load, such as its volume, weight, or size.
         /// </summary>
         /// <value>Indicates the specific dimension of the load, such as its volume, weight, or size.</value>
-        /// <example>VOLUME</example>
+        /*
+        <example>VOLUME</example>
+        */
         [DataMember(Name = "dimension", IsRequired = true, EmitDefaultValue = true)]
         public string Dimension { get; set; }
 
@@ -69,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the kWh consumed by transporting a single unit of the specified dimension for 100km.
         /// </summary>
         /// <value>Describes the kWh consumed by transporting a single unit of the specified dimension for 100km.</value>
-        /// <example>0.003</example>
+        /*
+        <example>0.003</example>
+        */
         [DataMember(Name = "perUnitPerHundredKilometers", IsRequired = true, EmitDefaultValue = true)]
         public double? PerUnitPerHundredKilometers { get; set; }
 
@@ -101,18 +105,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Dimension (string) maxLength
             if (this.Dimension != null && this.Dimension.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
             }
 
             // Dimension (string) minLength
             if (this.Dimension != null && this.Dimension.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
             }
 
             if (this.Dimension != null) {
@@ -127,13 +131,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // PerUnitPerHundredKilometers (double?) maximum
             if (this.PerUnitPerHundredKilometers > (double?)10)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerUnitPerHundredKilometers, must be a value less than or equal to 10.", new [] { "PerUnitPerHundredKilometers" });
+                yield return new ValidationResult("Invalid value for PerUnitPerHundredKilometers, must be a value less than or equal to 10.", new [] { "PerUnitPerHundredKilometers" });
             }
 
             // PerUnitPerHundredKilometers (double?) minimum
             if (this.PerUnitPerHundredKilometers < (double?)0.001)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerUnitPerHundredKilometers, must be a value greater than or equal to 0.001.", new [] { "PerUnitPerHundredKilometers" });
+                yield return new ValidationResult("Invalid value for PerUnitPerHundredKilometers, must be a value greater than or equal to 0.001.", new [] { "PerUnitPerHundredKilometers" });
             }
 
             yield break;

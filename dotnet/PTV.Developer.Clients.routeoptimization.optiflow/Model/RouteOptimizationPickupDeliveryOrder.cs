@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="pickup">pickup.</param>
         /// <param name="delivery">delivery (required).</param>
         /// <param name="properties">properties.</param>
-        public RouteOptimizationPickupDeliveryOrder(string id = default(string), RouteOptimizationTaskProperties pickup = default(RouteOptimizationTaskProperties), RouteOptimizationTaskProperties delivery = default(RouteOptimizationTaskProperties), RouteOptimizationOrderProperties properties = default(RouteOptimizationOrderProperties))
+        public RouteOptimizationPickupDeliveryOrder(string id = default, RouteOptimizationTaskProperties pickup = default, RouteOptimizationTaskProperties delivery = default, RouteOptimizationOrderProperties properties = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -65,7 +65,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the order. This must be unique across all orders.
         /// </summary>
         /// <value>A unique identifier of the order. This must be unique across all orders.</value>
-        /// <example>PICKUP-DELIVERY-123</example>
+        /*
+        <example>PICKUP-DELIVERY-123</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -117,18 +119,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {

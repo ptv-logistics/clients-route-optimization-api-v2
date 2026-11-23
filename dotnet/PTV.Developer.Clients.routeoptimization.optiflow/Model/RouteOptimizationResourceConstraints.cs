@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="maximumTotalRouteDuration">Restricts the summed duration [s] of all the routes the resource is assigned to..</param>
         /// <param name="route">route.</param>
         /// <param name="transition">transition.</param>
-        public RouteOptimizationResourceConstraints(int? maximumVehicles = default(int?), int? maximumRoutes = default(int?), int? maximumTotalRouteDuration = default(int?), RouteOptimizationResourceRouteConstraints route = default(RouteOptimizationResourceRouteConstraints), RouteOptimizationResourceTransitionConstraints transition = default(RouteOptimizationResourceTransitionConstraints))
+        public RouteOptimizationResourceConstraints(int? maximumVehicles = default, int? maximumRoutes = default, int? maximumTotalRouteDuration = default, RouteOptimizationResourceRouteConstraints route = default, RouteOptimizationResourceTransitionConstraints transition = default)
         {
             this.MaximumVehicles = maximumVehicles;
             this.MaximumRoutes = maximumRoutes;
@@ -52,7 +52,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated: use &#x60;maximumRoutes&#x60; instead.** Restricts the number of routes the resource can be assigned to.
         /// </summary>
         /// <value>**Deprecated: use &#x60;maximumRoutes&#x60; instead.** Restricts the number of routes the resource can be assigned to.</value>
-        /// <example>5</example>
+        /*
+        <example>5</example>
+        */
         [DataMember(Name = "maximumVehicles", EmitDefaultValue = true)]
         [Obsolete]
         public int? MaximumVehicles { get; set; }
@@ -61,7 +63,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the number of routes the resource can be assigned to.
         /// </summary>
         /// <value>Restricts the number of routes the resource can be assigned to.</value>
-        /// <example>5</example>
+        /*
+        <example>5</example>
+        */
         [DataMember(Name = "maximumRoutes", EmitDefaultValue = true)]
         public int? MaximumRoutes { get; set; }
 
@@ -69,7 +73,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the summed duration [s] of all the routes the resource is assigned to.
         /// </summary>
         /// <value>Restricts the summed duration [s] of all the routes the resource is assigned to.</value>
-        /// <example>3600</example>
+        /*
+        <example>3600</example>
+        */
         [DataMember(Name = "maximumTotalRouteDuration", EmitDefaultValue = true)]
         public int? MaximumTotalRouteDuration { get; set; }
 
@@ -116,24 +122,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MaximumVehicles (int?) minimum
             if (this.MaximumVehicles < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumVehicles, must be a value greater than or equal to 1.", new [] { "MaximumVehicles" });
+                yield return new ValidationResult("Invalid value for MaximumVehicles, must be a value greater than or equal to 1.", new [] { "MaximumVehicles" });
             }
 
             // MaximumRoutes (int?) minimum
             if (this.MaximumRoutes < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumRoutes, must be a value greater than or equal to 1.", new [] { "MaximumRoutes" });
+                yield return new ValidationResult("Invalid value for MaximumRoutes, must be a value greater than or equal to 1.", new [] { "MaximumRoutes" });
             }
 
             // MaximumTotalRouteDuration (int?) minimum
             if (this.MaximumTotalRouteDuration < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumTotalRouteDuration, must be a value greater than or equal to 1.", new [] { "MaximumTotalRouteDuration" });
+                yield return new ValidationResult("Invalid value for MaximumTotalRouteDuration, must be a value greater than or equal to 1.", new [] { "MaximumTotalRouteDuration" });
             }
 
             yield break;

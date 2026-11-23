@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="maximumDistance">Restricts the maximum distance [m] travelled on the route assigned to the vehicle..</param>
         /// <param name="maximumNumberOfStops">Restricts the maximum number of stops on the route of the vehicle..</param>
         /// <param name="maximumTransportedLoads">A list of load dimensions that bound the total amount of load a driver handles over the entire route. For each dimension specified, the sum of the values of the orders loaded in the vehicle must be lower than or equal to the given value. For unspecified dimensions, the load of the vehicle is assumed to be unconstrained for this dimension..</param>
-        public RouteOptimizationRouteConstraints(int? maximumDuration = default(int?), int? maximumDrivingDuration = default(int?), int? maximumDistance = default(int?), int? maximumNumberOfStops = default(int?), List<RouteOptimizationLoad> maximumTransportedLoads = default(List<RouteOptimizationLoad>))
+        public RouteOptimizationRouteConstraints(int? maximumDuration = default, int? maximumDrivingDuration = default, int? maximumDistance = default, int? maximumNumberOfStops = default, List<RouteOptimizationLoad> maximumTransportedLoads = default)
         {
             this.MaximumDuration = maximumDuration;
             this.MaximumDrivingDuration = maximumDrivingDuration;
@@ -52,7 +52,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the maximum duration [s] of the route assigned to the vehicle.
         /// </summary>
         /// <value>Restricts the maximum duration [s] of the route assigned to the vehicle.</value>
-        /// <example>28800</example>
+        /*
+        <example>28800</example>
+        */
         [DataMember(Name = "maximumDuration", EmitDefaultValue = true)]
         public int? MaximumDuration { get; set; }
 
@@ -60,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the maximum driving duration [s] of the route assigned to the vehicle.
         /// </summary>
         /// <value>Restricts the maximum driving duration [s] of the route assigned to the vehicle.</value>
-        /// <example>28800</example>
+        /*
+        <example>28800</example>
+        */
         [DataMember(Name = "maximumDrivingDuration", EmitDefaultValue = true)]
         public int? MaximumDrivingDuration { get; set; }
 
@@ -68,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the maximum distance [m] travelled on the route assigned to the vehicle.
         /// </summary>
         /// <value>Restricts the maximum distance [m] travelled on the route assigned to the vehicle.</value>
-        /// <example>100000</example>
+        /*
+        <example>100000</example>
+        */
         [DataMember(Name = "maximumDistance", EmitDefaultValue = true)]
         public int? MaximumDistance { get; set; }
 
@@ -76,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Restricts the maximum number of stops on the route of the vehicle.
         /// </summary>
         /// <value>Restricts the maximum number of stops on the route of the vehicle.</value>
-        /// <example>10</example>
+        /*
+        <example>10</example>
+        */
         [DataMember(Name = "maximumNumberOfStops", EmitDefaultValue = true)]
         public int? MaximumNumberOfStops { get; set; }
 
@@ -118,30 +126,30 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MaximumDuration (int?) minimum
             if (this.MaximumDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumDuration, must be a value greater than or equal to 0.", new [] { "MaximumDuration" });
+                yield return new ValidationResult("Invalid value for MaximumDuration, must be a value greater than or equal to 0.", new [] { "MaximumDuration" });
             }
 
             // MaximumDrivingDuration (int?) minimum
             if (this.MaximumDrivingDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumDrivingDuration, must be a value greater than or equal to 0.", new [] { "MaximumDrivingDuration" });
+                yield return new ValidationResult("Invalid value for MaximumDrivingDuration, must be a value greater than or equal to 0.", new [] { "MaximumDrivingDuration" });
             }
 
             // MaximumDistance (int?) minimum
             if (this.MaximumDistance < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumDistance, must be a value greater than or equal to 1.", new [] { "MaximumDistance" });
+                yield return new ValidationResult("Invalid value for MaximumDistance, must be a value greater than or equal to 1.", new [] { "MaximumDistance" });
             }
 
             // MaximumNumberOfStops (int?) minimum
             if (this.MaximumNumberOfStops < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumNumberOfStops, must be a value greater than or equal to 1.", new [] { "MaximumNumberOfStops" });
+                yield return new ValidationResult("Invalid value for MaximumNumberOfStops, must be a value greater than or equal to 1.", new [] { "MaximumNumberOfStops" });
             }
 
             yield break;

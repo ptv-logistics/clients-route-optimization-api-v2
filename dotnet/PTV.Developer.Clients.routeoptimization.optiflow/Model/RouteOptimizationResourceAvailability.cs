@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="id">The unique identifier of the availability. (required).</param>
         /// <param name="earliestStart">The earliest time assigned routes can start during this availability. This must be not be later than the availability&#39;s latest end time. When omitted the earliest start time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC..</param>
         /// <param name="latestEnd">The latest time assigned routes can end during this availability. This must be not be earlier than the availability&#39;s earliest start time. When omitted the latest end time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC..</param>
-        public RouteOptimizationResourceAvailability(string id = default(string), DateTimeOffset? earliestStart = default(DateTimeOffset?), DateTimeOffset? latestEnd = default(DateTimeOffset?))
+        public RouteOptimizationResourceAvailability(string id = default, DateTimeOffset? earliestStart = default, DateTimeOffset? latestEnd = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -65,7 +65,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The earliest time assigned routes can start during this availability. This must be not be later than the availability&#39;s latest end time. When omitted the earliest start time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The earliest time assigned routes can start during this availability. This must be not be later than the availability&#39;s latest end time. When omitted the earliest start time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T08:00Z</example>
+        /*
+        <example>2023-10-03T08:00Z</example>
+        */
         [DataMember(Name = "earliestStart", EmitDefaultValue = true)]
         public DateTimeOffset? EarliestStart { get; set; }
 
@@ -73,7 +75,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The latest time assigned routes can end during this availability. This must be not be earlier than the availability&#39;s earliest start time. When omitted the latest end time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The latest time assigned routes can end during this availability. This must be not be earlier than the availability&#39;s earliest start time. When omitted the latest end time is unconstrained. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T08:00Z</example>
+        /*
+        <example>2023-10-03T08:00Z</example>
+        */
         [DataMember(Name = "latestEnd", EmitDefaultValue = true)]
         public DateTimeOffset? LatestEnd { get; set; }
 
@@ -106,18 +110,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {

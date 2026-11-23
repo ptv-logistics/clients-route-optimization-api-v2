@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="overvehicles">**Deprecated: use &#x60;overroutes&#x60; instead.** A list of overvehicle costs that describe an increasing cost if the number of routes that is assigned to this resource exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra route contribute to the total cost..</param>
         /// <param name="overroutes">A list of overroute costs that describe an increasing cost if the number of routes that is assigned to this resource exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra route contribute to the total cost..</param>
         /// <param name="route">route.</param>
-        public RouteOptimizationResourceCosts(double? varFixed = 0D, double? perHour = 0D, double? perKilometer = 0D, double? perVehicle = 0D, double? perRoute = 0D, double? unused = 0D, double? perLayover = 0D, List<RouteOptimizationOvervehicleCost> overvehicles = default(List<RouteOptimizationOvervehicleCost>), List<RouteOptimizationOverrouteCost> overroutes = default(List<RouteOptimizationOverrouteCost>), RouteOptimizationResourceRouteCosts route = default(RouteOptimizationResourceRouteCosts))
+        public RouteOptimizationResourceCosts(double? varFixed = 0D, double? perHour = 0D, double? perKilometer = 0D, double? perVehicle = 0D, double? perRoute = 0D, double? unused = 0D, double? perLayover = 0D, List<RouteOptimizationOvervehicleCost> overvehicles = default, List<RouteOptimizationOverrouteCost> overroutes = default, RouteOptimizationResourceRouteCosts route = default)
         {
             // use default value if no "varFixed" provided
             this.Fixed = varFixed ?? 0D;
@@ -69,7 +69,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A one-time fixed cost incurred when this resource is used, regardless of how many routes it is assigned to.
         /// </summary>
         /// <value>A one-time fixed cost incurred when this resource is used, regardless of how many routes it is assigned to.</value>
-        /// <example>102.5</example>
+        /*
+        <example>102.5</example>
+        */
         [DataMember(Name = "fixed", EmitDefaultValue = true)]
         public double? Fixed { get; set; }
 
@@ -77,7 +79,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated: use &#x60;perHour&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every hour the resource is used.
         /// </summary>
         /// <value>**Deprecated: use &#x60;perHour&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every hour the resource is used.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "perHour", EmitDefaultValue = true)]
         [Obsolete]
         public double? PerHour { get; set; }
@@ -86,7 +90,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated: use &#x60;perKilometer&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every kilometer driven with the resource.
         /// </summary>
         /// <value>**Deprecated: use &#x60;perKilometer&#x60; in &#x60;route&#x60; instead.** Specifies the cost for every kilometer driven with the resource.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "perKilometer", EmitDefaultValue = true)]
         [Obsolete]
         public double? PerKilometer { get; set; }
@@ -95,7 +101,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated: use &#x60;perRoute&#x60; instead.** The cost charged for every route this resource is assigned to.
         /// </summary>
         /// <value>**Deprecated: use &#x60;perRoute&#x60; instead.** The cost charged for every route this resource is assigned to.</value>
-        /// <example>102.5</example>
+        /*
+        <example>102.5</example>
+        */
         [DataMember(Name = "perVehicle", EmitDefaultValue = true)]
         [Obsolete]
         public double? PerVehicle { get; set; }
@@ -104,7 +112,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost charged once for every route this resource is assigned to.
         /// </summary>
         /// <value>The cost charged once for every route this resource is assigned to.</value>
-        /// <example>102.5</example>
+        /*
+        <example>102.5</example>
+        */
         [DataMember(Name = "perRoute", EmitDefaultValue = true)]
         public double? PerRoute { get; set; }
 
@@ -112,7 +122,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the fixed cost when the resource remains unused. A resource is unused if the optimization does not assign it to any route.
         /// </summary>
         /// <value>Specifies the fixed cost when the resource remains unused. A resource is unused if the optimization does not assign it to any route.</value>
-        /// <example>100</example>
+        /*
+        <example>100</example>
+        */
         [DataMember(Name = "unused", EmitDefaultValue = true)]
         public double? Unused { get; set; }
 
@@ -120,7 +132,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost charged when a layover occurs between two consecutive routes sharing this resource. This cost is weighed against the cost for these routes to end and start at their provided start and end locations.
         /// </summary>
         /// <value>The cost charged when a layover occurs between two consecutive routes sharing this resource. This cost is weighed against the cost for these routes to end and start at their provided start and end locations.</value>
-        /// <example>50</example>
+        /*
+        <example>50</example>
+        */
         [DataMember(Name = "perLayover", EmitDefaultValue = true)]
         public double? PerLayover { get; set; }
 
@@ -181,48 +195,48 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Fixed (double?) minimum
             if (this.Fixed < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
+                yield return new ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
             }
 
             // PerHour (double?) minimum
             if (this.PerHour < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerHour, must be a value greater than or equal to 0.", new [] { "PerHour" });
+                yield return new ValidationResult("Invalid value for PerHour, must be a value greater than or equal to 0.", new [] { "PerHour" });
             }
 
             // PerKilometer (double?) minimum
             if (this.PerKilometer < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerKilometer, must be a value greater than or equal to 0.", new [] { "PerKilometer" });
+                yield return new ValidationResult("Invalid value for PerKilometer, must be a value greater than or equal to 0.", new [] { "PerKilometer" });
             }
 
             // PerVehicle (double?) minimum
             if (this.PerVehicle < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerVehicle, must be a value greater than or equal to 0.", new [] { "PerVehicle" });
+                yield return new ValidationResult("Invalid value for PerVehicle, must be a value greater than or equal to 0.", new [] { "PerVehicle" });
             }
 
             // PerRoute (double?) minimum
             if (this.PerRoute < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerRoute, must be a value greater than or equal to 0.", new [] { "PerRoute" });
+                yield return new ValidationResult("Invalid value for PerRoute, must be a value greater than or equal to 0.", new [] { "PerRoute" });
             }
 
             // Unused (double?) minimum
             if (this.Unused < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Unused, must be a value greater than or equal to 0.", new [] { "Unused" });
+                yield return new ValidationResult("Invalid value for Unused, must be a value greater than or equal to 0.", new [] { "Unused" });
             }
 
             // PerLayover (double?) minimum
             if (this.PerLayover < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerLayover, must be a value greater than or equal to 0.", new [] { "PerLayover" });
+                yield return new ValidationResult("Invalid value for PerLayover, must be a value greater than or equal to 0.", new [] { "PerLayover" });
             }
 
             yield break;

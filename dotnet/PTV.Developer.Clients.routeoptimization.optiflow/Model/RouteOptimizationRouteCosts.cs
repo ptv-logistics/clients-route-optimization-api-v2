@@ -51,7 +51,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="orderResource">The order-resource violation cost of the route. Defined as the sum of all violation costs for order-resource combination constraints applicable to the route..</param>
         /// <param name="resourceVehicle">The resource-vehicle violation cost of the route. Defined as the sum of all violation costs for resource-vehicle combination constraints applicable to the route..</param>
         /// <param name="charging">The charging cost of the route. Defined as the sum of all charging costs incurred at charging stations along the route..</param>
-        public RouteOptimizationRouteCosts(double? total = default(double?), double? varFixed = default(double?), double? time = default(double?), double? distance = default(double?), double? stop = default(double?), double? appointment = default(double?), double? load = default(double?), double? repositioning = default(double?), double? orderVehicle = default(double?), double? orderResource = default(double?), double? resourceVehicle = default(double?), double? charging = default(double?))
+        public RouteOptimizationRouteCosts(double? total = default, double? varFixed = default, double? time = default, double? distance = default, double? stop = default, double? appointment = default, double? load = default, double? repositioning = default, double? orderVehicle = default, double? orderResource = default, double? resourceVehicle = default, double? charging = default)
         {
             // to ensure "total" is required (not null)
             if (total == null)
@@ -116,7 +116,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total cost of the route.
         /// </summary>
         /// <value>The total cost of the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "total", IsRequired = true, EmitDefaultValue = true)]
         public double? Total { get; set; }
 
@@ -124,7 +126,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The fixed cost of the vehicle assigned to the route.
         /// </summary>
         /// <value>The fixed cost of the vehicle assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "fixed", IsRequired = true, EmitDefaultValue = true)]
         public double? Fixed { get; set; }
 
@@ -132,7 +136,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The time cost of the route. This includes the cost per hour as well as overtime costs of the vehicle and of the resources assigned to the route.
         /// </summary>
         /// <value>The time cost of the route. This includes the cost per hour as well as overtime costs of the vehicle and of the resources assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "time", IsRequired = true, EmitDefaultValue = true)]
         public double? Time { get; set; }
 
@@ -140,7 +146,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The distance cost of the route. This includes the cost per kilometer as well as overdistance costs of the vehicle and of the resources assigned to the route.
         /// </summary>
         /// <value>The distance cost of the route. This includes the cost per kilometer as well as overdistance costs of the vehicle and of the resources assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "distance", IsRequired = true, EmitDefaultValue = true)]
         public double? Distance { get; set; }
 
@@ -148,7 +156,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The stop cost of the route. This includes the cost per stop as well as overstop costs of the vehicle and of the resources assigned to the route.
         /// </summary>
         /// <value>The stop cost of the route. This includes the cost per stop as well as overstop costs of the vehicle and of the resources assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "stop", IsRequired = true, EmitDefaultValue = true)]
         public double? Stop { get; set; }
 
@@ -156,7 +166,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The appointment cost of the route. Defined as the sum of all used time slots their cost per appointment.
         /// </summary>
         /// <value>The appointment cost of the route. Defined as the sum of all used time slots their cost per appointment.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "appointment", IsRequired = true, EmitDefaultValue = true)]
         public double? Appointment { get; set; }
 
@@ -164,7 +176,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The load cost of the route, defined by the overload costs of the vehicle and of the resources assigned to the route.
         /// </summary>
         /// <value>The load cost of the route, defined by the overload costs of the vehicle and of the resources assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "load", IsRequired = true, EmitDefaultValue = true)]
         public double? Load { get; set; }
 
@@ -172,7 +186,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The repositioning effort cost of the route, defined by the repositioning effort costs of the vehicle and of the resources assigned to the route.
         /// </summary>
         /// <value>The repositioning effort cost of the route, defined by the repositioning effort costs of the vehicle and of the resources assigned to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "repositioning", IsRequired = true, EmitDefaultValue = true)]
         public double? Repositioning { get; set; }
 
@@ -180,7 +196,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The order-vehicle violation cost of the route. Defined as the sum of all violation costs for order-vehicle combination constraints applicable to the route.
         /// </summary>
         /// <value>The order-vehicle violation cost of the route. Defined as the sum of all violation costs for order-vehicle combination constraints applicable to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "orderVehicle", IsRequired = true, EmitDefaultValue = true)]
         public double? OrderVehicle { get; set; }
 
@@ -188,7 +206,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The order-resource violation cost of the route. Defined as the sum of all violation costs for order-resource combination constraints applicable to the route.
         /// </summary>
         /// <value>The order-resource violation cost of the route. Defined as the sum of all violation costs for order-resource combination constraints applicable to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "orderResource", EmitDefaultValue = true)]
         public double? OrderResource { get; set; }
 
@@ -196,7 +216,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The resource-vehicle violation cost of the route. Defined as the sum of all violation costs for resource-vehicle combination constraints applicable to the route.
         /// </summary>
         /// <value>The resource-vehicle violation cost of the route. Defined as the sum of all violation costs for resource-vehicle combination constraints applicable to the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "resourceVehicle", EmitDefaultValue = true)]
         public double? ResourceVehicle { get; set; }
 
@@ -204,7 +226,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The charging cost of the route. Defined as the sum of all charging costs incurred at charging stations along the route.
         /// </summary>
         /// <value>The charging cost of the route. Defined as the sum of all charging costs incurred at charging stations along the route.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "charging", EmitDefaultValue = true)]
         public double? Charging { get; set; }
 
@@ -246,78 +270,78 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Total (double?) minimum
             if (this.Total < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Total, must be a value greater than or equal to 0.", new [] { "Total" });
+                yield return new ValidationResult("Invalid value for Total, must be a value greater than or equal to 0.", new [] { "Total" });
             }
 
             // Fixed (double?) minimum
             if (this.Fixed < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
+                yield return new ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
             }
 
             // Time (double?) minimum
             if (this.Time < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Time, must be a value greater than or equal to 0.", new [] { "Time" });
+                yield return new ValidationResult("Invalid value for Time, must be a value greater than or equal to 0.", new [] { "Time" });
             }
 
             // Distance (double?) minimum
             if (this.Distance < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
+                yield return new ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
             }
 
             // Stop (double?) minimum
             if (this.Stop < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Stop, must be a value greater than or equal to 0.", new [] { "Stop" });
+                yield return new ValidationResult("Invalid value for Stop, must be a value greater than or equal to 0.", new [] { "Stop" });
             }
 
             // Appointment (double?) minimum
             if (this.Appointment < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Appointment, must be a value greater than or equal to 0.", new [] { "Appointment" });
+                yield return new ValidationResult("Invalid value for Appointment, must be a value greater than or equal to 0.", new [] { "Appointment" });
             }
 
             // Load (double?) minimum
             if (this.Load < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Load, must be a value greater than or equal to 0.", new [] { "Load" });
+                yield return new ValidationResult("Invalid value for Load, must be a value greater than or equal to 0.", new [] { "Load" });
             }
 
             // Repositioning (double?) minimum
             if (this.Repositioning < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Repositioning, must be a value greater than or equal to 0.", new [] { "Repositioning" });
+                yield return new ValidationResult("Invalid value for Repositioning, must be a value greater than or equal to 0.", new [] { "Repositioning" });
             }
 
             // OrderVehicle (double?) minimum
             if (this.OrderVehicle < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderVehicle, must be a value greater than or equal to 0.", new [] { "OrderVehicle" });
+                yield return new ValidationResult("Invalid value for OrderVehicle, must be a value greater than or equal to 0.", new [] { "OrderVehicle" });
             }
 
             // OrderResource (double?) minimum
             if (this.OrderResource < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderResource, must be a value greater than or equal to 0.", new [] { "OrderResource" });
+                yield return new ValidationResult("Invalid value for OrderResource, must be a value greater than or equal to 0.", new [] { "OrderResource" });
             }
 
             // ResourceVehicle (double?) minimum
             if (this.ResourceVehicle < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ResourceVehicle, must be a value greater than or equal to 0.", new [] { "ResourceVehicle" });
+                yield return new ValidationResult("Invalid value for ResourceVehicle, must be a value greater than or equal to 0.", new [] { "ResourceVehicle" });
             }
 
             // Charging (double?) minimum
             if (this.Charging < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Charging, must be a value greater than or equal to 0.", new [] { "Charging" });
+                yield return new ValidationResult("Invalid value for Charging, must be a value greater than or equal to 0.", new [] { "Charging" });
             }
 
             yield break;

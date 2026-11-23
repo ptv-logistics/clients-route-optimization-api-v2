@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="reason">The reason why the optimization struggles to schedule the order. Note that the contents of this property may change at any time..</param>
         /// <param name="impossibleCombinations">Describes impossible combinations between the order and other API entities for this specific reason. An impossible combination represents an intrinsic conflict between two entities that prevents their combination, regardless of other entities. If no impossible combinations are reported, the order is not intrinsically unschedulable; in this case, scheduling difficulties arise from interactions with other scheduled entities..</param>
-        public RouteOptimizationUnscheduledOrderDetail(string reason = default(string), List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations = default(List<RouteOptimizationUnscheduledOrderImpossibleCombination>))
+        public RouteOptimizationUnscheduledOrderDetail(string reason = default, List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations = default)
         {
             this.Reason = reason;
             this.ImpossibleCombinations = impossibleCombinations;
@@ -84,7 +84,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

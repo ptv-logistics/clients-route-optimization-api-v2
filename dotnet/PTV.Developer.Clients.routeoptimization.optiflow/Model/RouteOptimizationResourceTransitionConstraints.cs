@@ -45,7 +45,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The minimum duration [s] that must be scheduled between the end of one route using this resource and the start of the next route using it. This allows for transition time, cleaning, preparation or recharging between uses.
         /// </summary>
         /// <value>The minimum duration [s] that must be scheduled between the end of one route using this resource and the start of the next route using it. This allows for transition time, cleaning, preparation or recharging between uses.</value>
-        /// <example>3600</example>
+        /*
+        <example>3600</example>
+        */
         [DataMember(Name = "minimumDuration", EmitDefaultValue = true)]
         public int? MinimumDuration { get; set; }
 
@@ -76,12 +78,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MinimumDuration (int?) minimum
             if (this.MinimumDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumDuration, must be a value greater than or equal to 0.", new [] { "MinimumDuration" });
+                yield return new ValidationResult("Invalid value for MinimumDuration, must be a value greater than or equal to 0.", new [] { "MinimumDuration" });
             }
 
             yield break;

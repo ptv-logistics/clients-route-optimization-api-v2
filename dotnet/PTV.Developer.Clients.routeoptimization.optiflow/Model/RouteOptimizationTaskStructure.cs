@@ -51,7 +51,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="timeSlotId">The unique identifier of the time slot assigned to an appointment to execute the task. Required when time slots are defined at the task&#39;s location..</param>
         /// <param name="depotId">The unique identifier of the depot in case the task is a pickup or a delivery at a depot. Required for tasks scheduled at a depot, otherwise this must be omitted..</param>
         /// <param name="compartmentId">The unique identifier of the compartment that the order needs to be loaded in or unloaded from. Required when compartments are defined for the vehicle..</param>
-        public RouteOptimizationTaskStructure(DateTimeOffset? start = default(DateTimeOffset?), string orderId = default(string), RouteOptimizationTaskType type = default(RouteOptimizationTaskType), string timeSlotId = default(string), string depotId = default(string), string compartmentId = default(string))
+        public RouteOptimizationTaskStructure(DateTimeOffset? start = default, string orderId = default, RouteOptimizationTaskType type = default, string timeSlotId = default, string depotId = default, string compartmentId = default)
         {
             // to ensure "orderId" is required (not null)
             if (orderId == null)
@@ -70,7 +70,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the task starts. It is recommended to provide this value for precise placement of breaks and charging in the route. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The point in time when the task starts. It is recommended to provide this value for precise placement of breaks and charging in the route. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T11:00Z</example>
+        /*
+        <example>2023-10-03T11:00Z</example>
+        */
         [DataMember(Name = "start", EmitDefaultValue = true)]
         public DateTimeOffset? Start { get; set; }
 
@@ -78,7 +80,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the order whose pickup or delivery is described by this task.
         /// </summary>
         /// <value>The unique identifier of the order whose pickup or delivery is described by this task.</value>
-        /// <example>ORDER-123</example>
+        /*
+        <example>ORDER-123</example>
+        */
         [DataMember(Name = "orderId", IsRequired = true, EmitDefaultValue = true)]
         public string OrderId { get; set; }
 
@@ -86,7 +90,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the time slot assigned to an appointment to execute the task. Required when time slots are defined at the task&#39;s location.
         /// </summary>
         /// <value>The unique identifier of the time slot assigned to an appointment to execute the task. Required when time slots are defined at the task&#39;s location.</value>
-        /// <example>NOON</example>
+        /*
+        <example>NOON</example>
+        */
         [DataMember(Name = "timeSlotId", EmitDefaultValue = true)]
         public string TimeSlotId { get; set; }
 
@@ -94,7 +100,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the depot in case the task is a pickup or a delivery at a depot. Required for tasks scheduled at a depot, otherwise this must be omitted.
         /// </summary>
         /// <value>The unique identifier of the depot in case the task is a pickup or a delivery at a depot. Required for tasks scheduled at a depot, otherwise this must be omitted.</value>
-        /// <example>DEPOT-123</example>
+        /*
+        <example>DEPOT-123</example>
+        */
         [DataMember(Name = "depotId", EmitDefaultValue = true)]
         public string DepotId { get; set; }
 
@@ -102,7 +110,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the compartment that the order needs to be loaded in or unloaded from. Required when compartments are defined for the vehicle.
         /// </summary>
         /// <value>The unique identifier of the compartment that the order needs to be loaded in or unloaded from. Required when compartments are defined for the vehicle.</value>
-        /// <example>FROZEN</example>
+        /*
+        <example>FROZEN</example>
+        */
         [DataMember(Name = "compartmentId", EmitDefaultValue = true)]
         public string CompartmentId { get; set; }
 
@@ -138,18 +148,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderId (string) maxLength
             if (this.OrderId != null && this.OrderId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderId, length must be less than 200.", new [] { "OrderId" });
+                yield return new ValidationResult("Invalid value for OrderId, length must be less than 200.", new [] { "OrderId" });
             }
 
             // OrderId (string) minLength
             if (this.OrderId != null && this.OrderId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderId, length must be greater than 1.", new [] { "OrderId" });
+                yield return new ValidationResult("Invalid value for OrderId, length must be greater than 1.", new [] { "OrderId" });
             }
 
             if (this.OrderId != null) {
@@ -164,13 +174,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // TimeSlotId (string) maxLength
             if (this.TimeSlotId != null && this.TimeSlotId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeSlotId, length must be less than 200.", new [] { "TimeSlotId" });
+                yield return new ValidationResult("Invalid value for TimeSlotId, length must be less than 200.", new [] { "TimeSlotId" });
             }
 
             // TimeSlotId (string) minLength
             if (this.TimeSlotId != null && this.TimeSlotId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeSlotId, length must be greater than 1.", new [] { "TimeSlotId" });
+                yield return new ValidationResult("Invalid value for TimeSlotId, length must be greater than 1.", new [] { "TimeSlotId" });
             }
 
             if (this.TimeSlotId != null) {
@@ -185,13 +195,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // DepotId (string) maxLength
             if (this.DepotId != null && this.DepotId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DepotId, length must be less than 200.", new [] { "DepotId" });
+                yield return new ValidationResult("Invalid value for DepotId, length must be less than 200.", new [] { "DepotId" });
             }
 
             // DepotId (string) minLength
             if (this.DepotId != null && this.DepotId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DepotId, length must be greater than 1.", new [] { "DepotId" });
+                yield return new ValidationResult("Invalid value for DepotId, length must be greater than 1.", new [] { "DepotId" });
             }
 
             if (this.DepotId != null) {
@@ -206,13 +216,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // CompartmentId (string) maxLength
             if (this.CompartmentId != null && this.CompartmentId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CompartmentId, length must be less than 200.", new [] { "CompartmentId" });
+                yield return new ValidationResult("Invalid value for CompartmentId, length must be less than 200.", new [] { "CompartmentId" });
             }
 
             // CompartmentId (string) minLength
             if (this.CompartmentId != null && this.CompartmentId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CompartmentId, length must be greater than 1.", new [] { "CompartmentId" });
+                yield return new ValidationResult("Invalid value for CompartmentId, length must be greater than 1.", new [] { "CompartmentId" });
             }
 
             if (this.CompartmentId != null) {

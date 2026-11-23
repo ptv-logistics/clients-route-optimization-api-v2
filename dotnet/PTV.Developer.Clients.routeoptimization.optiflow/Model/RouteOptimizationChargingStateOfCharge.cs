@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="before">The battery energy level immediately before charging begins, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged)..</param>
         /// <param name="after">The battery energy level immediately after charging has finished, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged)..</param>
-        public RouteOptimizationChargingStateOfCharge(double? before = default(double?), double? after = default(double?))
+        public RouteOptimizationChargingStateOfCharge(double? before = default, double? after = default)
         {
             this.Before = before;
             this.After = after;
@@ -46,7 +46,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The battery energy level immediately before charging begins, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The battery energy level immediately before charging begins, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.2</example>
+        /*
+        <example>0.2</example>
+        */
         [DataMember(Name = "before", EmitDefaultValue = true)]
         public double? Before { get; set; }
 
@@ -54,7 +56,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The battery energy level immediately after charging has finished, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).
         /// </summary>
         /// <value>The battery energy level immediately after charging has finished, expressed as a fraction of total capacity (0.0 &#x3D; empty, 1.0 &#x3D; fully charged).</value>
-        /// <example>0.8</example>
+        /*
+        <example>0.8</example>
+        */
         [DataMember(Name = "after", EmitDefaultValue = true)]
         public double? After { get; set; }
 
@@ -86,18 +90,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Before (double?) maximum
             if (this.Before > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Before, must be a value less than or equal to 1.", new [] { "Before" });
+                yield return new ValidationResult("Invalid value for Before, must be a value less than or equal to 1.", new [] { "Before" });
             }
 
             // After (double?) maximum
             if (this.After > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for After, must be a value less than or equal to 1.", new [] { "After" });
+                yield return new ValidationResult("Invalid value for After, must be a value less than or equal to 1.", new [] { "After" });
             }
 
             yield break;

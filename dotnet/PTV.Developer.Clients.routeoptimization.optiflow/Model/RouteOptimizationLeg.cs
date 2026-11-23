@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="loads">A list of used capacities of the vehicle..</param>
         /// <param name="compartments">A list of the vehicle&#39;s compartments, each with its own used capacities on this leg..</param>
         /// <param name="stateOfCharge">stateOfCharge.</param>
-        public RouteOptimizationLeg(string startLocationId = default(string), DateTimeOffset? departure = default(DateTimeOffset?), string endLocationId = default(string), DateTimeOffset? arrival = default(DateTimeOffset?), List<RouteOptimizationBreak> breaks = default(List<RouteOptimizationBreak>), int? distance = default(int?), int? drivingDuration = default(int?), List<RouteOptimizationLegLoad> loads = default(List<RouteOptimizationLegLoad>), List<RouteOptimizationCompartmentLegLoads> compartments = default(List<RouteOptimizationCompartmentLegLoads>), RouteOptimizationLegStateOfCharge stateOfCharge = default(RouteOptimizationLegStateOfCharge))
+        public RouteOptimizationLeg(string startLocationId = default, DateTimeOffset? departure = default, string endLocationId = default, DateTimeOffset? arrival = default, List<RouteOptimizationBreak> breaks = default, int? distance = default, int? drivingDuration = default, List<RouteOptimizationLegLoad> loads = default, List<RouteOptimizationCompartmentLegLoads> compartments = default, RouteOptimizationLegStateOfCharge stateOfCharge = default)
         {
             this.StartLocationId = startLocationId;
             this.Departure = departure;
@@ -62,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the vehicle departs.
         /// </summary>
         /// <value>The unique identifier of the location where the vehicle departs.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "startLocationId", EmitDefaultValue = true)]
         public string StartLocationId { get; set; }
 
@@ -70,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the vehicle departs from the start location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the vehicle departs from the start location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:00Z</example>
+        /*
+        <example>2023-10-03T12:00Z</example>
+        */
         [DataMember(Name = "departure", EmitDefaultValue = true)]
         public DateTimeOffset? Departure { get; set; }
 
@@ -78,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the vehicle arrives.
         /// </summary>
         /// <value>The unique identifier of the location where the vehicle arrives.</value>
-        /// <example>BRUSSELS</example>
+        /*
+        <example>BRUSSELS</example>
+        */
         [DataMember(Name = "endLocationId", EmitDefaultValue = true)]
         public string EndLocationId { get; set; }
 
@@ -86,7 +92,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the vehicle arrives at the end location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the vehicle arrives at the end location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T13:00Z</example>
+        /*
+        <example>2023-10-03T13:00Z</example>
+        */
         [DataMember(Name = "arrival", EmitDefaultValue = true)]
         public DateTimeOffset? Arrival { get; set; }
 
@@ -101,7 +109,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The distance [m] travelled between the start location and end location.
         /// </summary>
         /// <value>The distance [m] travelled between the start location and end location.</value>
-        /// <example>100000</example>
+        /*
+        <example>100000</example>
+        */
         [DataMember(Name = "distance", EmitDefaultValue = true)]
         public int? Distance { get; set; }
 
@@ -109,7 +119,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The duration [s] it takes to drive from the start location to the end location.
         /// </summary>
         /// <value>The duration [s] it takes to drive from the start location to the end location.</value>
-        /// <example>2700</example>
+        /*
+        <example>2700</example>
+        */
         [DataMember(Name = "drivingDuration", EmitDefaultValue = true)]
         public int? DrivingDuration { get; set; }
 
@@ -169,18 +181,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // StartLocationId (string) maxLength
             if (this.StartLocationId != null && this.StartLocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationId, length must be less than 200.", new [] { "StartLocationId" });
+                yield return new ValidationResult("Invalid value for StartLocationId, length must be less than 200.", new [] { "StartLocationId" });
             }
 
             // StartLocationId (string) minLength
             if (this.StartLocationId != null && this.StartLocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationId, length must be greater than 1.", new [] { "StartLocationId" });
+                yield return new ValidationResult("Invalid value for StartLocationId, length must be greater than 1.", new [] { "StartLocationId" });
             }
 
             if (this.StartLocationId != null) {
@@ -195,13 +207,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // EndLocationId (string) maxLength
             if (this.EndLocationId != null && this.EndLocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationId, length must be less than 200.", new [] { "EndLocationId" });
+                yield return new ValidationResult("Invalid value for EndLocationId, length must be less than 200.", new [] { "EndLocationId" });
             }
 
             // EndLocationId (string) minLength
             if (this.EndLocationId != null && this.EndLocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationId, length must be greater than 1.", new [] { "EndLocationId" });
+                yield return new ValidationResult("Invalid value for EndLocationId, length must be greater than 1.", new [] { "EndLocationId" });
             }
 
             if (this.EndLocationId != null) {
@@ -216,13 +228,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Distance (int?) minimum
             if (this.Distance < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
+                yield return new ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
             }
 
             // DrivingDuration (int?) minimum
             if (this.DrivingDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DrivingDuration, must be a value greater than or equal to 0.", new [] { "DrivingDuration" });
+                yield return new ValidationResult("Invalid value for DrivingDuration, must be a value greater than or equal to 0.", new [] { "DrivingDuration" });
             }
 
             yield break;

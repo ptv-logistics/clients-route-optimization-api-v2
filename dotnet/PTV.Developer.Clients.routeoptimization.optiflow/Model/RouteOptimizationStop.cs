@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="breaks">Indicates when a break is taken at the current stop. A break can take place during charging or while waiting..</param>
         /// <param name="vehicleSlotIndex">Describes the index of the vehicle slot this stop is assigned to. If there is no vehicle slot provided for this index, the stop is assigned to an extra vehicle slot..</param>
         /// <param name="departure">The point in time when the vehicle departs at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
-        public RouteOptimizationStop(string locationId = default(string), RouteOptimizationLeg approach = default(RouteOptimizationLeg), DateTimeOffset? arrival = default(DateTimeOffset?), int? preparationDuration = default(int?), List<RouteOptimizationAppointment> appointments = default(List<RouteOptimizationAppointment>), List<RouteOptimizationCharging> charging = default(List<RouteOptimizationCharging>), List<RouteOptimizationBreak> breaks = default(List<RouteOptimizationBreak>), int? vehicleSlotIndex = default(int?), DateTimeOffset? departure = default(DateTimeOffset?))
+        public RouteOptimizationStop(string locationId = default, RouteOptimizationLeg approach = default, DateTimeOffset? arrival = default, int? preparationDuration = default, List<RouteOptimizationAppointment> appointments = default, List<RouteOptimizationCharging> charging = default, List<RouteOptimizationBreak> breaks = default, int? vehicleSlotIndex = default, DateTimeOffset? departure = default)
         {
             this.LocationId = locationId;
             this.Approach = approach;
@@ -60,7 +60,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where this stop is taking place.
         /// </summary>
         /// <value>The unique identifier of the location where this stop is taking place.</value>
-        /// <example>LOCATION-123</example>
+        /*
+        <example>LOCATION-123</example>
+        */
         [DataMember(Name = "locationId", EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -74,7 +76,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the vehicle arrives at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the vehicle arrives at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "arrival", EmitDefaultValue = true)]
         public DateTimeOffset? Arrival { get; set; }
 
@@ -82,7 +86,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A period of time [s] that is required between the arrival at the location and the start of the first appointment. The preparation duration is scheduled before tasks can be executed at the stop.
         /// </summary>
         /// <value>A period of time [s] that is required between the arrival at the location and the start of the first appointment. The preparation duration is scheduled before tasks can be executed at the stop.</value>
-        /// <example>600</example>
+        /*
+        <example>600</example>
+        */
         [DataMember(Name = "preparationDuration", EmitDefaultValue = true)]
         public int? PreparationDuration { get; set; }
 
@@ -111,7 +117,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the index of the vehicle slot this stop is assigned to. If there is no vehicle slot provided for this index, the stop is assigned to an extra vehicle slot.
         /// </summary>
         /// <value>Describes the index of the vehicle slot this stop is assigned to. If there is no vehicle slot provided for this index, the stop is assigned to an extra vehicle slot.</value>
-        /// <example>1</example>
+        /*
+        <example>1</example>
+        */
         [DataMember(Name = "vehicleSlotIndex", EmitDefaultValue = true)]
         public int? VehicleSlotIndex { get; set; }
 
@@ -119,7 +127,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the vehicle departs at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the vehicle departs at the location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T14:00Z</example>
+        /*
+        <example>2023-10-03T14:00Z</example>
+        */
         [DataMember(Name = "departure", EmitDefaultValue = true)]
         public DateTimeOffset? Departure { get; set; }
 
@@ -158,18 +168,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {
@@ -184,7 +194,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // PreparationDuration (int?) minimum
             if (this.PreparationDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
+                yield return new ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
             }
 
             yield break;

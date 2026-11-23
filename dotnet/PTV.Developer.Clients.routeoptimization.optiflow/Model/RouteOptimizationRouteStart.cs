@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="duration">The duration [s] between the start of the route and the departure at the start location..</param>
         /// <param name="departure">The point in time when the vehicle departs at its start location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="loadedOrders">Orders that are already present on the vehicle when the route starts, listed in loading order..</param>
-        public RouteOptimizationRouteStart(string locationId = default(string), DateTimeOffset? start = default(DateTimeOffset?), int? duration = default(int?), DateTimeOffset? departure = default(DateTimeOffset?), List<RouteOptimizationResultLoadedOrder> loadedOrders = default(List<RouteOptimizationResultLoadedOrder>))
+        public RouteOptimizationRouteStart(string locationId = default, DateTimeOffset? start = default, int? duration = default, DateTimeOffset? departure = default, List<RouteOptimizationResultLoadedOrder> loadedOrders = default)
         {
             this.LocationId = locationId;
             this.Start = start;
@@ -52,7 +52,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the start location of the route. This is the start location of the assigned vehicle.
         /// </summary>
         /// <value>The unique identifier of the start location of the route. This is the start location of the assigned vehicle.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "locationId", EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -60,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the route starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the route starts. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:00Z</example>
+        /*
+        <example>2023-10-03T12:00Z</example>
+        */
         [DataMember(Name = "start", EmitDefaultValue = true)]
         public DateTimeOffset? Start { get; set; }
 
@@ -68,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The duration [s] between the start of the route and the departure at the start location.
         /// </summary>
         /// <value>The duration [s] between the start of the route and the departure at the start location.</value>
-        /// <example>1800</example>
+        /*
+        <example>1800</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         public int? Duration { get; set; }
 
@@ -76,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the vehicle departs at its start location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The point in time when the vehicle departs at its start location. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "departure", EmitDefaultValue = true)]
         public DateTimeOffset? Departure { get; set; }
 
@@ -118,18 +126,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {
@@ -144,7 +152,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             yield break;

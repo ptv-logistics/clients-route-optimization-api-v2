@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="vehicleId">The unique identifier of the vehicle on which the requested tasks may be scheduled. Optional when &#x60;after&#x60; or &#x60;before&#x60; is given; if provided in that case, it must be the vehicle of the route the &#x60;after&#x60; or &#x60;before&#x60; task is scheduled on..</param>
         /// <param name="after">after.</param>
         /// <param name="before">before.</param>
-        public RouteOptimizationScheduleOrdersPosition(string vehicleId = default(string), RouteOptimizationTaskReference after = default(RouteOptimizationTaskReference), RouteOptimizationTaskReference before = default(RouteOptimizationTaskReference))
+        public RouteOptimizationScheduleOrdersPosition(string vehicleId = default, RouteOptimizationTaskReference after = default, RouteOptimizationTaskReference before = default)
         {
             this.VehicleId = vehicleId;
             this.After = after;
@@ -48,7 +48,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the vehicle on which the requested tasks may be scheduled. Optional when &#x60;after&#x60; or &#x60;before&#x60; is given; if provided in that case, it must be the vehicle of the route the &#x60;after&#x60; or &#x60;before&#x60; task is scheduled on.
         /// </summary>
         /// <value>The unique identifier of the vehicle on which the requested tasks may be scheduled. Optional when &#x60;after&#x60; or &#x60;before&#x60; is given; if provided in that case, it must be the vehicle of the route the &#x60;after&#x60; or &#x60;before&#x60; task is scheduled on.</value>
-        /// <example>VEHICLE-123</example>
+        /*
+        <example>VEHICLE-123</example>
+        */
         [DataMember(Name = "vehicleId", EmitDefaultValue = true)]
         public string VehicleId { get; set; }
 
@@ -93,18 +95,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // VehicleId (string) maxLength
             if (this.VehicleId != null && this.VehicleId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
             }
 
             // VehicleId (string) minLength
             if (this.VehicleId != null && this.VehicleId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
             }
 
             if (this.VehicleId != null) {

@@ -52,7 +52,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="metrics">metrics.</param>
         /// <param name="metadata">metadata.</param>
         /// <param name="operation">operation.</param>
-        public RouteOptimizationRevisionSummary(Guid? id = default(Guid?), Guid? parentRevisionId = default(Guid?), RouteOptimizationOptimizationStatus? status = default(RouteOptimizationOptimizationStatus?), RouteOptimizationMetrics metrics = default(RouteOptimizationMetrics), RouteOptimizationRevisionResultMetadata metadata = default(RouteOptimizationRevisionResultMetadata), RouteOptimizationRevisionOperation? operation = default(RouteOptimizationRevisionOperation?))
+        public RouteOptimizationRevisionSummary(Guid? id = default, Guid? parentRevisionId = default, RouteOptimizationOptimizationStatus? status = default, RouteOptimizationMetrics metrics = default, RouteOptimizationRevisionResultMetadata metadata = default, RouteOptimizationRevisionOperation? operation = default)
         {
             this.Id = id;
             this.ParentRevisionId = parentRevisionId;
@@ -66,7 +66,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the revision.
         /// </summary>
         /// <value>The unique identifier of the revision.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "id", EmitDefaultValue = true)]
         public Guid? Id { get; set; }
 
@@ -74,7 +76,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The identifier of the revision this revision was derived from. Null for the root revision of the optimization.
         /// </summary>
         /// <value>The identifier of the revision this revision was derived from. Null for the root revision of the optimization.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "parentRevisionId", EmitDefaultValue = true)]
         public Guid? ParentRevisionId { get; set; }
 
@@ -122,7 +126,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

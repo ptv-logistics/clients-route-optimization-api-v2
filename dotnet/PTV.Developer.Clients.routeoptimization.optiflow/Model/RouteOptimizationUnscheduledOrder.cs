@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="schedulability">schedulability.</param>
         /// <param name="impossibleCombinations">Describes impossible combinations between the order and other API entities regardless of the reason. The impossible combinations for specific reasons are listed in the details. An impossible combination represents an intrinsic conflict between two entities that prevents their combination, regardless of other entities. If no impossible combinations are reported, the order is not intrinsically unschedulable; in this case, scheduling difficulties arise from interactions with other scheduled entities..</param>
         /// <param name="details">Provides details describing why the optimization struggles to schedule the order..</param>
-        public RouteOptimizationUnscheduledOrder(string id = default(string), RouteOptimizationOrderSchedulability? schedulability = default(RouteOptimizationOrderSchedulability?), List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations = default(List<RouteOptimizationUnscheduledOrderImpossibleCombination>), List<RouteOptimizationUnscheduledOrderDetail> details = default(List<RouteOptimizationUnscheduledOrderDetail>))
+        public RouteOptimizationUnscheduledOrder(string id = default, RouteOptimizationOrderSchedulability? schedulability = default, List<RouteOptimizationUnscheduledOrderImpossibleCombination> impossibleCombinations = default, List<RouteOptimizationUnscheduledOrderDetail> details = default)
         {
             this.Id = id;
             this.Schedulability = schedulability;
@@ -103,18 +103,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {

@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="settings">settings (required).</param>
         /// <param name="routes">Defines how the routes of the current result should be reconstructed before the optimization continues, for each route individually. The route of a vehicle that is not provided here keeps the orders that cause constraint violations..</param>
-        public RouteOptimizationContinueOptimizationRequest(RouteOptimizationOptimizationSettings settings = default(RouteOptimizationOptimizationSettings), List<RouteOptimizationRouteReconstructionStructure> routes = default(List<RouteOptimizationRouteReconstructionStructure>))
+        public RouteOptimizationContinueOptimizationRequest(RouteOptimizationOptimizationSettings settings = default, List<RouteOptimizationRouteReconstructionStructure> routes = default)
         {
             // to ensure "settings" is required (not null)
             if (settings == null)
@@ -93,7 +93,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

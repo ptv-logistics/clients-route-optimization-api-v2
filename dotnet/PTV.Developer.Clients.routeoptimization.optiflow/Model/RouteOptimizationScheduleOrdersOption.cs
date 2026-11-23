@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="routes">The routes affected by scheduling the requested orders: every route a requested order was scheduled on, and every route a requested order was moved away from. All other routes of the option are omitted, even when they differ from the current result of the optimization..</param>
         /// <param name="violations">A list of constraint violations present in the result of this option. Since options that violate constraints are also considered, this list may be non-empty..</param>
         /// <param name="metrics">metrics.</param>
-        public RouteOptimizationScheduleOrdersOption(Guid? revisionId = default(Guid?), Guid? parentRevisionId = default(Guid?), List<RouteOptimizationRoute> routes = default(List<RouteOptimizationRoute>), List<RouteOptimizationViolation> violations = default(List<RouteOptimizationViolation>), RouteOptimizationMetrics metrics = default(RouteOptimizationMetrics))
+        public RouteOptimizationScheduleOrdersOption(Guid? revisionId = default, Guid? parentRevisionId = default, List<RouteOptimizationRoute> routes = default, List<RouteOptimizationViolation> violations = default, RouteOptimizationMetrics metrics = default)
         {
             // to ensure "revisionId" is required (not null)
             if (revisionId == null)
@@ -62,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the revision that corresponds to this option.
         /// </summary>
         /// <value>The unique identifier of the revision that corresponds to this option.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "revisionId", IsRequired = true, EmitDefaultValue = true)]
         public Guid? RevisionId { get; set; }
 
@@ -70,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The identifier of the revision this option was derived from.
         /// </summary>
         /// <value>The identifier of the revision this option was derived from.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "parentRevisionId", EmitDefaultValue = true)]
         public Guid? ParentRevisionId { get; set; }
 
@@ -125,7 +129,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

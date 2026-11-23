@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="respectedSequences">A list of sequences that must be respected when scheduling routes. Orders belonging to a category that occurs earlier in the sequence must be delivered in the route before an order belonging to a category later in the sequence can be picked up..</param>
         /// <param name="loadingIncompatibilities">A list of constraints that prevent orders to be loaded or unloaded while other orders are loaded in the vehicle or in a compartment of a vehicle..</param>
         /// <param name="schedulingIncompatibilities">A list of order scheduling incompatibilities. For each incompatibility, the optimization selects at most the specified number of options to schedule. Orders belonging to non-selected options are excluded by the optimization. No order may be matched by more than one option, regardless of which incompatibility it belongs to..</param>
-        public RouteOptimizationOrderConstraints(List<RouteOptimizationRespectedOrderSequence> respectedSequences = default(List<RouteOptimizationRespectedOrderSequence>), List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities = default(List<RouteOptimizationOrderLoadingIncompatibilityConstraint>), List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities = default(List<RouteOptimizationOrderSchedulingIncompatibilityConstraint>))
+        public RouteOptimizationOrderConstraints(List<RouteOptimizationRespectedOrderSequence> respectedSequences = default, List<RouteOptimizationOrderLoadingIncompatibilityConstraint> loadingIncompatibilities = default, List<RouteOptimizationOrderSchedulingIncompatibilityConstraint> schedulingIncompatibilities = default)
         {
             this.RespectedSequences = respectedSequences;
             this.LoadingIncompatibilities = loadingIncompatibilities;
@@ -94,7 +94,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

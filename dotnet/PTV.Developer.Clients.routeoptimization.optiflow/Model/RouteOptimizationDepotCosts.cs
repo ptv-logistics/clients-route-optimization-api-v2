@@ -35,7 +35,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationDepotCosts" /> class.
         /// </summary>
         /// <param name="loads">loads.</param>
-        public RouteOptimizationDepotCosts(RouteOptimizationDepotLoadCosts loads = default(RouteOptimizationDepotLoadCosts))
+        public RouteOptimizationDepotCosts(RouteOptimizationDepotLoadCosts loads = default)
         {
             this.Loads = loads;
         }
@@ -73,7 +73,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

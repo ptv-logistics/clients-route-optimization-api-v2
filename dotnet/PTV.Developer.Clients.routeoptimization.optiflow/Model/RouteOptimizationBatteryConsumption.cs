@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="perHundredKilometers">Describes the kWh consumed by driving 100km. (required).</param>
         /// <param name="loads">Describes how the battery consumption increases based on the load that is carried..</param>
-        public RouteOptimizationBatteryConsumption(double? perHundredKilometers = default(double?), List<RouteOptimizationLoadBatteryConsumption> loads = default(List<RouteOptimizationLoadBatteryConsumption>))
+        public RouteOptimizationBatteryConsumption(double? perHundredKilometers = default, List<RouteOptimizationLoadBatteryConsumption> loads = default)
         {
             // to ensure "perHundredKilometers" is required (not null)
             if (perHundredKilometers == null)
@@ -56,7 +56,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the kWh consumed by driving 100km.
         /// </summary>
         /// <value>Describes the kWh consumed by driving 100km.</value>
-        /// <example>16.8</example>
+        /*
+        <example>16.8</example>
+        */
         [DataMember(Name = "perHundredKilometers", IsRequired = true, EmitDefaultValue = true)]
         public double? PerHundredKilometers { get; set; }
 
@@ -95,18 +97,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PerHundredKilometers (double?) maximum
             if (this.PerHundredKilometers > (double?)1000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerHundredKilometers, must be a value less than or equal to 1000.", new [] { "PerHundredKilometers" });
+                yield return new ValidationResult("Invalid value for PerHundredKilometers, must be a value less than or equal to 1000.", new [] { "PerHundredKilometers" });
             }
 
             // PerHundredKilometers (double?) minimum
             if (this.PerHundredKilometers < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerHundredKilometers, must be a value greater than or equal to 0.", new [] { "PerHundredKilometers" });
+                yield return new ValidationResult("Invalid value for PerHundredKilometers, must be a value greater than 0.", new [] { "PerHundredKilometers" });
             }
 
             yield break;

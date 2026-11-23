@@ -46,7 +46,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="costs">costs.</param>
         /// <param name="constraints">constraints.</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationDepot(string id = default(string), string locationId = default(string), List<string> timeSlotIds = default(List<string>), List<string> categories = default(List<string>), RouteOptimizationDepotCosts costs = default(RouteOptimizationDepotCosts), RouteOptimizationDepotConstraints constraints = default(RouteOptimizationDepotConstraints), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationDepot(string id = default, string locationId = default, List<string> timeSlotIds = default, List<string> categories = default, RouteOptimizationDepotCosts costs = default, RouteOptimizationDepotConstraints constraints = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -71,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the depot.
         /// </summary>
         /// <value>A unique identifier of the depot.</value>
-        /// <example>DEPOT-123</example>
+        /*
+        <example>DEPOT-123</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -79,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the depot is situated.
         /// </summary>
         /// <value>The unique identifier of the location where the depot is situated.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "locationId", IsRequired = true, EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -87,7 +91,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of unique identifiers of the time slots of the depot location that can be used to execute tasks at this depot. When empty all time slots can be used. If more than 50 time slots are specified for the depot location, the list must not be empty.
         /// </summary>
         /// <value>A list of unique identifiers of the time slots of the depot location that can be used to execute tasks at this depot. When empty all time slots can be used. If more than 50 time slots are specified for the depot location, the list must not be empty.</value>
-        /// <example>[&quot;MORNING&quot;,&quot;NOON&quot;]</example>
+        /*
+        <example>[&quot;MORNING&quot;,&quot;NOON&quot;]</example>
+        */
         [DataMember(Name = "timeSlotIds", EmitDefaultValue = false)]
         public List<string> TimeSlotIds { get; set; }
 
@@ -95,7 +101,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the depot belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the depot belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;GHENT&quot;,&quot;FRESH&quot;]</example>
+        /*
+        <example>[&quot;GHENT&quot;,&quot;FRESH&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -115,7 +123,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -152,18 +162,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -178,13 +188,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {

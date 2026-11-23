@@ -38,7 +38,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="deliveries">A list of orders that must be delivered to a specific location and transported from a depot. Please note that the upper bound on the number of deliveries is a technical limit. Check your individual price plan or contract to see which limits apply..</param>
         /// <param name="pickupDeliveries">A list of orders that must be picked up at a specific location and delivered to a specific location. Please note that the upper bound on the number of pickup-deliveries is a technical limit. Check your individual price plan or contract to see which limits apply..</param>
         /// <param name="services">A list of orders each representing a service task that must be executed at a specific location. Please note that the upper bound on the number of services is a technical limit. Check your individual price plan or contract to see which limits apply..</param>
-        public RouteOptimizationOrders(List<RouteOptimizationPickupOrder> pickups = default(List<RouteOptimizationPickupOrder>), List<RouteOptimizationDeliveryOrder> deliveries = default(List<RouteOptimizationDeliveryOrder>), List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries = default(List<RouteOptimizationPickupDeliveryOrder>), List<RouteOptimizationServiceOrder> services = default(List<RouteOptimizationServiceOrder>))
+        public RouteOptimizationOrders(List<RouteOptimizationPickupOrder> pickups = default, List<RouteOptimizationDeliveryOrder> deliveries = default, List<RouteOptimizationPickupDeliveryOrder> pickupDeliveries = default, List<RouteOptimizationServiceOrder> services = default)
         {
             this.Pickups = pickups;
             this.Deliveries = deliveries;
@@ -104,7 +104,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

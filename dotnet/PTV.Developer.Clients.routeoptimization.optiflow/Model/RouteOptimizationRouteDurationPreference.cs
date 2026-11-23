@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="importance">A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and steering towards the preferred duration. Higher values indicate a stronger preference for a route duration close to the preferred one. As the cost per hour increases, the influence of this tradeoff becomes more significant. (default to 0D).</param>
         /// <param name="preferredDuration">The preferred duration [s] of the route. If omitted, the preferred duration is the average route duration..</param>
-        public RouteOptimizationRouteDurationPreference(double? importance = 0D, int? preferredDuration = default(int?))
+        public RouteOptimizationRouteDurationPreference(double? importance = 0D, int? preferredDuration = default)
         {
             // use default value if no "importance" provided
             this.Importance = importance ?? 0D;
@@ -47,7 +47,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and steering towards the preferred duration. Higher values indicate a stronger preference for a route duration close to the preferred one. As the cost per hour increases, the influence of this tradeoff becomes more significant.
         /// </summary>
         /// <value>A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and steering towards the preferred duration. Higher values indicate a stronger preference for a route duration close to the preferred one. As the cost per hour increases, the influence of this tradeoff becomes more significant.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "importance", EmitDefaultValue = true)]
         public double? Importance { get; set; }
 
@@ -55,7 +57,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The preferred duration [s] of the route. If omitted, the preferred duration is the average route duration.
         /// </summary>
         /// <value>The preferred duration [s] of the route. If omitted, the preferred duration is the average route duration.</value>
-        /// <example>28800</example>
+        /*
+        <example>28800</example>
+        */
         [DataMember(Name = "preferredDuration", EmitDefaultValue = true)]
         public int? PreferredDuration { get; set; }
 
@@ -87,24 +91,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Importance (double?) maximum
             if (this.Importance > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Importance, must be a value less than or equal to 1.", new [] { "Importance" });
+                yield return new ValidationResult("Invalid value for Importance, must be a value less than or equal to 1.", new [] { "Importance" });
             }
 
             // Importance (double?) minimum
             if (this.Importance < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Importance, must be a value greater than or equal to 0.", new [] { "Importance" });
+                yield return new ValidationResult("Invalid value for Importance, must be a value greater than or equal to 0.", new [] { "Importance" });
             }
 
             // PreferredDuration (int?) minimum
             if (this.PreferredDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreferredDuration, must be a value greater than or equal to 0.", new [] { "PreferredDuration" });
+                yield return new ValidationResult("Invalid value for PreferredDuration, must be a value greater than or equal to 0.", new [] { "PreferredDuration" });
             }
 
             yield break;

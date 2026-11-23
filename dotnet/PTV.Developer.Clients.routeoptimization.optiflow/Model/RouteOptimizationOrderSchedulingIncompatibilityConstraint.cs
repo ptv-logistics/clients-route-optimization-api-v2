@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="options">The competing options available for selection by the optimization. Orders belonging to non-selected options are excluded by the optimization. (required).</param>
         /// <param name="maximumOptions">The maximum number of options that may be selected by the optimization. Orders belonging to non-selected options are excluded by the optimization. (default to 1).</param>
-        public RouteOptimizationOrderSchedulingIncompatibilityConstraint(List<RouteOptimizationOrderSchedulingIncompatibilityOption> options = default(List<RouteOptimizationOrderSchedulingIncompatibilityOption>), int? maximumOptions = 1)
+        public RouteOptimizationOrderSchedulingIncompatibilityConstraint(List<RouteOptimizationOrderSchedulingIncompatibilityOption> options = default, int? maximumOptions = 1)
         {
             // to ensure "options" is required (not null)
             if (options == null)
@@ -95,12 +95,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MaximumOptions (int?) minimum
             if (this.MaximumOptions < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumOptions, must be a value greater than or equal to 1.", new [] { "MaximumOptions" });
+                yield return new ValidationResult("Invalid value for MaximumOptions, must be a value greater than or equal to 1.", new [] { "MaximumOptions" });
             }
 
             yield break;

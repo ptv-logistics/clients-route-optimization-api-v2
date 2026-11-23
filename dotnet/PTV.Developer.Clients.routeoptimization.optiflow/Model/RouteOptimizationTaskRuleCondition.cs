@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="taskCategory">The rule applies only to tasks whose categories match this condition. When omitted, the rule applies to all tasks. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches tasks that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches tasks that **do not** have that category. If no task matches this condition, the rule is ignored..</param>
         /// <param name="vehicleCategory">The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored..</param>
         /// <param name="appointmentPosition">appointmentPosition.</param>
-        public RouteOptimizationTaskRuleCondition(string taskCategory = default(string), string vehicleCategory = default(string), RouteOptimizationAppointmentPositionCondition? appointmentPosition = default(RouteOptimizationAppointmentPositionCondition?))
+        public RouteOptimizationTaskRuleCondition(string taskCategory = default, string vehicleCategory = default, RouteOptimizationAppointmentPositionCondition? appointmentPosition = default)
         {
             this.TaskCategory = taskCategory;
             this.VehicleCategory = vehicleCategory;
@@ -54,7 +54,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The rule applies only to tasks whose categories match this condition. When omitted, the rule applies to all tasks. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches tasks that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches tasks that **do not** have that category. If no task matches this condition, the rule is ignored.
         /// </summary>
         /// <value>The rule applies only to tasks whose categories match this condition. When omitted, the rule applies to all tasks. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches tasks that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches tasks that **do not** have that category. If no task matches this condition, the rule is ignored.</value>
-        /// <example>FORK_LIFT_NEEDED</example>
+        /*
+        <example>FORK_LIFT_NEEDED</example>
+        */
         [DataMember(Name = "taskCategory", EmitDefaultValue = true)]
         public string TaskCategory { get; set; }
 
@@ -62,7 +64,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored.
         /// </summary>
         /// <value>The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored.</value>
-        /// <example>BIG_TRUCK</example>
+        /*
+        <example>BIG_TRUCK</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -95,18 +99,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TaskCategory (string) maxLength
             if (this.TaskCategory != null && this.TaskCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaskCategory, length must be less than 201.", new [] { "TaskCategory" });
+                yield return new ValidationResult("Invalid value for TaskCategory, length must be less than 201.", new [] { "TaskCategory" });
             }
 
             // TaskCategory (string) minLength
             if (this.TaskCategory != null && this.TaskCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaskCategory, length must be greater than 1.", new [] { "TaskCategory" });
+                yield return new ValidationResult("Invalid value for TaskCategory, length must be greater than 1.", new [] { "TaskCategory" });
             }
 
             if (this.TaskCategory != null) {
@@ -121,13 +125,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

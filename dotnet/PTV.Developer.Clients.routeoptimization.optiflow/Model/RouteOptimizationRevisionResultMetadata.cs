@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="created">The creation time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="started">The start time of the revision. It corresponds to the point in time when the revision status changed from &#x60;PREPARING&#x60; to &#x60;RUNNING&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="finished">The finish time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
-        public RouteOptimizationRevisionResultMetadata(DateTimeOffset? created = default(DateTimeOffset?), DateTimeOffset? started = default(DateTimeOffset?), DateTimeOffset? finished = default(DateTimeOffset?))
+        public RouteOptimizationRevisionResultMetadata(DateTimeOffset? created = default, DateTimeOffset? started = default, DateTimeOffset? finished = default)
         {
             this.Created = created;
             this.Started = started;
@@ -48,7 +48,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The creation time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The creation time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "created", EmitDefaultValue = true)]
         public DateTimeOffset? Created { get; set; }
 
@@ -56,7 +58,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The start time of the revision. It corresponds to the point in time when the revision status changed from &#x60;PREPARING&#x60; to &#x60;RUNNING&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The start time of the revision. It corresponds to the point in time when the revision status changed from &#x60;PREPARING&#x60; to &#x60;RUNNING&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "started", EmitDefaultValue = true)]
         public DateTimeOffset? Started { get; set; }
 
@@ -64,7 +68,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The finish time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The finish time of the revision. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "finished", EmitDefaultValue = true)]
         public DateTimeOffset? Finished { get; set; }
 
@@ -97,7 +103,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

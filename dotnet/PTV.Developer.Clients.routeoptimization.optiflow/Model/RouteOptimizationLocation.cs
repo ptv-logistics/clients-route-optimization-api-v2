@@ -54,7 +54,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="layover">layover.</param>
         /// <param name="categories">A list of categories the location belongs to that can be used to describe constraints or rules..</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationLocation(string id = default(string), double? latitude = default(double?), double? longitude = default(double?), bool? matchSideOfStreet = false, RouteOptimizationStopProperties stopProperties = default(RouteOptimizationStopProperties), List<RouteOptimizationChargingStation> chargingStations = default(List<RouteOptimizationChargingStation>), RouteOptimizationLayoverCondition? layover = default(RouteOptimizationLayoverCondition?), List<string> categories = default(List<string>), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationLocation(string id = default, double? latitude = default, double? longitude = default, bool? matchSideOfStreet = false, RouteOptimizationStopProperties stopProperties = default, List<RouteOptimizationChargingStation> chargingStations = default, RouteOptimizationLayoverCondition? layover = default, List<string> categories = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -87,7 +87,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the location.
         /// </summary>
         /// <value>A unique identifier of the location.</value>
-        /// <example>LOCATION-123</example>
+        /*
+        <example>LOCATION-123</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -95,7 +97,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The latitude value of the location in degrees (WGS84/EPSG:4326) from south to north.
         /// </summary>
         /// <value>The latitude value of the location in degrees (WGS84/EPSG:4326) from south to north.</value>
-        /// <example>50.95136607213874</example>
+        /*
+        <example>50.95136607213874</example>
+        */
         [DataMember(Name = "latitude", IsRequired = true, EmitDefaultValue = true)]
         public double? Latitude { get; set; }
 
@@ -103,7 +107,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The longitude value of the location in degrees (WGS84/EPSG:4326) from west to east.
         /// </summary>
         /// <value>The longitude value of the location in degrees (WGS84/EPSG:4326) from west to east.</value>
-        /// <example>3.8068358460359364</example>
+        /*
+        <example>3.8068358460359364</example>
+        */
         [DataMember(Name = "longitude", IsRequired = true, EmitDefaultValue = true)]
         public double? Longitude { get; set; }
 
@@ -131,7 +137,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the location belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the location belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;GERMANY&quot;]</example>
+        /*
+        <example>[&quot;GERMANY&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -139,7 +147,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -178,18 +188,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -204,25 +214,25 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Latitude (double?) maximum
             if (this.Latitude > (double?)90)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Latitude, must be a value less than or equal to 90.", new [] { "Latitude" });
+                yield return new ValidationResult("Invalid value for Latitude, must be a value less than or equal to 90.", new [] { "Latitude" });
             }
 
             // Latitude (double?) minimum
             if (this.Latitude < (double?)-90)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Latitude, must be a value greater than or equal to -90.", new [] { "Latitude" });
+                yield return new ValidationResult("Invalid value for Latitude, must be a value greater than or equal to -90.", new [] { "Latitude" });
             }
 
             // Longitude (double?) maximum
             if (this.Longitude > (double?)180)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Longitude, must be a value less than or equal to 180.", new [] { "Longitude" });
+                yield return new ValidationResult("Invalid value for Longitude, must be a value less than or equal to 180.", new [] { "Longitude" });
             }
 
             // Longitude (double?) minimum
             if (this.Longitude < (double?)-180)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Longitude, must be a value greater than or equal to -180.", new [] { "Longitude" });
+                yield return new ValidationResult("Invalid value for Longitude, must be a value greater than or equal to -180.", new [] { "Longitude" });
             }
 
             yield break;

@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="orderId">The unique identifier of the loaded order. Must not belong to a service. (required).</param>
         /// <param name="compartmentId">The compartment the order is loaded in. Required if the vehicle has compartments..</param>
-        public RouteOptimizationLoadedOrder(string orderId = default(string), string compartmentId = default(string))
+        public RouteOptimizationLoadedOrder(string orderId = default, string compartmentId = default)
         {
             // to ensure "orderId" is required (not null)
             if (orderId == null)
@@ -94,7 +94,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

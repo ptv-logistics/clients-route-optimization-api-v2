@@ -45,7 +45,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="numberOfVehicles">The number of vehicles. (required).</param>
         /// <param name="numberOfResources">The number of resources. (required).</param>
         /// <param name="numberOfDepots">The number of depots. (required).</param>
-        public RouteOptimizationRequestSummary(int? duration = default(int?), int? numberOfLocations = default(int?), int? numberOfOrders = default(int?), int? numberOfVehicles = default(int?), int? numberOfResources = default(int?), int? numberOfDepots = default(int?))
+        public RouteOptimizationRequestSummary(int? duration = default, int? numberOfLocations = default, int? numberOfOrders = default, int? numberOfVehicles = default, int? numberOfResources = default, int? numberOfDepots = default)
         {
             // to ensure "duration" is required (not null)
             if (duration == null)
@@ -89,7 +89,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated, this field is marked for removal.** The maximum duration [s] of the optimization.
         /// </summary>
         /// <value>**Deprecated, this field is marked for removal.** The maximum duration [s] of the optimization.</value>
-        /// <example>7200</example>
+        /*
+        <example>7200</example>
+        */
         [DataMember(Name = "duration", IsRequired = true, EmitDefaultValue = true)]
         [Obsolete]
         public int? Duration { get; set; }
@@ -98,7 +100,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of locations.
         /// </summary>
         /// <value>The number of locations.</value>
-        /// <example>1234</example>
+        /*
+        <example>1234</example>
+        */
         [DataMember(Name = "numberOfLocations", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfLocations { get; set; }
 
@@ -106,7 +110,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of orders.
         /// </summary>
         /// <value>The number of orders.</value>
-        /// <example>1000</example>
+        /*
+        <example>1000</example>
+        */
         [DataMember(Name = "numberOfOrders", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfOrders { get; set; }
 
@@ -114,7 +120,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of vehicles.
         /// </summary>
         /// <value>The number of vehicles.</value>
-        /// <example>97</example>
+        /*
+        <example>97</example>
+        */
         [DataMember(Name = "numberOfVehicles", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfVehicles { get; set; }
 
@@ -122,7 +130,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of resources.
         /// </summary>
         /// <value>The number of resources.</value>
-        /// <example>97</example>
+        /*
+        <example>97</example>
+        */
         [DataMember(Name = "numberOfResources", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfResources { get; set; }
 
@@ -130,7 +140,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of depots.
         /// </summary>
         /// <value>The number of depots.</value>
-        /// <example>20</example>
+        /*
+        <example>20</example>
+        */
         [DataMember(Name = "numberOfDepots", IsRequired = true, EmitDefaultValue = true)]
         public int? NumberOfDepots { get; set; }
 
@@ -166,7 +178,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="inbound">Defines the maximum loads that can be delivered to this depot..</param>
         /// <param name="outbound">Defines the maximum loads that can be picked up at this depot..</param>
-        public RouteOptimizationDepotMaximumLoads(List<RouteOptimizationLoad> inbound = default(List<RouteOptimizationLoad>), List<RouteOptimizationLoad> outbound = default(List<RouteOptimizationLoad>))
+        public RouteOptimizationDepotMaximumLoads(List<RouteOptimizationLoad> inbound = default, List<RouteOptimizationLoad> outbound = default)
         {
             this.Inbound = inbound;
             this.Outbound = outbound;
@@ -84,7 +84,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

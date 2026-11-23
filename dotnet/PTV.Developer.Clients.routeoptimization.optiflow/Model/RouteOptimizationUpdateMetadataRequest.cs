@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="priority">The updated priority level of the optimization. (default to 0).</param>
         /// <param name="deletion">The updated deletion time of the optimization. Must be in the future and only applies to finished optimizations. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="annotations">The updated list of annotations of the optimization. Replaces all existing annotations. Each key may appear only once in the list..</param>
-        public RouteOptimizationUpdateMetadataRequest(string name = default(string), List<string> tags = default(List<string>), int? priority = 0, DateTimeOffset? deletion = default(DateTimeOffset?), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationUpdateMetadataRequest(string name = default, List<string> tags = default, int? priority = 0, DateTimeOffset? deletion = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             this.Name = name;
             this.Tags = tags;
@@ -74,7 +74,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The updated deletion time of the optimization. Must be in the future and only applies to finished optimizations. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The updated deletion time of the optimization. Must be in the future and only applies to finished optimizations. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "deletion", EmitDefaultValue = true)]
         public DateTimeOffset? Deletion { get; set; }
 
@@ -116,18 +118,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Name (string) maxLength
             if (this.Name != null && this.Name.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Name, length must be less than 200.", new [] { "Name" });
+                yield return new ValidationResult("Invalid value for Name, length must be less than 200.", new [] { "Name" });
             }
 
             // Name (string) minLength
             if (this.Name != null && this.Name.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Name, length must be greater than 1.", new [] { "Name" });
+                yield return new ValidationResult("Invalid value for Name, length must be greater than 1.", new [] { "Name" });
             }
 
             if (this.Name != null) {
@@ -142,7 +144,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Priority (int?) minimum
             if (this.Priority < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Priority, must be a value greater than or equal to 0.", new [] { "Priority" });
+                yield return new ValidationResult("Invalid value for Priority, must be a value greater than or equal to 0.", new [] { "Priority" });
             }
 
             yield break;

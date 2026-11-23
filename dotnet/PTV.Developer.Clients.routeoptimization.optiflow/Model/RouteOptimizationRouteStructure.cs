@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="breaks">A list of breaks scheduled on the route. When omitted, reconstruction will make a best effort to schedule breaks in order to satisfy the break settings..</param>
         /// <param name="charging">A list of charging times scheduled on the route. When omitted, reconstruction will make a best effort to schedule charging in order to satisfy the vehicle&#39;s requirements..</param>
         /// <param name="reconstructionPolicy">reconstructionPolicy.</param>
-        public RouteOptimizationRouteStructure(string vehicleId = default(string), List<RouteOptimizationAssignedResourceStructure> resources = default(List<RouteOptimizationAssignedResourceStructure>), List<string> resourceIds = default(List<string>), DateTimeOffset? start = default(DateTimeOffset?), string startLocationId = default(string), string endLocationId = default(string), List<RouteOptimizationTaskStructure> tasks = default(List<RouteOptimizationTaskStructure>), List<RouteOptimizationBreakStructure> breaks = default(List<RouteOptimizationBreakStructure>), List<RouteOptimizationChargingStructure> charging = default(List<RouteOptimizationChargingStructure>), RouteOptimizationRouteReconstructionPolicy reconstructionPolicy = default(RouteOptimizationRouteReconstructionPolicy))
+        public RouteOptimizationRouteStructure(string vehicleId = default, List<RouteOptimizationAssignedResourceStructure> resources = default, List<string> resourceIds = default, DateTimeOffset? start = default, string startLocationId = default, string endLocationId = default, List<RouteOptimizationTaskStructure> tasks = default, List<RouteOptimizationBreakStructure> breaks = default, List<RouteOptimizationChargingStructure> charging = default, RouteOptimizationRouteReconstructionPolicy reconstructionPolicy = default)
         {
             // to ensure "vehicleId" is required (not null)
             if (vehicleId == null)
@@ -77,7 +77,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the vehicle that is used to execute the route. Only a single route can be provided for each vehicle.
         /// </summary>
         /// <value>The unique identifier of the vehicle that is used to execute the route. Only a single route can be provided for each vehicle.</value>
-        /// <example>VEHICLE-123</example>
+        /*
+        <example>VEHICLE-123</example>
+        */
         [DataMember(Name = "vehicleId", IsRequired = true, EmitDefaultValue = true)]
         public string VehicleId { get; set; }
 
@@ -100,7 +102,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The point in time when the route should start. The start time will be respected as closely as possible. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The point in time when the route should start. The start time will be respected as closely as possible. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T12:00Z</example>
+        /*
+        <example>2023-10-03T12:00Z</example>
+        */
         [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset? Start { get; set; }
 
@@ -108,7 +112,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the route starts. This must either be the provided start location of the vehicle, the location of the first stop when the vehicle has no fixed start location or a layover location. When omitted, the location will be automatically inferred, assuming a layover does not occur before this route.
         /// </summary>
         /// <value>The unique identifier of the location where the route starts. This must either be the provided start location of the vehicle, the location of the first stop when the vehicle has no fixed start location or a layover location. When omitted, the location will be automatically inferred, assuming a layover does not occur before this route.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "startLocationId", EmitDefaultValue = true)]
         public string StartLocationId { get; set; }
 
@@ -116,7 +122,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where the route ends. This must either be the provided end location of the vehicle, the location of the last stop when the vehicle has no fixed end location or a layover location. When omitted, the location will be automatically inferred, assuming a layover does not occur after this route.
         /// </summary>
         /// <value>The unique identifier of the location where the route ends. This must either be the provided end location of the vehicle, the location of the last stop when the vehicle has no fixed end location or a layover location. When omitted, the location will be automatically inferred, assuming a layover does not occur after this route.</value>
-        /// <example>BRUSSELS</example>
+        /*
+        <example>BRUSSELS</example>
+        */
         [DataMember(Name = "endLocationId", EmitDefaultValue = true)]
         public string EndLocationId { get; set; }
 
@@ -183,18 +191,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // VehicleId (string) maxLength
             if (this.VehicleId != null && this.VehicleId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
             }
 
             // VehicleId (string) minLength
             if (this.VehicleId != null && this.VehicleId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
             }
 
             if (this.VehicleId != null) {
@@ -209,13 +217,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // StartLocationId (string) maxLength
             if (this.StartLocationId != null && this.StartLocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationId, length must be less than 200.", new [] { "StartLocationId" });
+                yield return new ValidationResult("Invalid value for StartLocationId, length must be less than 200.", new [] { "StartLocationId" });
             }
 
             // StartLocationId (string) minLength
             if (this.StartLocationId != null && this.StartLocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartLocationId, length must be greater than 1.", new [] { "StartLocationId" });
+                yield return new ValidationResult("Invalid value for StartLocationId, length must be greater than 1.", new [] { "StartLocationId" });
             }
 
             if (this.StartLocationId != null) {
@@ -230,13 +238,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // EndLocationId (string) maxLength
             if (this.EndLocationId != null && this.EndLocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationId, length must be less than 200.", new [] { "EndLocationId" });
+                yield return new ValidationResult("Invalid value for EndLocationId, length must be less than 200.", new [] { "EndLocationId" });
             }
 
             // EndLocationId (string) minLength
             if (this.EndLocationId != null && this.EndLocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EndLocationId, length must be greater than 1.", new [] { "EndLocationId" });
+                yield return new ValidationResult("Invalid value for EndLocationId, length must be greater than 1.", new [] { "EndLocationId" });
             }
 
             if (this.EndLocationId != null) {

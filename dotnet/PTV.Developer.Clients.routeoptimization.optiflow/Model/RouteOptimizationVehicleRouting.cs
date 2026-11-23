@@ -55,7 +55,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="speedFactor">An additional factor to apply to the speed of the vehicle. When lower than one, the driving durations of the vehicle will increase, when greater than one, the driving durations of the vehicle will decrease. (default to 1D).</param>
         /// <param name="violations">violations.</param>
         /// <param name="trafficMode">trafficMode.</param>
-        public RouteOptimizationVehicleRouting(string profile = default(string), double? speedFactor = 1D, RouteOptimizationRoutingViolationStrategy? violations = default(RouteOptimizationRoutingViolationStrategy?), RouteOptimizationTrafficMode? trafficMode = default(RouteOptimizationTrafficMode?))
+        public RouteOptimizationVehicleRouting(string profile = default, double? speedFactor = 1D, RouteOptimizationRoutingViolationStrategy? violations = default, RouteOptimizationTrafficMode? trafficMode = default)
         {
             // to ensure "profile" is required (not null)
             if (profile == null)
@@ -73,7 +73,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A profile defines a vehicle by a set of attributes, matching typical transport situations. It must be the name of one of the predefined profiles &#x60;EUR_PEDESTRIAN&#x60;, &#x60;EUR_BICYCLE&#x60;, &#x60;EUR_CAR&#x60;, &#x60;EUR_VAN&#x60;, &#x60;EUR_TRUCK_7_49T&#x60;, &#x60;EUR_TRUCK_11_99T&#x60;, &#x60;EUR_TRUCK_40T&#x60;, &#x60;EUR_TRAILER_TRUCK&#x60;, &#x60;EUR_TLN_VAN&#x60;, &#x60;EUR_TLN_TRUCK_11_99T&#x60;, &#x60;EUR_TLN_TRUCK_20T&#x60;, &#x60;EUR_TLN_TRUCK_40T&#x60;, &#x60;AUS_LCV_LIGHT_COMMERCIAL&#x60;, &#x60;AUS_MR_MEDIUM_RIGID&#x60;, &#x60;AUS_HR_HEAVY_RIGID&#x60;, &#x60;IMEA_CAR&#x60;, &#x60;IMEA_VAN&#x60;, &#x60;IMEA_TRUCK_7_49T&#x60;, &#x60;IMEA_TRUCK_40T&#x60;, &#x60;USA_1_PICKUP&#x60;, &#x60;USA_5_DELIVERY&#x60;, &#x60;USA_8_SEMITRAILER_5AXLE&#x60;. At most ten profiles may be used within a single optimization. Please note that the upper bound on the number of different routing profiles is a technical limit. Check your individual price plan or contract to see which limits apply.
         /// </summary>
         /// <value>A profile defines a vehicle by a set of attributes, matching typical transport situations. It must be the name of one of the predefined profiles &#x60;EUR_PEDESTRIAN&#x60;, &#x60;EUR_BICYCLE&#x60;, &#x60;EUR_CAR&#x60;, &#x60;EUR_VAN&#x60;, &#x60;EUR_TRUCK_7_49T&#x60;, &#x60;EUR_TRUCK_11_99T&#x60;, &#x60;EUR_TRUCK_40T&#x60;, &#x60;EUR_TRAILER_TRUCK&#x60;, &#x60;EUR_TLN_VAN&#x60;, &#x60;EUR_TLN_TRUCK_11_99T&#x60;, &#x60;EUR_TLN_TRUCK_20T&#x60;, &#x60;EUR_TLN_TRUCK_40T&#x60;, &#x60;AUS_LCV_LIGHT_COMMERCIAL&#x60;, &#x60;AUS_MR_MEDIUM_RIGID&#x60;, &#x60;AUS_HR_HEAVY_RIGID&#x60;, &#x60;IMEA_CAR&#x60;, &#x60;IMEA_VAN&#x60;, &#x60;IMEA_TRUCK_7_49T&#x60;, &#x60;IMEA_TRUCK_40T&#x60;, &#x60;USA_1_PICKUP&#x60;, &#x60;USA_5_DELIVERY&#x60;, &#x60;USA_8_SEMITRAILER_5AXLE&#x60;. At most ten profiles may be used within a single optimization. Please note that the upper bound on the number of different routing profiles is a technical limit. Check your individual price plan or contract to see which limits apply.</value>
-        /// <example>EUR_VAN</example>
+        /*
+        <example>EUR_VAN</example>
+        */
         [DataMember(Name = "profile", IsRequired = true, EmitDefaultValue = true)]
         public string Profile { get; set; }
 
@@ -81,7 +83,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// An additional factor to apply to the speed of the vehicle. When lower than one, the driving durations of the vehicle will increase, when greater than one, the driving durations of the vehicle will decrease.
         /// </summary>
         /// <value>An additional factor to apply to the speed of the vehicle. When lower than one, the driving durations of the vehicle will increase, when greater than one, the driving durations of the vehicle will decrease.</value>
-        /// <example>1.1</example>
+        /*
+        <example>1.1</example>
+        */
         [DataMember(Name = "speedFactor", EmitDefaultValue = true)]
         public double? SpeedFactor { get; set; }
 
@@ -115,18 +119,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Profile (string) maxLength
             if (this.Profile != null && this.Profile.Length > 100)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Profile, length must be less than 100.", new [] { "Profile" });
+                yield return new ValidationResult("Invalid value for Profile, length must be less than 100.", new [] { "Profile" });
             }
 
             // Profile (string) minLength
             if (this.Profile != null && this.Profile.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Profile, length must be greater than 1.", new [] { "Profile" });
+                yield return new ValidationResult("Invalid value for Profile, length must be greater than 1.", new [] { "Profile" });
             }
 
             if (this.Profile != null) {
@@ -141,7 +145,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // SpeedFactor (double?) minimum
             if (this.SpeedFactor < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SpeedFactor, must be a value greater than or equal to 0.", new [] { "SpeedFactor" });
+                yield return new ValidationResult("Invalid value for SpeedFactor, must be a value greater than 0.", new [] { "SpeedFactor" });
             }
 
             yield break;

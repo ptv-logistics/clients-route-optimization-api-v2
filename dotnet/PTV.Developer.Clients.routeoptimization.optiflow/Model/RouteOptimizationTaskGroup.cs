@@ -47,7 +47,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="taskCategory">The category that defines which tasks belong to this task group. The constraint will be ignored if no task belongs to this category. (required).</param>
         /// <param name="constraint">constraint (required).</param>
-        public RouteOptimizationTaskGroup(string taskCategory = default(string), RouteOptimizationTaskGroupConstraint constraint = default(RouteOptimizationTaskGroupConstraint))
+        public RouteOptimizationTaskGroup(string taskCategory = default, RouteOptimizationTaskGroupConstraint constraint = default)
         {
             // to ensure "taskCategory" is required (not null)
             if (taskCategory == null)
@@ -62,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The category that defines which tasks belong to this task group. The constraint will be ignored if no task belongs to this category.
         /// </summary>
         /// <value>The category that defines which tasks belong to this task group. The constraint will be ignored if no task belongs to this category.</value>
-        /// <example>SESAME_STREET</example>
+        /*
+        <example>SESAME_STREET</example>
+        */
         [DataMember(Name = "taskCategory", IsRequired = true, EmitDefaultValue = true)]
         public string TaskCategory { get; set; }
 
@@ -94,18 +96,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TaskCategory (string) maxLength
             if (this.TaskCategory != null && this.TaskCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaskCategory, length must be less than 200.", new [] { "TaskCategory" });
+                yield return new ValidationResult("Invalid value for TaskCategory, length must be less than 200.", new [] { "TaskCategory" });
             }
 
             // TaskCategory (string) minLength
             if (this.TaskCategory != null && this.TaskCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaskCategory, length must be greater than 1.", new [] { "TaskCategory" });
+                yield return new ValidationResult("Invalid value for TaskCategory, length must be greater than 1.", new [] { "TaskCategory" });
             }
 
             if (this.TaskCategory != null) {

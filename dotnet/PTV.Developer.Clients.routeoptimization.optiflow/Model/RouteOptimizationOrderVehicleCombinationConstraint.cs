@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="orderCategory">The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored. (required).</param>
         /// <param name="violationCost">The cost incurred when an order-vehicle combination does not meet this constraint. When omitted, all order-vehicle combinations must satisfy this constraint..</param>
-        public RouteOptimizationOrderVehicleCombinationConstraint(RouteOptimizationOrderVehicleCombinationConstraintType type = default(RouteOptimizationOrderVehicleCombinationConstraintType), string orderCategory = default(string), string vehicleCategory = default(string), double? violationCost = default(double?))
+        public RouteOptimizationOrderVehicleCombinationConstraint(RouteOptimizationOrderVehicleCombinationConstraintType type = default, string orderCategory = default, string vehicleCategory = default, double? violationCost = default)
         {
             this.Type = type;
             // to ensure "orderCategory" is required (not null)
@@ -71,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.</value>
-        /// <example>FRESH</example>
+        /*
+        <example>FRESH</example>
+        */
         [DataMember(Name = "orderCategory", IsRequired = true, EmitDefaultValue = true)]
         public string OrderCategory { get; set; }
 
@@ -79,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>COOLING</example>
+        /*
+        <example>COOLING</example>
+        */
         [DataMember(Name = "vehicleCategory", IsRequired = true, EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -87,7 +91,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost incurred when an order-vehicle combination does not meet this constraint. When omitted, all order-vehicle combinations must satisfy this constraint.
         /// </summary>
         /// <value>The cost incurred when an order-vehicle combination does not meet this constraint. When omitted, all order-vehicle combinations must satisfy this constraint.</value>
-        /// <example>12.5</example>
+        /*
+        <example>12.5</example>
+        */
         [DataMember(Name = "violationCost", EmitDefaultValue = true)]
         public double? ViolationCost { get; set; }
 
@@ -121,18 +127,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderCategory (string) maxLength
             if (this.OrderCategory != null && this.OrderCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
             }
 
             // OrderCategory (string) minLength
             if (this.OrderCategory != null && this.OrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
             }
 
             if (this.OrderCategory != null) {
@@ -147,13 +153,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {
@@ -168,7 +174,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // ViolationCost (double?) minimum
             if (this.ViolationCost < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ViolationCost, must be a value greater than or equal to 0.", new [] { "ViolationCost" });
+                yield return new ValidationResult("Invalid value for ViolationCost, must be a value greater than 0.", new [] { "ViolationCost" });
             }
 
             yield break;

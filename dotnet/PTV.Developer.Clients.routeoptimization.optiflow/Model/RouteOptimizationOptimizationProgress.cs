@@ -35,7 +35,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationOptimizationProgress" /> class.
         /// </summary>
         /// <param name="samples">A list of samples that describe the optimization metrics at various points in time..</param>
-        public RouteOptimizationOptimizationProgress(List<RouteOptimizationOptimizationProgressSample> samples = default(List<RouteOptimizationOptimizationProgressSample>))
+        public RouteOptimizationOptimizationProgress(List<RouteOptimizationOptimizationProgressSample> samples = default)
         {
             this.Samples = samples;
         }
@@ -74,7 +74,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

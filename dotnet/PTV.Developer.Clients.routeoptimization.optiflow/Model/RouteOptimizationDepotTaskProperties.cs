@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="duration">The duration [s] it takes to execute this task. (default to 0).</param>
         /// <param name="categories">A list of categories the task belongs to that can be used to describe constraints or rules..</param>
-        public RouteOptimizationDepotTaskProperties(int? duration = 0, List<string> categories = default(List<string>))
+        public RouteOptimizationDepotTaskProperties(int? duration = 0, List<string> categories = default)
         {
             // use default value if no "duration" provided
             this.Duration = duration ?? 0;
@@ -47,7 +47,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The duration [s] it takes to execute this task.
         /// </summary>
         /// <value>The duration [s] it takes to execute this task.</value>
-        /// <example>16200</example>
+        /*
+        <example>16200</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         public int? Duration { get; set; }
 
@@ -55,7 +57,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the task belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the task belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;GHENT&quot;,&quot;FORK_LIFT_NEEDED&quot;]</example>
+        /*
+        <example>[&quot;GHENT&quot;,&quot;FORK_LIFT_NEEDED&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -87,12 +91,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             yield break;

@@ -48,7 +48,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The maximum duration [s] the request may use to search for options.
         /// </summary>
         /// <value>The maximum duration [s] the request may use to search for options.</value>
-        /// <example>10</example>
+        /*
+        <example>10</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         public double? Duration { get; set; }
 
@@ -56,7 +58,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The maximum number of options that may be returned.
         /// </summary>
         /// <value>The maximum number of options that may be returned.</value>
-        /// <example>1</example>
+        /*
+        <example>1</example>
+        */
         [DataMember(Name = "maximumNumberOfOptions", EmitDefaultValue = true)]
         public int? MaximumNumberOfOptions { get; set; }
 
@@ -88,30 +92,30 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Duration (double?) maximum
             if (this.Duration > (double?)60)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value less than or equal to 60.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value less than or equal to 60.", new [] { "Duration" });
             }
 
             // Duration (double?) minimum
             if (this.Duration < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than 0.", new [] { "Duration" });
             }
 
             // MaximumNumberOfOptions (int?) maximum
             if (this.MaximumNumberOfOptions > (int?)10)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumNumberOfOptions, must be a value less than or equal to 10.", new [] { "MaximumNumberOfOptions" });
+                yield return new ValidationResult("Invalid value for MaximumNumberOfOptions, must be a value less than or equal to 10.", new [] { "MaximumNumberOfOptions" });
             }
 
             // MaximumNumberOfOptions (int?) minimum
             if (this.MaximumNumberOfOptions < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumNumberOfOptions, must be a value greater than or equal to 1.", new [] { "MaximumNumberOfOptions" });
+                yield return new ValidationResult("Invalid value for MaximumNumberOfOptions, must be a value greater than or equal to 1.", new [] { "MaximumNumberOfOptions" });
             }
 
             yield break;

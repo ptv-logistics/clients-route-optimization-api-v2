@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="locations">A list of rules that conditionally modify location properties..</param>
         /// <param name="tasks">A list of rules that conditionally modify task properties..</param>
         /// <param name="timeSlots">A list of rules that conditionally modify time slot properties..</param>
-        public RouteOptimizationRules(List<RouteOptimizationLocationRule> locations = default(List<RouteOptimizationLocationRule>), List<RouteOptimizationTaskRule> tasks = default(List<RouteOptimizationTaskRule>), List<RouteOptimizationTimeSlotRule> timeSlots = default(List<RouteOptimizationTimeSlotRule>))
+        public RouteOptimizationRules(List<RouteOptimizationLocationRule> locations = default, List<RouteOptimizationTaskRule> tasks = default, List<RouteOptimizationTimeSlotRule> timeSlots = default)
         {
             this.Locations = locations;
             this.Tasks = tasks;
@@ -94,7 +94,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

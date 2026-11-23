@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="compactness">A scale between 0 and 1 resembling a tradeoff between minimizing distance cost and maximizing compactness, where higher values indicate a stronger preference for compact routes. As the cost per kilometer increases, the influence of this tradeoff becomes more significant. A route is considered compact if all stops for executing non-depot tasks are close to each other. (default to 0D).</param>
         /// <param name="routeDuration">routeDuration.</param>
         /// <param name="routeDurationBalancing">**Deprecated, instead provide this value as &#x60;importance&#x60; in &#x60;routeDuration&#x60; and leave the &#x60;preferredDuration&#x60; undefined.**  A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and balancing the route durations of the vehicles. Higher values indicate a stronger preference for a route duration close to the average route duration. As the cost per hour increases, the influence of this tradeoff becomes more significant. (default to 0D).</param>
-        public RouteOptimizationVehiclePreferences(double? compactness = 0D, RouteOptimizationRouteDurationPreference routeDuration = default(RouteOptimizationRouteDurationPreference), double? routeDurationBalancing = 0D)
+        public RouteOptimizationVehiclePreferences(double? compactness = 0D, RouteOptimizationRouteDurationPreference routeDuration = default, double? routeDurationBalancing = 0D)
         {
             // use default value if no "compactness" provided
             this.Compactness = compactness ?? 0D;
@@ -50,7 +50,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A scale between 0 and 1 resembling a tradeoff between minimizing distance cost and maximizing compactness, where higher values indicate a stronger preference for compact routes. As the cost per kilometer increases, the influence of this tradeoff becomes more significant. A route is considered compact if all stops for executing non-depot tasks are close to each other.
         /// </summary>
         /// <value>A scale between 0 and 1 resembling a tradeoff between minimizing distance cost and maximizing compactness, where higher values indicate a stronger preference for compact routes. As the cost per kilometer increases, the influence of this tradeoff becomes more significant. A route is considered compact if all stops for executing non-depot tasks are close to each other.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "compactness", EmitDefaultValue = true)]
         public double? Compactness { get; set; }
 
@@ -64,7 +66,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated, instead provide this value as &#x60;importance&#x60; in &#x60;routeDuration&#x60; and leave the &#x60;preferredDuration&#x60; undefined.**  A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and balancing the route durations of the vehicles. Higher values indicate a stronger preference for a route duration close to the average route duration. As the cost per hour increases, the influence of this tradeoff becomes more significant.
         /// </summary>
         /// <value>**Deprecated, instead provide this value as &#x60;importance&#x60; in &#x60;routeDuration&#x60; and leave the &#x60;preferredDuration&#x60; undefined.**  A scale between 0 and 1 resembling a tradeoff between minimizing the total hour cost and balancing the route durations of the vehicles. Higher values indicate a stronger preference for a route duration close to the average route duration. As the cost per hour increases, the influence of this tradeoff becomes more significant.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "routeDurationBalancing", EmitDefaultValue = true)]
         [Obsolete]
         public double? RouteDurationBalancing { get; set; }
@@ -98,30 +102,30 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Compactness (double?) maximum
             if (this.Compactness > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Compactness, must be a value less than or equal to 1.", new [] { "Compactness" });
+                yield return new ValidationResult("Invalid value for Compactness, must be a value less than or equal to 1.", new [] { "Compactness" });
             }
 
             // Compactness (double?) minimum
             if (this.Compactness < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Compactness, must be a value greater than or equal to 0.", new [] { "Compactness" });
+                yield return new ValidationResult("Invalid value for Compactness, must be a value greater than or equal to 0.", new [] { "Compactness" });
             }
 
             // RouteDurationBalancing (double?) maximum
             if (this.RouteDurationBalancing > (double?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RouteDurationBalancing, must be a value less than or equal to 1.", new [] { "RouteDurationBalancing" });
+                yield return new ValidationResult("Invalid value for RouteDurationBalancing, must be a value less than or equal to 1.", new [] { "RouteDurationBalancing" });
             }
 
             // RouteDurationBalancing (double?) minimum
             if (this.RouteDurationBalancing < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RouteDurationBalancing, must be a value greater than or equal to 0.", new [] { "RouteDurationBalancing" });
+                yield return new ValidationResult("Invalid value for RouteDurationBalancing, must be a value greater than or equal to 0.", new [] { "RouteDurationBalancing" });
             }
 
             yield break;

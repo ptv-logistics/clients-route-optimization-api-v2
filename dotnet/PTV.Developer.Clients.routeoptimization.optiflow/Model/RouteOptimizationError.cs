@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="description">A human readable message that describes the error. (required).</param>
         /// <param name="errorCode">A constant string that can be used to identify this error class programmatically.  If additional information is available for an errorCode, it will be provided as key-value pairs with the parameter **details**. The keys available for a specific errorCode are documented directly with the errorCode. Unless stated otherwise, the values are of type string.  Note that additional errorCodes as well as the **details** of existing errorCodes may be added at any time. Furthermore, the **description** may change at any time. * &#x60;ROUTE_OPTIMIZATION_UNEXPECTED_ERROR&#x60; - An unexpected error occurred. * &#x60;ROUTE_OPTIMIZATION_NOTHING_TO_OPTIMIZE&#x60; - No order can be scheduled on any route of the provided vehicles. The optimization stopped because there is nothing to optimize. * &#x60;ROUTE_OPTIMIZATION_STOPPED_UNEXPECTEDLY&#x60; - The optimization stopped unexpectedly. The provided routes are from the last known optimization result. * &#x60;ROUTE_OPTIMIZATION_STOPPED_WHILE_PREPARING&#x60; - Indicates that the optimization was stopped while preparing or queuing. No routes will be returned. This can occur either because a stop was explicitly requested, or because the optimization remained in the queue for longer than the maximum allowed queuing duration of 172800 seconds. * &#x60;ROUTE_OPTIMIZATION_SIZE_LIMIT_EXCEEDED&#x60; - The request is too large for travel‑time calculation. Try lowering the number of unique locations referenced by depots or vehicle start/end, or consider splitting the problem into smaller parts. (required).</param>
         /// <param name="details">Additional properties specific to this class of errors..</param>
-        public RouteOptimizationError(string description = default(string), string errorCode = default(string), Dictionary<string, Object> details = default(Dictionary<string, Object>))
+        public RouteOptimizationError(string description = default, string errorCode = default, Dictionary<string, Object> details = default)
         {
             // to ensure "description" is required (not null)
             if (description == null)
@@ -109,7 +109,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

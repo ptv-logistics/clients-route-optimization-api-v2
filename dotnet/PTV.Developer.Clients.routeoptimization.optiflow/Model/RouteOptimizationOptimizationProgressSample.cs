@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="time">The time at which the metrics were captured. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="metrics">metrics.</param>
-        public RouteOptimizationOptimizationProgressSample(DateTimeOffset? time = default(DateTimeOffset?), RouteOptimizationMetrics metrics = default(RouteOptimizationMetrics))
+        public RouteOptimizationOptimizationProgressSample(DateTimeOffset? time = default, RouteOptimizationMetrics metrics = default)
         {
             this.Time = time;
             this.Metrics = metrics;
@@ -46,7 +46,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The time at which the metrics were captured. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The time at which the metrics were captured. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "time", EmitDefaultValue = true)]
         public DateTimeOffset? Time { get; set; }
 
@@ -84,7 +86,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

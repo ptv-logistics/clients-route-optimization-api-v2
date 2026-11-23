@@ -45,7 +45,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost incurred when assigning at least one stop to this vehicle slot.
         /// </summary>
         /// <value>The cost incurred when assigning at least one stop to this vehicle slot.</value>
-        /// <example>20</example>
+        /*
+        <example>20</example>
+        */
         [DataMember(Name = "cost", EmitDefaultValue = true)]
         public double? Cost { get; set; }
 
@@ -76,12 +78,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Cost (double?) minimum
             if (this.Cost < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Cost, must be a value greater than or equal to 0.", new [] { "Cost" });
+                yield return new ValidationResult("Invalid value for Cost, must be a value greater than or equal to 0.", new [] { "Cost" });
             }
 
             yield break;

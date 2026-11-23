@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="locationCategory">The vehicle must visit a location whose categories match this condition within the specified maximum distance. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category. (required).</param>
         /// <param name="value">The maximum distance [m] a vehicle may travel without visiting a matching location. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored..</param>
-        public RouteOptimizationMaximumDistanceLocationConstraint(string locationCategory = default(string), int? value = default(int?), string vehicleCategory = default(string))
+        public RouteOptimizationMaximumDistanceLocationConstraint(string locationCategory = default, int? value = default, string vehicleCategory = default)
         {
             // to ensure "locationCategory" is required (not null)
             if (locationCategory == null)
@@ -63,7 +63,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The vehicle must visit a location whose categories match this condition within the specified maximum distance. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category.
         /// </summary>
         /// <value>The vehicle must visit a location whose categories match this condition within the specified maximum distance. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches locations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches locations that **do not** have that category.</value>
-        /// <example>DEPOT</example>
+        /*
+        <example>DEPOT</example>
+        */
         [DataMember(Name = "locationCategory", IsRequired = true, EmitDefaultValue = true)]
         public string LocationCategory { get; set; }
 
@@ -78,7 +80,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>SMALL_TRUCK</example>
+        /*
+        <example>SMALL_TRUCK</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -111,18 +115,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LocationCategory (string) maxLength
             if (this.LocationCategory != null && this.LocationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationCategory, length must be less than 201.", new [] { "LocationCategory" });
+                yield return new ValidationResult("Invalid value for LocationCategory, length must be less than 201.", new [] { "LocationCategory" });
             }
 
             // LocationCategory (string) minLength
             if (this.LocationCategory != null && this.LocationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationCategory, length must be greater than 1.", new [] { "LocationCategory" });
+                yield return new ValidationResult("Invalid value for LocationCategory, length must be greater than 1.", new [] { "LocationCategory" });
             }
 
             if (this.LocationCategory != null) {
@@ -137,19 +141,19 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Value (int?) minimum
             if (this.Value < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, must be a value greater than or equal to 1.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, must be a value greater than or equal to 1.", new [] { "Value" });
             }
 
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

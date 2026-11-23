@@ -48,7 +48,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="type">type (required).</param>
         /// <param name="orderCategory">The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored. (required).</param>
         /// <param name="compartmentCategory">The constraint applies only to compartments whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches compartments that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches compartments that **do not** have that category. If no compartment matches this condition, the constraint is ignored. (required).</param>
-        public RouteOptimizationOrderCompartmentCombinationConstraint(RouteOptimizationOrderCompartmentCombinationConstraintType type = default(RouteOptimizationOrderCompartmentCombinationConstraintType), string orderCategory = default(string), string compartmentCategory = default(string))
+        public RouteOptimizationOrderCompartmentCombinationConstraint(RouteOptimizationOrderCompartmentCombinationConstraintType type = default, string orderCategory = default, string compartmentCategory = default)
         {
             this.Type = type;
             // to ensure "orderCategory" is required (not null)
@@ -69,7 +69,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to orders whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category. If no order matches this condition, the constraint is ignored.</value>
-        /// <example>FROZEN</example>
+        /*
+        <example>FROZEN</example>
+        */
         [DataMember(Name = "orderCategory", IsRequired = true, EmitDefaultValue = true)]
         public string OrderCategory { get; set; }
 
@@ -77,7 +79,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to compartments whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches compartments that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches compartments that **do not** have that category. If no compartment matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to compartments whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches compartments that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches compartments that **do not** have that category. If no compartment matches this condition, the constraint is ignored.</value>
-        /// <example>COOLING_COMPARTMENT</example>
+        /*
+        <example>COOLING_COMPARTMENT</example>
+        */
         [DataMember(Name = "compartmentCategory", IsRequired = true, EmitDefaultValue = true)]
         public string CompartmentCategory { get; set; }
 
@@ -110,18 +114,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderCategory (string) maxLength
             if (this.OrderCategory != null && this.OrderCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
             }
 
             // OrderCategory (string) minLength
             if (this.OrderCategory != null && this.OrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
             }
 
             if (this.OrderCategory != null) {
@@ -136,13 +140,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // CompartmentCategory (string) maxLength
             if (this.CompartmentCategory != null && this.CompartmentCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CompartmentCategory, length must be less than 201.", new [] { "CompartmentCategory" });
+                yield return new ValidationResult("Invalid value for CompartmentCategory, length must be less than 201.", new [] { "CompartmentCategory" });
             }
 
             // CompartmentCategory (string) minLength
             if (this.CompartmentCategory != null && this.CompartmentCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CompartmentCategory, length must be greater than 1.", new [] { "CompartmentCategory" });
+                yield return new ValidationResult("Invalid value for CompartmentCategory, length must be greater than 1.", new [] { "CompartmentCategory" });
             }
 
             if (this.CompartmentCategory != null) {

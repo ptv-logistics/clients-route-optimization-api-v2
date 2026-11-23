@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="threshold">The threshold for the route&#39;s number of stops above which the extra costs apply. (required).</param>
         /// <param name="extraFixed">Specifies the extra fixed cost when exceeding the threshold. (default to 0D).</param>
         /// <param name="extraPerStop">Specifies the extra cost for every stop above the threshold. (default to 0D).</param>
-        public RouteOptimizationOverstopCost(int? threshold = default(int?), double? extraFixed = 0D, double? extraPerStop = 0D)
+        public RouteOptimizationOverstopCost(int? threshold = default, double? extraFixed = 0D, double? extraPerStop = 0D)
         {
             // to ensure "threshold" is required (not null)
             if (threshold == null)
@@ -106,24 +106,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Threshold (int?) minimum
             if (this.Threshold < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
+                yield return new ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
             }
 
             // ExtraFixed (double?) minimum
             if (this.ExtraFixed < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraFixed, must be a value greater than or equal to 0.", new [] { "ExtraFixed" });
+                yield return new ValidationResult("Invalid value for ExtraFixed, must be a value greater than or equal to 0.", new [] { "ExtraFixed" });
             }
 
             // ExtraPerStop (double?) minimum
             if (this.ExtraPerStop < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraPerStop, must be a value greater than or equal to 0.", new [] { "ExtraPerStop" });
+                yield return new ValidationResult("Invalid value for ExtraPerStop, must be a value greater than or equal to 0.", new [] { "ExtraPerStop" });
             }
 
             yield break;

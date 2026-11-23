@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="timeSlotCategory">The rule applies only to time slots whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches time slots that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no time slots matches this condition, the rule is ignored..</param>
         /// <param name="vehicleCategory">The rule applies only to vehicles whose categories match this condition. When omitted, the rule applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the rule is ignored..</param>
         /// <param name="appointmentPosition">appointmentPosition.</param>
-        public RouteOptimizationTimeSlotRuleCondition(string timeSlotCategory = default(string), string vehicleCategory = default(string), RouteOptimizationAppointmentPositionCondition? appointmentPosition = default(RouteOptimizationAppointmentPositionCondition?))
+        public RouteOptimizationTimeSlotRuleCondition(string timeSlotCategory = default, string vehicleCategory = default, RouteOptimizationAppointmentPositionCondition? appointmentPosition = default)
         {
             this.TimeSlotCategory = timeSlotCategory;
             this.VehicleCategory = vehicleCategory;
@@ -93,18 +93,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TimeSlotCategory (string) maxLength
             if (this.TimeSlotCategory != null && this.TimeSlotCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeSlotCategory, length must be less than 201.", new [] { "TimeSlotCategory" });
+                yield return new ValidationResult("Invalid value for TimeSlotCategory, length must be less than 201.", new [] { "TimeSlotCategory" });
             }
 
             // TimeSlotCategory (string) minLength
             if (this.TimeSlotCategory != null && this.TimeSlotCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeSlotCategory, length must be greater than 1.", new [] { "TimeSlotCategory" });
+                yield return new ValidationResult("Invalid value for TimeSlotCategory, length must be greater than 1.", new [] { "TimeSlotCategory" });
             }
 
             if (this.TimeSlotCategory != null) {
@@ -119,13 +119,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

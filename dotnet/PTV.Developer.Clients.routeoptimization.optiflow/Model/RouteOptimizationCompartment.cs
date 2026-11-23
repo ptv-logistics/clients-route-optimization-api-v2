@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="maximumLoads">A list of load dimensions that describe the capacity of the compartment. For each dimension specified in this list, the sum of the values of the orders loaded in the compartment must be lower than or equal to the value of the compartment. For unspecified dimensions, the load of the compartment is assumed to be unconstrained for this dimension..</param>
         /// <param name="loadingStrategy">loadingStrategy.</param>
         /// <param name="categories">A list of categories the compartment belongs to that can be used to describe constraints or rules..</param>
-        public RouteOptimizationCompartment(string id = default(string), List<RouteOptimizationLoad> maximumLoads = default(List<RouteOptimizationLoad>), RouteOptimizationCompartmentLoadingStrategy? loadingStrategy = default(RouteOptimizationCompartmentLoadingStrategy?), List<string> categories = default(List<string>))
+        public RouteOptimizationCompartment(string id = default, List<RouteOptimizationLoad> maximumLoads = default, RouteOptimizationCompartmentLoadingStrategy? loadingStrategy = default, List<string> categories = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -66,7 +66,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier for the compartment, which must be distinct among all compartments within the same vehicle.
         /// </summary>
         /// <value>A unique identifier for the compartment, which must be distinct among all compartments within the same vehicle.</value>
-        /// <example>FROZEN</example>
+        /*
+        <example>FROZEN</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -81,7 +83,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the compartment belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the compartment belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;COOLING_COMPARTMENT&quot;,&quot;SMALL_BOXES&quot;,&quot;DANGEROUS_GOODS&quot;]</example>
+        /*
+        <example>[&quot;COOLING_COMPARTMENT&quot;,&quot;SMALL_BOXES&quot;,&quot;DANGEROUS_GOODS&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -115,18 +119,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {

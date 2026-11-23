@@ -44,7 +44,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="latestStartTime">The latest point in time a route assigned to the vehicle may start. This must not be earlier than the vehicle&#39;s earliest start time nor later than the vehicle&#39;s earliest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC..</param>
         /// <param name="duration">Describes how long [s] it takes for the vehicle to depart at its start location after the route starts. (default to 0).</param>
         /// <param name="loadedOrders">Orders that are already present on the vehicle when the route starts, listed in loading order. Their pickup task must be omitted from the order definition as it is planned outside the scope of this optimization. As a result, features dependent on pickup tasks - such as task constraints or stop concurrency - will not apply. Constraints independent of pickup tasks will still be enforced (e.g., maximum loads, compartments, repositioning effort, or order sequences). If there are loaded orders, the location id of the start must be defined. Note that a loaded order may remain unscheduled if it cannot satisfy constraints or if it is better in terms of cost to exclude it. In this case, the unscheduled loaded order will also not be considered for any constraints. Check your individual price plan or contract to see whether or not the request may contain loaded orders..</param>
-        public RouteOptimizationVehicleStart(string locationId = default(string), DateTimeOffset? earliestStartTime = default(DateTimeOffset?), DateTimeOffset? latestStartTime = default(DateTimeOffset?), int? duration = 0, List<RouteOptimizationLoadedOrder> loadedOrders = default(List<RouteOptimizationLoadedOrder>))
+        public RouteOptimizationVehicleStart(string locationId = default, DateTimeOffset? earliestStartTime = default, DateTimeOffset? latestStartTime = default, int? duration = 0, List<RouteOptimizationLoadedOrder> loadedOrders = default)
         {
             // to ensure "earliestStartTime" is required (not null)
             if (earliestStartTime == null)
@@ -63,7 +63,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the location where a route assigned to the vehicle must start. When omitted, the route starts at the location of the first stop.
         /// </summary>
         /// <value>The unique identifier of the location where a route assigned to the vehicle must start. When omitted, the route starts at the location of the first stop.</value>
-        /// <example>GHENT</example>
+        /*
+        <example>GHENT</example>
+        */
         [DataMember(Name = "locationId", EmitDefaultValue = true)]
         public string LocationId { get; set; }
 
@@ -71,7 +73,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The earliest point in time a route assigned to the vehicle may start. This must be not be later than the vehicle&#39;s latest end time. When used in conjunction with a latest start time, the earliest start time must not be later than the latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The earliest point in time a route assigned to the vehicle may start. This must be not be later than the vehicle&#39;s latest end time. When used in conjunction with a latest start time, the earliest start time must not be later than the latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T08:00Z</example>
+        /*
+        <example>2023-10-03T08:00Z</example>
+        */
         [DataMember(Name = "earliestStartTime", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset? EarliestStartTime { get; set; }
 
@@ -79,7 +83,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The latest point in time a route assigned to the vehicle may start. This must not be earlier than the vehicle&#39;s earliest start time nor later than the vehicle&#39;s earliest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The latest point in time a route assigned to the vehicle may start. This must not be earlier than the vehicle&#39;s earliest start time nor later than the vehicle&#39;s earliest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T09:00Z</example>
+        /*
+        <example>2023-10-03T09:00Z</example>
+        */
         [DataMember(Name = "latestStartTime", EmitDefaultValue = true)]
         public DateTimeOffset? LatestStartTime { get; set; }
 
@@ -87,7 +93,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes how long [s] it takes for the vehicle to depart at its start location after the route starts.
         /// </summary>
         /// <value>Describes how long [s] it takes for the vehicle to depart at its start location after the route starts.</value>
-        /// <example>1800</example>
+        /*
+        <example>1800</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         public int? Duration { get; set; }
 
@@ -129,18 +137,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // LocationId (string) maxLength
             if (this.LocationId != null && this.LocationId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be less than 200.", new [] { "LocationId" });
             }
 
             // LocationId (string) minLength
             if (this.LocationId != null && this.LocationId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
+                yield return new ValidationResult("Invalid value for LocationId, length must be greater than 1.", new [] { "LocationId" });
             }
 
             if (this.LocationId != null) {
@@ -155,7 +163,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             yield break;

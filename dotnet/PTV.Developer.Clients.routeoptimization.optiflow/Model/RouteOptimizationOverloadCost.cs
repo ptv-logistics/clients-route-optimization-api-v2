@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="dimension">Indicates the dimension of the load, to which the threshold applies. (required).</param>
         /// <param name="threshold">The threshold for the specified load dimension. When an order is loaded, only the part of that order which contributes to exceeding the threshold is considered for the extra cost. (required).</param>
         /// <param name="extraPerUnit">Specifies the extra cost per unit when loading an order which exceeds the threshold. (required).</param>
-        public RouteOptimizationOverloadCost(string dimension = default(string), double? threshold = default(double?), double? extraPerUnit = default(double?))
+        public RouteOptimizationOverloadCost(string dimension = default, double? threshold = default, double? extraPerUnit = default)
         {
             // to ensure "dimension" is required (not null)
             if (dimension == null)
@@ -68,7 +68,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Indicates the dimension of the load, to which the threshold applies.
         /// </summary>
         /// <value>Indicates the dimension of the load, to which the threshold applies.</value>
-        /// <example>WEIGHT</example>
+        /*
+        <example>WEIGHT</example>
+        */
         [DataMember(Name = "dimension", IsRequired = true, EmitDefaultValue = true)]
         public string Dimension { get; set; }
 
@@ -76,7 +78,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The threshold for the specified load dimension. When an order is loaded, only the part of that order which contributes to exceeding the threshold is considered for the extra cost.
         /// </summary>
         /// <value>The threshold for the specified load dimension. When an order is loaded, only the part of that order which contributes to exceeding the threshold is considered for the extra cost.</value>
-        /// <example>40</example>
+        /*
+        <example>40</example>
+        */
         [DataMember(Name = "threshold", IsRequired = true, EmitDefaultValue = true)]
         public double? Threshold { get; set; }
 
@@ -116,18 +120,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Dimension (string) maxLength
             if (this.Dimension != null && this.Dimension.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
             }
 
             // Dimension (string) minLength
             if (this.Dimension != null && this.Dimension.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
             }
 
             if (this.Dimension != null) {
@@ -142,19 +146,19 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Threshold (double?) maximum
             if (this.Threshold > (double?)1000000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Threshold, must be a value less than or equal to 1000000.", new [] { "Threshold" });
+                yield return new ValidationResult("Invalid value for Threshold, must be a value less than or equal to 1000000.", new [] { "Threshold" });
             }
 
             // Threshold (double?) minimum
             if (this.Threshold < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
+                yield return new ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
             }
 
             // ExtraPerUnit (double?) minimum
             if (this.ExtraPerUnit < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraPerUnit, must be a value greater than or equal to 0.", new [] { "ExtraPerUnit" });
+                yield return new ValidationResult("Invalid value for ExtraPerUnit, must be a value greater than 0.", new [] { "ExtraPerUnit" });
             }
 
             yield break;

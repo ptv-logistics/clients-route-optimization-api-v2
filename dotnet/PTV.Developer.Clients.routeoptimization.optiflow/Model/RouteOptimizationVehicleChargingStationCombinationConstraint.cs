@@ -48,7 +48,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="type">type (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored. (required).</param>
         /// <param name="chargingStationCategory">The constraint applies only to charging stations whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches charging stations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches charging stations that **do not** have that category. If no charging station matches this condition, the constraint is ignored. (required).</param>
-        public RouteOptimizationVehicleChargingStationCombinationConstraint(RouteOptimizationVehicleChargingStationCombinationConstraintType type = default(RouteOptimizationVehicleChargingStationCombinationConstraintType), string vehicleCategory = default(string), string chargingStationCategory = default(string))
+        public RouteOptimizationVehicleChargingStationCombinationConstraint(RouteOptimizationVehicleChargingStationCombinationConstraintType type = default, string vehicleCategory = default, string chargingStationCategory = default)
         {
             this.Type = type;
             // to ensure "vehicleCategory" is required (not null)
@@ -69,7 +69,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>CCS2</example>
+        /*
+        <example>CCS2</example>
+        */
         [DataMember(Name = "vehicleCategory", IsRequired = true, EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -77,7 +79,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to charging stations whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches charging stations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches charging stations that **do not** have that category. If no charging station matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to charging stations whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches charging stations that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches charging stations that **do not** have that category. If no charging station matches this condition, the constraint is ignored.</value>
-        /// <example>CCS2</example>
+        /*
+        <example>CCS2</example>
+        */
         [DataMember(Name = "chargingStationCategory", IsRequired = true, EmitDefaultValue = true)]
         public string ChargingStationCategory { get; set; }
 
@@ -110,18 +114,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {
@@ -136,13 +140,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // ChargingStationCategory (string) maxLength
             if (this.ChargingStationCategory != null && this.ChargingStationCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChargingStationCategory, length must be less than 201.", new [] { "ChargingStationCategory" });
+                yield return new ValidationResult("Invalid value for ChargingStationCategory, length must be less than 201.", new [] { "ChargingStationCategory" });
             }
 
             // ChargingStationCategory (string) minLength
             if (this.ChargingStationCategory != null && this.ChargingStationCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChargingStationCategory, length must be greater than 1.", new [] { "ChargingStationCategory" });
+                yield return new ValidationResult("Invalid value for ChargingStationCategory, length must be greater than 1.", new [] { "ChargingStationCategory" });
             }
 
             if (this.ChargingStationCategory != null) {

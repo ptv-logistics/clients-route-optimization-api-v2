@@ -47,7 +47,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="orderId">The unique identifier of the order the task belongs to. (required).</param>
         /// <param name="type">type (required).</param>
-        public RouteOptimizationTaskReference(string orderId = default(string), RouteOptimizationTaskType type = default(RouteOptimizationTaskType))
+        public RouteOptimizationTaskReference(string orderId = default, RouteOptimizationTaskType type = default)
         {
             // to ensure "orderId" is required (not null)
             if (orderId == null)
@@ -62,7 +62,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the order the task belongs to.
         /// </summary>
         /// <value>The unique identifier of the order the task belongs to.</value>
-        /// <example>ORDER-123</example>
+        /*
+        <example>ORDER-123</example>
+        */
         [DataMember(Name = "orderId", IsRequired = true, EmitDefaultValue = true)]
         public string OrderId { get; set; }
 
@@ -94,18 +96,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // OrderId (string) maxLength
             if (this.OrderId != null && this.OrderId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderId, length must be less than 200.", new [] { "OrderId" });
+                yield return new ValidationResult("Invalid value for OrderId, length must be less than 200.", new [] { "OrderId" });
             }
 
             // OrderId (string) minLength
             if (this.OrderId != null && this.OrderId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderId, length must be greater than 1.", new [] { "OrderId" });
+                yield return new ValidationResult("Invalid value for OrderId, length must be greater than 1.", new [] { "OrderId" });
             }
 
             if (this.OrderId != null) {

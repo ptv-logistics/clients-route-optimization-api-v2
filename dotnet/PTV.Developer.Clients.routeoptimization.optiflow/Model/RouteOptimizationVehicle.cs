@@ -52,7 +52,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="constraints">constraints.</param>
         /// <param name="categories">A list of categories the vehicle belongs to that can be used to describe constraints or rules..</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationVehicle(string id = default(string), RouteOptimizationVehicleStart start = default(RouteOptimizationVehicleStart), RouteOptimizationVehicleEnd end = default(RouteOptimizationVehicleEnd), RouteOptimizationVehicleRouting routing = default(RouteOptimizationVehicleRouting), RouteOptimizationVehicleBattery battery = default(RouteOptimizationVehicleBattery), List<string> requiredResourceCategories = default(List<string>), RouteOptimizationVehicleCosts costs = default(RouteOptimizationVehicleCosts), RouteOptimizationVehiclePreferences preferences = default(RouteOptimizationVehiclePreferences), RouteOptimizationBreakSettings breaks = default(RouteOptimizationBreakSettings), List<RouteOptimizationCompartment> compartments = default(List<RouteOptimizationCompartment>), RouteOptimizationVehicleConstraints constraints = default(RouteOptimizationVehicleConstraints), List<string> categories = default(List<string>), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationVehicle(string id = default, RouteOptimizationVehicleStart start = default, RouteOptimizationVehicleEnd end = default, RouteOptimizationVehicleRouting routing = default, RouteOptimizationVehicleBattery battery = default, List<string> requiredResourceCategories = default, RouteOptimizationVehicleCosts costs = default, RouteOptimizationVehiclePreferences preferences = default, RouteOptimizationBreakSettings breaks = default, List<RouteOptimizationCompartment> compartments = default, RouteOptimizationVehicleConstraints constraints = default, List<string> categories = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -98,7 +98,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the vehicle.
         /// </summary>
         /// <value>A unique identifier of the vehicle.</value>
-        /// <example>VEHICLE-123</example>
+        /*
+        <example>VEHICLE-123</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -130,7 +132,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of resource categories specifying the resources required by the vehicle. For each category in this list exactly one matching resource will be assigned to the vehicle.
         /// </summary>
         /// <value>A list of resource categories specifying the resources required by the vehicle. For each category in this list exactly one matching resource will be assigned to the vehicle.</value>
-        /// <example>[&quot;DRIVER&quot;]</example>
+        /*
+        <example>[&quot;DRIVER&quot;]</example>
+        */
         [DataMember(Name = "requiredResourceCategories", EmitDefaultValue = false)]
         public List<string> RequiredResourceCategories { get; set; }
 
@@ -169,7 +173,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A list of categories the vehicle belongs to that can be used to describe constraints or rules.
         /// </summary>
         /// <value>A list of categories the vehicle belongs to that can be used to describe constraints or rules.</value>
-        /// <example>[&quot;COOLING&quot;,&quot;SMALL_TRUCK&quot;,&quot;FORK_LIFT&quot;,&quot;SINGLE_COMPARTMENT&quot;]</example>
+        /*
+        <example>[&quot;COOLING&quot;,&quot;SMALL_TRUCK&quot;,&quot;FORK_LIFT&quot;,&quot;SINGLE_COMPARTMENT&quot;]</example>
+        */
         [DataMember(Name = "categories", EmitDefaultValue = false)]
         public List<string> Categories { get; set; }
 
@@ -177,7 +183,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -220,18 +228,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {

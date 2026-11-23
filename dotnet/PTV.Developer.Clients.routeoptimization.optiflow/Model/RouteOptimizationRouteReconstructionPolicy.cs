@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationRouteReconstructionPolicy" /> class.
         /// </summary>
         /// <param name="violations">violations.</param>
-        public RouteOptimizationRouteReconstructionPolicy(RouteOptimizationRouteReconstructionViolationsPolicy? violations = default(RouteOptimizationRouteReconstructionViolationsPolicy?))
+        public RouteOptimizationRouteReconstructionPolicy(RouteOptimizationRouteReconstructionViolationsPolicy? violations = default)
         {
             this.Violations = violations;
         }
@@ -73,7 +73,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

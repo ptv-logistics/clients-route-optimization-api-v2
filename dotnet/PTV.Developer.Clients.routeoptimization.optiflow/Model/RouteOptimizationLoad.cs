@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="dimension">Indicates the specific dimension of the load, such as its volume, weight, or size. (required).</param>
         /// <param name="value">Represents the numeric value associated with the load&#39;s dimension. This value could be the actual measurement or quantity of the load. (required).</param>
-        public RouteOptimizationLoad(string dimension = default(string), double? value = default(double?))
+        public RouteOptimizationLoad(string dimension = default, double? value = default)
         {
             // to ensure "dimension" is required (not null)
             if (dimension == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Indicates the specific dimension of the load, such as its volume, weight, or size.
         /// </summary>
         /// <value>Indicates the specific dimension of the load, such as its volume, weight, or size.</value>
-        /// <example>VOLUME</example>
+        /*
+        <example>VOLUME</example>
+        */
         [DataMember(Name = "dimension", IsRequired = true, EmitDefaultValue = true)]
         public string Dimension { get; set; }
 
@@ -69,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Represents the numeric value associated with the load&#39;s dimension. This value could be the actual measurement or quantity of the load.
         /// </summary>
         /// <value>Represents the numeric value associated with the load&#39;s dimension. This value could be the actual measurement or quantity of the load.</value>
-        /// <example>3.5</example>
+        /*
+        <example>3.5</example>
+        */
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public double? Value { get; set; }
 
@@ -101,18 +105,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Dimension (string) maxLength
             if (this.Dimension != null && this.Dimension.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
             }
 
             // Dimension (string) minLength
             if (this.Dimension != null && this.Dimension.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
             }
 
             if (this.Dimension != null) {
@@ -127,13 +131,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Value (double?) maximum
             if (this.Value > (double?)1000000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, must be a value less than or equal to 1000000.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, must be a value less than or equal to 1000000.", new [] { "Value" });
             }
 
             // Value (double?) minimum
             if (this.Value < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, must be a value greater than or equal to 0.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, must be a value greater than or equal to 0.", new [] { "Value" });
             }
 
             yield break;

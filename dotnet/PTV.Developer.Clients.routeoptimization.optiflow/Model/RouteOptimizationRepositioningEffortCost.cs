@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="threshold">The threshold for the repositioning effort from which the cost per effort applies. (required).</param>
         /// <param name="extraPerEffort">Specifies the extra cost for every unit of effort above the threshold. If the threshold of multiple repositioning effort costs is exceeded, the extra costs per effort are added. (required).</param>
-        public RouteOptimizationRepositioningEffortCost(int? threshold = default(int?), double? extraPerEffort = default(double?))
+        public RouteOptimizationRepositioningEffortCost(int? threshold = default, double? extraPerEffort = default)
         {
             // to ensure "threshold" is required (not null)
             if (threshold == null)
@@ -99,18 +99,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Threshold (int?) minimum
             if (this.Threshold < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
+                yield return new ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
             }
 
             // ExtraPerEffort (double?) minimum
             if (this.ExtraPerEffort < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExtraPerEffort, must be a value greater than or equal to 0.", new [] { "ExtraPerEffort" });
+                yield return new ValidationResult("Invalid value for ExtraPerEffort, must be a value greater than 0.", new [] { "ExtraPerEffort" });
             }
 
             yield break;

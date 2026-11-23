@@ -48,7 +48,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The factor that should be applied to the original duration before any extra durations are added. If multiple rules apply, their factors are multiplied.
         /// </summary>
         /// <value>The factor that should be applied to the original duration before any extra durations are added. If multiple rules apply, their factors are multiplied.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "factor", EmitDefaultValue = true)]
         public double? Factor { get; set; }
 
@@ -56,7 +58,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The extra duration [s] that should be added. If multiple rules apply, their extra durations are added.
         /// </summary>
         /// <value>The extra duration [s] that should be added. If multiple rules apply, their extra durations are added.</value>
-        /// <example>60</example>
+        /*
+        <example>60</example>
+        */
         [DataMember(Name = "extra", EmitDefaultValue = true)]
         public int? Extra { get; set; }
 
@@ -88,18 +92,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Factor (double?) minimum
             if (this.Factor < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Factor, must be a value greater than or equal to 0.", new [] { "Factor" });
+                yield return new ValidationResult("Invalid value for Factor, must be a value greater than or equal to 0.", new [] { "Factor" });
             }
 
             // Extra (int?) minimum
             if (this.Extra < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Extra, must be a value greater than or equal to 0.", new [] { "Extra" });
+                yield return new ValidationResult("Invalid value for Extra, must be a value greater than or equal to 0.", new [] { "Extra" });
             }
 
             yield break;

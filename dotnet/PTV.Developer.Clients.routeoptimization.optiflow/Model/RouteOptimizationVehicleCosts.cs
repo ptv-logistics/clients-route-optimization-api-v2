@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="overstops">A list of overstop costs that describe an increasing cost if the number of stops of a route exceeds a threshold. For each exceeded threshold, the extra fixed cost and the additional cost for the extra stops contribute to the total cost of the route..</param>
         /// <param name="overloads">A list of overload costs that describe an extra cost for loading orders onto a vehicle when the vehicle&#39;s load exceeds a threshold. For each dimension and threshold, the extra cost contribute to the total cost of the route..</param>
         /// <param name="repositioningEfforts">Specifies a list of repositioning effort costs that describe an increasing cost if the route&#39;s repositioning effort exceeds a threshold.  When two orders are loaded into the same compartment and delivered in the same order, we refer to them as a non-last-in-first-out (non-LIFO) pair. Any non-LIFO pair of orders requires repositioning in the vehicle, as the last picked-up order obstructs the first order that needs to be delivered. The effort involved in this repositioning is the minimum effort required for the two orders. The total repositioning effort for the route is the sum of the repositioning efforts for all non-LIFO pairs of orders..</param>
-        public RouteOptimizationVehicleCosts(double? perHour = default(double?), double? perKilometer = default(double?), double? perStop = default(double?), double? varFixed = 0D, double? unused = 0D, List<RouteOptimizationOvertimeCost> overtimes = default(List<RouteOptimizationOvertimeCost>), List<RouteOptimizationOverdistanceCost> overdistances = default(List<RouteOptimizationOverdistanceCost>), List<RouteOptimizationOverstopCost> overstops = default(List<RouteOptimizationOverstopCost>), List<RouteOptimizationOverloadCost> overloads = default(List<RouteOptimizationOverloadCost>), List<RouteOptimizationRepositioningEffortCost> repositioningEfforts = default(List<RouteOptimizationRepositioningEffortCost>))
+        public RouteOptimizationVehicleCosts(double? perHour = default, double? perKilometer = default, double? perStop = default, double? varFixed = 0D, double? unused = 0D, List<RouteOptimizationOvertimeCost> overtimes = default, List<RouteOptimizationOverdistanceCost> overdistances = default, List<RouteOptimizationOverstopCost> overstops = default, List<RouteOptimizationOverloadCost> overloads = default, List<RouteOptimizationRepositioningEffortCost> repositioningEfforts = default)
         {
             // to ensure "perHour" is required (not null)
             if (perHour == null)
@@ -79,7 +79,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the cost for every hour the vehicle is used.
         /// </summary>
         /// <value>Specifies the cost for every hour the vehicle is used.</value>
-        /// <example>40</example>
+        /*
+        <example>40</example>
+        */
         [DataMember(Name = "perHour", IsRequired = true, EmitDefaultValue = true)]
         public double? PerHour { get; set; }
 
@@ -87,7 +89,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the cost for every kilometer driven with the vehicle.
         /// </summary>
         /// <value>Specifies the cost for every kilometer driven with the vehicle.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "perKilometer", IsRequired = true, EmitDefaultValue = true)]
         public double? PerKilometer { get; set; }
 
@@ -95,7 +99,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the cost for every stop on the route of the vehicle.
         /// </summary>
         /// <value>Specifies the cost for every stop on the route of the vehicle.</value>
-        /// <example>0.5</example>
+        /*
+        <example>0.5</example>
+        */
         [DataMember(Name = "perStop", EmitDefaultValue = true)]
         public double? PerStop { get; set; }
 
@@ -103,7 +109,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the fixed cost for assigning a route to the vehicle.
         /// </summary>
         /// <value>Specifies the fixed cost for assigning a route to the vehicle.</value>
-        /// <example>100</example>
+        /*
+        <example>100</example>
+        */
         [DataMember(Name = "fixed", EmitDefaultValue = true)]
         public double? Fixed { get; set; }
 
@@ -111,7 +119,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the fixed cost when the vehicle remains unused. A vehicle is unused if the optimization does not assign a route to the vehicle.
         /// </summary>
         /// <value>Specifies the fixed cost when the vehicle remains unused. A vehicle is unused if the optimization does not assign a route to the vehicle.</value>
-        /// <example>100</example>
+        /*
+        <example>100</example>
+        */
         [DataMember(Name = "unused", EmitDefaultValue = true)]
         public double? Unused { get; set; }
 
@@ -186,36 +196,36 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PerHour (double?) minimum
             if (this.PerHour < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerHour, must be a value greater than or equal to 0.", new [] { "PerHour" });
+                yield return new ValidationResult("Invalid value for PerHour, must be a value greater than or equal to 0.", new [] { "PerHour" });
             }
 
             // PerKilometer (double?) minimum
             if (this.PerKilometer < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerKilometer, must be a value greater than or equal to 0.", new [] { "PerKilometer" });
+                yield return new ValidationResult("Invalid value for PerKilometer, must be a value greater than or equal to 0.", new [] { "PerKilometer" });
             }
 
             // PerStop (double?) minimum
             if (this.PerStop < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerStop, must be a value greater than or equal to 0.", new [] { "PerStop" });
+                yield return new ValidationResult("Invalid value for PerStop, must be a value greater than or equal to 0.", new [] { "PerStop" });
             }
 
             // Fixed (double?) minimum
             if (this.Fixed < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
+                yield return new ValidationResult("Invalid value for Fixed, must be a value greater than or equal to 0.", new [] { "Fixed" });
             }
 
             // Unused (double?) minimum
             if (this.Unused < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Unused, must be a value greater than or equal to 0.", new [] { "Unused" });
+                yield return new ValidationResult("Invalid value for Unused, must be a value greater than or equal to 0.", new [] { "Unused" });
             }
 
             yield break;

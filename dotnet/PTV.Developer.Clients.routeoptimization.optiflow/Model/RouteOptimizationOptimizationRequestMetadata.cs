@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="priority">The priority level of the optimization. Higher values indicate higher priority. In the case of queuing optimizations, the higher priority optimizations are taken off the queue first. (default to 0).</param>
         /// <param name="deletion">The deletion time of the optimization. Must be in the future and only applies to finished optimizations. This field is omitted when retrieving the request via &#x60;getOptimizationRequest&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6)..</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationOptimizationRequestMetadata(string name = default(string), List<string> tags = default(List<string>), int? priority = 0, DateTimeOffset? deletion = default(DateTimeOffset?), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationOptimizationRequestMetadata(string name = default, List<string> tags = default, int? priority = 0, DateTimeOffset? deletion = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             this.Name = name;
             this.Tags = tags;
@@ -74,7 +74,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The deletion time of the optimization. Must be in the future and only applies to finished optimizations. This field is omitted when retrieving the request via &#x60;getOptimizationRequest&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </summary>
         /// <value>The deletion time of the optimization. Must be in the future and only applies to finished optimizations. This field is omitted when retrieving the request via &#x60;getOptimizationRequest&#x60;. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6).</value>
-        /// <example>2023-10-03T12:30Z</example>
+        /*
+        <example>2023-10-03T12:30Z</example>
+        */
         [DataMember(Name = "deletion", EmitDefaultValue = true)]
         public DateTimeOffset? Deletion { get; set; }
 
@@ -82,7 +84,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -117,18 +121,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Name (string) maxLength
             if (this.Name != null && this.Name.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Name, length must be less than 200.", new [] { "Name" });
+                yield return new ValidationResult("Invalid value for Name, length must be less than 200.", new [] { "Name" });
             }
 
             // Name (string) minLength
             if (this.Name != null && this.Name.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Name, length must be greater than 1.", new [] { "Name" });
+                yield return new ValidationResult("Invalid value for Name, length must be greater than 1.", new [] { "Name" });
             }
 
             if (this.Name != null) {
@@ -143,7 +147,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Priority (int?) minimum
             if (this.Priority < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Priority, must be a value greater than or equal to 0.", new [] { "Priority" });
+                yield return new ValidationResult("Invalid value for Priority, must be a value greater than or equal to 0.", new [] { "Priority" });
             }
 
             yield break;

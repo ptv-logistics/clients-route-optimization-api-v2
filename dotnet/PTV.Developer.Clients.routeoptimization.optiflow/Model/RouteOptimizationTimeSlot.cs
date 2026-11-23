@@ -47,7 +47,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="costPerAppointment">Describes the cost for assigning an appointment to this time slot. (default to 0D).</param>
         /// <param name="preparationDuration">Describes how long [s] it takes before the first task can be executed after starting the appointment. (default to 0).</param>
         /// <param name="categories">A list of categories the time slot belongs to that can be used to describe constraints or rules..</param>
-        public RouteOptimizationTimeSlot(string id = default(string), DateTimeOffset? earliestStart = default(DateTimeOffset?), DateTimeOffset? latestStart = default(DateTimeOffset?), DateTimeOffset? latestEnd = default(DateTimeOffset?), int? maximumAppointments = default(int?), double? costPerAppointment = 0D, int? preparationDuration = 0, List<string> categories = default(List<string>))
+        public RouteOptimizationTimeSlot(string id = default, DateTimeOffset? earliestStart = default, DateTimeOffset? latestStart = default, DateTimeOffset? latestEnd = default, int? maximumAppointments = default, double? costPerAppointment = 0D, int? preparationDuration = 0, List<string> categories = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -70,7 +70,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// A unique identifier of the time slot. Must be unique within each location.
         /// </summary>
         /// <value>A unique identifier of the time slot. Must be unique within each location.</value>
-        /// <example>MORNING</example>
+        /*
+        <example>MORNING</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -78,7 +80,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The earliest point in time an appointment may start in this time slot. When omitted, the appointment may start as early as desired. When used in conjunction with a latest start time, the earliest start time of a time slot must not be later than its latest start time. When used in conjunction with a latest end time, the earliest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The earliest point in time an appointment may start in this time slot. When omitted, the appointment may start as early as desired. When used in conjunction with a latest start time, the earliest start time of a time slot must not be later than its latest start time. When used in conjunction with a latest end time, the earliest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T08:00Z</example>
+        /*
+        <example>2023-10-03T08:00Z</example>
+        */
         [DataMember(Name = "earliestStart", EmitDefaultValue = true)]
         public DateTimeOffset? EarliestStart { get; set; }
 
@@ -86,7 +90,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The latest point in time an appointment may start in this time slot. When omitted, the appointment may start as late as desired. When used in conjunction with an earliest start time, the latest start time of a time slot must not be earlier than its earliest start time. When used in conjunction with a latest end time, the latest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The latest point in time an appointment may start in this time slot. When omitted, the appointment may start as late as desired. When used in conjunction with an earliest start time, the latest start time of a time slot must not be earlier than its earliest start time. When used in conjunction with a latest end time, the latest start time of a time slot must not be later than its latest end time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T12:00Z</example>
+        /*
+        <example>2023-10-03T12:00Z</example>
+        */
         [DataMember(Name = "latestStart", EmitDefaultValue = true)]
         public DateTimeOffset? LatestStart { get; set; }
 
@@ -94,7 +100,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The latest point in time an appointment may end in this time slot. When omitted, the appointment may end as late as desired. When used in conjunction with an earliest start time, the latest end time of a time slot must not be earlier than its earliest start time. When used in conjunction with an latest start time, the latest end time of a time slot must not be earlier than its latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.
         /// </summary>
         /// <value>The latest point in time an appointment may end in this time slot. When omitted, the appointment may end as late as desired. When used in conjunction with an earliest start time, the latest end time of a time slot must not be earlier than its earliest start time. When used in conjunction with an latest start time, the latest end time of a time slot must not be earlier than its latest start time. Formatted according to [RFC 3339, section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). The date must not be before &#x60;1970-01-01T00:00:00+00:00&#x60; nor after &#x60;2037-12-31T23:59:59+00:00&#x60;. The date must provide an offset to UTC.</value>
-        /// <example>2023-10-03T18:00Z</example>
+        /*
+        <example>2023-10-03T18:00Z</example>
+        */
         [DataMember(Name = "latestEnd", EmitDefaultValue = true)]
         public DateTimeOffset? LatestEnd { get; set; }
 
@@ -102,7 +110,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes how many appointments may be assigned to this time slot. When omitted, an unlimited number of appointments may be assigned to this time slot.
         /// </summary>
         /// <value>Describes how many appointments may be assigned to this time slot. When omitted, an unlimited number of appointments may be assigned to this time slot.</value>
-        /// <example>40</example>
+        /*
+        <example>40</example>
+        */
         [DataMember(Name = "maximumAppointments", EmitDefaultValue = true)]
         public int? MaximumAppointments { get; set; }
 
@@ -110,7 +120,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the cost for assigning an appointment to this time slot.
         /// </summary>
         /// <value>Describes the cost for assigning an appointment to this time slot.</value>
-        /// <example>12.5</example>
+        /*
+        <example>12.5</example>
+        */
         [DataMember(Name = "costPerAppointment", EmitDefaultValue = true)]
         public double? CostPerAppointment { get; set; }
 
@@ -118,7 +130,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes how long [s] it takes before the first task can be executed after starting the appointment.
         /// </summary>
         /// <value>Describes how long [s] it takes before the first task can be executed after starting the appointment.</value>
-        /// <example>900</example>
+        /*
+        <example>900</example>
+        */
         [DataMember(Name = "preparationDuration", EmitDefaultValue = true)]
         public int? PreparationDuration { get; set; }
 
@@ -163,18 +177,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -189,19 +203,19 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // MaximumAppointments (int?) minimum
             if (this.MaximumAppointments < (int?)1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumAppointments, must be a value greater than or equal to 1.", new [] { "MaximumAppointments" });
+                yield return new ValidationResult("Invalid value for MaximumAppointments, must be a value greater than or equal to 1.", new [] { "MaximumAppointments" });
             }
 
             // CostPerAppointment (double?) minimum
             if (this.CostPerAppointment < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CostPerAppointment, must be a value greater than or equal to 0.", new [] { "CostPerAppointment" });
+                yield return new ValidationResult("Invalid value for CostPerAppointment, must be a value greater than or equal to 0.", new [] { "CostPerAppointment" });
             }
 
             // PreparationDuration (int?) minimum
             if (this.PreparationDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
+                yield return new ValidationResult("Invalid value for PreparationDuration, must be a value greater than or equal to 0.", new [] { "PreparationDuration" });
             }
 
             yield break;

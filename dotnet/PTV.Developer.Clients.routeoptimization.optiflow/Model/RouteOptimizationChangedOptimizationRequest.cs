@@ -46,7 +46,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="depots">A list of depots where pickup orders can be delivered to or delivery orders can be picked up from. When providing pickup or delivery orders, each vehicle must reference at least 1 depot and at most 50 (limiting the depots per vehicle can be done using depot-vehicle combination constraints). When stopping at a depot, first pickup orders are unloaded. Afterwards, delivery orders can be loaded into the vehicle..</param>
         /// <param name="constraints">constraints.</param>
         /// <param name="rules">rules.</param>
-        public RouteOptimizationChangedOptimizationRequest(List<RouteOptimizationLocation> locations = default(List<RouteOptimizationLocation>), RouteOptimizationOrders orders = default(RouteOptimizationOrders), List<RouteOptimizationVehicle> vehicles = default(List<RouteOptimizationVehicle>), List<RouteOptimizationResource> resources = default(List<RouteOptimizationResource>), List<RouteOptimizationDepot> depots = default(List<RouteOptimizationDepot>), RouteOptimizationConstraints constraints = default(RouteOptimizationConstraints), RouteOptimizationRules rules = default(RouteOptimizationRules))
+        public RouteOptimizationChangedOptimizationRequest(List<RouteOptimizationLocation> locations = default, RouteOptimizationOrders orders = default, List<RouteOptimizationVehicle> vehicles = default, List<RouteOptimizationResource> resources = default, List<RouteOptimizationDepot> depots = default, RouteOptimizationConstraints constraints = default, RouteOptimizationRules rules = default)
         {
             // to ensure "locations" is required (not null)
             if (locations == null)
@@ -151,7 +151,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

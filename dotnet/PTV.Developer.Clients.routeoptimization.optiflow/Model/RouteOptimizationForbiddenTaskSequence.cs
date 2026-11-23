@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="type">type (required).</param>
         /// <param name="secondTaskCategory">The category of the tasks that must not be preceded in the route by tasks belonging to the first task category. The constraint will be ignored if no task belongs to this category. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored..</param>
-        public RouteOptimizationForbiddenTaskSequence(string firstTaskCategory = default(string), RouteOptimizationForbiddenTaskSequenceType type = default(RouteOptimizationForbiddenTaskSequenceType), string secondTaskCategory = default(string), string vehicleCategory = default(string))
+        public RouteOptimizationForbiddenTaskSequence(string firstTaskCategory = default, RouteOptimizationForbiddenTaskSequenceType type = default, string secondTaskCategory = default, string vehicleCategory = default)
         {
             // to ensure "firstTaskCategory" is required (not null)
             if (firstTaskCategory == null)
@@ -71,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The category of tasks that cannot be scheduled on the route before a task with the second task category. The constraint will be ignored if no task belongs to this category.
         /// </summary>
         /// <value>The category of tasks that cannot be scheduled on the route before a task with the second task category. The constraint will be ignored if no task belongs to this category.</value>
-        /// <example>BLACK_PAINT</example>
+        /*
+        <example>BLACK_PAINT</example>
+        */
         [DataMember(Name = "firstTaskCategory", IsRequired = true, EmitDefaultValue = true)]
         public string FirstTaskCategory { get; set; }
 
@@ -79,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The category of the tasks that must not be preceded in the route by tasks belonging to the first task category. The constraint will be ignored if no task belongs to this category.
         /// </summary>
         /// <value>The category of the tasks that must not be preceded in the route by tasks belonging to the first task category. The constraint will be ignored if no task belongs to this category.</value>
-        /// <example>WHITE_PAINT</example>
+        /*
+        <example>WHITE_PAINT</example>
+        */
         [DataMember(Name = "secondTaskCategory", IsRequired = true, EmitDefaultValue = true)]
         public string SecondTaskCategory { get; set; }
 
@@ -87,7 +91,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. When omitted, the constraint applies to all vehicles. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>VAN</example>
+        /*
+        <example>VAN</example>
+        */
         [DataMember(Name = "vehicleCategory", EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -121,18 +127,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // FirstTaskCategory (string) maxLength
             if (this.FirstTaskCategory != null && this.FirstTaskCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for FirstTaskCategory, length must be less than 200.", new [] { "FirstTaskCategory" });
+                yield return new ValidationResult("Invalid value for FirstTaskCategory, length must be less than 200.", new [] { "FirstTaskCategory" });
             }
 
             // FirstTaskCategory (string) minLength
             if (this.FirstTaskCategory != null && this.FirstTaskCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for FirstTaskCategory, length must be greater than 1.", new [] { "FirstTaskCategory" });
+                yield return new ValidationResult("Invalid value for FirstTaskCategory, length must be greater than 1.", new [] { "FirstTaskCategory" });
             }
 
             if (this.FirstTaskCategory != null) {
@@ -147,13 +153,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // SecondTaskCategory (string) maxLength
             if (this.SecondTaskCategory != null && this.SecondTaskCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondTaskCategory, length must be less than 200.", new [] { "SecondTaskCategory" });
+                yield return new ValidationResult("Invalid value for SecondTaskCategory, length must be less than 200.", new [] { "SecondTaskCategory" });
             }
 
             // SecondTaskCategory (string) minLength
             if (this.SecondTaskCategory != null && this.SecondTaskCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondTaskCategory, length must be greater than 1.", new [] { "SecondTaskCategory" });
+                yield return new ValidationResult("Invalid value for SecondTaskCategory, length must be greater than 1.", new [] { "SecondTaskCategory" });
             }
 
             if (this.SecondTaskCategory != null) {
@@ -168,13 +174,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 201.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {

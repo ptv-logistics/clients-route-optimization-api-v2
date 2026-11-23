@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="minimumBreakDuration">**Deprecated, instead use &#x60;minimumBreakDurations&#x60; by specifying a list containing only this minimum break duration.** Specifies the duration [s] of a break a driver has to take if they exceed the maximum driving duration..</param>
         /// <param name="minimumBreakDurations">Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum driving duration. The breaks must be taken in the order provided in this list but consecutive elements in this list may be combined into single breaks. For example, when specifying &#x60;[300, 900, 1200]&#x60;, the possible break configurations are &#x60;[300, 900, 1200]&#x60;, &#x60;[300 + 900 &#x3D; 1200, 1200]&#x60;, &#x60;[300, 900 + 1200 &#x3D; 2100]&#x60; and a single break &#x60;[300 + 900 + 1200 &#x3D; 2400]&#x60;..</param>
         /// <param name="initial">initial.</param>
-        public RouteOptimizationDrivingBreakSettings(int? maximumDrivingDuration = default(int?), int? minimumBreakDuration = default(int?), List<int?> minimumBreakDurations = default(List<int?>), RouteOptimizationInitialDrivingBreakSettings initial = default(RouteOptimizationInitialDrivingBreakSettings))
+        public RouteOptimizationDrivingBreakSettings(int? maximumDrivingDuration = default, int? minimumBreakDuration = default, List<int?> minimumBreakDurations = default, RouteOptimizationInitialDrivingBreakSettings initial = default)
         {
             // to ensure "maximumDrivingDuration" is required (not null)
             if (maximumDrivingDuration == null)
@@ -60,7 +60,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes how long [s] the driver may drive without taking a break of at least the specified duration.
         /// </summary>
         /// <value>Describes how long [s] the driver may drive without taking a break of at least the specified duration.</value>
-        /// <example>16200</example>
+        /*
+        <example>16200</example>
+        */
         [DataMember(Name = "maximumDrivingDuration", IsRequired = true, EmitDefaultValue = true)]
         public int? MaximumDrivingDuration { get; set; }
 
@@ -68,7 +70,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated, instead use &#x60;minimumBreakDurations&#x60; by specifying a list containing only this minimum break duration.** Specifies the duration [s] of a break a driver has to take if they exceed the maximum driving duration.
         /// </summary>
         /// <value>**Deprecated, instead use &#x60;minimumBreakDurations&#x60; by specifying a list containing only this minimum break duration.** Specifies the duration [s] of a break a driver has to take if they exceed the maximum driving duration.</value>
-        /// <example>2700</example>
+        /*
+        <example>2700</example>
+        */
         [DataMember(Name = "minimumBreakDuration", EmitDefaultValue = true)]
         [Obsolete]
         public int? MinimumBreakDuration { get; set; }
@@ -77,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum driving duration. The breaks must be taken in the order provided in this list but consecutive elements in this list may be combined into single breaks. For example, when specifying &#x60;[300, 900, 1200]&#x60;, the possible break configurations are &#x60;[300, 900, 1200]&#x60;, &#x60;[300 + 900 &#x3D; 1200, 1200]&#x60;, &#x60;[300, 900 + 1200 &#x3D; 2100]&#x60; and a single break &#x60;[300 + 900 + 1200 &#x3D; 2400]&#x60;.
         /// </summary>
         /// <value>Specifies the durations [s] of the breaks a driver has to take before exceeding the maximum driving duration. The breaks must be taken in the order provided in this list but consecutive elements in this list may be combined into single breaks. For example, when specifying &#x60;[300, 900, 1200]&#x60;, the possible break configurations are &#x60;[300, 900, 1200]&#x60;, &#x60;[300 + 900 &#x3D; 1200, 1200]&#x60;, &#x60;[300, 900 + 1200 &#x3D; 2100]&#x60; and a single break &#x60;[300 + 900 + 1200 &#x3D; 2400]&#x60;.</value>
-        /// <example>[900,1800]</example>
+        /*
+        <example>[900,1800]</example>
+        */
         [DataMember(Name = "minimumBreakDurations", EmitDefaultValue = false)]
         public List<int?> MinimumBreakDurations { get; set; }
 
@@ -117,18 +123,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // MaximumDrivingDuration (int?) minimum
             if (this.MaximumDrivingDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MaximumDrivingDuration, must be a value greater than or equal to 0.", new [] { "MaximumDrivingDuration" });
+                yield return new ValidationResult("Invalid value for MaximumDrivingDuration, must be a value greater than 0.", new [] { "MaximumDrivingDuration" });
             }
 
             // MinimumBreakDuration (int?) minimum
             if (this.MinimumBreakDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumBreakDuration, must be a value greater than or equal to 0.", new [] { "MinimumBreakDuration" });
+                yield return new ValidationResult("Invalid value for MinimumBreakDuration, must be a value greater than 0.", new [] { "MinimumBreakDuration" });
             }
 
             yield break;

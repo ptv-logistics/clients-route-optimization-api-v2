@@ -37,7 +37,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="totalRouteDuration">Indicates how much the resource&#39;s maximum total route duration affects route optimization potential. This is defined as the ratio of the resource&#39;s total route duration and the maximum total route duration of the resource. Omitted if no maximum total route duration constraint is defined on the resource..</param>
         /// <param name="vehicles">**Deprecated: use &#x60;routes&#x60; instead.** Indicates how much the resource&#39;s maximum number of vehicles affects route optimization potential. This is defined as the ratio of the number of vehicles assigned to the resource and the maximum vehicles constraint of the resource. Omitted if no maximum vehicles constraint is defined on the resource..</param>
         /// <param name="routes">Indicates how much the resource&#39;s maximum number of routes affects route optimization potential. This is defined as the ratio of the number of routes assigned to the resource and the &#x60;maximumRoutes&#x60; constraint of the resource. Omitted if no maximum routes constraint is defined on the resource..</param>
-        public RouteOptimizationResourceUtilization(double? totalRouteDuration = default(double?), double? vehicles = default(double?), double? routes = default(double?))
+        public RouteOptimizationResourceUtilization(double? totalRouteDuration = default, double? vehicles = default, double? routes = default)
         {
             this.TotalRouteDuration = totalRouteDuration;
             this.Vehicles = vehicles;
@@ -95,24 +95,24 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TotalRouteDuration (double?) minimum
             if (this.TotalRouteDuration < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalRouteDuration, must be a value greater than or equal to 0.", new [] { "TotalRouteDuration" });
+                yield return new ValidationResult("Invalid value for TotalRouteDuration, must be a value greater than or equal to 0.", new [] { "TotalRouteDuration" });
             }
 
             // Vehicles (double?) minimum
             if (this.Vehicles < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Vehicles, must be a value greater than or equal to 0.", new [] { "Vehicles" });
+                yield return new ValidationResult("Invalid value for Vehicles, must be a value greater than or equal to 0.", new [] { "Vehicles" });
             }
 
             // Routes (double?) minimum
             if (this.Routes < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Routes, must be a value greater than or equal to 0.", new [] { "Routes" });
+                yield return new ValidationResult("Invalid value for Routes, must be a value greater than or equal to 0.", new [] { "Routes" });
             }
 
             yield break;

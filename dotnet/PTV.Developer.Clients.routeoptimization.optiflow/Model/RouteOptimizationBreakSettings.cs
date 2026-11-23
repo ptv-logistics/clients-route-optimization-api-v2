@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="working">A list of restrictions that specify how long the driver may work without taking a break. All the time spent during a route is considered working time except for break time..</param>
         /// <param name="driving">A list of restrictions that specify how long the driver may drive without taking a break of at least the specified duration..</param>
-        public RouteOptimizationBreakSettings(List<RouteOptimizationWorkingBreakSettings> working = default(List<RouteOptimizationWorkingBreakSettings>), List<RouteOptimizationDrivingBreakSettings> driving = default(List<RouteOptimizationDrivingBreakSettings>))
+        public RouteOptimizationBreakSettings(List<RouteOptimizationWorkingBreakSettings> working = default, List<RouteOptimizationDrivingBreakSettings> driving = default)
         {
             this.Working = working;
             this.Driving = driving;
@@ -84,7 +84,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

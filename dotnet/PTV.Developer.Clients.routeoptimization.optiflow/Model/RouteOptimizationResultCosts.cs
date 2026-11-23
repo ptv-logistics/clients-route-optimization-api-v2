@@ -45,7 +45,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="depotLoads">The total depot load cost. Contributes to the total gross cost of the optimization result..</param>
         /// <param name="resources">The total resource cost. Contributes to the total gross cost of the optimization result..</param>
         /// <param name="orderSchedulingIncompatibilities">The total cost incurred by scheduled options, defined by order scheduling incompatibilities. Contributes to the total gross cost of the optimization result..</param>
-        public RouteOptimizationResultCosts(double? grossTotal = default(double?), double? netTotal = default(double?), double? routes = default(double?), double? outsourcing = default(double?), double? insourcing = default(double?), double? unusedVehicles = default(double?), double? unusedResources = default(double?), double? vehicleSlots = default(double?), double? depotLoads = default(double?), double? resources = default(double?), double? orderSchedulingIncompatibilities = default(double?))
+        public RouteOptimizationResultCosts(double? grossTotal = default, double? netTotal = default, double? routes = default, double? outsourcing = default, double? insourcing = default, double? unusedVehicles = default, double? unusedResources = default, double? vehicleSlots = default, double? depotLoads = default, double? resources = default, double? orderSchedulingIncompatibilities = default)
         {
             this.GrossTotal = grossTotal;
             this.NetTotal = netTotal;
@@ -64,7 +64,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total gross cost of the optimization result.
         /// </summary>
         /// <value>The total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "grossTotal", EmitDefaultValue = true)]
         public double? GrossTotal { get; set; }
 
@@ -72,7 +74,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total net cost of the optimization result expressed as the total gross cost minus the insourcing revenue.
         /// </summary>
         /// <value>The total net cost of the optimization result expressed as the total gross cost minus the insourcing revenue.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "netTotal", EmitDefaultValue = true)]
         public double? NetTotal { get; set; }
 
@@ -80,7 +84,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total route cost. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total route cost. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "routes", EmitDefaultValue = true)]
         public double? Routes { get; set; }
 
@@ -88,7 +94,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total outsourcing cost. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total outsourcing cost. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "outsourcing", EmitDefaultValue = true)]
         public double? Outsourcing { get; set; }
 
@@ -96,7 +104,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total insourcing revenue of the optimization result.
         /// </summary>
         /// <value>The total insourcing revenue of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "insourcing", EmitDefaultValue = true)]
         public double? Insourcing { get; set; }
 
@@ -104,7 +114,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total cost of unused vehicles. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total cost of unused vehicles. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "unusedVehicles", EmitDefaultValue = true)]
         public double? UnusedVehicles { get; set; }
 
@@ -112,7 +124,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total cost of unused resources. A resource is unused when the optimization does not assign it to any route, and its cost is defined by the resource&#39;s &#x60;unused&#x60; cost. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total cost of unused resources. A resource is unused when the optimization does not assign it to any route, and its cost is defined by the resource&#39;s &#x60;unused&#x60; cost. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "unusedResources", EmitDefaultValue = true)]
         public double? UnusedResources { get; set; }
 
@@ -120,7 +134,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost incurred by all vehicle slots used in the optimization result, as defined by the locations&#39; stop concurrency. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The cost incurred by all vehicle slots used in the optimization result, as defined by the locations&#39; stop concurrency. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "vehicleSlots", EmitDefaultValue = true)]
         public double? VehicleSlots { get; set; }
 
@@ -128,7 +144,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total depot load cost. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total depot load cost. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "depotLoads", EmitDefaultValue = true)]
         public double? DepotLoads { get; set; }
 
@@ -136,7 +154,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total resource cost. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total resource cost. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "resources", EmitDefaultValue = true)]
         public double? Resources { get; set; }
 
@@ -144,7 +164,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The total cost incurred by scheduled options, defined by order scheduling incompatibilities. Contributes to the total gross cost of the optimization result.
         /// </summary>
         /// <value>The total cost incurred by scheduled options, defined by order scheduling incompatibilities. Contributes to the total gross cost of the optimization result.</value>
-        /// <example>1234.5</example>
+        /*
+        <example>1234.5</example>
+        */
         [DataMember(Name = "orderSchedulingIncompatibilities", EmitDefaultValue = true)]
         public double? OrderSchedulingIncompatibilities { get; set; }
 
@@ -185,60 +207,60 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Routes (double?) minimum
             if (this.Routes < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Routes, must be a value greater than or equal to 0.", new [] { "Routes" });
+                yield return new ValidationResult("Invalid value for Routes, must be a value greater than or equal to 0.", new [] { "Routes" });
             }
 
             // Outsourcing (double?) minimum
             if (this.Outsourcing < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Outsourcing, must be a value greater than or equal to 0.", new [] { "Outsourcing" });
+                yield return new ValidationResult("Invalid value for Outsourcing, must be a value greater than or equal to 0.", new [] { "Outsourcing" });
             }
 
             // Insourcing (double?) minimum
             if (this.Insourcing < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Insourcing, must be a value greater than or equal to 0.", new [] { "Insourcing" });
+                yield return new ValidationResult("Invalid value for Insourcing, must be a value greater than or equal to 0.", new [] { "Insourcing" });
             }
 
             // UnusedVehicles (double?) minimum
             if (this.UnusedVehicles < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for UnusedVehicles, must be a value greater than or equal to 0.", new [] { "UnusedVehicles" });
+                yield return new ValidationResult("Invalid value for UnusedVehicles, must be a value greater than or equal to 0.", new [] { "UnusedVehicles" });
             }
 
             // UnusedResources (double?) minimum
             if (this.UnusedResources < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for UnusedResources, must be a value greater than or equal to 0.", new [] { "UnusedResources" });
+                yield return new ValidationResult("Invalid value for UnusedResources, must be a value greater than or equal to 0.", new [] { "UnusedResources" });
             }
 
             // VehicleSlots (double?) minimum
             if (this.VehicleSlots < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleSlots, must be a value greater than or equal to 0.", new [] { "VehicleSlots" });
+                yield return new ValidationResult("Invalid value for VehicleSlots, must be a value greater than or equal to 0.", new [] { "VehicleSlots" });
             }
 
             // DepotLoads (double?) minimum
             if (this.DepotLoads < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DepotLoads, must be a value greater than or equal to 0.", new [] { "DepotLoads" });
+                yield return new ValidationResult("Invalid value for DepotLoads, must be a value greater than or equal to 0.", new [] { "DepotLoads" });
             }
 
             // Resources (double?) minimum
             if (this.Resources < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Resources, must be a value greater than or equal to 0.", new [] { "Resources" });
+                yield return new ValidationResult("Invalid value for Resources, must be a value greater than or equal to 0.", new [] { "Resources" });
             }
 
             // OrderSchedulingIncompatibilities (double?) minimum
             if (this.OrderSchedulingIncompatibilities < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderSchedulingIncompatibilities, must be a value greater than or equal to 0.", new [] { "OrderSchedulingIncompatibilities" });
+                yield return new ValidationResult("Invalid value for OrderSchedulingIncompatibilities, must be a value greater than or equal to 0.", new [] { "OrderSchedulingIncompatibilities" });
             }
 
             yield break;

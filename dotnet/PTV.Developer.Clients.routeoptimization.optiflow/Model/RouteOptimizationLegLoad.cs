@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="dimension">Indicates the specific dimension of the load, such as its volume, weight, or size. (required).</param>
         /// <param name="absolute">Describes the sum of loads for all orders in the vehicle, for a given dimension. (required).</param>
         /// <param name="relative">Describes the relative load of the vehicle, for a given dimension. This is defined as the ratio of the absolute load and the maximum load of the vehicle. (required).</param>
-        public RouteOptimizationLegLoad(string dimension = default(string), double? absolute = default(double?), double? relative = default(double?))
+        public RouteOptimizationLegLoad(string dimension = default, double? absolute = default, double? relative = default)
         {
             // to ensure "dimension" is required (not null)
             if (dimension == null)
@@ -75,7 +75,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the sum of loads for all orders in the vehicle, for a given dimension.
         /// </summary>
         /// <value>Describes the sum of loads for all orders in the vehicle, for a given dimension.</value>
-        /// <example>3.001</example>
+        /*
+        <example>3.001</example>
+        */
         [DataMember(Name = "absolute", IsRequired = true, EmitDefaultValue = true)]
         public double? Absolute { get; set; }
 
@@ -83,7 +85,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Describes the relative load of the vehicle, for a given dimension. This is defined as the ratio of the absolute load and the maximum load of the vehicle.
         /// </summary>
         /// <value>Describes the relative load of the vehicle, for a given dimension. This is defined as the ratio of the absolute load and the maximum load of the vehicle.</value>
-        /// <example>0.001</example>
+        /*
+        <example>0.001</example>
+        */
         [DataMember(Name = "relative", IsRequired = true, EmitDefaultValue = true)]
         public double? Relative { get; set; }
 
@@ -116,18 +120,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Absolute (double?) minimum
             if (this.Absolute < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Absolute, must be a value greater than or equal to 0.", new [] { "Absolute" });
+                yield return new ValidationResult("Invalid value for Absolute, must be a value greater than or equal to 0.", new [] { "Absolute" });
             }
 
             // Relative (double?) minimum
             if (this.Relative < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Relative, must be a value greater than or equal to 0.", new [] { "Relative" });
+                yield return new ValidationResult("Invalid value for Relative, must be a value greater than or equal to 0.", new [] { "Relative" });
             }
 
             yield break;

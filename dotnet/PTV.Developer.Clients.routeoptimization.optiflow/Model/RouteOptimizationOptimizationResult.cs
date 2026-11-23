@@ -57,7 +57,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="unscheduledOrders">The list of unscheduled orders. This list is meant to provide insights into the reasons why an order remains unscheduled. The list may be empty or incomplete in the event the optimization did not have enough time to analyze the unscheduled orders..</param>
         /// <param name="error">error.</param>
         /// <param name="warnings">A list of warnings concerning the optimization..</param>
-        public RouteOptimizationOptimizationResult(Guid? id = default(Guid?), Guid? revisionId = default(Guid?), Guid? parentRevisionId = default(Guid?), RouteOptimizationOptimizationResultMetadata metadata = default(RouteOptimizationOptimizationResultMetadata), RouteOptimizationOptimizationStatus status = default(RouteOptimizationOptimizationStatus), List<RouteOptimizationRoute> routes = default(List<RouteOptimizationRoute>), List<RouteOptimizationViolation> violations = default(List<RouteOptimizationViolation>), List<RouteOptimizationAssignedResource> resources = default(List<RouteOptimizationAssignedResource>), RouteOptimizationMetrics metrics = default(RouteOptimizationMetrics), List<RouteOptimizationUnscheduledOrder> unscheduledOrders = default(List<RouteOptimizationUnscheduledOrder>), RouteOptimizationError error = default(RouteOptimizationError), List<RouteOptimizationWarning> warnings = default(List<RouteOptimizationWarning>))
+        public RouteOptimizationOptimizationResult(Guid? id = default, Guid? revisionId = default, Guid? parentRevisionId = default, RouteOptimizationOptimizationResultMetadata metadata = default, RouteOptimizationOptimizationStatus status = default, List<RouteOptimizationRoute> routes = default, List<RouteOptimizationViolation> violations = default, List<RouteOptimizationAssignedResource> resources = default, RouteOptimizationMetrics metrics = default, List<RouteOptimizationUnscheduledOrder> unscheduledOrders = default, RouteOptimizationError error = default, List<RouteOptimizationWarning> warnings = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -82,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the optimization.
         /// </summary>
         /// <value>The unique identifier of the optimization.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public Guid? Id { get; set; }
 
@@ -90,7 +92,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the revision this result belongs to.
         /// </summary>
         /// <value>The unique identifier of the revision this result belongs to.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "revisionId", EmitDefaultValue = true)]
         public Guid? RevisionId { get; set; }
 
@@ -98,7 +102,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The identifier of the revision this revision was derived from. Absent for the root revision of the optimization.
         /// </summary>
         /// <value>The identifier of the revision this revision was derived from. Absent for the root revision of the optimization.</value>
-        /// <example>5f0c3b6e-2a4d-4e8b-9c1f-7d2e8a9b4c61</example>
+        /*
+        <example>5f0c3b6e-2a4d-4e8b-9c1f-7d2e8a9b4c61</example>
+        */
         [DataMember(Name = "parentRevisionId", EmitDefaultValue = true)]
         public Guid? ParentRevisionId { get; set; }
 
@@ -193,7 +199,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

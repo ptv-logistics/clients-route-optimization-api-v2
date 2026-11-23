@@ -35,7 +35,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Initializes a new instance of the <see cref="RouteOptimizationDepotConstraints" /> class.
         /// </summary>
         /// <param name="maximumLoads">maximumLoads.</param>
-        public RouteOptimizationDepotConstraints(RouteOptimizationDepotMaximumLoads maximumLoads = default(RouteOptimizationDepotMaximumLoads))
+        public RouteOptimizationDepotConstraints(RouteOptimizationDepotMaximumLoads maximumLoads = default)
         {
             this.MaximumLoads = maximumLoads;
         }
@@ -73,7 +73,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

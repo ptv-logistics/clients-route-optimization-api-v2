@@ -46,7 +46,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="costs">costs.</param>
         /// <param name="categories">A list of categories the shared resource belongs to that can be used to describe constraints or rules. (required).</param>
         /// <param name="annotations">Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list..</param>
-        public RouteOptimizationResource(string id = default(string), int? minimumBufferDuration = 0, List<RouteOptimizationResourceAvailability> availabilities = default(List<RouteOptimizationResourceAvailability>), RouteOptimizationResourceConstraints constraints = default(RouteOptimizationResourceConstraints), RouteOptimizationResourceCosts costs = default(RouteOptimizationResourceCosts), List<string> categories = default(List<string>), List<RouteOptimizationAnnotation> annotations = default(List<RouteOptimizationAnnotation>))
+        public RouteOptimizationResource(string id = default, int? minimumBufferDuration = 0, List<RouteOptimizationResourceAvailability> availabilities = default, RouteOptimizationResourceConstraints constraints = default, RouteOptimizationResourceCosts costs = default, List<string> categories = default, List<RouteOptimizationAnnotation> annotations = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -72,7 +72,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the resource.
         /// </summary>
         /// <value>The unique identifier of the resource.</value>
-        /// <example>DRIVER-X</example>
+        /*
+        <example>DRIVER-X</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -80,7 +82,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// **Deprecated: use &#x60;minimumDuration&#x60; in the &#x60;transition&#x60; of the resource&#39;s constraints instead.** The minimum duration [s] that must be scheduled between the end of one route and the start of another route using this resource. This allows for transition time, cleaning, or preparation between uses.
         /// </summary>
         /// <value>**Deprecated: use &#x60;minimumDuration&#x60; in the &#x60;transition&#x60; of the resource&#39;s constraints instead.** The minimum duration [s] that must be scheduled between the end of one route and the start of another route using this resource. This allows for transition time, cleaning, or preparation between uses.</value>
-        /// <example>3600</example>
+        /*
+        <example>3600</example>
+        */
         [DataMember(Name = "minimumBufferDuration", EmitDefaultValue = true)]
         [Obsolete]
         public int? MinimumBufferDuration { get; set; }
@@ -115,7 +119,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.
         /// </summary>
         /// <value>Your own data attached to this object, such as a customer number, a purchase order or a note for the driver. The optimization ignores annotations and returns them unchanged when you retrieve the request. Each key may appear only once in the list.</value>
-        /// <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        /*
+        <example>[{&quot;key&quot;:&quot;customerNumber&quot;,&quot;value&quot;:&quot;C-10442&quot;},{&quot;key&quot;:&quot;purchaseOrder&quot;,&quot;value&quot;:&quot;PO-2026-0042&quot;},{&quot;key&quot;:&quot;driverNote&quot;,&quot;value&quot;:&quot;Ring twice, side entrance.&quot;}]</example>
+        */
         [DataMember(Name = "annotations", EmitDefaultValue = false)]
         public List<RouteOptimizationAnnotation> Annotations { get; set; }
 
@@ -152,18 +158,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -178,7 +184,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // MinimumBufferDuration (int?) minimum
             if (this.MinimumBufferDuration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinimumBufferDuration, must be a value greater than or equal to 0.", new [] { "MinimumBufferDuration" });
+                yield return new ValidationResult("Invalid value for MinimumBufferDuration, must be a value greater than or equal to 0.", new [] { "MinimumBufferDuration" });
             }
 
             yield break;

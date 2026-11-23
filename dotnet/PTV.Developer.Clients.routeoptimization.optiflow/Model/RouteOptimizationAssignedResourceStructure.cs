@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="id">The unique identifier of the assigned resource. (required).</param>
         /// <param name="index">The position that the resource holds in the list of resources..</param>
         /// <param name="availabilityId">The unique identifier of the assigned resource&#39;s availability. Must be present if the resource has availabilities defined..</param>
-        public RouteOptimizationAssignedResourceStructure(string id = default(string), int? index = default(int?), string availabilityId = default(string))
+        public RouteOptimizationAssignedResourceStructure(string id = default, int? index = default, string availabilityId = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -104,18 +104,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be less than 200.", new [] { "Id" });
             }
 
             // Id (string) minLength
             if (this.Id != null && this.Id.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
+                yield return new ValidationResult("Invalid value for Id, length must be greater than 1.", new [] { "Id" });
             }
 
             if (this.Id != null) {
@@ -130,19 +130,19 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Index (int?) minimum
             if (this.Index < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
             }
 
             // AvailabilityId (string) maxLength
             if (this.AvailabilityId != null && this.AvailabilityId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AvailabilityId, length must be less than 200.", new [] { "AvailabilityId" });
+                yield return new ValidationResult("Invalid value for AvailabilityId, length must be less than 200.", new [] { "AvailabilityId" });
             }
 
             // AvailabilityId (string) minLength
             if (this.AvailabilityId != null && this.AvailabilityId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AvailabilityId, length must be greater than 1.", new [] { "AvailabilityId" });
+                yield return new ValidationResult("Invalid value for AvailabilityId, length must be greater than 1.", new [] { "AvailabilityId" });
             }
 
             if (this.AvailabilityId != null) {

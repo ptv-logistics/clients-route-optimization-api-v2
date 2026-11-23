@@ -36,7 +36,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="maximumLoads">A list of load dimensions that describe the capacity of the vehicle. For each dimension specified in this list, the sum of the values of the orders loaded in the vehicle must be lower than or equal to the value of the vehicle. For unspecified dimensions, the load of the vehicle is assumed to be unconstrained for this dimension..</param>
         /// <param name="route">route.</param>
-        public RouteOptimizationVehicleConstraints(List<RouteOptimizationLoad> maximumLoads = default(List<RouteOptimizationLoad>), RouteOptimizationRouteConstraints route = default(RouteOptimizationRouteConstraints))
+        public RouteOptimizationVehicleConstraints(List<RouteOptimizationLoad> maximumLoads = default, RouteOptimizationRouteConstraints route = default)
         {
             this.MaximumLoads = maximumLoads;
             this.Route = route;
@@ -83,7 +83,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

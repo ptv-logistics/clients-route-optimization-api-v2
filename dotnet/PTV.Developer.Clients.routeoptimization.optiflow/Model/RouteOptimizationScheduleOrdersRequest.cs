@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="tasks">The tasks to schedule, exactly one for each order that should be scheduled. (required).</param>
         /// <param name="positions">The positions to consider when scheduling the requested tasks. Each position is considered for every requested task, and each requested task is scheduled at one of the provided positions. When omitted, any position is allowed. A position must provide at least one of &#x60;vehicleId&#x60;, &#x60;after&#x60; or &#x60;before&#x60;, and may combine them. * &#x60;after&#x60; - The requested task must be scheduled on the same route as the referenced task and later than it, but not necessarily immediately after it. * &#x60;before&#x60; - The requested task must be scheduled on the same route as the referenced task and earlier than it, but not necessarily immediately before it.  The tasks referenced by &#x60;after&#x60; and &#x60;before&#x60; must already be scheduled in the current result of the optimization. When both are provided they must reference tasks on the same route, with the &#x60;after&#x60; task preceding the &#x60;before&#x60; task, so the requested task is scheduled between them..</param>
         /// <param name="grouping">The grouping constraints that all requested tasks must satisfy. * &#x60;SAME_ROUTE&#x60; - All requested tasks must be scheduled on the same route. * &#x60;CONSECUTIVE&#x60; - Requested tasks that are scheduled on the same route must be scheduled consecutively. The remaining tasks of their orders may be scheduled anywhere..</param>
-        public RouteOptimizationScheduleOrdersRequest(RouteOptimizationScheduleOrdersSettings settings = default(RouteOptimizationScheduleOrdersSettings), List<RouteOptimizationScheduleOrdersTask> tasks = default(List<RouteOptimizationScheduleOrdersTask>), List<RouteOptimizationScheduleOrdersPosition> positions = default(List<RouteOptimizationScheduleOrdersPosition>), List<RouteOptimizationScheduleOrdersGrouping> grouping = default(List<RouteOptimizationScheduleOrdersGrouping>))
+        public RouteOptimizationScheduleOrdersRequest(RouteOptimizationScheduleOrdersSettings settings = default, List<RouteOptimizationScheduleOrdersTask> tasks = default, List<RouteOptimizationScheduleOrdersPosition> positions = default, List<RouteOptimizationScheduleOrdersGrouping> grouping = default)
         {
             // to ensure "tasks" is required (not null)
             if (tasks == null)
@@ -113,7 +113,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

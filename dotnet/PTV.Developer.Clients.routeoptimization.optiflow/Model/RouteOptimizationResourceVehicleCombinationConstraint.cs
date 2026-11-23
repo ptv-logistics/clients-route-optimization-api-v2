@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="resourceCategory">The constraint applies only to resources whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches resources that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches resources that **do not** have that category. If no resource matches this condition, the constraint is ignored. (required).</param>
         /// <param name="vehicleCategory">The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored. (required).</param>
         /// <param name="violationCost">The cost incurred when a resource-vehicle combination does not meet this constraint. When omitted, all resource-vehicle combinations must satisfy this constraint..</param>
-        public RouteOptimizationResourceVehicleCombinationConstraint(RouteOptimizationResourceVehicleCombinationConstraintType type = default(RouteOptimizationResourceVehicleCombinationConstraintType), string resourceCategory = default(string), string vehicleCategory = default(string), double? violationCost = default(double?))
+        public RouteOptimizationResourceVehicleCombinationConstraint(RouteOptimizationResourceVehicleCombinationConstraintType type = default, string resourceCategory = default, string vehicleCategory = default, double? violationCost = default)
         {
             this.Type = type;
             // to ensure "resourceCategory" is required (not null)
@@ -71,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to resources whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches resources that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches resources that **do not** have that category. If no resource matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to resources whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches resources that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches resources that **do not** have that category. If no resource matches this condition, the constraint is ignored.</value>
-        /// <example>DRIVER</example>
+        /*
+        <example>DRIVER</example>
+        */
         [DataMember(Name = "resourceCategory", IsRequired = true, EmitDefaultValue = true)]
         public string ResourceCategory { get; set; }
 
@@ -79,7 +81,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.
         /// </summary>
         /// <value>The constraint applies only to vehicles whose categories match this condition. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches vehicles that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches vehicles that **do not** have that category. If no vehicle matches this condition, the constraint is ignored.</value>
-        /// <example>TRUCK</example>
+        /*
+        <example>TRUCK</example>
+        */
         [DataMember(Name = "vehicleCategory", IsRequired = true, EmitDefaultValue = true)]
         public string VehicleCategory { get; set; }
 
@@ -87,7 +91,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost incurred when a resource-vehicle combination does not meet this constraint. When omitted, all resource-vehicle combinations must satisfy this constraint.
         /// </summary>
         /// <value>The cost incurred when a resource-vehicle combination does not meet this constraint. When omitted, all resource-vehicle combinations must satisfy this constraint.</value>
-        /// <example>12.5</example>
+        /*
+        <example>12.5</example>
+        */
         [DataMember(Name = "violationCost", EmitDefaultValue = true)]
         public double? ViolationCost { get; set; }
 
@@ -121,18 +127,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // ResourceCategory (string) maxLength
             if (this.ResourceCategory != null && this.ResourceCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ResourceCategory, length must be less than 200.", new [] { "ResourceCategory" });
+                yield return new ValidationResult("Invalid value for ResourceCategory, length must be less than 200.", new [] { "ResourceCategory" });
             }
 
             // ResourceCategory (string) minLength
             if (this.ResourceCategory != null && this.ResourceCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ResourceCategory, length must be greater than 1.", new [] { "ResourceCategory" });
+                yield return new ValidationResult("Invalid value for ResourceCategory, length must be greater than 1.", new [] { "ResourceCategory" });
             }
 
             if (this.ResourceCategory != null) {
@@ -147,13 +153,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // VehicleCategory (string) maxLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be less than 200.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be less than 200.", new [] { "VehicleCategory" });
             }
 
             // VehicleCategory (string) minLength
             if (this.VehicleCategory != null && this.VehicleCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
+                yield return new ValidationResult("Invalid value for VehicleCategory, length must be greater than 1.", new [] { "VehicleCategory" });
             }
 
             if (this.VehicleCategory != null) {
@@ -168,7 +174,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // ViolationCost (double?) minimum
             if (this.ViolationCost < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ViolationCost, must be a value greater than or equal to 0.", new [] { "ViolationCost" });
+                yield return new ValidationResult("Invalid value for ViolationCost, must be a value greater than 0.", new [] { "ViolationCost" });
             }
 
             yield break;

@@ -49,7 +49,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="status">status (required).</param>
         /// <param name="options">The distinct ways of scheduling the requested orders that were found. While the request is running, this list may be empty or incomplete..</param>
         /// <param name="error">error.</param>
-        public RouteOptimizationScheduleOrdersResult(Guid? id = default(Guid?), RouteOptimizationScheduleOrdersStatus status = default(RouteOptimizationScheduleOrdersStatus), List<RouteOptimizationScheduleOrdersOption> options = default(List<RouteOptimizationScheduleOrdersOption>), RouteOptimizationError error = default(RouteOptimizationError))
+        public RouteOptimizationScheduleOrdersResult(Guid? id = default, RouteOptimizationScheduleOrdersStatus status = default, List<RouteOptimizationScheduleOrdersOption> options = default, RouteOptimizationError error = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -66,7 +66,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the schedule-orders request.
         /// </summary>
         /// <value>The unique identifier of the schedule-orders request.</value>
-        /// <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        /*
+        <example>acde070d-8c4c-4f0d-9d8a-162843c10333</example>
+        */
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public Guid? Id { get; set; }
 
@@ -113,7 +115,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

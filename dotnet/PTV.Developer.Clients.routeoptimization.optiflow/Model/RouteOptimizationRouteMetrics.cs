@@ -42,7 +42,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="duration">The duration [s] of the route from start to end..</param>
         /// <param name="durations">durations.</param>
         /// <param name="vehicleUtilization">vehicleUtilization.</param>
-        public RouteOptimizationRouteMetrics(int? numberOfStops = default(int?), int? numberOfOrders = default(int?), double? cost = default(double?), RouteOptimizationRouteCosts costs = default(RouteOptimizationRouteCosts), int? distance = default(int?), int? duration = default(int?), RouteOptimizationRouteDurations durations = default(RouteOptimizationRouteDurations), RouteOptimizationVehicleUtilization vehicleUtilization = default(RouteOptimizationVehicleUtilization))
+        public RouteOptimizationRouteMetrics(int? numberOfStops = default, int? numberOfOrders = default, double? cost = default, RouteOptimizationRouteCosts costs = default, int? distance = default, int? duration = default, RouteOptimizationRouteDurations durations = default, RouteOptimizationVehicleUtilization vehicleUtilization = default)
         {
             this.NumberOfStops = numberOfStops;
             this.NumberOfOrders = numberOfOrders;
@@ -58,7 +58,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of stops in the route. A stop is a visit at a location where one or more tasks are executed.
         /// </summary>
         /// <value>The number of stops in the route. A stop is a visit at a location where one or more tasks are executed.</value>
-        /// <example>8</example>
+        /*
+        <example>8</example>
+        */
         [DataMember(Name = "numberOfStops", EmitDefaultValue = true)]
         public int? NumberOfStops { get; set; }
 
@@ -66,7 +68,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The number of orders scheduled on the route.
         /// </summary>
         /// <value>The number of orders scheduled on the route.</value>
-        /// <example>8</example>
+        /*
+        <example>8</example>
+        */
         [DataMember(Name = "numberOfOrders", EmitDefaultValue = true)]
         public int? NumberOfOrders { get; set; }
 
@@ -74,7 +78,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost of the route. This includes the cost per hour, cost per kilometer and fixed cost of the vehicle.
         /// </summary>
         /// <value>The cost of the route. This includes the cost per hour, cost per kilometer and fixed cost of the vehicle.</value>
-        /// <example>235.23</example>
+        /*
+        <example>235.23</example>
+        */
         [DataMember(Name = "cost", EmitDefaultValue = true)]
         [Obsolete]
         public double? Cost { get; set; }
@@ -89,7 +95,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The distance [m] travelled on the route.
         /// </summary>
         /// <value>The distance [m] travelled on the route.</value>
-        /// <example>123456</example>
+        /*
+        <example>123456</example>
+        */
         [DataMember(Name = "distance", EmitDefaultValue = true)]
         public int? Distance { get; set; }
 
@@ -97,7 +105,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The duration [s] of the route from start to end.
         /// </summary>
         /// <value>The duration [s] of the route from start to end.</value>
-        /// <example>25973</example>
+        /*
+        <example>25973</example>
+        */
         [DataMember(Name = "duration", EmitDefaultValue = true)]
         [Obsolete]
         public int? Duration { get; set; }
@@ -148,30 +158,30 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // NumberOfStops (int?) minimum
             if (this.NumberOfStops < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfStops, must be a value greater than or equal to 0.", new [] { "NumberOfStops" });
+                yield return new ValidationResult("Invalid value for NumberOfStops, must be a value greater than or equal to 0.", new [] { "NumberOfStops" });
             }
 
             // NumberOfOrders (int?) minimum
             if (this.NumberOfOrders < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NumberOfOrders, must be a value greater than or equal to 0.", new [] { "NumberOfOrders" });
+                yield return new ValidationResult("Invalid value for NumberOfOrders, must be a value greater than or equal to 0.", new [] { "NumberOfOrders" });
             }
 
             // Distance (int?) minimum
             if (this.Distance < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
+                yield return new ValidationResult("Invalid value for Distance, must be a value greater than or equal to 0.", new [] { "Distance" });
             }
 
             // Duration (int?) minimum
             if (this.Duration < (int?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
+                yield return new ValidationResult("Invalid value for Duration, must be a value greater than or equal to 0.", new [] { "Duration" });
             }
 
             yield break;

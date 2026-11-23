@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="key">The key of the annotation. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges). (required).</param>
         /// <param name="value">The value of the annotation. May be empty. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges). (required).</param>
-        public RouteOptimizationAnnotation(string key = default(string), string value = default(string))
+        public RouteOptimizationAnnotation(string key = default, string value = default)
         {
             // to ensure "key" is required (not null)
             if (key == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The key of the annotation. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges).
         /// </summary>
         /// <value>The key of the annotation. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges).</value>
-        /// <example>customerReference</example>
+        /*
+        <example>customerReference</example>
+        */
         [DataMember(Name = "key", IsRequired = true, EmitDefaultValue = true)]
         public string Key { get; set; }
 
@@ -69,7 +71,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The value of the annotation. May be empty. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges).
         /// </summary>
         /// <value>The value of the annotation. May be empty. Allows printable ASCII characters and most Unicode characters (excluding control characters and certain reserved ranges).</value>
-        /// <example>PO-2026-0042</example>
+        /*
+        <example>PO-2026-0042</example>
+        */
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public string Value { get; set; }
 
@@ -101,18 +105,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Key (string) maxLength
             if (this.Key != null && this.Key.Length > 100)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Key, length must be less than 100.", new [] { "Key" });
+                yield return new ValidationResult("Invalid value for Key, length must be less than 100.", new [] { "Key" });
             }
 
             // Key (string) minLength
             if (this.Key != null && this.Key.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Key, length must be greater than 1.", new [] { "Key" });
+                yield return new ValidationResult("Invalid value for Key, length must be greater than 1.", new [] { "Key" });
             }
 
             if (this.Key != null) {
@@ -127,13 +131,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // Value (string) maxLength
             if (this.Value != null && this.Value.Length > 100)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, length must be less than 100.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, length must be less than 100.", new [] { "Value" });
             }
 
             // Value (string) minLength
             if (this.Value != null && this.Value.Length < 0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Value, length must be greater than 0.", new [] { "Value" });
+                yield return new ValidationResult("Invalid value for Value, length must be greater than 0.", new [] { "Value" });
             }
 
             if (this.Value != null) {

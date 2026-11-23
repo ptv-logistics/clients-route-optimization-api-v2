@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="vehicleId">The unique identifier of the vehicle whose route should be reconstructed with this policy. Only a single policy can be provided for each vehicle. (required).</param>
         /// <param name="reconstructionPolicy">reconstructionPolicy (required).</param>
-        public RouteOptimizationRouteReconstructionStructure(string vehicleId = default(string), RouteOptimizationRouteReconstructionPolicy reconstructionPolicy = default(RouteOptimizationRouteReconstructionPolicy))
+        public RouteOptimizationRouteReconstructionStructure(string vehicleId = default, RouteOptimizationRouteReconstructionPolicy reconstructionPolicy = default)
         {
             // to ensure "vehicleId" is required (not null)
             if (vehicleId == null)
@@ -61,7 +61,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The unique identifier of the vehicle whose route should be reconstructed with this policy. Only a single policy can be provided for each vehicle.
         /// </summary>
         /// <value>The unique identifier of the vehicle whose route should be reconstructed with this policy. Only a single policy can be provided for each vehicle.</value>
-        /// <example>VEHICLE-123</example>
+        /*
+        <example>VEHICLE-123</example>
+        */
         [DataMember(Name = "vehicleId", IsRequired = true, EmitDefaultValue = true)]
         public string VehicleId { get; set; }
 
@@ -99,18 +101,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // VehicleId (string) maxLength
             if (this.VehicleId != null && this.VehicleId.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be less than 200.", new [] { "VehicleId" });
             }
 
             // VehicleId (string) minLength
             if (this.VehicleId != null && this.VehicleId.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
+                yield return new ValidationResult("Invalid value for VehicleId, length must be greater than 1.", new [] { "VehicleId" });
             }
 
             if (this.VehicleId != null) {

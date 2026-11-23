@@ -39,7 +39,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult ChangeOptimizationRequest(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult ChangeOptimizationRequest(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -54,7 +54,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> ChangeOptimizationRequestWithHttpInfo(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> ChangeOptimizationRequestWithHttpInfo(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -68,7 +68,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult ContinueOptimization(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult ContinueOptimization(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -83,7 +83,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> ContinueOptimizationWithHttpInfo(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> ContinueOptimizationWithHttpInfo(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -141,7 +141,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationRequest</returns>
-        RouteOptimizationOptimizationRequest GetOptimizationRequest(Guid? id, string? routes = default(string?), int operationIndex = 0);
+        RouteOptimizationOptimizationRequest GetOptimizationRequest(Guid? id, string? routes = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -154,7 +154,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationRequest</returns>
-        ApiResponse<RouteOptimizationOptimizationRequest> GetOptimizationRequestWithHttpInfo(Guid? id, string? routes = default(string?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationRequest> GetOptimizationRequestWithHttpInfo(Guid? id, string? routes = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -166,7 +166,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult GetOptimizationResult(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult GetOptimizationResult(Guid? id, int? longPollingDuration = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -179,12 +179,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> GetOptimizationResultWithHttpInfo(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> GetOptimizationResultWithHttpInfo(Guid? id, int? longPollingDuration = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -192,13 +192,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationRequest</returns>
-        RouteOptimizationOptimizationRequest GetRevisionRequest(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0);
+        RouteOptimizationOptimizationRequest GetRevisionRequest(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -206,12 +206,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationRequest</returns>
-        ApiResponse<RouteOptimizationOptimizationRequest> GetRevisionRequestWithHttpInfo(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationRequest> GetRevisionRequestWithHttpInfo(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -219,13 +219,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult GetRevisionResult(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult GetRevisionResult(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -233,7 +233,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> GetRevisionResultWithHttpInfo(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> GetRevisionResultWithHttpInfo(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -246,7 +246,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationScheduleOrdersResult</returns>
-        RouteOptimizationScheduleOrdersResult GetScheduleOrdersResult(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0);
+        RouteOptimizationScheduleOrdersResult GetScheduleOrdersResult(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -260,7 +260,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationScheduleOrdersResult</returns>
-        ApiResponse<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultWithHttpInfo(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultWithHttpInfo(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -280,7 +280,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="optimizationIds">Filter optimizations having any of these ids. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationSummaries</returns>
-        RouteOptimizationOptimizationSummaries ListOptimizations(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0);
+        RouteOptimizationOptimizationSummaries ListOptimizations(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -301,7 +301,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="optimizationIds">Filter optimizations having any of these ids. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationSummaries</returns>
-        ApiResponse<RouteOptimizationOptimizationSummaries> ListOptimizationsWithHttpInfo(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationSummaries> ListOptimizationsWithHttpInfo(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -317,7 +317,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="revisionIds">Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationRevisionSummaries</returns>
-        RouteOptimizationRevisionSummaries ListRevisions(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0);
+        RouteOptimizationRevisionSummaries ListRevisions(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -334,7 +334,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="revisionIds">Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationRevisionSummaries</returns>
-        ApiResponse<RouteOptimizationRevisionSummaries> ListRevisionsWithHttpInfo(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationRevisionSummaries> ListRevisionsWithHttpInfo(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -348,7 +348,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationScheduleOrdersResult</returns>
-        RouteOptimizationScheduleOrdersResult ScheduleOrders(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        RouteOptimizationScheduleOrdersResult ScheduleOrders(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -363,7 +363,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationScheduleOrdersResult</returns>
-        ApiResponse<RouteOptimizationScheduleOrdersResult> ScheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationScheduleOrdersResult> ScheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -377,7 +377,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult SetCurrentRevision(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult SetCurrentRevision(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -392,7 +392,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> SetCurrentRevisionWithHttpInfo(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> SetCurrentRevisionWithHttpInfo(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -452,7 +452,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        RouteOptimizationOptimizationResult UnscheduleOrders(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        RouteOptimizationOptimizationResult UnscheduleOrders(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -467,7 +467,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        ApiResponse<RouteOptimizationOptimizationResult> UnscheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0);
+        ApiResponse<RouteOptimizationOptimizationResult> UnscheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -516,7 +516,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ChangeOptimizationRequestAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ChangeOptimizationRequestAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -532,7 +532,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> ChangeOptimizationRequestWithHttpInfoAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> ChangeOptimizationRequestWithHttpInfoAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -547,7 +547,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ContinueOptimizationAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ContinueOptimizationAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -563,7 +563,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> ContinueOptimizationWithHttpInfoAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> ContinueOptimizationWithHttpInfoAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -575,7 +575,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task DeleteOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -588,7 +588,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -600,7 +600,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationProgress</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationProgress> GetOptimizationProgressAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationProgress> GetOptimizationProgressAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -613,7 +613,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationProgress)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationProgress>> GetOptimizationProgressWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationProgress>> GetOptimizationProgressWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -626,7 +626,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationRequest</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetOptimizationRequestAsync(Guid? id, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetOptimizationRequestAsync(Guid? id, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -640,7 +640,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationRequest>> GetOptimizationRequestWithHttpInfoAsync(Guid? id, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationRequest>> GetOptimizationRequestWithHttpInfoAsync(Guid? id, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -653,7 +653,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetOptimizationResultAsync(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetOptimizationResultAsync(Guid? id, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -667,12 +667,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> GetOptimizationResultWithHttpInfoAsync(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> GetOptimizationResultWithHttpInfoAsync(Guid? id, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -681,13 +681,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationRequest</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetRevisionRequestAsync(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetRevisionRequestAsync(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -696,12 +696,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationRequest>> GetRevisionRequestWithHttpInfoAsync(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationRequest>> GetRevisionRequestWithHttpInfoAsync(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -710,13 +710,13 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetRevisionResultAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetRevisionResultAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        /// **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </remarks>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -725,7 +725,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> GetRevisionResultWithHttpInfoAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> GetRevisionResultWithHttpInfoAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -739,7 +739,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationScheduleOrdersResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -754,7 +754,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationScheduleOrdersResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationScheduleOrdersResult>> GetScheduleOrdersResultWithHttpInfoAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationScheduleOrdersResult>> GetScheduleOrdersResultWithHttpInfoAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -775,7 +775,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationSummaries</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationSummaries> ListOptimizationsAsync(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationSummaries> ListOptimizationsAsync(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -797,7 +797,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationSummaries)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationSummaries>> ListOptimizationsWithHttpInfoAsync(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationSummaries>> ListOptimizationsWithHttpInfoAsync(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -814,7 +814,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationRevisionSummaries</returns>
-        System.Threading.Tasks.Task<RouteOptimizationRevisionSummaries> ListRevisionsAsync(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationRevisionSummaries> ListRevisionsAsync(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -832,7 +832,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationRevisionSummaries)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationRevisionSummaries>> ListRevisionsWithHttpInfoAsync(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationRevisionSummaries>> ListRevisionsWithHttpInfoAsync(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -847,7 +847,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationScheduleOrdersResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> ScheduleOrdersAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> ScheduleOrdersAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -863,7 +863,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationScheduleOrdersResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationScheduleOrdersResult>> ScheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationScheduleOrdersResult>> ScheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -878,7 +878,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> SetCurrentRevisionAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> SetCurrentRevisionAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -894,7 +894,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> SetCurrentRevisionWithHttpInfoAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> SetCurrentRevisionWithHttpInfoAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -906,7 +906,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationIdentifier</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationIdentifier> StartOptimizationAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationIdentifier> StartOptimizationAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -919,7 +919,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationIdentifier)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationIdentifier>> StartOptimizationWithHttpInfoAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationIdentifier>> StartOptimizationWithHttpInfoAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -931,7 +931,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task StopOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task StopOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -944,7 +944,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> StopOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> StopOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -959,7 +959,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> UnscheduleOrdersAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> UnscheduleOrdersAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -975,7 +975,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> UnscheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<RouteOptimizationOptimizationResult>> UnscheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -988,7 +988,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task UpdateOptimizationMetadataAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task UpdateOptimizationMetadataAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -1002,7 +1002,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> UpdateOptimizationMetadataWithHttpInfoAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> UpdateOptimizationMetadataWithHttpInfoAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1133,7 +1133,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult ChangeOptimizationRequest(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult ChangeOptimizationRequest(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = ChangeOptimizationRequestWithHttpInfo(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
             return localVarResponse.Data;
@@ -1149,7 +1149,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the request of the optimization is only changed if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the request is changed for the result the change was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> ChangeOptimizationRequestWithHttpInfo(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> ChangeOptimizationRequestWithHttpInfo(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1175,6 +1175,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -1231,7 +1232,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ChangeOptimizationRequestAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ChangeOptimizationRequestAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await ChangeOptimizationRequestWithHttpInfoAsync(id, routeOptimizationChangedOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1248,7 +1249,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> ChangeOptimizationRequestWithHttpInfoAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> ChangeOptimizationRequestWithHttpInfoAsync(Guid? id, RouteOptimizationChangedOptimizationRequest routeOptimizationChangedOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1331,7 +1332,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult ContinueOptimization(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult ContinueOptimization(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = ContinueOptimizationWithHttpInfo(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId);
             return localVarResponse.Data;
@@ -1347,7 +1348,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the optimization is only continued if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the optimization is continued from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> ContinueOptimizationWithHttpInfo(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> ContinueOptimizationWithHttpInfo(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1373,6 +1374,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -1429,7 +1431,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ContinueOptimizationAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> ContinueOptimizationAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await ContinueOptimizationWithHttpInfoAsync(id, routeOptimizationContinueOptimizationRequest, longPollingDuration, expectedCurrentRevisionId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1446,7 +1448,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> ContinueOptimizationWithHttpInfoAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> ContinueOptimizationWithHttpInfoAsync(Guid? id, RouteOptimizationContinueOptimizationRequest routeOptimizationContinueOptimizationRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1557,6 +1559,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -1601,7 +1604,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task DeleteOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task DeleteOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await DeleteOptimizationWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -1614,7 +1617,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> DeleteOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> DeleteOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1710,6 +1713,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -1754,7 +1758,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationProgress</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationProgress> GetOptimizationProgressAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationProgress> GetOptimizationProgressAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationProgress> localVarResponse = await GetOptimizationProgressWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1768,7 +1772,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationProgress)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationProgress>> GetOptimizationProgressWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationProgress>> GetOptimizationProgressWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1833,7 +1837,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationRequest</returns>
-        public RouteOptimizationOptimizationRequest GetOptimizationRequest(Guid? id, string? routes = default(string?), int operationIndex = 0)
+        public RouteOptimizationOptimizationRequest GetOptimizationRequest(Guid? id, string? routes = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = GetOptimizationRequestWithHttpInfo(id, routes);
             return localVarResponse.Data;
@@ -1847,7 +1851,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the optimization request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the current result are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationRequest</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> GetOptimizationRequestWithHttpInfo(Guid? id, string? routes = default(string?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> GetOptimizationRequestWithHttpInfo(Guid? id, string? routes = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1866,6 +1870,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -1915,7 +1920,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationRequest</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetOptimizationRequestAsync(Guid? id, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetOptimizationRequestAsync(Guid? id, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = await GetOptimizationRequestWithHttpInfoAsync(id, routes, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1930,7 +1935,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationRequest)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest>> GetOptimizationRequestWithHttpInfoAsync(Guid? id, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest>> GetOptimizationRequestWithHttpInfoAsync(Guid? id, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -1999,7 +2004,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult GetOptimizationResult(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult GetOptimizationResult(Guid? id, int? longPollingDuration = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = GetOptimizationResultWithHttpInfo(id, longPollingDuration);
             return localVarResponse.Data;
@@ -2013,7 +2018,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the optimization finishes or new intermediate results become available. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> GetOptimizationResultWithHttpInfo(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> GetOptimizationResultWithHttpInfo(Guid? id, int? longPollingDuration = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2032,6 +2037,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -2081,7 +2087,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetOptimizationResultAsync(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetOptimizationResultAsync(Guid? id, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await GetOptimizationResultWithHttpInfoAsync(id, longPollingDuration, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2096,7 +2102,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> GetOptimizationResultWithHttpInfoAsync(Guid? id, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> GetOptimizationResultWithHttpInfoAsync(Guid? id, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2158,7 +2164,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         }
 
         /// <summary>
-        ///  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2166,14 +2172,14 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationRequest</returns>
-        public RouteOptimizationOptimizationRequest GetRevisionRequest(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0)
+        public RouteOptimizationOptimizationRequest GetRevisionRequest(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = GetRevisionRequestWithHttpInfo(id, revisionId, routes);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        ///  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2181,7 +2187,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="routes">Describes which routes need to be returned in the revision request. * &#x60;ORIGINAL&#x60; - The routes from the original request are returned. * &#x60;FROM_RESULT&#x60; - The routes from the result of the revision are converted to the correct format and returned as part of the request. This is useful to continue optimizing the result. (optional, default to ORIGINAL)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationRequest</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> GetRevisionRequestWithHttpInfo(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> GetRevisionRequestWithHttpInfo(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2206,6 +2212,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -2248,7 +2255,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         }
 
         /// <summary>
-        ///  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2257,14 +2264,14 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationRequest</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetRevisionRequestAsync(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationRequest> GetRevisionRequestAsync(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest> localVarResponse = await GetRevisionRequestWithHttpInfoAsync(id, revisionId, routes, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        ///  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the request of the given revision of the optimization, optionally with routes from the result of the revision included to easily start an optimization from its state. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2273,7 +2280,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationRequest)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest>> GetRevisionRequestWithHttpInfoAsync(Guid? id, Guid? revisionId, string? routes = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationRequest>> GetRevisionRequestWithHttpInfoAsync(Guid? id, Guid? revisionId, string? routes = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2342,7 +2349,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         }
 
         /// <summary>
-        ///  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2350,14 +2357,14 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult GetRevisionResult(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult GetRevisionResult(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = GetRevisionResultWithHttpInfo(id, revisionId, longPollingDuration);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        ///  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2365,7 +2372,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the revision finishes or new intermediate results become available. When omitted or set to 0, the current result of the revision is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> GetRevisionResultWithHttpInfo(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> GetRevisionResultWithHttpInfo(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2390,6 +2397,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -2432,7 +2440,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         }
 
         /// <summary>
-        ///  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2441,14 +2449,14 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetRevisionResultAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> GetRevisionResultAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await GetRevisionResultWithHttpInfoAsync(id, revisionId, longPollingDuration, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        ///  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
+        ///  **This operation is in an experimental state and may change at any time.**  Retrieves the result of the given revision of the optimization. While the revision is being calculated, this will return intermediate metrics to track the progress. Once succeeded, the optimized routes are returned. Zstd or Gzip-encoded content is returned in the response if accepted by the client.
         /// </summary>
         /// <exception cref="PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique identifier of the optimization.</param>
@@ -2457,7 +2465,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> GetRevisionResultWithHttpInfoAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> GetRevisionResultWithHttpInfoAsync(Guid? id, Guid? revisionId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2534,7 +2542,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationScheduleOrdersResult</returns>
-        public RouteOptimizationScheduleOrdersResult GetScheduleOrdersResult(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public RouteOptimizationScheduleOrdersResult GetScheduleOrdersResult(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = GetScheduleOrdersResultWithHttpInfo(id, scheduleOrdersId, longPollingDuration);
             return localVarResponse.Data;
@@ -2549,7 +2557,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="longPollingDuration">Optional long-polling duration [s]. When set to a positive value, the request waits up to this many seconds and returns early as soon as the search finishes. When omitted or set to 0, the current result is returned immediately. (optional, default to 0)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationScheduleOrdersResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultWithHttpInfo(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultWithHttpInfo(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2574,6 +2582,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -2625,7 +2634,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationScheduleOrdersResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> GetScheduleOrdersResultAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = await GetScheduleOrdersResultWithHttpInfoAsync(id, scheduleOrdersId, longPollingDuration, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2641,7 +2650,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationScheduleOrdersResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult>> GetScheduleOrdersResultWithHttpInfoAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult>> GetScheduleOrdersResultWithHttpInfoAsync(Guid? id, Guid? scheduleOrdersId, int? longPollingDuration = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -2725,7 +2734,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="optimizationIds">Filter optimizations having any of these ids. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationSummaries</returns>
-        public RouteOptimizationOptimizationSummaries ListOptimizations(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0)
+        public RouteOptimizationOptimizationSummaries ListOptimizations(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries> localVarResponse = ListOptimizationsWithHttpInfo(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds);
             return localVarResponse.Data;
@@ -2747,7 +2756,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="optimizationIds">Filter optimizations having any of these ids. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationSummaries</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries> ListOptimizationsWithHttpInfo(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries> ListOptimizationsWithHttpInfo(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.RequestOptions localVarRequestOptions = new PTV.Developer.Clients.routeoptimization.optiflow.Client.RequestOptions();
 
@@ -2760,6 +2769,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -2852,7 +2862,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationSummaries</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationSummaries> ListOptimizationsAsync(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationSummaries> ListOptimizationsAsync(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries> localVarResponse = await ListOptimizationsWithHttpInfoAsync(cursor, limit, createdBefore, createdAfter, deletionBefore, deletionAfter, name, tags, statuses, optimizationIds, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2875,7 +2885,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationSummaries)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries>> ListOptimizationsWithHttpInfoAsync(string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), DateTimeOffset? deletionBefore = default(DateTimeOffset?), DateTimeOffset? deletionAfter = default(DateTimeOffset?), string? name = default(string?), List<string>? tags = default(List<string>?), List<RouteOptimizationOptimizationStatus>? statuses = default(List<RouteOptimizationOptimizationStatus>?), List<Guid?>? optimizationIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationSummaries>> ListOptimizationsWithHttpInfoAsync(string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, DateTimeOffset? deletionBefore = default, DateTimeOffset? deletionAfter = default, string? name = default, List<string>? tags = default, List<RouteOptimizationOptimizationStatus>? statuses = default, List<Guid?>? optimizationIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
 
             PTV.Developer.Clients.routeoptimization.optiflow.Client.RequestOptions localVarRequestOptions = new PTV.Developer.Clients.routeoptimization.optiflow.Client.RequestOptions();
@@ -2977,7 +2987,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="revisionIds">Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationRevisionSummaries</returns>
-        public RouteOptimizationRevisionSummaries ListRevisions(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0)
+        public RouteOptimizationRevisionSummaries ListRevisions(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries> localVarResponse = ListRevisionsWithHttpInfo(id, cursor, limit, createdBefore, createdAfter, revisionIds);
             return localVarResponse.Data;
@@ -2995,7 +3005,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="revisionIds">Filter revisions having any of these ids. An empty list does not filter the revisions. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationRevisionSummaries</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries> ListRevisionsWithHttpInfo(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries> ListRevisionsWithHttpInfo(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3014,6 +3024,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3083,7 +3094,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationRevisionSummaries</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationRevisionSummaries> ListRevisionsAsync(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationRevisionSummaries> ListRevisionsAsync(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries> localVarResponse = await ListRevisionsWithHttpInfoAsync(id, cursor, limit, createdBefore, createdAfter, revisionIds, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3102,7 +3113,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationRevisionSummaries)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries>> ListRevisionsWithHttpInfoAsync(Guid? id, string? cursor = default(string?), int? limit = default(int?), DateTimeOffset? createdBefore = default(DateTimeOffset?), DateTimeOffset? createdAfter = default(DateTimeOffset?), List<Guid?>? revisionIds = default(List<Guid?>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationRevisionSummaries>> ListRevisionsWithHttpInfoAsync(Guid? id, string? cursor = default, int? limit = default, DateTimeOffset? createdBefore = default, DateTimeOffset? createdAfter = default, List<Guid?>? revisionIds = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3189,7 +3200,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationScheduleOrdersResult</returns>
-        public RouteOptimizationScheduleOrdersResult ScheduleOrders(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public RouteOptimizationScheduleOrdersResult ScheduleOrders(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = ScheduleOrdersWithHttpInfo(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
             return localVarResponse.Data;
@@ -3205,7 +3216,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the search is only started if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the options are explored from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationScheduleOrdersResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> ScheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> ScheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3231,6 +3242,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3287,7 +3299,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationScheduleOrdersResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> ScheduleOrdersAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationScheduleOrdersResult> ScheduleOrdersAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult> localVarResponse = await ScheduleOrdersWithHttpInfoAsync(id, routeOptimizationScheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3304,7 +3316,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationScheduleOrdersResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult>> ScheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationScheduleOrdersResult>> ScheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationScheduleOrdersRequest routeOptimizationScheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3387,7 +3399,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult SetCurrentRevision(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult SetCurrentRevision(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = SetCurrentRevisionWithHttpInfo(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId);
             return localVarResponse.Data;
@@ -3403,7 +3415,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the current revision is only changed if it is the one identified by this value, and a conflict is returned otherwise. Use it to avoid discarding a revision that another request made current in the meantime. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> SetCurrentRevisionWithHttpInfo(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> SetCurrentRevisionWithHttpInfo(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3429,6 +3441,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3485,7 +3498,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> SetCurrentRevisionAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> SetCurrentRevisionAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await SetCurrentRevisionWithHttpInfoAsync(id, routeOptimizationSetCurrentRevisionRequest, longPollingDuration, expectedCurrentRevisionId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3502,7 +3515,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> SetCurrentRevisionWithHttpInfoAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> SetCurrentRevisionWithHttpInfoAsync(Guid? id, RouteOptimizationSetCurrentRevisionRequest routeOptimizationSetCurrentRevisionRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3615,6 +3628,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3659,7 +3673,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationIdentifier</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationIdentifier> StartOptimizationAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationIdentifier> StartOptimizationAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationIdentifier> localVarResponse = await StartOptimizationWithHttpInfoAsync(routeOptimizationOptimizationRequest, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3673,7 +3687,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationIdentifier)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationIdentifier>> StartOptimizationWithHttpInfoAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationIdentifier>> StartOptimizationWithHttpInfoAsync(RouteOptimizationOptimizationRequest routeOptimizationOptimizationRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'routeOptimizationOptimizationRequest' is set
             if (routeOptimizationOptimizationRequest == null)
@@ -3769,6 +3783,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3813,7 +3828,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task StopOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task StopOptimizationAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await StopOptimizationWithHttpInfoAsync(id, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -3826,7 +3841,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> StopOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> StopOptimizationWithHttpInfoAsync(Guid? id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3893,7 +3908,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>RouteOptimizationOptimizationResult</returns>
-        public RouteOptimizationOptimizationResult UnscheduleOrders(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public RouteOptimizationOptimizationResult UnscheduleOrders(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = UnscheduleOrdersWithHttpInfo(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId);
             return localVarResponse.Data;
@@ -3909,7 +3924,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="expectedCurrentRevisionId">Optional precondition on the current revision of the optimization. When set, the new revision is only created if the current revision of the optimization is the one identified by this value, and a conflict is returned otherwise. Use it to make sure the orders are unscheduled from the result the request was based on. The identifier of the current revision is returned by the *listRevisions* operation. When omitted, no precondition is checked. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of RouteOptimizationOptimizationResult</returns>
-        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> UnscheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0)
+        public PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> UnscheduleOrdersWithHttpInfo(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -3935,6 +3950,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -3991,7 +4007,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of RouteOptimizationOptimizationResult</returns>
-        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> UnscheduleOrdersAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<RouteOptimizationOptimizationResult> UnscheduleOrdersAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult> localVarResponse = await UnscheduleOrdersWithHttpInfoAsync(id, routeOptimizationUnscheduleOrdersRequest, longPollingDuration, expectedCurrentRevisionId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -4008,7 +4024,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RouteOptimizationOptimizationResult)</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> UnscheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default(int?), Guid? expectedCurrentRevisionId = default(Guid?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<RouteOptimizationOptimizationResult>> UnscheduleOrdersWithHttpInfoAsync(Guid? id, RouteOptimizationUnscheduleOrdersRequest routeOptimizationUnscheduleOrdersRequest, int? longPollingDuration = default, Guid? expectedCurrentRevisionId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -4128,6 +4144,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
             };
 
             var localVarContentType = PTV.Developer.Clients.routeoptimization.optiflow.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
             if (localVarContentType != null)
             {
                 localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
@@ -4174,7 +4191,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task UpdateOptimizationMetadataAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task UpdateOptimizationMetadataAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             await UpdateOptimizationMetadataWithHttpInfoAsync(id, routeOptimizationUpdateMetadataRequest, operationIndex, cancellationToken).ConfigureAwait(false);
         }
@@ -4188,7 +4205,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> UpdateOptimizationMetadataWithHttpInfoAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<PTV.Developer.Clients.routeoptimization.optiflow.Client.ApiResponse<Object>> UpdateOptimizationMetadataWithHttpInfoAsync(Guid? id, RouteOptimizationUpdateMetadataRequest routeOptimizationUpdateMetadataRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)

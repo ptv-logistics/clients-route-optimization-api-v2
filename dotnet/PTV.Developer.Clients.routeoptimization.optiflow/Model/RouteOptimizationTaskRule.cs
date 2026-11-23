@@ -41,7 +41,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="conditions">A list of conditions that describes when the rule applies. The rule applies if any of the conditions are met. A condition is met if all of its properties are matched. (required).</param>
         /// <param name="duration">duration (required).</param>
-        public RouteOptimizationTaskRule(List<RouteOptimizationTaskRuleCondition> conditions = default(List<RouteOptimizationTaskRuleCondition>), RouteOptimizationDurationModifier duration = default(RouteOptimizationDurationModifier))
+        public RouteOptimizationTaskRule(List<RouteOptimizationTaskRuleCondition> conditions = default, RouteOptimizationDurationModifier duration = default)
         {
             // to ensure "conditions" is required (not null)
             if (conditions == null)
@@ -98,7 +98,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }

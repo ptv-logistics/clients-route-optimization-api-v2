@@ -43,7 +43,7 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// <param name="batchSize">The size of a batch for which the cost is applied. (required).</param>
         /// <param name="costPerBatch">The cost incurred for each batch of load handled at the depot. (required).</param>
         /// <param name="orderCategory">The cost applies only to orders whose categories match this condition. When omitted, the cost applies to all orders. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category..</param>
-        public RouteOptimizationDepotLoadCost(string dimension = default(string), double? batchSize = default(double?), double? costPerBatch = default(double?), string orderCategory = default(string))
+        public RouteOptimizationDepotLoadCost(string dimension = default, double? batchSize = default, double? costPerBatch = default, string orderCategory = default)
         {
             // to ensure "dimension" is required (not null)
             if (dimension == null)
@@ -70,7 +70,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// Indicates the specific dimension of the load, such as its volume, weight, or size.
         /// </summary>
         /// <value>Indicates the specific dimension of the load, such as its volume, weight, or size.</value>
-        /// <example>VOLUME</example>
+        /*
+        <example>VOLUME</example>
+        */
         [DataMember(Name = "dimension", IsRequired = true, EmitDefaultValue = true)]
         public string Dimension { get; set; }
 
@@ -92,7 +94,9 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// The cost applies only to orders whose categories match this condition. When omitted, the cost applies to all orders. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category.
         /// </summary>
         /// <value>The cost applies only to orders whose categories match this condition. When omitted, the cost applies to all orders. If this field contains a plain category name (e.g. &#x60;CATEGORY_A&#x60;), it matches orders that have this category. If this field starts with &#x60;!&#x60; (e.g. &#x60;!CATEGORY_A&#x60;), it matches orders that **do not** have that category.</value>
-        /// <example>FROZEN</example>
+        /*
+        <example>FROZEN</example>
+        */
         [DataMember(Name = "orderCategory", EmitDefaultValue = true)]
         public string OrderCategory { get; set; }
 
@@ -126,18 +130,18 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Dimension (string) maxLength
             if (this.Dimension != null && this.Dimension.Length > 200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be less than 200.", new [] { "Dimension" });
             }
 
             // Dimension (string) minLength
             if (this.Dimension != null && this.Dimension.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
+                yield return new ValidationResult("Invalid value for Dimension, length must be greater than 1.", new [] { "Dimension" });
             }
 
             if (this.Dimension != null) {
@@ -152,31 +156,31 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
             // BatchSize (double?) maximum
             if (this.BatchSize > (double?)1000000)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BatchSize, must be a value less than or equal to 1000000.", new [] { "BatchSize" });
+                yield return new ValidationResult("Invalid value for BatchSize, must be a value less than or equal to 1000000.", new [] { "BatchSize" });
             }
 
             // BatchSize (double?) minimum
             if (this.BatchSize < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BatchSize, must be a value greater than or equal to 0.", new [] { "BatchSize" });
+                yield return new ValidationResult("Invalid value for BatchSize, must be a value greater than 0.", new [] { "BatchSize" });
             }
 
             // CostPerBatch (double?) minimum
             if (this.CostPerBatch < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CostPerBatch, must be a value greater than or equal to 0.", new [] { "CostPerBatch" });
+                yield return new ValidationResult("Invalid value for CostPerBatch, must be a value greater than 0.", new [] { "CostPerBatch" });
             }
 
             // OrderCategory (string) maxLength
             if (this.OrderCategory != null && this.OrderCategory.Length > 201)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be less than 201.", new [] { "OrderCategory" });
             }
 
             // OrderCategory (string) minLength
             if (this.OrderCategory != null && this.OrderCategory.Length < 1)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
+                yield return new ValidationResult("Invalid value for OrderCategory, length must be greater than 1.", new [] { "OrderCategory" });
             }
 
             if (this.OrderCategory != null) {

@@ -75,12 +75,12 @@ namespace PTV.Developer.Clients.routeoptimization.optiflow.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PerKilowattHour (double?) minimum
             if (this.PerKilowattHour < (double?)0)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PerKilowattHour, must be a value greater than or equal to 0.", new [] { "PerKilowattHour" });
+                yield return new ValidationResult("Invalid value for PerKilowattHour, must be a value greater than or equal to 0.", new [] { "PerKilowattHour" });
             }
 
             yield break;
