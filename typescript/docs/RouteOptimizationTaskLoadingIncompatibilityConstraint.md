@@ -1,7 +1,7 @@
 
 # RouteOptimizationTaskLoadingIncompatibilityConstraint
 
-Describes a constraint where tasks are forbidden to be loaded or unloaded depending on other orders which are loaded in the vehicle or in a compartment of a vehicle. If a vehicle has compartments specified, the constraint is applied individually to each compartment. If no compartments are specified, the constraint applies to the vehicle as a whole.
+Describes a constraint where tasks are forbidden to be loaded or unloaded depending on other orders which are loaded in the vehicle or, on a route without a vehicle, in the resource\'s trailer. When compartments are specified, the constraint applies to each compartment separately; otherwise it applies to the vehicle as a whole. A trailer always has compartments, so on a route without a vehicle the constraint always applies to each compartment separately.
 
 ## Properties
 
@@ -10,6 +10,7 @@ Name | Type
 `loadedOrderCategory` | string
 `forbiddenTaskCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "loadedOrderCategory": SMALL_BOX,
   "forbiddenTaskCategory": BIG_BOX,
   "vehicleCategory": SINGLE_COMPARTMENT,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationTaskLoadingIncompatibilityConstraint
 
 console.log(example)

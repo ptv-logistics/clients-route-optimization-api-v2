@@ -7,6 +7,7 @@ The settings needed to continue an optimization.
 
 Name | Type
 ------------ | -------------
+`description` | string
 `settings` | [RouteOptimizationOptimizationSettings](RouteOptimizationOptimizationSettings.md)
 `routes` | [Array&lt;RouteOptimizationRouteReconstructionStructure&gt;](RouteOptimizationRouteReconstructionStructure.md)
 
@@ -17,6 +18,7 @@ import type { RouteOptimizationContinueOptimizationRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "description": Extra time after stop,
   "settings": null,
   "routes": null,
 } satisfies RouteOptimizationContinueOptimizationRequest

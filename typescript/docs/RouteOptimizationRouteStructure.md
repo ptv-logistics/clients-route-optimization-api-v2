@@ -1,13 +1,14 @@
 
 # RouteOptimizationRouteStructure
 
-A description of the route structure that can be used to reconstruct the route.
+A description of the route structure that can be used to reconstruct the route. Which identifier a route needs follows from the request: when `vehicles` are provided, every route must provide `vehicleId` and omit `shiftId`; when `vehicles` are omitted or empty, every route must provide `shiftId` and omit `vehicleId`.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
 `vehicleId` | string
+`shiftId` | string
 `resources` | [Array&lt;RouteOptimizationAssignedResourceStructure&gt;](RouteOptimizationAssignedResourceStructure.md)
 `resourceIds` | Set&lt;string&gt;
 `start` | Date
@@ -26,6 +27,7 @@ import type { RouteOptimizationRouteStructure } from ''
 // TODO: Update the object below with actual values
 const example = {
   "vehicleId": VEHICLE-123,
+  "shiftId": MONDAY-EARLY,
   "resources": null,
   "resourceIds": null,
   "start": 2023-10-03T12:00Z,

@@ -8,6 +8,7 @@ A summary representation of a revision.
 Name | Type
 ------------ | -------------
 `id` | string
+`description` | string
 `parentRevisionId` | string
 `status` | [RouteOptimizationOptimizationStatus](RouteOptimizationOptimizationStatus.md)
 `metrics` | [RouteOptimizationMetrics](RouteOptimizationMetrics.md)
@@ -22,6 +23,7 @@ import type { RouteOptimizationRevisionSummary } from ''
 // TODO: Update the object below with actual values
 const example = {
   "id": acde070d-8c4c-4f0d-9d8a-162843c10333,
+  "description": Customer cancelled,
   "parentRevisionId": acde070d-8c4c-4f0d-9d8a-162843c10333,
   "status": null,
   "metrics": null,

@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `orderCategories` | Set&lt;string&gt;
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -19,6 +20,7 @@ import type { RouteOptimizationRespectedOrderSequence } from ''
 const example = {
   "orderCategories": ["FOOD","DIRT"],
   "vehicleCategory": SMALL_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationRespectedOrderSequence
 
 console.log(example)

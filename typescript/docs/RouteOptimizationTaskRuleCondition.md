@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `taskCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 `appointmentPosition` | [RouteOptimizationAppointmentPositionCondition](RouteOptimizationAppointmentPositionCondition.md)
 
 ## Example
@@ -20,6 +21,7 @@ import type { RouteOptimizationTaskRuleCondition } from ''
 const example = {
   "taskCategory": FORK_LIFT_NEEDED,
   "vehicleCategory": BIG_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
   "appointmentPosition": null,
 } satisfies RouteOptimizationTaskRuleCondition
 

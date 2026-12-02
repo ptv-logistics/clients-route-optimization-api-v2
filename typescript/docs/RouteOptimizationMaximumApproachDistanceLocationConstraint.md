@@ -11,6 +11,7 @@ Name | Type
 `endLocationCategory` | string
 `value` | number
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -23,6 +24,7 @@ const example = {
   "endLocationCategory": CUSTOMER,
   "value": null,
   "vehicleCategory": SMALL_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationMaximumApproachDistanceLocationConstraint
 
 console.log(example)

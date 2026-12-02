@@ -1,7 +1,7 @@
 
 # RouteOptimizationLeg
 
-A section of a route where a vehicle travels from one location to another.
+A section of a route from one location to another.
 
 ## Properties
 

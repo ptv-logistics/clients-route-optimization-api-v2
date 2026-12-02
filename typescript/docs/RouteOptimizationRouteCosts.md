@@ -1,7 +1,7 @@
 
 # RouteOptimizationRouteCosts
 
-Metrics providing insights into the costs of a route, broken down by cost category. Each category combines the costs of the vehicle with those of every resource assigned to the route: the costs of each of them are evaluated separately against the route and added up. Costs that a resource charges for being assigned to a route, regardless of the route itself, are reported in the costs of that resource instead. Categories a given route does not incur are reported as 0.
+Metrics providing insights into the costs of a route, broken down by cost category. Each category combines the costs of the vehicle, if the route has one, with those of every resource assigned to the route: the costs of each of them are evaluated separately against the route and added up. Costs that a resource charges for being assigned to a route, regardless of the route itself, such as its fixed cost, are reported in the costs of that resource instead. Categories a given route does not incur are reported as 0.
 
 ## Properties
 

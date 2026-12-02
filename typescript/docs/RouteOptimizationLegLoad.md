@@ -1,7 +1,7 @@
 
 # RouteOptimizationLegLoad
 
-Describes the used capacity of the vehicle for a certain dimension.
+Describes the used capacity of the vehicle or trailer for a certain dimension.
 
 ## Properties
 

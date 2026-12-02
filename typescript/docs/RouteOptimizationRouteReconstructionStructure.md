@@ -1,12 +1,13 @@
 
 # RouteOptimizationRouteReconstructionStructure
 
-Defines how the route of a single vehicle should be reconstructed.
+Defines how a single route should be reconstructed. Exactly one of `routeId` and `vehicleId` must be provided. The `routeId` of a route with a vehicle is its `vehicleId`, and that of a route without a vehicle is its `shiftId`.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`routeId` | string
 `vehicleId` | string
 `reconstructionPolicy` | [RouteOptimizationRouteReconstructionPolicy](RouteOptimizationRouteReconstructionPolicy.md)
 
@@ -17,6 +18,7 @@ import type { RouteOptimizationRouteReconstructionStructure } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "routeId": ROUTE-123,
   "vehicleId": VEHICLE-123,
   "reconstructionPolicy": null,
 } satisfies RouteOptimizationRouteReconstructionStructure

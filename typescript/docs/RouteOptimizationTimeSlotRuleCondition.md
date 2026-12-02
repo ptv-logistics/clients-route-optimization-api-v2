@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `timeSlotCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 `appointmentPosition` | [RouteOptimizationAppointmentPositionCondition](RouteOptimizationAppointmentPositionCondition.md)
 
 ## Example
@@ -20,6 +21,7 @@ import type { RouteOptimizationTimeSlotRuleCondition } from ''
 const example = {
   "timeSlotCategory": null,
   "vehicleCategory": null,
+  "resourceCategory": HAZMAT_LICENSE,
   "appointmentPosition": null,
 } satisfies RouteOptimizationTimeSlotRuleCondition
 

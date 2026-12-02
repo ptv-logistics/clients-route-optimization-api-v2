@@ -10,6 +10,7 @@ Name | Type
 `locationCategory` | string
 `value` | number
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "locationCategory": DEPOT,
   "value": null,
   "vehicleCategory": SMALL_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationMaximumDistanceLocationConstraint
 
 console.log(example)

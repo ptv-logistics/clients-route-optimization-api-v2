@@ -1,7 +1,7 @@
 
 # RouteOptimizationResourceRouteCosts
 
-Defines the costs charged for every route the resource is assigned to, and the costs that depend on how far an individual route exceeds a threshold. The costs of each resource are evaluated separately for every route it is assigned to: when several resources are assigned to the same route, each of them charges its own costs, which are added to those of the vehicle in the costs of the route.
+Defines the costs charged for every route the resource is assigned to, and the costs that depend on how far an individual route exceeds a threshold. The costs of each resource are evaluated separately for every route it is assigned to: when several resources are assigned to the same route, each of them charges its own costs, which are added to those of the vehicle, if the route has one, in the costs of the route.
 
 ## Properties
 

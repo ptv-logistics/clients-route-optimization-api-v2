@@ -7,6 +7,7 @@ A request to schedule a set of orders into the routes of the current result of a
 
 Name | Type
 ------------ | -------------
+`description` | string
 `settings` | [RouteOptimizationScheduleOrdersSettings](RouteOptimizationScheduleOrdersSettings.md)
 `tasks` | [Array&lt;RouteOptimizationScheduleOrdersTask&gt;](RouteOptimizationScheduleOrdersTask.md)
 `positions` | [Array&lt;RouteOptimizationScheduleOrdersPosition&gt;](RouteOptimizationScheduleOrdersPosition.md)
@@ -19,6 +20,7 @@ import type { RouteOptimizationScheduleOrdersRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "description": Urgent customer order,
   "settings": null,
   "tasks": null,
   "positions": null,

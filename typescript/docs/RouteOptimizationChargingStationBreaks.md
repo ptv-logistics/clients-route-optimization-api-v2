@@ -1,7 +1,7 @@
 
 # RouteOptimizationChargingStationBreaks
 
-Defines whether breaks can be taken while the vehicle is charging. * `ALLOW` - Breaks may be taken while the vehicle is charging. * `DISALLOW` - Breaks must not overlap with charging; they must be planned separately.
+Defines whether breaks can be taken while the vehicle or tractor is charging. * `ALLOW` - Breaks may be taken while the vehicle or tractor is charging. * `DISALLOW` - Breaks must not overlap with charging; they must be planned separately.
 
 ## Properties
 

@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `taskCategories` | Set&lt;string&gt;
 `vehicleCategory` | string
+`resourceCategory` | string
 `scope` | [RouteOptimizationRespectedTaskSequenceScope](RouteOptimizationRespectedTaskSequenceScope.md)
 
 ## Example
@@ -20,6 +21,7 @@ import type { RouteOptimizationRespectedTaskSequence } from ''
 const example = {
   "taskCategories": ["MORNING","AFTERNOON","EVENING"],
   "vehicleCategory": SMALL_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
   "scope": null,
 } satisfies RouteOptimizationRespectedTaskSequence
 

@@ -1,7 +1,7 @@
 
 # RouteOptimizationLoad
 
-For an order this describes how much capacity for a certain dimension is needed in the vehicle. For a vehicle or a compartment, this describes its capacity for a certain dimension. For each dimension, the sum of the values of orders loaded into the vehicle or compartment must be lower than or equal to the value of the vehicle or compartment.
+For an order this describes how much capacity for a certain dimension is needed. For a vehicle, a trailer or a compartment, this describes its capacity for a certain dimension. For each dimension, the sum of the values of the orders loaded into the vehicle, trailer or compartment must be lower than or equal to its value.
 
 ## Properties
 

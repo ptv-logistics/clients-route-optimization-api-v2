@@ -1,13 +1,15 @@
 
 # RouteOptimizationRoute
 
-A route is a sequence of tasks assigned to a vehicle.
+A route is a sequence of tasks assigned to a vehicle or to a resource.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`id` | string
 `vehicleId` | string
+`shiftId` | string
 `resources` | [Array&lt;RouteOptimizationRouteResource&gt;](RouteOptimizationRouteResource.md)
 `resourceIds` | Set&lt;string&gt;
 `start` | [RouteOptimizationRouteStart](RouteOptimizationRouteStart.md)
@@ -22,7 +24,9 @@ import type { RouteOptimizationRoute } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "id": VEHICLE-123,
   "vehicleId": VEHICLE-123,
+  "shiftId": MONDAY-EARLY,
   "resources": null,
   "resourceIds": null,
   "start": null,

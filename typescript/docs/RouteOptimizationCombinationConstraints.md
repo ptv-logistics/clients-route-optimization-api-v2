@@ -12,7 +12,9 @@ Name | Type
 `orderDepot` | [Array&lt;RouteOptimizationOrderDepotCombinationConstraint&gt;](RouteOptimizationOrderDepotCombinationConstraint.md)
 `orderResource` | [Array&lt;RouteOptimizationOrderResourceCombinationConstraint&gt;](RouteOptimizationOrderResourceCombinationConstraint.md)
 `depotVehicle` | [Array&lt;RouteOptimizationDepotVehicleCombinationConstraint&gt;](RouteOptimizationDepotVehicleCombinationConstraint.md)
+`depotResource` | [Array&lt;RouteOptimizationDepotResourceCombinationConstraint&gt;](RouteOptimizationDepotResourceCombinationConstraint.md)
 `resourceVehicle` | [Array&lt;RouteOptimizationResourceVehicleCombinationConstraint&gt;](RouteOptimizationResourceVehicleCombinationConstraint.md)
+`resourceChargingStation` | [Array&lt;RouteOptimizationResourceChargingStationCombinationConstraint&gt;](RouteOptimizationResourceChargingStationCombinationConstraint.md)
 `vehicleChargingStation` | [Array&lt;RouteOptimizationVehicleChargingStationCombinationConstraint&gt;](RouteOptimizationVehicleChargingStationCombinationConstraint.md)
 
 ## Example
@@ -27,7 +29,9 @@ const example = {
   "orderDepot": null,
   "orderResource": null,
   "depotVehicle": null,
+  "depotResource": null,
   "resourceVehicle": null,
+  "resourceChargingStation": null,
   "vehicleChargingStation": null,
 } satisfies RouteOptimizationCombinationConstraints
 

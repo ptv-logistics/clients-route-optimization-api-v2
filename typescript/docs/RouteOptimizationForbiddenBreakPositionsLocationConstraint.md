@@ -10,6 +10,7 @@ Name | Type
 `previousLocationCategory` | string
 `nextLocationCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "previousLocationCategory": CUSTOMER,
   "nextLocationCategory": CUSTOMER,
   "vehicleCategory": SMALL_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationForbiddenBreakPositionsLocationConstraint
 
 console.log(example)

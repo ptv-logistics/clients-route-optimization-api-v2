@@ -1,7 +1,7 @@
 
 # RouteOptimizationResourceRouteConstraints
 
-Defines the constraints that apply to each individual route the resource is assigned to. They are evaluated against the duration, the distance and the number of stops of every such route separately. When several resources are assigned to the same route, the constraints of each resource are evaluated separately, together with those of the vehicle, so the route has to satisfy all of them.
+Defines the constraints that apply to each individual route the resource is assigned to. They are evaluated against the duration, the distance and the number of stops of every such route separately. When several resources are assigned to the same route, the constraints of each resource apply to that route, as do those of the vehicle if the route has one; the route has to satisfy all of them.
 
 ## Properties
 

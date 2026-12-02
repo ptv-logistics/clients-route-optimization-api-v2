@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `vehicles` | Array&lt;string&gt;
+`routeIds` | Array&lt;string&gt;
 `totalRouteDistance` | number
 `totalRouteDuration` | number
 `costs` | [RouteOptimizationAssignedResourceCosts](RouteOptimizationAssignedResourceCosts.md)
@@ -23,6 +24,7 @@ import type { RouteOptimizationAssignedResource } from ''
 const example = {
   "id": null,
   "vehicles": null,
+  "routeIds": null,
   "totalRouteDistance": 45678901,
   "totalRouteDuration": 45678901,
   "costs": null,

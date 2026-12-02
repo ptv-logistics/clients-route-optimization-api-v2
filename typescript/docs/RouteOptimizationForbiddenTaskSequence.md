@@ -11,6 +11,7 @@ Name | Type
 `type` | [RouteOptimizationForbiddenTaskSequenceType](RouteOptimizationForbiddenTaskSequenceType.md)
 `secondTaskCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -23,6 +24,7 @@ const example = {
   "type": null,
   "secondTaskCategory": WHITE_PAINT,
   "vehicleCategory": VAN,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationForbiddenTaskSequence
 
 console.log(example)

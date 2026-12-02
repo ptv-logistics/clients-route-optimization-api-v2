@@ -1,7 +1,7 @@
 
 # RouteOptimizationResultLoadedOrder
 
-An order that is already loaded onto the vehicle at the start location.
+An order that is already loaded onto the vehicle or trailer at the start location.
 
 ## Properties
 

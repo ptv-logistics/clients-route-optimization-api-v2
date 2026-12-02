@@ -1,7 +1,7 @@
 
 # RouteOptimizationChargingStateOfCharge
 
-Describes the vehicle\'s battery energy level before and after a charging event.
+Describes the vehicle\'s or tractor\'s battery energy level before and after a charging event.
 
 ## Properties
 

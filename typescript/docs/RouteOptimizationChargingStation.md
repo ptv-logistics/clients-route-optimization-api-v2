@@ -1,7 +1,7 @@
 
 # RouteOptimizationChargingStation
 
-Specifies the type of charging station that can be used to charge an electric vehicle.
+Specifies the type of charging station that can be used to charge an electric vehicle or tractor.
 
 ## Properties
 

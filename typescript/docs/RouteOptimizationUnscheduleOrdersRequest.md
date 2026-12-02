@@ -7,6 +7,7 @@ Describes which orders should be unscheduled from the current result of the opti
 
 Name | Type
 ------------ | -------------
+`description` | string
 `orderIds` | Set&lt;string&gt;
 
 ## Example
@@ -16,6 +17,7 @@ import type { RouteOptimizationUnscheduleOrdersRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "description": Customer cancelled,
   "orderIds": null,
 } satisfies RouteOptimizationUnscheduleOrdersRequest
 

@@ -7,6 +7,7 @@ The changed planning data of an optimization. It replaces the planning data of t
 
 Name | Type
 ------------ | -------------
+`description` | string
 `locations` | [Array&lt;RouteOptimizationLocation&gt;](RouteOptimizationLocation.md)
 `orders` | [RouteOptimizationOrders](RouteOptimizationOrders.md)
 `vehicles` | [Array&lt;RouteOptimizationVehicle&gt;](RouteOptimizationVehicle.md)
@@ -22,6 +23,7 @@ import type { RouteOptimizationChangedOptimizationRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
+  "description": Cancelled customer order,
   "locations": null,
   "orders": null,
   "vehicles": null,

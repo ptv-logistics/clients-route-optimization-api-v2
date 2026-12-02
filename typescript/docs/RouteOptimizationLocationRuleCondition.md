@@ -10,6 +10,7 @@ Name | Type
 `locationCategory` | string
 `previousLocationCategory` | string
 `vehicleCategory` | string
+`resourceCategory` | string
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "locationCategory": GERMANY,
   "previousLocationCategory": BELGIUM,
   "vehicleCategory": BIG_TRUCK,
+  "resourceCategory": HAZMAT_LICENSE,
 } satisfies RouteOptimizationLocationRuleCondition
 
 console.log(example)

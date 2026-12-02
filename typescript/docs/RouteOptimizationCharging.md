@@ -1,7 +1,7 @@
 
 # RouteOptimizationCharging
 
-Charging planned in the route based on the vehicle\'s requirements.
+Charging planned in the route based on the vehicle\'s or tractor\'s requirements.
 
 ## Properties
 

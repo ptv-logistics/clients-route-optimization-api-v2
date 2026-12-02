@@ -1,7 +1,7 @@
 
 # RouteOptimizationLegStateOfCharge
 
-Indicates the vehicle\'s battery energy level at the start and end of a leg.
+Indicates the vehicle\'s or tractor\'s battery energy level at the start and end of a leg.
 
 ## Properties
 
